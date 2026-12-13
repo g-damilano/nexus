@@ -34,7 +34,7 @@ def test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_w
         return read_bytes(path)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         if rows:
             rejected = await browser.request("POST", "/api/services", {"unexpected": "PRIVATE_BODY_CANARY"})
             assert rejected.status == 400 and ring.sequence == 1
@@ -86,7 +86,7 @@ def test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_w
 def test_malformed_service_filter_400_before_unavailable_context_no_echo(tmp_path, route, label):
     state, browser, ring = setup(tmp_path)
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         state.config_path.write_bytes(b'{"PRIVATE_CONFIG_CANARY":')
         before = files(state)
         with patch.object(ConfigurationStore, "snapshot", side_effect=AssertionError("must not read")) as snapshot:
@@ -103,7 +103,7 @@ def test_malformed_service_filter_400_before_unavailable_context_no_echo(tmp_pat
 def test_unfiltered_and_auth_reject_never_read_config_service_filter_reads_once(tmp_path, route):
     state, browser, ring = setup(tmp_path)
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         with patch.object(ConfigurationStore, "snapshot", side_effect=AssertionError("must not read")) as snapshot:
             assert (await browser.request("GET", route)).status == 200
             assert (await browser.request("GET", route, headers={SESSION_HEADER: "wrong"})).status == 401

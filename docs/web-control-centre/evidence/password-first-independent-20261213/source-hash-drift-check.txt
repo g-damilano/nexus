@@ -1,0 +1,16 @@
+Source drift check — password-first independent review, 2026-12-13
+HEAD: 945d80bc0ffd80de34d186d5368508f900b0f433 (feature/web-control-centre-v01, ahead 53)
+Porcelain entries: 66 before and after all runs (no repo file created or modified by this review)
+
+PRE-RUN (before first scoped pytest execution) and POST-RUN (after both executions):
+identical SHA-256 and identical LastWriteTime for all five frozen files.
+
+48A3D69E373B52DE7B56D7EEE6F0F402372E77365845EBBB341EDC8ECA47FE9B  2026-12-13 15:48:12  src\nexus\management\bootstrap.py
+AAE81EFC1DDDBD8895D0624260914F3CC10F8B5A82C268D6EB6E4FF0D948FE79  2026-12-13 16:14:39  src\nexus\management\container_transport.py
+F154184A89A39ABD6C554D0D5DEA76D2E430CC34EB84A0FEF1C66EBD9CDF02AA  2026-12-13 16:24:14  src\nexus\management\server.py
+7CBCF019F0FE27FE06E25618925087C0A40A0AFD5DA1BCE26E64A3DCDC50C9FC  2026-12-13 16:11:20  src\nexus\management\static\app.js
+E3E6C3A8332D0C4A63D4673823BF543610E3A1890D07769AFE2AB934AC1193CF  2026-12-13 16:12:29  src\nexus\management\static\index.html
+
+All five source files were last modified 15:48-16:24, before the full-suite receipt run
+(17:36) recorded in password-first-management-tests-fullsuite-receipt-20261213.md.
+Source was frozen for the duration of this review. Verdict: DRIFT CHECK PASSED.

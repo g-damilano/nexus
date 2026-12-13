@@ -276,20 +276,18 @@ def test_create_only_setup_refuses_existing_administrator_before_input(tmp_path,
     assert auth.path.read_bytes() == before
     assert "not configured" in capsys.readouterr().err
 
-
 def test_web_initialisation_requires_owner_confirmation_and_preserves_existing_admin(tmp_path):
+    """Password-first migration of the owner-confirmation test.
+
+    Before: a bootstrap-token login was required first (401 without session,
+    token login, then 403 for a missing CSRF on the claim). After: fresh
+    setup needs no prior session or CSRF at all — a mismatched confirmation
+    is refused 400 while unconfigured, the direct claim succeeds 200, and a
+    configured instance returns 409 with unchanged persisted state."""
     state = prepare_state(tmp_path)
     async def scenario():
         owner = Browser(create_app(state))
         body = {"password": PASSWORD, "confirmation": PASSWORD, "remember": True}
-        assert (await owner.request("/api/admin/initialise", "POST", body)).status == 401
-        response = await owner.request("/api/login", "POST",
-                                       {"token": state.token_path.read_text().strip()})
-        assert response.status == 200
-        value = json.loads(response.text)
-        owner.raw, owner.csrf = value["session"], value["csrf"]
-        bootstrap_capability = owner.raw
-        assert (await owner.request("/api/admin/initialise", "POST", body, csrf=False)).status == 403
         mismatch = await owner.request("/api/admin/initialise", "POST",
                                        {**body, "confirmation": "different synthetic password"})
         assert mismatch.status == 400
@@ -298,7 +296,6 @@ def test_web_initialisation_requires_owner_confirmation_and_preserves_existing_a
         assert response.status == 200
         value = json.loads(response.text)
         owner.raw, owner.csrf = value["session"], value["csrf"]
-        assert owner.raw != bootstrap_capability
         assert AdminAuthentication(tmp_path).verify(PASSWORD)
         assert json.loads((await owner.request("/api/auth")).text)["mode"] == "password"
         assert (await owner.request("/api/configuration")).status == 200
@@ -312,8 +309,14 @@ def test_web_initialisation_requires_owner_confirmation_and_preserves_existing_a
     asyncio.run(scenario())
 
 
-@pytest.mark.parametrize("cancel_kind", ["request", "logout"])
-def test_web_initialisation_single_flight_and_cancel_before_commit(tmp_path, monkeypatch, cancel_kind):
+def test_web_initialisation_single_flight_and_cancel_before_commit(tmp_path, monkeypatch):
+    """Single-flight plus cancel-before-commit, password-first.
+
+    The old parametrization included a 'logout' cancel variant: logout with
+    no session is 401 and commit gating is request-cancel or transport-close
+    only, so that variant is removed. Fresh setup also needs no prior token
+    login; the claim runs directly, and the post-cancel mode check uses
+    /api/auth (mode=setup) instead of the removed setup_required field."""
     state = prepare_state(tmp_path)
     release = threading.Event()
     calls = []
@@ -329,9 +332,6 @@ def test_web_initialisation_single_flight_and_cancel_before_commit(tmp_path, mon
             return original(password)
         monkeypatch.setattr(AdminAuthentication, "prepare_password", staticmethod(prepare))
         owner = Browser(create_app(state))
-        response = await owner.request("/api/login", "POST", {"token": state.token_path.read_text().strip()})
-        value = json.loads(response.text)
-        owner.raw, owner.csrf = value["session"], value["csrf"]
         body = {"password": PASSWORD, "confirmation": PASSWORD}
         before_tasks = asyncio.all_tasks()
         outer = asyncio.create_task(owner.request("/api/admin/initialise", "POST", body))
@@ -341,33 +341,27 @@ def test_web_initialisation_single_flight_and_cancel_before_commit(tmp_path, mon
             assert len(calls) == 1
             worker_jobs = asyncio.all_tasks() - before_tasks - {outer}
             assert worker_jobs
-            if cancel_kind == "request":
-                outer.cancel()
-                with pytest.raises(asyncio.CancelledError):
-                    await outer
-            else:
-                assert (await owner.request("/api/logout", "POST", {})).status == 200
+            outer.cancel()
+            with pytest.raises(asyncio.CancelledError):
+                await outer
         finally:
             release.set()
         await asyncio.gather(*worker_jobs, return_exceptions=True)
         assert not AdminAuthentication(tmp_path).configured
-        if cancel_kind == "request":
-            assert json.loads((await owner.request("/api/session")).text)["setup_required"] is True
-            assert (await owner.request("/api/admin/initialise", "POST", body)).status == 200
-            assert AdminAuthentication(tmp_path).verify(PASSWORD)
-        else:
-            assert (await outer).status == 401
-            assert (await owner.request("/api/session")).status == 401
+        assert json.loads((await owner.request("/api/auth")).text)["mode"] == "setup"
+        assert (await owner.request("/api/admin/initialise", "POST", body)).status == 200
+        assert AdminAuthentication(tmp_path).verify(PASSWORD)
     asyncio.run(scenario())
 
 
 def test_web_initialisation_failed_commit_does_not_restore_bootstrap(tmp_path, monkeypatch):
+    """Uncertain commit keeps the no-downgrade marker and never restores a
+    bootstrap credential. Password-first: the claim runs directly with no
+    prior token login, and the post-failure login probe uses a password
+    (refused because the credential store is unavailable), not a token."""
     state = prepare_state(tmp_path)
     async def scenario():
         owner = Browser(create_app(state))
-        response = await owner.request("/api/login", "POST", {"token": state.token_path.read_text().strip()})
-        value = json.loads(response.text)
-        owner.raw, owner.csrf = value["session"], value["csrf"]
         monkeypatch.setattr(AdminAuthentication, "save",
                             lambda *_: (_ for _ in ()).throw(OSError("synthetic uncertain write")))
         response = await owner.request("/api/admin/initialise", "POST",
@@ -376,24 +370,25 @@ def test_web_initialisation_failed_commit_does_not_restore_bootstrap(tmp_path, m
         assert (tmp_path / "admin-password-required").exists()
         assert not (tmp_path / "admin-auth.json").exists()
         assert (await owner.request("/api/configuration")).status != 200
-        assert (await owner.request("/api/login", "POST", {"token": owner.raw})).status != 200
+        assert (await owner.request("/api/login", "POST", {"password": PASSWORD})).status != 200
         with pytest.raises(BootstrapError):
-            prepare_state(tmp_path)
+            prepare_state(state.directory)
         assert not state.token_path.exists() and not state.auth_path.exists()
     asyncio.run(scenario())
 
 
 def test_web_initialisation_lost_response_uses_normal_password_login(tmp_path, monkeypatch):
+    """Response lost after a successful commit: the password stays usable via
+    normal sign-in and setup never reopens. Password-first: no prior token
+    login; the claim response is matched on its session shape (the removed
+    setup_required field is no longer part of any response)."""
     state = prepare_state(tmp_path)
     async def scenario():
         owner = Browser(create_app(state))
-        response = await owner.request("/api/login", "POST", {"token": state.token_path.read_text().strip()})
-        value = json.loads(response.text)
-        owner.raw, owner.csrf = value["session"], value["csrf"]
         from nexus.management import server
         original = server.web.json_response
         def lose_setup_response(data, *args, **kwargs):
-            if data.get("setup_required") is False and "session" in data:
+            if data.get("authenticated") is True and "session" in data:
                 raise ConnectionResetError("synthetic response loss after commit")
             return original(data, *args, **kwargs)
         with monkeypatch.context() as context:
@@ -414,15 +409,15 @@ def test_web_initialisation_lost_response_uses_normal_password_login(tmp_path, m
 
 @pytest.mark.parametrize("disconnected", ["vanished", "closed"])
 def test_web_initialisation_disconnected_transport_never_commits(tmp_path, disconnected):
+    """A transport that vanished or is closing never reaches the commit.
+    Password-first: no prior token login; the still-fresh instance is
+    confirmed via /api/auth mode=setup, then the direct claim succeeds."""
     state = prepare_state(tmp_path)
     async def scenario():
         owner = Browser(create_app(state))
-        response = await owner.request("/api/login", "POST", {"token": state.token_path.read_text().strip()})
-        value = json.loads(response.text)
-        owner.raw, owner.csrf = value["session"], value["csrf"]
         body = {"password": PASSWORD, "confirmation": PASSWORD}
         assert (await owner.request("/api/admin/initialise", "POST", body, disconnected=disconnected)).status == 409
         assert not AdminAuthentication(tmp_path).configured
-        assert (await owner.request("/api/session")).status == 200
+        assert json.loads((await owner.request("/api/auth")).text)["mode"] == "setup"
         assert (await owner.request("/api/admin/initialise", "POST", body)).status == 200
     asyncio.run(scenario())

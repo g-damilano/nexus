@@ -190,7 +190,21 @@ def test_review_explicit_flag_delegates_advertised_port(monkeypatch, tmp_path):
     monkeypatch.setattr(transport, "serve", serve)
     assert bootstrap.main(["--container-gateway", "--state-dir", str(tmp_path),
                            "--port", "9123"]) == 0
-    serve.assert_called_once_with(tmp_path, 9123)
+    # Default closed: no local-owner assertion, so browser setup stays closed.
+    serve.assert_called_once_with(tmp_path, 9123, local_owner_setup=False)
+
+
+def test_review_explicit_first_setup_flag_is_passed_through(monkeypatch, tmp_path):
+    serve = Mock(return_value=0)
+    monkeypatch.setattr(transport, "serve", serve)
+    assert bootstrap.main(["--container-gateway", "--container-first-setup",
+                           "--state-dir", str(tmp_path), "--port", "9123"]) == 0
+    serve.assert_called_once_with(tmp_path, 9123, local_owner_setup=True)
+
+
+def test_review_first_setup_requires_explicit_gateway(monkeypatch):
+    with pytest.raises(SystemExit):
+        bootstrap.main(["--container-first-setup", "--state-dir", "/unused-state"])
 
 
 def test_review_default_keeps_loopback_application_without_gateway(monkeypatch, tmp_path):
@@ -272,7 +286,9 @@ async def test_review_setup_failure_removes_signal_handlers(monkeypatch, tmp_pat
     monkeypatch.setattr(loop, "remove_signal_handler", remove)
     monkeypatch.setattr(transport, "instance_lock", lambda _: nullcontext())
     monkeypatch.setattr(transport, "prepare_state", lambda _: object())
-    monkeypatch.setattr(server, "create_app", lambda state, port: object())
+    monkeypatch.setattr(server, "create_app",
+                        lambda state, port, container_relay=False,
+                        container_first_setup=False: object())
     runner = SimpleNamespace(setup=AsyncMock(side_effect=OSError("synthetic setup failure")),
                              cleanup=AsyncMock())
     monkeypatch.setattr(web, "AppRunner", lambda app, access_log: runner)

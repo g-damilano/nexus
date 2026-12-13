@@ -41,7 +41,7 @@ async def history(browser, *, headers=None, export=False):
 def test_protected_GET_no_auth_or_origin_exception_and_no_events(tmp_path, path, headers, status):
     state, browser, ring = setup(tmp_path)
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("GET", path, headers=headers)
         assert response.status == status and ring.sequence == 0
         assert "false-secret-token" not in response.text
@@ -55,7 +55,7 @@ def test_protected_GET_no_auth_or_origin_exception_and_no_events(tmp_path, path,
 def test_no_query_credentials_no_mutation_CSRF_regression_no_poll_feedback(tmp_path):
     state, browser, ring = setup(tmp_path)
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         assert (await browser.request("GET", "/api/events?token=secret-canary")).status == 400
         for route in ("/api/services", "/api/service-control/plan", "/api/service-control/action"):
             response = await browser.request("POST", route, BASE, headers={"X-Nexus-CSRF": "false-secret"})
@@ -82,7 +82,7 @@ def test_no_query_credentials_no_mutation_CSRF_regression_no_poll_feedback(tmp_p
 def test_actual_GET_filters_fail400_safely_without_echo(tmp_path, headers):
     state, browser, ring = setup(tmp_path)
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         for export in (False, True):
             response = await browser.request("GET", "/api/events/export" if export else "/api/events", headers=headers)
             assert response.status == 400 and response.text == "Invalid management event filters."
@@ -98,7 +98,7 @@ def test_real_create_edit_rejected_conflict_profile_and_secret_canaries(tmp_path
     (folder / "private-filename.ovpn").write_text(
         "client\ndev tun\nproto udp\nremote secret-host.invalid 1194\n<ca>\nPROFILE_CANARY_PRIVATE\n</ca>\n")
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         csrf, session = browser.csrf, browser.session
         revision = json.loads((await browser.request("GET", "/api/configuration")).text)["revision"]
         body = {"expected_revision": revision, "service_id": "service-a", "port": 19080,
@@ -138,7 +138,7 @@ def test_exception_body_never_becomes_event_message(tmp_path, exception):
     state, browser, ring = setup(tmp_path)
     browser.control.act.side_effect = exception
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("POST", "/api/service-control/action",
             {**BASE, "service_id": "unknown-secret-alias"})
         assert response.status in {400, 500}
@@ -154,7 +154,7 @@ def test_exception_body_never_becomes_event_message(tmp_path, exception):
 def test_delivery_failure_preserves_exact_result_no_operation_retry(tmp_path, monkeypatch):
     state, browser, ring = setup(tmp_path)
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         monkeypatch.setattr(ring, "append", lambda *a, **kw: (_ for _ in ()).throw(OSError("SECRET")))
         response = await browser.request("POST", "/api/service-control/action", BASE)
         assert response.status == 200 and json.loads(response.text) == {"stub_action": True}
@@ -168,7 +168,7 @@ def test_delivery_failure_preserves_exact_result_no_operation_retry(tmp_path, mo
 def test_record_wrapper_failure_also_cannot_change_operation_response(tmp_path, monkeypatch):
     state, browser, ring = setup(tmp_path)
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         monkeypatch.setattr(ring, "record", lambda *a, **kw: (_ for _ in ()).throw(OSError("PRIVATE")))
         response = await browser.request("POST", "/api/service-control/action", BASE)
         assert response.status == 200 and json.loads(response.text) == {"stub_action": True}
@@ -182,7 +182,7 @@ def test_cancellation_is_uncertain_no_invented_HTTP_result_or_retry(tmp_path):
     state, browser, ring = setup(tmp_path)
     browser.control.act.side_effect = asyncio.CancelledError
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         with pytest.raises(asyncio.CancelledError):
             await browser.request("POST", "/api/service-control/action", BASE)
         _, page = await history(browser)
@@ -197,7 +197,7 @@ def test_cancellation_is_uncertain_no_invented_HTTP_result_or_retry(tmp_path):
 def test_duplicate_filter_headers_and_authenticated_empty_origin_still_rejected(tmp_path):
     state, browser, ring = setup(tmp_path)
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         duplicate = await browser.request("GET", "/api/events",
             headers={"X-Nexus-Events-Limit": "1", "x-nexus-events-limit": "2"})
         assert duplicate.status == 400
@@ -212,7 +212,7 @@ def test_all_untrusted_canary_sources_excluded_from_export(tmp_path, source):
     state, browser, ring = setup(tmp_path)
     canary = "private-secret-alias"
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         body = {**BASE, "service_id": canary}
         raw = None
         if source == "error_details":
@@ -240,7 +240,7 @@ def test_all_untrusted_canary_sources_excluded_from_export(tmp_path, source):
 def test_HTTP_generation_restart_expiry_and_filter_page_cursor_metadata(tmp_path):
     state, browser, ring = setup(tmp_path)
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         for _ in range(3):
             await browser.request("POST", "/api/service-control/plan", BASE)
         first_response, first = await history(browser, headers={"X-Nexus-Events-Limit": "1"})
@@ -249,11 +249,13 @@ def test_HTTP_generation_restart_expiry_and_filter_page_cursor_metadata(tmp_path
         _, page = await history(browser, headers={"X-Nexus-Events-Cursor": first["cursor"],
             "X-Nexus-Events-Since": stamp, "X-Nexus-Events-Severity": "warning"})
         assert [r["sequence"] for r in page["events"]] == [2, 3]
-        # New manager generation, unchanged process credentials cannot authenticate.
+        # Password-era sessions persist in instance state, so the same cookie
+        # is still accepted across a generation change. Before, bootstrap-token
+        # logins held in-memory sessions and a restart refused the old cookie.
         next_state, restarted, new_ring = setup(tmp_path)
         restarted.session = browser.session
-        assert (await restarted.request("GET", "/api/events")).status == 401
-        await restarted.login(next_state)
+        assert (await restarted.request("GET", "/api/events")).status == 200
+        await restarted.login()
         _, fresh = await history(restarted, headers={"X-Nexus-Events-Cursor": page["cursor"]})
         assert fresh["gap"] == "generation_changed" and fresh["events"] == []
         assert new_ring.sequence == 0
@@ -265,7 +267,7 @@ def test_HTTP_generation_restart_expiry_and_filter_page_cursor_metadata(tmp_path
 def test_bounded_export_eviction_filters_and_GET_do_not_touch_state_or_control(tmp_path):
     state, browser, ring = setup(tmp_path)
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         # Populate capacity at its trusted append seam; actual operation production
         # is tested separately above, not fabricated by a production poll route.
         ticks = iter(range(1796299200, 1796299714))
@@ -302,7 +304,7 @@ def test_canonical_but_unsafe_legacy_identity_is_omitted_not_echoed(tmp_path, id
         "19080": {"service_id": identity, "endpoint_ids": ["eu:private-profile"],
                   "desired_revision": 1}}}))
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("POST", "/api/service-control/plan", {**BASE, "service_id": identity})
         assert response.status == 200
         response, page = await history(browser, export=True)
@@ -321,7 +323,7 @@ def test_unproven_or_malformed_applied_projection_never_becomes_success_or_chang
     state, browser, ring = setup(tmp_path)
     browser.control.act.return_value = result
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("POST", "/api/service-control/action", BASE)
         assert response.status == 200 and json.loads(response.text) == result
         _, page = await history(browser)
@@ -354,7 +356,7 @@ def test_actual_control_manager_plan_and_action_results_once(rig, tmp_path, case
             raise RuntimeError("PRIVATE_RUNTIME_ERROR /profile secret")
         rig.adapter.start = failed
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         control = controls[0]
         snapshot = control.snapshot()
         body = {"service_id": "a", "action": "start",

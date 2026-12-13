@@ -1,0 +1,22 @@
+# Sanitized hygiene capture — git show --check on commit 945d80bc (read-only)
+
+Command: `git show --check 945d80bc0ffd80de34d186d5368508f900b0f433`
+Native exit: 2
+Warning lines: 15 — all "trailing whitespace"; no other warning types.
+
+Affected committed files (immutable evidence captures, preserved unmodified):
+
+| File | Warning lines |
+|---|---|
+| docs/web-control-centre/evidence/runtime-log-ui-c1c2-correction-20261213/python-population.txt | 1, 8, 9, 10, 11 |
+| docs/web-control-centre/evidence/runtime-log-ui-correction-20261213/python-population.txt | 1, 8, 9, 10, 11 |
+| docs/web-control-centre/evidence/runtime-log-ui-generation-guard-correction-20261213/python-population.txt | 1, 8, 9, 10, 11 |
+
+Content class: raw pytest/PowerShell capture text (NativeCommandError preamble with BOM and
+wrapped deprecation-warning lines). No credentials, secrets or private conversation
+evidence. Author identity line intentionally not reproduced in this sanitized copy; the raw
+capture remains in the approved session temp only.
+
+Recorded as process noncompliance: the commit was created with staged-check whitespace
+warnings present despite the explicit clean precondition. Sealed evidence not rewritten,
+amended or cleaned. The commit is not labeled fully whitespace-clean.

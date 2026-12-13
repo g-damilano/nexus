@@ -297,7 +297,7 @@ def test_account_http_cannot_introduce_execution_authority(tmp_path, extra):
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         before = state.config_path.read_bytes()
         response = await browser.request("GET", "/api/accounts")
         revision = json.loads(response.text)["configuration_revision"]

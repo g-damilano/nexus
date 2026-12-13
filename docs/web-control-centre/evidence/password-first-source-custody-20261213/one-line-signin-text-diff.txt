@@ -1,0 +1,16 @@
+Exact before/after diff — the ONLY change in this slice (app.js line 122,
+sign-in mode guidance; identical edit applied to src/nexus/management/static/app.js
+and root mirror nexus/management/static/app.js).
+
+BEFORE:
+    $("login-guidance").textContent = "Sign in to manage Nexus with your administrator password. No installation code or one-time token is needed.";
+
+AFTER:
+    $("login-guidance").textContent = "Sign in to manage Nexus with your administrator password.";
+
+Removed: the negative-concept sentence "No installation code or one-time token is
+needed." (narrow finding recorded at app.js:122 in
+password-first-independent-20261213.md, "Narrow finding (no edit made)").
+Retained: straightforward password guidance. No other line changed. Internal token
+IDs (e.g. input id="token"), CSRF handling and process tokens were NOT renamed or
+touched. The initialisation-mode guidance (line 116) was not changed.

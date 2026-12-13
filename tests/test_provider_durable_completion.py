@@ -86,7 +86,7 @@ async def operation(browser, name, revision, **fields):
 
 
 async def verified(browser, state):
-    await browser.login(state)
+    await browser.login()
     response = await operation(browser, "credentials", "none", username=USER, password=PASSWORD)
     assert response.status == 200, response.text
     response = await operation(browser, "sample", row(json.loads(response.text))["revision"], consent=True)

@@ -10,6 +10,7 @@ from unittest.mock import AsyncMock, Mock
 from aiohttp.test_utils import make_mocked_request
 import pytest
 
+from nexus.management.admin_auth import AdminAuthentication
 from nexus.management.bootstrap import prepare_state
 from nexus.management.qualification_fence import ATTESTATION_HEADER, FENCE_CONTRACT
 from nexus.management.runtime_adapter import RuntimeServiceAdapter
@@ -22,10 +23,13 @@ from nexus.runtime_config import ServiceConfig
 from nexus.utilities.profile_inventory import ProfileInventory
 from nexus.utilities.vpn_registry import VPNRegistry
 
+PASSWORD = "synthetic administrator test password"
+
 
 @pytest.mark.asyncio
 async def test_authenticated_commands_preserve_shared_runtime_and_configuration(tmp_path, monkeypatch):
     state = prepare_state(tmp_path / "state")
+    AdminAuthentication(state.directory).set_password(PASSWORD)
     document = {
         "host": "127.0.0.1", "port_map": {"19080": "east", "19081": "east"},
         "services": {
@@ -108,7 +112,7 @@ async def test_authenticated_commands_preserve_shared_runtime_and_configuration(
         return response.status, value
 
     assert (await request("GET", "/api/service-control"))[0] == 401
-    status, login = await request("POST", "/api/login", {"token": state.token_path.read_text().strip()})
+    status, login = await request("POST", "/api/login", {"password": PASSWORD})
     assert status == 200
     session, csrf = login["session"], login["csrf"]
 

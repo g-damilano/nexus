@@ -1,0 +1,27 @@
+Minimal scoped pytest run after the one-line text edit, 2026-12-13.
+
+Invocation (PowerShell, repo root):
+  $env:PYTHONIOENCODING='utf-8'
+  $env:PYTHONPATH='H:\nexus-fullsuite-wt;H:\nexus-wcc-v01'
+  python -B -P scripts/safe_pytest.py -q -rs -o addopts= -p zt_real_loguru
+      tests/test_password_first_setup.py tests/test_admin_password_auth.py
+
+Interpreter: Python 3.12.10 (C:\Users\...\Programs\Python\Python312\python.exe).
+Packaged imports: <repo>/src/nexus; offline guard active.
+
+Result: 53 passed, 0 skipped, 0 failed, exit 0.
+Offline guard blocked events: [].
+Note (harness, pre-existing): isolated tempdir cleanup incomplete (PermissionError);
+exit code reflects the pytest result. Same warning class as the prior scoped runs.
+
+Scope note: the independent review's 101-pass scoped run covered five test files
+(two password files + test_management_bootstrap.py, test_management_entry_boundary.py,
+test_management_container_review.py + a temp holdout). This slice ran only the two
+named password-first files (53 tests). The backend 101 scope was NOT repeated: the
+backend population contains no UI/text checks over app.js sign-in guidance
+(grep-verified: no test references "login-guidance", "Sign in to manage", or
+"installation code"), so a source-text-only edit cannot alter backend outcomes, and
+no full-suite repetition was performed. Node availability: node v24.22.3 present;
+`node --check` syntax-only pass on both app.js copies (exit 0 each). No node
+first-screen UI harness exists in the repo test population, so none was run; no new
+oracle or harness was added.

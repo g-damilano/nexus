@@ -3,6 +3,14 @@
 The supplied deployment MUST publish 8766 only on host 127.0.0.1 and declare
 the same advertised port. A raw bounded relay reaches the unchanged loopback
 application; no Forwarded headers, rewritten Host or additional authority.
+
+The relay makes every request appear loopback to the backend, so fresh
+browser-side password setup stays CLOSED unless the launcher passes the
+explicit installer-supplied local-owner assertion (``local_owner_setup``).
+The assertion is a deployment fact, not a secret: it states that the gateway
+port is published on host loopback only. There is no token, no expiry and no
+automatic trust inference; without the assertion, first setup returns 403 and
+a configured instance keeps normal password sign-in.
 """
 import asyncio
 import os
@@ -87,7 +95,7 @@ class ContainerRelay:
         await asyncio.gather(*tasks, return_exceptions=True)
 
 
-async def _run(state_dir, advertised_port):
+async def _run(state_dir, advertised_port, *, local_owner_setup=False):
     from aiohttp import web
     from .server import create_app
     relay = ContainerRelay()
@@ -101,7 +109,10 @@ async def _run(state_dir, advertised_port):
             installed.append(value)
         with instance_lock(state_dir):
             state = prepare_state(state_dir)
-            runner = web.AppRunner(create_app(state, port=advertised_port), access_log=None)
+            runner = web.AppRunner(create_app(
+                state, port=advertised_port,
+                container_relay=True, container_first_setup=local_owner_setup),
+                access_log=None)
             gateway = None
             try:
                 await runner.setup()
@@ -109,7 +120,10 @@ async def _run(state_dir, advertised_port):
                 gateway = await asyncio.start_server(relay.handle, "0.0.0.0", GATEWAY_PORT,
                                                     limit=relay.CHUNK_BYTES)
                 print(f"Container listener ready; requires host publication 127.0.0.1:{advertised_port}:{GATEWAY_PORT}.", flush=True)
-                print(f"One-time login token file: {state.token_path}. Token values are never printed.", flush=True)
+                if local_owner_setup:
+                    print("Local-owner first setup is asserted: the installer publishes this port on host loopback only.", flush=True)
+                else:
+                    print("Local-owner first setup is not asserted: browser password setup stays closed until the deployment asserts loopback-only publication.", flush=True)
                 print("Host reachability must be checked by the launcher. No VPN is started.", flush=True)
                 await stop.wait()
             finally:
@@ -123,7 +137,12 @@ async def _run(state_dir, advertised_port):
             loop.remove_signal_handler(value)
 
 
-def serve(state_dir, advertised_port):
+def serve(state_dir, advertised_port, *, local_owner_setup=False):
+    """Serve the container gateway. ``local_owner_setup`` is the explicit
+    installer assertion that the gateway port is published on host loopback
+    only; it gates fresh browser password setup and defaults to closed."""
+    if type(local_owner_setup) is not bool:
+        raise BootstrapError("Container local-owner first setup must be true or false.")
     require_container()
-    asyncio.run(_run(state_dir, advertised_port))
+    asyncio.run(_run(state_dir, advertised_port, local_owner_setup=local_owner_setup))
     return 0

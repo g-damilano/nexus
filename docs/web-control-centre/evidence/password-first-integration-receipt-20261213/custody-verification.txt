@@ -1,0 +1,73 @@
+Source custody verification — 2026-12-13, integration-readiness receipt
+Reviewer subagent; read-only except this evidence dir + the receipt itself.
+HEAD: 945d80bc0ffd80de34d186d5368508f900b0f433 (git rev-parse verified this
+session). Branch: feature/web-control-centre-v01. All reviewed work uncommitted.
+
+§1 FROZEN FIVE — measured SHA-256 this session (Get-FileHash), src and root
+mirror byte-equal; git hash-object identical per pair:
+
+  src/nexus/management/bootstrap.py           = nexus/management/bootstrap.py
+    SHA-256 48A3D69E373B52DE7B56D7EEE6F0F402372E77365845EBBB341EDC8ECA47FE9B
+    blob  cc8d0da62c46f78073c83f5db9c375f88156304f
+  src/nexus/management/container_transport.py = nexus/management/container_transport.py
+    SHA-256 AAE81EFC1DDDBD8895D0624260914F3CC10F8B5A82C268D6EB6E4FF0D948FE79
+    blob  103ce64ba5775e07bda57126bc5e59901de30f80
+  src/nexus/management/server.py              = nexus/management/server.py
+    SHA-256 F154184A89A39ABD6C554D0D5DEA76D2E430CC34EB84A0FEF1C66EBD9CDF02AA
+    blob  18d7844532dc678c7e6c5853dcfa7cae5d43d2d5
+  src/nexus/management/static/app.js          = nexus/management/static/app.js
+    SHA-256 91792E1AC4081B3CBC25C8F0667F31EAD4C451499FC3E11ECF6449299B763364
+    blob  fa4606d7d68cac2475d4dc16cd75b17a5543aee5
+  src/nexus/management/static/index.html      = nexus/management/static/index.html
+    SHA-256 E3E6C3A8332D0C4A63D4673823BF543610E3A1890D07769AFE2AB934AC1193CF
+    blob  6d00d5a3909adaa1ed539bfca239e1c7f30ce607
+
+  (app.js blob re-verified below as fa4606d7d68cac2475d4dc16cd75b17a5543aee5.)
+
+All five SHA-256 match the post-edit table in
+password-first-source-custody-20261213.md exactly — no drift since that
+review. (The prior custody evidence file
+password-first-source-custody-20261213/source-hash-drift-check.txt records the
+PRE-fix app.js hash 7CBCF019…9FC; the single-line sign-in-text edit changed it
+to 91792E1A…3364, matching today's measurement. D1 receipt's index.html
+prefix "36D087B7" was a truncation artifact of a different record; the
+measured E3E6C3A8…93CF matches the custody evidence file exactly.)
+
+§2 CURRENT-SOURCE CONTENT CHECKS (app.js @ 91792E1A…)
+- D1 fix present (lines ~1689–1760): empty-claim gate at line 1745 requires
+  !detail_truncated && !impact_truncated && zeroChangeCounts; truncated paths
+  render "No per-endpoint rows to display… No claim is made that no changes
+  occurred." (R1–R4 probes pass on rerun, §4).
+- Session-bound late-401 fix present: line 241
+  `if (response.status === 401 && session === sentSession) signedOut();`
+  and batch variant line 2661 (sentBatchSession). This supersedes the
+  independent harness check H1, which documents the LEGACY behaviour
+  (session === "") — recorded as superseded expectation, oracle not weakened.
+- One-line sign-in text edit present: grep "installation code|one-time token|
+  access code" over app.js → 0 matches (both copies).
+
+§3 NEW / UNTRACKED PRODUCT FILES — measured SHA-256 this session:
+  scripts/package_linux_server_current.py      4367B74DB6471077A5D0DA94E90C738847752BA9BA454452BAF5C97F4496ACFE
+  tests/test_linux_server_package_current.py   61CC26A6780442D120E4F8233FA30A7052A37C9217C1B31E88E6584B7C539DEB
+  tests/linux_server_package_current_replay.py 5B76E124999BB060C0CA8DFAC63D166652E477366414BCC59F4275E6D7118829
+  tests/test_password_first_setup.py           19B1463CE78256893FE264F70E8F18E78A374DB1C93122991E343F7FA9E58870
+  tests/test_inventory_review_ui_contract.py   51C3C541D7450539BB1226DF13E0F7865C50E897A8AB222135B8A3AFC5304897
+
+§4 REVIEWER HARNESS FILES — measured; unchanged, match prior receipts exactly:
+  inventory-review-d1-regression-harness.js    8F16F1C5F87748491FC66B44B6C85CD79499E15E4F6D5FA9B5E230E9D7F58563
+  inventory-review-independent-harness.js      1DD8AE46AC7233C344419BB9672AEA8DD8D0777F16EAEAC44D1591D1B1DAD9B4
+  inventory-review-functional-harness.js       C119747737A02D14049DAFC96686EDB23A961F6473D88C
+  (All three re-measured this session; unchanged since the slices that
+  produced them. The measured values above are authoritative.)
+  (All three re-measured this session; unchanged since the slices that
+  produced them.)
+
+§5 DIFF STAT vs HEAD: git diff --stat → 48 tracked files, +2519 / −671 —
+identical to the stat recorded in password-first-independent-20261213.md.
+git status -uall: 65 untracked paths at measurement time (before this
+receipt's own evidence files were written).
+
+§6 AUTHORSHIP: no author attribution claimed anywhere in this evidence.
+The prior independent receipt records source author UNKNOWN and the
+"7F4715P" producer reference as unresolved; nothing in this session resolves
+it. No author is invented.

@@ -99,7 +99,7 @@ async def test_real_executor_logger_source_query_and_export_preserve_retry_and_o
     from nexus.executors.connection_executor import ConnectionExecutor
     from nexus.utils.policies import RetryPolicy
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     executor, calls, result = ConnectionExecutor(dry_run=True), [], object()
     failure = RuntimeError("PRIVATE-CANARY")
     async def work():
@@ -155,7 +155,7 @@ async def test_real_executor_logger_source_query_and_export_preserve_retry_and_o
 async def test_aware_inclusive_microseconds_filter_before_limit(env, monkeypatch, lower, upper, limit, sequences, matched):
     e = env
     seed(e, (T0, T1, T2))
-    await e.browser.login(e.state)
+    await e.browser.login()
     before = e.source.snapshot(64)
     spy = Mock(wraps=e.source.snapshot)
     monkeypatch.setattr(e.source, "snapshot", spy)
@@ -171,7 +171,7 @@ async def test_aware_inclusive_microseconds_filter_before_limit(env, monkeypatch
 async def test_nonmonotonic_timestamps_keep_sequence_tail_and_real_ring_loss(env):
     e = env
     seed(e, (T2, T0, T1, T2))
-    await e.browser.login(e.state)
+    await e.browser.login()
     response = await query(e, from_utc=T2, to_utc=T2, limit=1)
     page = json.loads(response.text)
     assert [row["sequence"] for row in page["rows"]] == [4]
@@ -209,7 +209,7 @@ async def test_nonmonotonic_timestamps_keep_sequence_tail_and_real_ring_loss(env
 ])
 async def test_invalid_semantics_never_reads_source(env, monkeypatch, field, value):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     spy = Mock(side_effect=AssertionError("PRIVATE-CANARY"))
     monkeypatch.setattr(e.source, "snapshot", spy)
     response = await query(e, **{field: value})
@@ -223,7 +223,7 @@ async def test_invalid_semantics_never_reads_source(env, monkeypatch, field, val
 @pytest.mark.parametrize("field", list(QUERY))
 async def test_all_fields_required(env, monkeypatch, field):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     spy = Mock(side_effect=AssertionError("source"))
     monkeypatch.setattr(e.source, "snapshot", spy)
     body = dict(QUERY)
@@ -237,7 +237,7 @@ async def test_all_fields_required(env, monkeypatch, field):
 @pytest.mark.parametrize("field", ["service", "correlation", "search", "path", "filename", "source", "credentials"])
 async def test_no_unsupported_field_expansion(env, monkeypatch, field):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     spy = Mock(side_effect=AssertionError("source"))
     monkeypatch.setattr(e.source, "snapshot", spy)
     response = await query(e, **{field: "PRIVATE-CANARY"})
@@ -248,7 +248,7 @@ async def test_no_unsupported_field_expansion(env, monkeypatch, field):
 @pytest.mark.asyncio
 async def test_json_media_size_encoding_and_time_order(env, monkeypatch):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     spy = Mock(side_effect=AssertionError("source"))
     monkeypatch.setattr(e.source, "snapshot", spy)
     for raw in (b'[]', b'null', b'{"x":1,"x":2}', b'{"x":{"a":1,"a":2}}', b'{"x":NaN}', b'not-json'):
@@ -271,7 +271,7 @@ async def test_json_media_size_encoding_and_time_order(env, monkeypatch):
 ])
 async def test_shared_post_admission_precedes_source(env, monkeypatch, headers, status):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     spy = Mock(side_effect=AssertionError("source"))
     monkeypatch.setattr(e.source, "snapshot", spy)
     response = await e.browser.request("POST", PATH, QUERY, headers=headers)
@@ -283,7 +283,7 @@ async def test_shared_post_admission_precedes_source(env, monkeypatch, headers, 
 @pytest.mark.asyncio
 async def test_query_strings_duplicate_security_headers_and_wrong_method(env, monkeypatch):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     spy = Mock(side_effect=AssertionError("source"))
     monkeypatch.setattr(e.source, "snapshot", spy)
     for path in (PATH, "/api/runtime-logs", "/api/runtime-logs/export"):
@@ -324,7 +324,7 @@ class Hostile:
 async def test_malformed_capture_fails_closed_before_even_nonmatching_rows(env, monkeypatch, bad):
     e = env
     seed(e)
-    await e.browser.login(e.state)
+    await e.browser.login()
     snapshot = e.source.snapshot(64)
     hostile = Hostile()
     if bad == "top": snapshot = hostile
@@ -363,7 +363,7 @@ async def test_malformed_capture_fails_closed_before_even_nonmatching_rows(env, 
 async def test_unavailable_does_not_activate_or_export(env, monkeypatch, kind):
     import nexus.management.server as server
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     spy = Mock(side_effect=RuntimeError("PRIVATE-CANARY"))
     if kind == "none": e.manager.runtime_log_source = None
     elif kind == "duck": e.manager.runtime_log_source = SimpleNamespace(snapshot=spy)
@@ -391,7 +391,7 @@ async def test_unavailable_does_not_activate_or_export(env, monkeypatch, kind):
 async def test_one_snapshot_drift_never_merges_or_retries(env, monkeypatch, drift):
     e = env
     seed(e)
-    await e.browser.login(e.state)
+    await e.browser.login()
     real = e.source.snapshot
     before = real(64)
     other = RuntimeLogSource()
@@ -419,7 +419,7 @@ async def test_one_snapshot_drift_never_merges_or_retries(env, monkeypatch, drif
 @pytest.mark.asyncio
 async def test_detached_retained_and_reattached_empty_are_honest(env):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     assert json.loads((await query(e)).text) == envelope(e.source.snapshot(64))
     seed(e)
     e.source.close()
@@ -438,19 +438,21 @@ async def test_detached_retained_and_reattached_empty_are_honest(env):
 async def test_authority_rechecked_after_body_capture_serialization(env, monkeypatch, where):
     import nexus.management.server as server
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     real = e.source.snapshot
     def revoke():
         if where == "csrf":
             key = hashlib.sha256(e.browser.session.encode()).hexdigest()
-            expiry, _ = e.manager.sessions[key]
-            e.manager.sessions[key] = (expiry, "changed-csrf")
+            value = e.manager.admin.load()
+            # The canonical store admits only 43-character CSRF values.
+            value["sessions"][key]["csrf"] = "changed-csrf" + "x" * 31
+            e.manager.admin.save(value)
         elif where == "transport":
             e.request.transport.is_closing.return_value = True
         elif where == "cancel":
             asyncio.current_task().cancel()
         else:
-            e.manager.sessions.clear()
+            e.manager.admin.revoke(e.browser.session)
     if where == "body":
         def hook(req):
             chunks = iter(e.browser.payload.readany.side_effect)
@@ -491,7 +493,7 @@ async def test_read_noninterference_closed_copies_and_import_mirror_custody(env,
     import nexus.management.server as server
     e = env
     seed(e)
-    await e.browser.login(e.state)
+    await e.browser.login()
     before, handle = e.source.snapshot(64), e.source._handle
     rows = e.source._rows
     source_identity = (id(e.source._rows), e.source._sequence, e.source._generation)

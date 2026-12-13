@@ -316,7 +316,7 @@ async def test_review_http_upload_cannot_inject_acquisition_authority(tmp_path, 
 
     state = prepare_state(tmp_path / "state")
     browser = Requests(state)
-    await browser.login(state)
+    await browser.login()
     before = state.config_path.read_bytes()
     response = await browser.request("POST", "/api/profiles", upload(
         PROFILE + b"auth-user-pass\n", credential_mode="managed",

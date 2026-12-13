@@ -1,0 +1,18 @@
+UX acceptance register structured parse — 2026-12-13 (read-only; json.load on
+docs/web-control-centre/design-system/UX-ACCEPTANCE-REGISTER-v1.json)
+
+Top-level keys: schema_version, baseline, currentness_record, scope,
+execution_records, statuses, requirements
+
+requirements: 41
+top-level status counts:
+  PASS_SCOPED  34
+  HOLD          2
+  NOT_RUN       5
+  (total 41; FAIL / NOT_APPLICABLE: 0)
+execution_records: 12
+declared status vocabulary: NOT_RUN, PASS_SCOPED, FAIL, HOLD, NOT_APPLICABLE
+
+Matches CURRENT-STATUS.md fold "register stays 34 scoped / 2 HOLD / 5 NOT_RUN"
+and the L6 reconciliation record (41 requirements, 12 execution records).
+Register file itself was NOT modified by this verification.

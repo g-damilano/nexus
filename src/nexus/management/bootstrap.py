@@ -1,23 +1,20 @@
 """Local management bootstrap. Never constructs or starts the routing runtime.
 
-Unconfigured instances issue a short-lived local bootstrap token. Configured
-administrator passwords and device sessions persist across management restarts.
-The encryption key is private instance state, not a browser credential or an
-environment-wide default.
+Fresh instances open with browser-side administrator password setup. No
+bootstrap token is issued, printed or stored, and no token is ever accepted.
+Configured administrator passwords and device sessions persist across
+management restarts. The encryption key is private instance state, not a
+browser credential or an environment-wide default.
 """
 from __future__ import annotations
 
 import argparse
 from contextlib import contextmanager
-import hashlib
 import ipaddress
-import json
 import os
 from pathlib import Path
-import secrets
 import stat
 import sys
-import time
 import uuid
 
 from cryptography.fernet import Fernet
@@ -110,7 +107,7 @@ def private_write(path: Path, content: bytes, *, create_only: bool = False) -> N
 
 @contextmanager
 def instance_lock(directory: Path | str):
-    """Hold an OS-released lock for CLI lifetime, including token issuance."""
+    """Hold an OS-released lock for CLI lifetime, including first-run setup."""
     directory = Path(directory).absolute()
     _unlinked(directory)
     directory.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -150,7 +147,12 @@ def instance_lock(directory: Path | str):
 
 
 class BootstrapState:
-    """Paths and expiring verifier only. No key or raw login token in repr."""
+    """Private state paths only. No key or secret material in repr.
+
+    token_path/auth_path are inert legacy references: older versions issued a
+    one-time bootstrap token there. Current versions never write, read or
+    accept them; any such file is left untouched and unusable.
+    """
 
     def __init__(self, directory: Path):
         self.directory = directory
@@ -161,34 +163,15 @@ class BootstrapState:
         self.config_path = directory / "configuration.json"
         self.profiles_path = directory / "profiles"
 
-    def consume_login(self, token: str, *, now: float | None = None) -> bool:
-        """Single-process single-use verifier; called without awaiting by server."""
-        import hmac
 
-        try:
-            auth = json.loads(self.auth_path.read_bytes())
-            verifier = hashlib.sha256(token.encode("utf-8")).hexdigest()
-            valid = hmac.compare_digest(verifier, auth["verifier"])
-            valid = valid and (time.time() if now is None else now) < auth["expires_at"]
-        except (OSError, ValueError, KeyError, TypeError):
-            return False
-        if not valid:
-            return False
-        # Delete verifier first: a crash cannot leave a reusable login token.
-        self.auth_path.unlink()
-        self.token_path.unlink(missing_ok=True)
-        return True
-
-
-def prepare_state(directory: Path | str, *, token_lifetime: int = 900,
-                  admin_recovery: bool = False) -> BootstrapState:
+def prepare_state(directory: Path | str, *, admin_recovery: bool = False) -> BootstrapState:
     """Initialize empty storage, preserving identity, key and existing configuration.
 
     Must be called once per management process, not once per request. Existing
     instance secret loss is an error, not permission to silently rotate its key.
+    Fresh unconfigured instances receive no bootstrap credential of any kind;
+    the first administrator password is created in the browser first-run screen.
     """
-    if not 1 <= token_lifetime <= 3600:
-        raise BootstrapError("Bootstrap token lifetime must be between 1 and 3600 seconds.")
     directory = Path(directory).absolute()
     _unlinked(directory)
     directory.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -222,16 +205,8 @@ def prepare_state(directory: Path | str, *, token_lifetime: int = 900,
     _private_permissions(state.profiles_path, directory=True)
     from .admin_auth import AdminAuthentication
     admin = AdminAuthentication(state.directory)
-    if admin.configured:
-        if not admin_recovery:
-            admin.load()  # Missing/corrupt password state never falls back to tokens.
-        return state
-    token = secrets.token_urlsafe(32)
-    private_write(state.token_path, (token + "\n").encode())
-    private_write(state.auth_path, json.dumps({
-        "verifier": hashlib.sha256(token.encode()).hexdigest(),
-        "expires_at": time.time() + token_lifetime,
-    }).encode())
+    if admin.configured and not admin_recovery:
+        admin.load()  # Missing/corrupt password state never falls back to any bootstrap credential.
     return state
 
 
@@ -268,6 +243,10 @@ def main(argv: list[str] | None = None) -> int:
                         help="Required explicit allowed client IPv4 CIDR for insecure LAN HTTP")
     parser.add_argument("--container-gateway", action="store_true",
                          help="Explicit Docker-only transport; requires host-loopback-only port publication")
+    parser.add_argument("--container-first-setup", action="store_true",
+                        help="Installer-supplied explicit first-setup mode for container transport: asserts the "
+                         "deployment publishes the gateway port on host loopback only. Not a secret; no expiry. "
+                         "Requires --container-gateway.")
     parser.add_argument("--recreate-from", type=Path,
                         help="Expert offline recovery: copy stopped canonical critical state to an absent explicit --state-dir")
     args = parser.parse_args(argv)
@@ -278,6 +257,8 @@ def main(argv: list[str] | None = None) -> int:
         parser.error(str(exc))
     if lan_address and (args.container_gateway or args.recreate_from is not None):
         parser.error("Insecure LAN HTTP cannot be combined with container transport or state recreation.")
+    if args.container_first_setup and not args.container_gateway:
+        parser.error("--container-first-setup requires explicit --container-gateway transport.")
     if not 1 <= args.port <= 65535:
         parser.error("--port must be from 1 to 65535")
     if args.recreate_from is not None and (args.state_dir is None or args.container_gateway):
@@ -290,7 +271,8 @@ def main(argv: list[str] | None = None) -> int:
             recreate_state(args.recreate_from, args.state_dir)
         if args.container_gateway:
             from .container_transport import serve
-            return serve(args.state_dir, args.port)
+            return serve(args.state_dir, args.port,
+                         local_owner_setup=args.container_first_setup)
         from aiohttp import web
         from .server import create_app
 
@@ -310,8 +292,7 @@ def main(argv: list[str] | None = None) -> int:
                 if AdminAuthentication(state.directory).configured:
                     print("Administrator password sign-in. Sessions survive management restarts. No VPN is started.")
                 else:
-                    print(f"Copy the one-time login token from: {state.token_path}")
-                    print("Token expires in 15 minutes. Restart management to issue a new token. No VPN is started.")
+                    print("First run: open the URL above and create your administrator password. No VPN is started.")
             web.run_app(app, host=(["127.0.0.1", lan_address] if lan_address else "127.0.0.1"),
                         port=args.port, access_log=None, print=ready)
     except BootstrapError as exc:

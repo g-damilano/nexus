@@ -6,9 +6,12 @@ from unittest.mock import AsyncMock, patch
 from aiohttp.test_utils import make_mocked_request
 import pytest
 
+from nexus.management.admin_auth import AdminAuthentication
 from nexus.management.bootstrap import prepare_state
 from nexus.management.qualification_fence import ATTESTATION_HEADER, FENCE_CONTRACT
 from nexus.management.server import SESSION_HEADER, create_app, main
+
+PASSWORD = "synthetic administrator test password"
 
 
 class Browser:
@@ -34,8 +37,25 @@ class Browser:
             return await self.app._handle(request)
 
     async def login(self, state):
-        response = await self.request("POST", "/api/login", {"token": state.token_path.read_text().strip()})
-        assert response.status == 200
+        """Authenticate through the real password-first flow.
+
+        Before: a one-time bootstrap token was read from state.token_path
+        and POSTed to /api/login, yielding a process-local session. After:
+        no token is ever issued or accepted. A configured instance signs in
+        with the administrator password the fixture set via
+        AdminAuthentication.set_password; a fresh instance goes through the
+        first-run screen equivalent (POST /api/admin/initialise) and uses
+        the session the claim returns. Both sessions persist in instance
+        state across restarts.
+        """
+        if AdminAuthentication(state.directory).configured:
+            response = await self.request(
+                "POST", "/api/login", {"password": PASSWORD})
+        else:
+            response = await self.request(
+                "POST", "/api/admin/initialise",
+                {"password": PASSWORD, "confirmation": PASSWORD})
+        assert response.status == 200, response.text
         self.cookie = json.loads(response.text)["session"]
         self.csrf = json.loads(response.text)["csrf"]
         return response
@@ -47,6 +67,13 @@ def run(coro):
 
 def setup(tmp_path):
     state = prepare_state(tmp_path)
+    auth = AdminAuthentication(tmp_path)
+    if not auth.configured:
+        # Password-first: the fixture plays the role of the first-run
+        # screen that creates the administrator password. Idempotent, so a
+        # restart against the same state keeps its persisted password and
+        # sessions instead of silently resetting them.
+        auth.set_password(PASSWORD)
     app = create_app(state)
     app.freeze()
     return state, Browser(app)
@@ -74,11 +101,13 @@ def test_minimal_public_health_and_shell_protected_apis(tmp_path):
 def test_login_cookie_empty_state_inventory_and_logout(tmp_path):
     state, browser = setup(tmp_path)
     async def scenario():
-        token = state.token_path.read_text().strip()
+        # Password-first: no bootstrap token file exists at any point, and
+        # the legacy token shape is never accepted as a credential.
+        assert not state.token_path.exists()
+        assert not state.auth_path.exists()
         response = await browser.login(state)
         assert not response.cookies  # Loopback cookies leak across local ports.
         assert json.loads(response.text)["session"]
-        assert token not in response.text
         assert state.key_path.read_text().strip() not in response.text
         assert not state.token_path.exists()
         inventory = await browser.request("GET", "/api/inventory")
@@ -86,7 +115,8 @@ def test_login_cookie_empty_state_inventory_and_logout(tmp_path):
         config = json.loads((await browser.request("GET", "/api/configuration")).text)
         assert config["services"] == []
         assert config["runtime_applied"] is False
-        assert (await browser.request("POST", "/api/login", {"token": token})).status == 401
+        assert (await browser.request("POST", "/api/login", {"token": "legacy-shape"})).status == 401
+        assert (await browser.request("POST", "/api/login", {"password": "wrong-password"})).status == 401
         assert (await browser.request("POST", "/api/logout", {})).status == 200
         assert (await browser.request("GET", "/api/inventory")).status == 401
     run(scenario())
@@ -103,17 +133,22 @@ def test_login_cookie_empty_state_inventory_and_logout(tmp_path):
 def test_host_origin_rebinding_and_cross_site_rejected(tmp_path, host, origin, headers):
     state, browser = setup(tmp_path)
     response = run(browser.request("POST", "/api/login", {
-        "token": state.token_path.read_text().strip(),
+        "password": "wrong-synthetic-password",
     }, host=host, origin=origin, headers=headers))
     assert response.status == 403
-    assert state.token_path.exists()
+    # Password-first: the gate refuses before any credential check, and no
+    # bootstrap token file exists to preserve or leak.
+    assert not state.token_path.exists()
 
 
 def test_mutations_need_origin_and_csrf_and_no_query_tokens(tmp_path):
     state, browser = setup(tmp_path)
     async def scenario():
-        token = state.token_path.read_text().strip()
-        no_origin = await browser.request("POST", "/api/login", {"token": token}, origin=None)
+        # The origin gate refuses the login mutation before any credential
+        # handling; the body shape no longer carries a bootstrap token.
+        no_origin = await browser.request("POST", "/api/login",
+                                          {"password": "wrong-synthetic-password"},
+                                          origin=None)
         assert no_origin.status == 403
         query = await browser.request("GET", "/?token=do-not-echo")
         assert query.status == 400
@@ -179,18 +214,28 @@ def test_real_inventory_and_guided_create_edit_revision_conflict(tmp_path):
 def test_auth_expiry_rate_limit_restart_and_redacted_errors(tmp_path):
     state, browser = setup(tmp_path)
     async def scenario():
-        for _ in range(5):
+        # Password-first rate bound: a credential-less or wrong password is
+        # refused and charged; the bound guards the password verifier.
+        for _ in range(4):
             assert (await browser.request("POST", "/api/login", {"token": "wrong"})).status == 401
-        assert (await browser.request("POST", "/api/login", {"token": "wrong"})).status == 429
+        assert (await browser.request("POST", "/api/login",
+                                      {"password": "wrong-synthetic-password"})).status == 401
+        assert (await browser.request("POST", "/api/login",
+                                      {"password": "wrong-synthetic-password"})).status == 429
         with patch("nexus.management.server.time.time", return_value=__import__("time").time() + 61):
             await browser.login(state)
         with patch("nexus.management.server.time.time", return_value=__import__("time").time() + 40000):
             assert (await browser.request("GET", "/api/inventory")).status == 401
     run(scenario())
-    # Restart has no persistent raw session or reusable session capability.
+    # Restart has no process-local session table to lose: password-first
+    # device sessions persist in instance state, so the same cookie is still
+    # accepted after restart. Before, bootstrap-token logins held
+    # in-memory sessions and a restart refused the old cookie; password
+    # sessions survive by design (admin store), so the assertion flips.
     state, restarted = setup(tmp_path)
     restarted.cookie = browser.cookie
-    assert run(restarted.request("GET", "/api/inventory")).status == 401
+    restarted.csrf = browser.csrf
+    assert run(restarted.request("GET", "/api/inventory")).status == 200
 
 
 def test_security_headers_and_generic_unexpected_errors(tmp_path):

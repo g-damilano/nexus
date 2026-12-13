@@ -11,7 +11,6 @@ import json
 from datetime import datetime
 from pathlib import Path
 import re
-import secrets
 import time
 
 from aiohttp import web
@@ -371,12 +370,18 @@ class Management:
 def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
                 runtime_log_source=None, runtime_log_backend=None,
                 insecure_lan_address=None, insecure_lan_network=None,
-                provider_setup_factory=None) -> web.Application:
+                provider_setup_factory=None,
+                container_relay: bool = False, container_first_setup: bool = False) -> web.Application:
     """Build management for the exact 127.0.0.1:port origin; CLI binds loopback.
 
     Loopback remains default. An explicit insecure LAN scope permits plaintext
     HTTP on one private address and client network; forwarded headers remain
     untrusted. This exception is not HTTPS or internet-management support.
+    container_relay marks the Docker raw-relay transport, where every peer
+    looks loopback. Fresh browser password setup then requires the explicit
+    installer-supplied container_first_setup assertion (loopback-only host
+    publication); it stays closed by default. The assertion is not a secret
+    and never expires; configured instances keep normal password sign-in.
     control_factory is a trusted Python embedding hook, never a request option.
     runtime_log_source is a borrowed, explicitly attached source owned by the
     embedder. Management never changes its logging subscription or lifecycle.
@@ -385,6 +390,10 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
     """
     if runtime_log_source is not None and runtime_log_backend is not None:
         raise ValueError("Choose a borrowed source or an owned backend, not both.")
+    if type(container_relay) is not bool or type(container_first_setup) is not bool:
+        raise ValueError("Container transport flags must be true or false.")
+    if container_first_setup and not container_relay:
+        raise ValueError("Container first setup requires the container relay transport.")
     if isinstance(port, bool) or not isinstance(port, int) or not 1 <= port <= 65535:
         raise ValueError("Management port must be from 1 to 65535.")
     lan_address, lan_network = insecure_lan_scope(insecure_lan_address, insecure_lan_network)
@@ -440,6 +449,23 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
                 raise web.HTTPForbidden(text="Cross-origin access is not permitted.")
             if request.headers.get("Sec-Fetch-Site") not in (None, "same-origin", "none"):
                 raise web.HTTPForbidden(text="Cross-site access is not permitted.")
+            # Password-first fresh setup: a brand-new instance creates its
+            # administrator password in the browser first-run screen with no
+            # bootstrap token and no prior session. Admission is local-only:
+            # never in LAN mode, and behind the container relay only with the
+            # explicit installer local-owner assertion (loopback-only host
+            # publication). Every shared gate above still applies: peer,
+            # forwarded headers, repeats, query, exact Host/Origin and
+            # Sec-Fetch-Site. Configured instances never reopen setup.
+            fresh_setup = False
+            if (request.method == "POST" and request.path == "/api/admin/initialise"
+                    and manager.admin is None
+                    and not AdminAuthentication(state.directory).configured):
+                if lan_network is not None:
+                    raise web.HTTPForbidden(text="First-run setup is not available on LAN HTTP.")
+                if container_relay and not container_first_setup:
+                    raise web.HTTPForbidden(text="Container first-run setup requires the installer local-owner assertion.")
+                fresh_setup = True
             # ND-08 (spec Sec. 0.6, lines 79-85): /status is the mandated
             # login-free sanitized surface; explicit route addition with the
             # same posture as /health, never a silent surface change.
@@ -451,12 +477,14 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
             # sessions. All shared admission above and non-GET gates stay intact.
             status_read = request.path == "/status" and request.method in {"GET", "HEAD"}
             session = None if status_read else manager.session(request)
-            if not public and session is None:
+            if not public and session is None and not fresh_setup:
                 raise web.HTTPUnauthorized(text="Local login required.")
             if request.method not in {"GET", "HEAD"}:
                 if origin != expected_origin:
                     raise web.HTTPForbidden(text="A same-origin browser request is required.")
-                if request.path != "/api/login":
+                # CSRF stays mandatory for every mutation except the fresh
+                # first-run claim admitted above, which has no session yet.
+                if request.path != "/api/login" and not fresh_setup:
                     csrf = request.headers.get("X-Nexus-CSRF", "")
                     if session is None or not hmac.compare_digest(csrf, session[1]):
                         raise web.HTTPForbidden(text="Reload the page before saving.")
@@ -592,39 +620,22 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
             manager.login_failures = 0
             raw, csrf = manager.admin.issue(remember)
             return web.json_response({"authenticated": True, "csrf": csrf, "session": raw})
-        token = body.get("token")
-        if not isinstance(token, str) or len(token) > 256:
-            token = ""
-        if not state.consume_login(token):
-            manager.login_failures += 1
-            if manager.login_failures >= 5:
-                manager.login_blocked_until = time.time() + 60
-                manager.login_failures = 0
-            raise web.HTTPUnauthorized(text="Invalid, used or expired token. Restart management for a new local token.")
-        manager.login_failures = 0
-        raw = secrets.token_urlsafe(32)
-        csrf = secrets.token_urlsafe(32)
-        # One operator session for this minimal local management flow.
-        manager.sessions.clear()
-        # v3.1 §2.3 purge hook: bootstrap session reset invalidates every
-        # review slot (bootstrap-cleared); live owners are never evicted.
-        manager.inventory_review.purge_all()
-        if hasattr(manager, "history_recovery"):
-            manager.history_recovery.cancel()
-        manager.sessions[hashlib.sha256(raw.encode()).hexdigest()] = (time.time() + SESSION_SECONDS, csrf)
-        return web.json_response({"authenticated": True, "csrf": csrf, "session": raw,
-                                  "setup_required": True})
+        # Unconfigured instances have no credential to verify: first-run
+        # setup creates the administrator password at /api/admin/initialise.
+        # No bootstrap token is accepted, and legacy token files are never
+        # read. The login rate bound guards the password verifier, which does
+        # not exist yet, so this refusal is not charged to the counter.
+        raise web.HTTPUnauthorized(text="Administrator password setup is required. Create it on the first-run screen.")
 
     async def session(request):
-        return web.json_response({"authenticated": True, "csrf": manager.session(request)[1],
-                                  "setup_required": manager.admin is None})
+        # Sessions exist only after the administrator password is configured:
+        # first-run setup creates it directly and returns its own session.
+        return web.json_response({"authenticated": True, "csrf": manager.session(request)[1]})
 
     async def auth_mode(request):
-        value = {"mode": "password" if manager.admin is not None else "bootstrap",
-                 "remember_days": 30 if manager.admin is not None else 0}
-        if manager.admin is None:
-            value["setup_required"] = True
-        return web.json_response(value)
+        if manager.admin is not None:
+            return web.json_response({"mode": "password", "remember_days": 30})
+        return web.json_response({"mode": "setup", "remember_days": 0})
 
     async def initialise_admin(request):
         store = AdminAuthentication(state.directory)
@@ -662,10 +673,11 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
                 return None
             if store.configured:
                 raise web.HTTPConflict(text="Administrator setup is already complete. Sign in normally.")
-            owner = manager.session(request)
-            if owner is None or not hmac.compare_digest(request.headers.get("X-Nexus-CSRF", ""), owner[1]):
-                raise web.HTTPUnauthorized(text="Installation authorisation ended before setup was saved.")
-            # Commit is synchronous after the final cancellation/ownership check.
+            # Fresh first-run setup has no prior session or CSRF to compare:
+            # local admission (loopback peer posture, exact Host/Origin,
+            # Sec-Fetch-Site, no forwarded headers, container local-owner
+            # policy) was enforced by the middleware before this handler ran.
+            # Commit is synchronous after the final cancellation check.
             # Promote authority first: uncertain writes can never restore tokens.
             manager.admin = store
             store._commit_password(record, create_only=True)
@@ -677,7 +689,7 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
             if hasattr(manager, "history_recovery"):
                 manager.history_recovery.cancel()
             raw, csrf = store.issue(remember)
-            return {"authenticated": True, "csrf": csrf, "session": raw, "setup_required": False}
+            return {"authenticated": True, "csrf": csrf, "session": raw}
         job = asyncio.create_task(initialise())
         manager.initialisation_job = job
         def finished(task):

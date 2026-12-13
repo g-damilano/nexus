@@ -295,7 +295,7 @@ def test_http_security_precedes_provider_body_read(tmp_path, headers, status):
     state = prepare_state(tmp_path)
     browser = Requests(state, provider_setup_factory=synthetic_factory)
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("POST", "/api/provider-setup", {}, headers=headers)
         assert response.status == status
         browser.payload.readany.assert_not_called()
@@ -307,7 +307,7 @@ def test_actual_http_flow_rejects_forged_proof_and_preserves_config(tmp_path):
     browser = Requests(state, provider_setup_factory=synthetic_factory)
     before = state.config_path.read_bytes()
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         def payload(operation, revision, **fields):
             return {"operation": operation, "provider_id": "alpha", "expected_revision": revision, **fields}
         result = await browser.request("POST", "/api/provider-setup",
@@ -342,7 +342,7 @@ def test_http_logout_while_sample_is_pending_returns_401_without_promoting_succe
             setup.verifier = verify
             return setup
         browser = Requests(state, provider_setup_factory=factory)
-        await browser.login(state)
+        await browser.login()
         base = {"provider_id": "alpha", "expected_revision": "none"}
         result = await browser.request("POST", "/api/provider-setup",
             {**base, "operation": "credentials", "username": USER, "password": PASSWORD})

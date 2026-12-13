@@ -9,6 +9,7 @@ from unittest.mock import AsyncMock, Mock, patch
 from aiohttp.test_utils import make_mocked_request
 import pytest
 
+from nexus.management.admin_auth import AdminAuthentication
 from nexus.management.bootstrap import prepare_state
 from nexus.management.configuration import ConfigurationStore
 from nexus.management.qualification_fence import ATTESTATION_HEADER, FENCE_CONTRACT
@@ -21,6 +22,26 @@ BASE = {
     "expected_configuration_revision": "revision", "expected_control_revision": 0,
 }
 CONTROL = "/api/service-control"
+
+PASSWORD = "synthetic administrator test password"
+
+
+def configure_password(state):
+    """Password-first fixture seam: the administrator exists before the app.
+
+    The manager caches authentication at creation time, so this must run
+    before create_app. Idempotent: an already-configured state keeps its
+    password and sessions.
+    """
+    admin = AdminAuthentication(state.directory)
+    if not admin.configured:
+        admin.set_password(PASSWORD)
+    return state
+
+
+def _configured_state(path):
+    """Password-first fixture: a configured administrator before the app."""
+    return configure_password(prepare_state(path))
 
 
 class StubControl:
@@ -37,6 +58,7 @@ class StubControl:
 class Requests:
     """Stream real bytes through aiohttp Request.read/json and app middleware."""
     def __init__(self, state, factory=None, *, provider_setup_factory=None):
+        configure_password(state)  # Password-first: admin is cached at app creation.
         self.control = None
 
         def capture(store, profiles_path):
@@ -68,9 +90,9 @@ class Requests:
         )
         return await self.app._handle(request)
 
-    async def login(self, state):
+    async def login(self, password=PASSWORD):
         response = await self.request(
-            "POST", "/api/login", {"token": state.token_path.read_text().strip()},
+            "POST", "/api/login", {"password": password},
         )
         assert response.status == 200, response.text
         self.session = json.loads(response.text)["session"]
@@ -87,11 +109,11 @@ class Requests:
     ({"Sec-Fetch-Site": "cross-site"}, 403),
 ])
 def test_security_precedes_control_body_read(tmp_path, path, headers, status):
-    state = prepare_state(tmp_path)
+    state = _configured_state(tmp_path)
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("POST", path, BASE, headers=headers)
         assert response.status == status
         browser.payload.readany.assert_not_called()
@@ -101,13 +123,13 @@ def test_security_precedes_control_body_read(tmp_path, path, headers, status):
 
 
 def test_snapshot_requires_auth_and_status_contract_is_unchanged(tmp_path):
-    state = prepare_state(tmp_path)
+    state = _configured_state(tmp_path)
     browser = Requests(state)
 
     async def scenario():
         assert (await browser.request("GET", CONTROL)).status == 401
         browser.control.snapshot.assert_not_called()
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("GET", CONTROL)
         assert response.status == 200
         assert json.loads(response.text) == {"stub_snapshot": True}
@@ -123,14 +145,14 @@ def test_snapshot_requires_auth_and_status_contract_is_unchanged(tmp_path):
 @pytest.mark.parametrize("action", ["start", "stop", "reconnect"])
 @pytest.mark.parametrize("operation", ["plan", "action"])
 def test_exact_arguments_and_response_projection(tmp_path, action, operation):
-    state = prepare_state(tmp_path)
+    state = _configured_state(tmp_path)
     browser = Requests(state)
     body = {**BASE, "action": action}
     if operation == "action":
         body["impact_token"] = "server-issued-capability"
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("POST", CONTROL + "/" + operation, body)
         assert response.status == 200, response.text
         method = browser.control.plan if operation == "plan" else browser.control.act
@@ -154,11 +176,11 @@ def test_exact_arguments_and_response_projection(tmp_path, action, operation):
     ("impact_token", None), ("impact_token", 3),
 ])
 def test_untrusted_fields_and_wrong_types_rejected(tmp_path, operation, field, value):
-    state = prepare_state(tmp_path)
+    state = _configured_state(tmp_path)
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request(
             "POST", CONTROL + "/" + operation, {**BASE, field: value},
         )
@@ -171,12 +193,12 @@ def test_untrusted_fields_and_wrong_types_rejected(tmp_path, operation, field, v
 @pytest.mark.parametrize("operation", ["plan", "action"])
 @pytest.mark.parametrize("missing", list(BASE))
 def test_all_revision_and_identity_fields_required(tmp_path, operation, missing):
-    state = prepare_state(tmp_path)
+    state = _configured_state(tmp_path)
     browser = Requests(state)
     body = {key: value for key, value in BASE.items() if key != missing}
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("POST", CONTROL + "/" + operation, body)
         assert response.status == 400
         browser.control.plan.assert_not_called()
@@ -193,11 +215,11 @@ def test_all_revision_and_identity_fields_required(tmp_path, operation, missing)
     (b" " * (16 * 1024 + 1), 413, {}),
 ])
 def test_real_parser_duplicates_media_type_and_size(tmp_path, operation, raw, status, headers):
-    state = prepare_state(tmp_path)
+    state = _configured_state(tmp_path)
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request(
             "POST", CONTROL + "/" + operation, raw=raw, headers=headers,
         )
@@ -208,11 +230,11 @@ def test_real_parser_duplicates_media_type_and_size(tmp_path, operation, raw, st
 
 
 def test_impact_token_only_accepted_for_action_and_is_optional(tmp_path):
-    state = prepare_state(tmp_path)
+    state = _configured_state(tmp_path)
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("POST", CONTROL + "/plan", {
             **BASE, "impact_token": "not-accepted-here",
         })
@@ -226,13 +248,13 @@ def test_impact_token_only_accepted_for_action_and_is_optional(tmp_path):
 
 @pytest.mark.parametrize("operation", ["plan", "action"])
 def test_unexpected_exceptions_are_redacted(tmp_path, operation):
-    state = prepare_state(tmp_path)
+    state = _configured_state(tmp_path)
     browser = Requests(state)
     method = browser.control.plan if operation == "plan" else browser.control.act
     method.side_effect = RuntimeError("private-password /private/profile")
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("POST", CONTROL + "/" + operation, BASE)
         assert response.status == 500
         assert json.loads(response.text) == {
@@ -243,7 +265,7 @@ def test_unexpected_exceptions_are_redacted(tmp_path, operation):
 
 
 def test_control_error_protocol(tmp_path):
-    state = prepare_state(tmp_path)
+    state = _configured_state(tmp_path)
     browser = Requests(state)
     # Construct via public attributes so this test does not assume constructor
     # argument order; the HTTP boundary consumes precisely these attributes.
@@ -255,7 +277,7 @@ def test_control_error_protocol(tmp_path):
     browser.control.act.side_effect = error
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("POST", CONTROL + "/action", BASE)
         assert response.status == 409
         assert json.loads(response.text) == {
@@ -266,7 +288,7 @@ def test_control_error_protocol(tmp_path):
 
 
 def test_factory_receives_canonical_store_and_rejects_different_store(tmp_path):
-    state = prepare_state(tmp_path)
+    state = _configured_state(tmp_path)
     factory = Mock(side_effect=StubControl)
     manager = Management(state, 8765, factory)
     factory.assert_called_once_with(manager.store, state.profiles_path)
@@ -280,7 +302,7 @@ def test_factory_receives_canonical_store_and_rejects_different_store(tmp_path):
 
 
 def test_default_application_has_no_runtime_binding_or_startup(tmp_path):
-    state = prepare_state(tmp_path)
+    state = _configured_state(tmp_path)
     with patch("nexus.runtime.NexusRuntime", side_effect=AssertionError("runtime constructed")):
         manager = Management(state, 8765)
         assert manager.control.adapter is None
@@ -290,7 +312,7 @@ def test_default_application_has_no_runtime_binding_or_startup(tmp_path):
         browser.app.freeze()
 
         async def scenario():
-            await browser.login(state)
+            await browser.login()
             response = await browser.request("GET", CONTROL)
             assert response.status == 200
             snapshot = json.loads(response.text)
@@ -302,7 +324,7 @@ def test_default_application_has_no_runtime_binding_or_startup(tmp_path):
 
 
 def test_default_http_control_cannot_start_saved_service(tmp_path):
-    state = prepare_state(tmp_path)
+    state = _configured_state(tmp_path)
     store = ConfigurationStore(state.config_path)
     configured = store.create_service(
         expected_revision=store.snapshot()["revision"], service_id="test-service",
@@ -315,7 +337,7 @@ def test_default_http_control_cannot_start_saved_service(tmp_path):
         browser.app.freeze()
 
         async def scenario():
-            await browser.login(state)
+            await browser.login()
             body = {**BASE, "expected_configuration_revision": configured["revision"]}
             response = await browser.request("POST", CONTROL + "/plan", body)
             assert response.status == 200, response.text
@@ -339,7 +361,7 @@ def test_default_http_control_cannot_start_saved_service(tmp_path):
 
 @pytest.mark.parametrize("failure", [False, True])
 def test_cleanup_awaits_shutdown_and_propagates_failure(tmp_path, failure):
-    state = prepare_state(tmp_path)
+    state = _configured_state(tmp_path)
     browser = Requests(state)
     if failure:
         browser.control.shutdown.side_effect = RuntimeError("shutdown failed")
@@ -356,7 +378,7 @@ def test_cleanup_awaits_shutdown_and_propagates_failure(tmp_path, failure):
 
 @pytest.mark.parametrize("method", ["POST", "PUT"])
 def test_configuration_inventory_and_store_mutation_share_control_lock(tmp_path, method):
-    state = prepare_state(tmp_path)
+    state = _configured_state(tmp_path)
     browser = Requests(state)
     control = browser.control
 
@@ -369,7 +391,7 @@ def test_configuration_inventory_and_store_mutation_share_control_lock(tmp_path,
         return {"snapshot": {"stub_saved": True}}
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         await control.lock.acquire()
         with patch.object(Management, "inventory", side_effect=inventory) as inspect:
             name = "create_service" if method == "POST" else "edit_service"

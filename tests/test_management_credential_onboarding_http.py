@@ -30,7 +30,7 @@ def test_old_hold_optin_account_configuration_exact_service_and_blocked_start(tm
     original = state.config_path.read_bytes()
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         decoded(await browser.request("POST", "/api/profiles", upload(MANAGED)), 422)
         assert not list(state.profiles_path.rglob("*.ovpn"))
         imported = decoded(await browser.request(
@@ -87,7 +87,7 @@ def test_unsafe_still_held_without_dependency_read_or_configuration_change(tmp_p
     before = state.config_path.read_bytes()
     # File-auth paths must be rejected before dependency content is inspected.
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         with patch("nexus.utilities.profile_inventory.ProfileInventory._dependency",
                    side_effect=AssertionError("must not access credential file")):
             response = await browser.request(
@@ -104,7 +104,7 @@ def test_mode_exact_string_only(tmp_path, mode):
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         decoded(await browser.request(
             "POST", "/api/profiles", upload(MANAGED, credential_mode=mode)), 400)
         assert not list(state.profiles_path.rglob("*.ovpn"))
@@ -117,7 +117,7 @@ def test_optin_does_not_accept_authority_or_extra_fields(tmp_path, field):
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         decoded(await browser.request("POST", "/api/profiles", upload(
             MANAGED, credential_mode="managed", **{field: True})), 400)
         assert not list(state.profiles_path.rglob("*.ovpn"))
@@ -133,7 +133,7 @@ def test_security_precedes_managed_body(tmp_path, headers, status):
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("POST", "/api/profiles",
             upload(MANAGED, credential_mode="managed"), headers=headers)
         assert response.status == status
@@ -146,7 +146,7 @@ def test_body_limits_still_apply(tmp_path):
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         raw = json.dumps(upload(MANAGED, credential_mode="managed")).encode()
         decoded(await browser.request("POST", "/api/profiles",
             raw=raw + b" " * MAX_PROFILE_REQUEST), 413)

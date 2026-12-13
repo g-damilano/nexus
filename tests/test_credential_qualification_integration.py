@@ -9,6 +9,7 @@ from aiohttp.test_utils import make_mocked_request
 import pytest
 
 from nexus.management.accounts import AccountStore
+from nexus.management.admin_auth import AdminAuthentication
 from nexus.management.bootstrap import prepare_state
 from nexus.management.integration import QualificationRegistry, build_managed_control
 from nexus.management.qualification import (
@@ -17,6 +18,18 @@ from nexus.management.qualification import (
 from nexus.management.qualification_fence import ATTESTATION_HEADER, FENCE_CONTRACT
 from nexus.management.server import create_app
 from nexus.management.service_control import ServiceIntent
+
+
+PASSWORD = "synthetic administrator test password"
+
+
+def _configured_state(path):
+    """Password-first fixture: a configured administrator before the app."""
+    state = prepare_state(path)
+    admin = AdminAuthentication(state.directory)
+    if not admin.configured:
+        admin.set_password(PASSWORD)
+    return state
 
 
 class Browser:
@@ -40,9 +53,9 @@ class Browser:
             result = {"error": "non_json_response"}
         return response.status, result
 
-    async def login(self, state):
+    async def login(self, password=PASSWORD):
         status, result = await self.request(
-            "POST", "/api/login", {"token": state.token_path.read_text().strip()})
+            "POST", "/api/login", {"password": password})
         assert status == 200
         self.session, self.csrf = result["session"], result["csrf"]
 
@@ -60,7 +73,7 @@ class Browser:
 async def test_onboarding_acquisition_cleanup_and_input_invalidation(tmp_path, monkeypatch):
     import base64
 
-    state = prepare_state(tmp_path / "state")
+    state = _configured_state(tmp_path / "state")
     # Explicit fake-I/O fixture; this file does not activate a runtime.
     state.config_path.write_text(json.dumps({
         "host": "127.0.0.1", "dry_run": False, "port_map": {}, "services": {},
@@ -72,7 +85,7 @@ async def test_onboarding_acquisition_cleanup_and_input_invalidation(tmp_path, m
     body = {"region": "east", "filename": "alpha.ovpn",
             "content_base64": base64.b64encode(profile.encode()).decode()}
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     assert (await browser.request("POST", "/api/profiles", body))[0] == 422
     assert not (state.profiles_path / "east/alpha.ovpn").exists()
     assert (await browser.request("POST", "/api/profiles", {
@@ -100,7 +113,7 @@ async def test_onboarding_acquisition_cleanup_and_input_invalidation(tmp_path, m
     assert (await browser.action("start"))[0] == 409
     await browser.app.cleanup()
 
-    state = prepare_state(state.directory)
+    state = _configured_state(state.directory)
     registry = QualificationRegistry()
     controls = []
 
@@ -114,7 +127,7 @@ async def test_onboarding_acquisition_cleanup_and_input_invalidation(tmp_path, m
         return control
 
     browser = Browser(create_app(state, control_factory=factory))
-    await browser.login(state)
+    await browser.login()
     control = controls[0]
     runtime = control.adapter.runtime
     calls = []

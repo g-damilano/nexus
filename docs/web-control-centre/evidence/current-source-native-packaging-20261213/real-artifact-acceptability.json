@@ -1,0 +1,61 @@
+{
+  "scope": "Read-only acceptability of the real current-source wheel for the NEW builder. NOT installed qualification, NOT deployment, NOT committed, NOT an issued v2 proof.",
+  "collected_utc": "2026-12-13T14:52:00+00:00",
+  "source_of_truth": {
+    "wheel_origin": "Separate build worker; built from clean detached 945 checkout, byte-identical to committed blobs",
+    "private_artifacts_referenced_by_digest_only": {
+      "verification_report_sha256": "acd14d434d7b7e77d9450ba29efd7d56cb97a37ae419ce46899d23f407e13724",
+      "custody_receipt_sha256": "fa5e0f0914c0236afacf4aea73efa717f02412ed103d2d2871300bcaf55387c2"
+    }
+  },
+  "wheel": {
+    "filename": "nexus_router-0.1.0-py3-none-any.whl",
+    "bytes": 359514,
+    "sha256": "2b9d93a1c67760f11c4c821b340fa697c2bdae68a4a5ced2b2cfad7f46370ffe",
+    "zip_members": 113,
+    "unique_members": 113,
+    "package_members_measured": 108,
+    "dist_info_members": 5,
+    "population_note": "108 is the measured package population; git src/nexus has 109 tracked files, the extra providers/.gitattributes is intentionally unpackaged. No count is hardcoded in builder or tests.",
+    "source_commit": "945d80bc0ffd80de34d186d5368508f900b0f433"
+  },
+  "checks": {
+    "independent_member_measurement_equals_custody_map": true,
+    "derived_v2_proof_sha256": "b0b9b197a47e5b5f037123a2a35b19685851bb05e227433a75360f98a24a1bf7",
+    "derived_proof_note": "Field-by-field transcription of the worker's measured wheel_sha256/package_sha256/entries/source_commit into the builder's proof input shape; labelled derived, not issued proof, confers no installed qualification.",
+    "inspect_current_wheel": {
+      "passed": true,
+      "package_count": 108,
+      "console_script_targets": 5,
+      "management_entry": "nexus-management = nexus.management.bootstrap:main",
+      "entry_points_bytes_in_wheel_match_derived_entries": true
+    },
+    "canonical_wheel_validator": {
+      "packaging_mode_match_current_assets_false": "PASS (mode used by the builder and by service_packaging's own packaging path)",
+      "default_mode_match_current_assets_true": "FAIL candidate_assets_mismatch - EXPECTED and disclosed: wheel carries committed-945 static assets while the live worktree holds in-progress firsttimepassword UI/runtime edits; the worker's own PASS was against the clean detached 945 checkout"
+    },
+    "retained_pin_population": {
+      "wheel_sha_in_retained_pins": false,
+      "old_inspector_result": "expected rejection: 'Current qualified wheel missing or mismatched.' - pins untouched, no alternate path"
+    },
+    "candidate_build": {
+      "deterministic_same_sha": true,
+      "package": "nexus-server_0.1.0+candidate.e07bc3b9abc3_all.deb",
+      "sha256": "a19e80103039e07750e37404bcd4f3448c964bd2c4395c5c653313b9a48b1312",
+      "bytes": 356832,
+      "purpose": "nexus-current-source-first-install-candidate-v2",
+      "package_count": 108,
+      "management_port": 8766,
+      "publisher_authenticated": false,
+      "vpn_started": false,
+      "upgrades_qualified": false,
+      "location": "private temp only; not published, not installed, not deployed"
+    }
+  },
+  "disclosed_limitations": [
+    "Candidate is a 945-source artifact; the uncommitted firsttimepassword bootstrap/static work in the live worktree supersedes it once committed, requiring a fresh wheel and candidate.",
+    "No installed replay: tests/linux_server_package_current_replay.py is written and compile/import checked but not executed; container execution is a separate authority.",
+    "Existing 392-test qualified 945 population remains binding; this increment adds 35 synthetic tests without altering it.",
+    "Worker's broad full-suite run was an unqualified invocation (known real Loguru preload); not treated as a baseline and not rerun."
+  ]
+}

@@ -1,8 +1,6 @@
 """Private local bootstrap tests: no sockets, subprocesses or VPN."""
-import hashlib
 import json
 import os
-from pathlib import Path
 import stat
 from unittest.mock import patch
 
@@ -16,18 +14,18 @@ def test_empty_start_and_restart_preserve_identity_key_configuration(tmp_path):
     key = state.key_path.read_bytes()
     identity = state.identity_path.read_bytes()
     config = state.config_path.read_bytes()
-    token = state.token_path.read_text().strip()
-    auth = json.loads(state.auth_path.read_bytes())
-    assert auth["verifier"] == hashlib.sha256(token.encode()).hexdigest()
-    assert token not in state.auth_path.read_text()
+    # Password-first bootstrap: fresh state issues no bootstrap token file.
+    assert not state.token_path.exists()
+    assert not state.auth_path.exists()
+    assert not hasattr(state, "consume_login")
     assert key.strip().decode() not in repr(state)
     assert json.loads(config) == {"host": "127.0.0.1", "port_map": {}, "services": {}}
     again = prepare_state(state.directory)
     assert again.key_path.read_bytes() == key
     assert again.identity_path.read_bytes() == identity
     assert again.config_path.read_bytes() == config
-    assert again.token_path.read_text().strip() != token
-    assert not again.consume_login(token)
+    assert not again.token_path.exists()
+    assert not again.auth_path.exists()
 
 
 def test_per_instance_keys_are_not_fixed(tmp_path):
@@ -37,18 +35,22 @@ def test_per_instance_keys_are_not_fixed(tmp_path):
     assert first.identity_path.read_bytes() != second.identity_path.read_bytes()
 
 
-def test_login_one_time_expiry_and_constant_time_verifier(tmp_path):
+def test_no_bootstrap_token_verifier_or_consume_api_exists(tmp_path):
+    """Password-first replacement for the one-time token lifecycle test.
+
+    Before: prepare_state issued a single-use bootstrap token with a
+    sha256 verifier and 900s expiry, and consume_login verified/consumed it.
+    After: no token is issued, no verifier file exists, the consume API is
+    gone, and the first administrator password is created in the browser
+    first-run screen instead.
+    """
     state = prepare_state(tmp_path)
-    token = state.token_path.read_text().strip()
-    auth = json.loads(state.auth_path.read_bytes())
-    with patch("hmac.compare_digest", wraps=__import__("hmac").compare_digest) as compare:
-        assert not state.consume_login("wrong")
-        assert compare.called
-    assert not state.consume_login(token, now=auth["expires_at"])
-    assert state.consume_login(token, now=auth["expires_at"] - 1)
-    assert not state.auth_path.exists()
     assert not state.token_path.exists()
-    assert not state.consume_login(token)
+    assert not state.auth_path.exists()
+    assert not hasattr(state, "consume_login")
+    prepare_state(tmp_path)  # restart: still nothing issued or accepted
+    assert not state.token_path.exists()
+    assert not state.auth_path.exists()
 
 
 def test_lost_instance_key_fails_without_rotation(tmp_path):
@@ -74,7 +76,9 @@ def test_posix_private_modes(tmp_path):
         pytest.skip("POSIX mode bits do not prove Windows DACL protection")
     state = prepare_state(tmp_path / "private")
     assert stat.S_IMODE(state.directory.stat().st_mode) == 0o700
-    for path in (state.key_path, state.token_path, state.auth_path, state.config_path):
+    # Password-first state writes only key/config; token paths are inert legacy
+    # references that no longer exist on fresh instances.
+    for path in (state.key_path, state.config_path):
         assert stat.S_IMODE(path.stat().st_mode) == 0o600
 
 
@@ -95,7 +99,7 @@ def test_windows_private_dacl(tmp_path):
         ctypes.POINTER(wintypes.LPWSTR), ctypes.c_void_p,
     ]
     kernel.LocalFree.argtypes = [ctypes.c_void_p]
-    for path in (state.directory, state.key_path, state.token_path, state.auth_path):
+    for path in (state.directory, state.key_path):
         needed = wintypes.DWORD()
         advapi.GetFileSecurityW(str(path), 4, None, 0, ctypes.byref(needed))
         data = ctypes.create_string_buffer(needed.value)
@@ -140,9 +144,23 @@ def test_cli_contract_loopback_environment_and_no_secrets(tmp_path, monkeypatch,
     assert callable(run.call_args.kwargs["print"])
     out = capsys.readouterr().out
     assert "http://127.0.0.1:8877/" in out
-    assert "bootstrap-token" in out
-    assert (tmp_path / "bootstrap-token").read_text().strip() not in out
+    # Password-first banner: fresh instances are told to create the
+    # administrator password in the browser. No token is printed or stored.
+    assert "create your administrator password" in out
+    assert "bootstrap-token" not in out
+    assert not (tmp_path / "bootstrap-token").exists()
+    assert not (tmp_path / "bootstrap-auth.json").exists()
     assert (tmp_path / "credential.key").read_text().strip() not in out
+
+
+def test_cli_container_first_setup_requires_container_gateway(tmp_path, capsys):
+    """The explicit installer first-setup flag is refused without the
+    container transport; no state is touched by the refusal."""
+    with pytest.raises(SystemExit) as exit_info:
+        main(["--state-dir", str(tmp_path), "--container-first-setup"])
+    assert exit_info.value.code == 2
+    assert "--container-first-setup requires" in capsys.readouterr().err
+    assert not (tmp_path / "bootstrap-token").exists()
 
 
 def test_cli_port_conflict_is_friendly_no_socket_opened(tmp_path, capsys):
@@ -155,14 +173,18 @@ def test_cli_port_conflict_is_friendly_no_socket_opened(tmp_path, capsys):
     assert "Local management:" not in captured.out
 
 
-def test_running_instance_lock_prevents_token_rotation(tmp_path, capsys):
+def test_running_instance_lock_prevents_second_start(tmp_path, capsys):
+    """Lock regression, password-first semantics: a running instance blocks a
+    second start; the fresh state issues no bootstrap token file before or
+    after the refused start."""
     with instance_lock(tmp_path):
         state = prepare_state(tmp_path)
-        token = state.token_path.read_bytes()
+        assert not state.token_path.exists()
         with patch("aiohttp.web.run_app") as run:
             assert main(["--state-dir", str(tmp_path)]) == 1
             assert not run.called
-        assert state.token_path.read_bytes() == token
+        assert not state.token_path.exists()
+        assert not state.auth_path.exists()
     assert "already using this state directory" in capsys.readouterr().err
     with instance_lock(tmp_path):
         pass  # OS lock released, lock file need not be deleted to restart.

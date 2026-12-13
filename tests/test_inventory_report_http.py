@@ -19,6 +19,7 @@ from aiohttp import web
 from aiohttp.test_utils import make_mocked_request
 
 from nexus.management import inventory_review as inventory_review_module
+from nexus.management.admin_auth import AdminAuthentication
 from nexus.management.bootstrap import prepare_state
 from nexus.management.inventory_review import (
     MAX_IMPACT_ROWS,
@@ -36,6 +37,9 @@ PROFILE = (
     "client\ndev tun\nproto udp\nremote synthetic.invalid 1194\n"
     "<ca>\nSYNTHETIC CA\n</ca>\n"
 )
+
+
+PASSWORD = "synthetic administrator test password"
 
 
 class Browser:
@@ -72,9 +76,11 @@ class Browser:
             value = {"error": "non_json_response"}
         return response.status, value
 
-    async def login(self, state):
+    async def login(self, password=PASSWORD):
+        # Password-first: login is repeatable with the instance password;
+        # the old single-use bootstrap token is never issued.
         status, value = await self.request(
-            "POST", "/api/login", {"token": state.token_path.read_text().strip()})
+            "POST", "/api/login", {"password": password})
         assert status == 200
         self.session, self.csrf = value["session"], value["csrf"]
 
@@ -86,6 +92,9 @@ def _manager(browser_or_app):
 
 def _state(tmp_path, *, config_services=None):
     state = prepare_state(tmp_path / "state")
+    # Password-first: the fixture configures the administrator password so
+    # every protected route is reachable through a real password login.
+    AdminAuthentication(state.directory).set_password(PASSWORD)
     document = {
         "host": "127.0.0.1", "dry_run": False,
         "port_map": {"19080": "east"}, "port_redistribution": {},
@@ -101,19 +110,6 @@ def _write_profile(state, region, name, content=PROFILE):
     (folder / f"{name}.ovpn").write_text(content, encoding="utf-8")
 
 
-def _reissue_token(state, token="reissued-synthetic-token"):
-    """Re-issue the one-time bootstrap verifier (synthetic fixture format).
-
-    The bootstrap token is single-use and consumed on login; a re-login test
-    needs a fresh verifier in the exact bootstrap format (bootstrap.py:229ff).
-    """
-    state.token_path.write_text(token + "\n")
-    state.auth_path.write_text(json.dumps({
-        "verifier": hashlib.sha256(token.encode()).hexdigest(),
-        "expires_at": time.time() + 900,
-    }))
-
-
 # ---------------------------------------------------------------------------
 # Capture: create-only / replace-only CAS, body bounds, auth gates
 # ---------------------------------------------------------------------------
@@ -123,7 +119,7 @@ async def test_baseline_create_only_and_replace_only(tmp_path):
     state = _state(tmp_path)
     _write_profile(state, "east", "alpha")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
 
     status, value = await browser.request(
         "POST", "/api/inventory/baseline", {"expected_baseline_id": None})
@@ -160,7 +156,7 @@ async def test_baseline_create_only_and_replace_only(tmp_path):
 async def test_baseline_body_bounds_and_duplicates(tmp_path):
     state = _state(tmp_path)
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
 
     # Extra key: rejected.
     status, value = await browser.request(
@@ -204,7 +200,7 @@ async def test_baseline_requires_auth_and_same_origin_csrf(tmp_path):
     assert status == 401
 
     # Session but bad CSRF: 403.
-    await browser.login(state)
+    await browser.login()
     status, _ = await browser.request(
         "POST", "/api/inventory/baseline", {"expected_baseline_id": None},
         csrf="")
@@ -226,7 +222,7 @@ async def test_scan_failure_preserves_baseline(tmp_path):
     state = _state(tmp_path)
     _write_profile(state, "east", "alpha")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     status, value = await browser.request(
         "POST", "/api/inventory/baseline", {"expected_baseline_id": None})
     assert status == 200
@@ -259,7 +255,7 @@ async def test_scan_failure_preserves_baseline(tmp_path):
 async def test_changes_no_baseline_vs_invalid_session(tmp_path):
     state = _state(tmp_path)
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     status, value = await browser.request(
         "POST", "/api/inventory/changes", {"baseline_id": "any"})
     assert status == 409
@@ -276,7 +272,7 @@ async def test_changes_no_baseline_vs_invalid_session(tmp_path):
 async def test_changes_body_bounds(tmp_path):
     state = _state(tmp_path)
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     for bad in ({}, {"baseline_id": "x", "extra": 1}, {"baseline_id": ""},
                 {"baseline_id": "x" * 65}, {"baseline_id": 5},
                 {"baseline_id": "é"}):
@@ -293,7 +289,7 @@ async def test_changes_conflict_reveals_current_id_only(tmp_path):
     state = _state(tmp_path)
     _write_profile(state, "east", "alpha")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     status, value = await browser.request(
         "POST", "/api/inventory/baseline", {"expected_baseline_id": None})
     baseline_id = value["baseline_id"]
@@ -313,7 +309,7 @@ async def test_changes_added_missing_unchanged_and_no_auto_advance(tmp_path):
     state = _state(tmp_path)
     _write_profile(state, "east", "alpha")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     status, value = await browser.request(
         "POST", "/api/inventory/baseline", {"expected_baseline_id": None})
     baseline_id = value["baseline_id"]
@@ -364,7 +360,7 @@ async def test_changes_profile_and_dependency_classification(tmp_path):
     state = _state(tmp_path)
     _write_profile(state, "east", "alpha")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     status, value = await browser.request(
         "POST", "/api/inventory/baseline", {"expected_baseline_id": None})
     baseline_id = value["baseline_id"]
@@ -389,7 +385,7 @@ async def test_complete_empty_vs_nonempty_baseline(tmp_path):
     state = _state(tmp_path)
     _write_profile(state, "east", "alpha")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     status, value = await browser.request(
         "POST", "/api/inventory/baseline", {"expected_baseline_id": None})
     baseline_id = value["baseline_id"]
@@ -426,7 +422,7 @@ async def test_saved_impact_exact_ids_and_legacy_unknown(tmp_path):
     _write_profile(state, "east", "alpha")
     _write_profile(state, "east", "beta")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     status, value = await browser.request(
         "POST", "/api/inventory/baseline", {"expected_baseline_id": None})
     baseline_id = value["baseline_id"]
@@ -467,7 +463,7 @@ async def test_saved_impact_64_row_cap_truthful(tmp_path):
     }))
     _write_profile(state, "east", "alpha")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     status, value = await browser.request(
         "POST", "/api/inventory/baseline", {"expected_baseline_id": None})
     baseline_id = value["baseline_id"]
@@ -494,7 +490,7 @@ async def test_response_64kib_counts_only_fallback(tmp_path):
     for i in range(250):
         _write_profile(state, "east", f"p{i:03d}" + "x" * 100)
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     status, value = await browser.request(
         "POST", "/api/inventory/baseline", {"expected_baseline_id": None})
     assert status == 200
@@ -567,7 +563,7 @@ async def test_logout_revokes_slot_and_relogin_has_no_baseline(tmp_path):
     state = _state(tmp_path)
     _write_profile(state, "east", "alpha")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     status, value = await browser.request(
         "POST", "/api/inventory/baseline", {"expected_baseline_id": None})
     assert status == 200
@@ -576,10 +572,10 @@ async def test_logout_revokes_slot_and_relogin_has_no_baseline(tmp_path):
     # Logout revokes the review slot (ACR/provider hooks preserved).
     status, _ = await browser.request("POST", "/api/logout", {})
     assert status == 200
-    # Re-login: fresh session digest; the old baseline is gone (409, not 401).
-    _reissue_token(state)
+    # Re-login: password login is repeatable (no single-use verifier to
+    # reissue, before); a fresh session digest still drops the review slot.
     status, value = await browser.request(
-        "POST", "/api/login", {"token": "reissued-synthetic-token"})
+        "POST", "/api/login", {"password": PASSWORD})
     assert status == 200
     browser.session, browser.csrf = value["session"], value["csrf"]
     status, value = await browser.request(
@@ -597,13 +593,18 @@ async def test_logout_revokes_slot_and_relogin_has_no_baseline(tmp_path):
 async def test_revoke_others_purges_other_slots(tmp_path):
     state = _state(tmp_path)
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     manager = _manager(browser)
     # Canonical store knows these digests (authority is digest-keyed): the
     # review slots inherit the canonical login expiry, never an own TTL.
+    # The canonical store is the persisted admin session file; rows carry
+    # {"expires", "csrf"} and the store validates a 43-char CSRF on reload.
+    value = manager.admin.load()
     for name in ("token-a", "token-b"):
-        manager.sessions[hashlib.sha256(name.encode()).hexdigest()] = (
-            time.time() + 3600, "csrf")
+        value["sessions"][hashlib.sha256(name.encode()).hexdigest()] = {
+            "expires": time.time() + 3600, "csrf": "c" * 43}
+    manager.admin.save(value)
+    for name in ("token-a", "token-b"):
         manager.inventory_review.ensure_slot(name, owner=object())
     assert manager.inventory_review.sessions.capacity() == 2
     manager.inventory_review.revoke_others("token-a")
@@ -618,16 +619,17 @@ async def test_restart_no_baseline_409(tmp_path):
     state = _state(tmp_path)
     _write_profile(state, "east", "alpha")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     status, value = await browser.request(
         "POST", "/api/inventory/baseline", {"expected_baseline_id": None})
     baseline_id = value["baseline_id"]
 
-    # A fresh app instance (restart): in-memory slots are gone; no baseline.
-    _reissue_token(state, "restart-synthetic-token")
+    # A fresh app instance (restart): in-memory review slots are gone; the
+    # password login capability persists in instance state (before, a reissued
+    # bootstrap token stood in for a fresh capability), so 409 still applies.
     fresh = Browser(create_app(state))
     status, value = await fresh.request(
-        "POST", "/api/login", {"token": "restart-synthetic-token"})
+        "POST", "/api/login", {"password": PASSWORD})
     assert status == 200
     fresh.session, fresh.csrf = value["session"], value["csrf"]
     status, value = await fresh.request(
@@ -686,18 +688,19 @@ async def test_login_expiry_during_scan_stores_no_baseline(tmp_path, monkeypatch
     state = _state(tmp_path)
     _write_profile(state, "east", "alpha")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     manager = _manager(browser)
 
     real_scan = inventory_review_module.bounded_scan
 
     def expiring_scan(regions_dir):
         result = real_scan(regions_dir)
-        # The canonical login expiry passes while the scan runs.
-        expires, csrf = manager.sessions[
-            hashlib.sha256(browser.session.encode()).hexdigest()]
-        manager.sessions[hashlib.sha256(browser.session.encode()).hexdigest()] = (
-            time.time() - 1, csrf)
+        # The canonical login expiry passes while the scan runs: expire the
+        # persisted admin session row in place; the authority re-reads it.
+        digest = hashlib.sha256(browser.session.encode()).hexdigest()
+        value = manager.admin.load()
+        value["sessions"][digest]["expires"] = time.time() - 1
+        manager.admin.save(value)
         return result
 
     monkeypatch.setattr(inventory_review_module, "bounded_scan", expiring_scan)
@@ -714,17 +717,20 @@ async def test_external_revoke_during_scan_lazy_purges_slot(tmp_path, monkeypatc
     state = _state(tmp_path)
     _write_profile(state, "east", "alpha")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     manager = _manager(browser)
 
     real_scan = inventory_review_module.bounded_scan
 
     def revoking_scan(regions_dir):
         result = real_scan(regions_dir)
-        # External revoke (admin-side removal / bootstrap clear): the canonical
-        # store no longer knows this digest; raw token is never retained.
-        manager.sessions.pop(
-            hashlib.sha256(browser.session.encode()).hexdigest(), None)
+        # External revoke (admin-side removal / session revocation): the
+        # canonical store no longer knows this digest; raw token is never
+        # retained.
+        digest = hashlib.sha256(browser.session.encode()).hexdigest()
+        value = manager.admin.load()
+        value["sessions"].pop(digest, None)
+        manager.admin.save(value)
         return result
 
     monkeypatch.setattr(inventory_review_module, "bounded_scan", revoking_scan)
@@ -739,7 +745,7 @@ async def test_login_expiry_during_changes_config_is_canonical_401(tmp_path, mon
     state = _state(tmp_path)
     _write_profile(state, "east", "alpha")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     manager = _manager(browser)
     status, value = await browser.request(
         "POST", "/api/inventory/baseline", {"expected_baseline_id": None})
@@ -750,11 +756,12 @@ async def test_login_expiry_during_changes_config_is_canonical_401(tmp_path, mon
 
     def expiring_snapshot():
         snapshot = real_snapshot()
-        # Canonical login expiry passes during the config read.
-        expires, csrf = manager.sessions[
-            hashlib.sha256(browser.session.encode()).hexdigest()]
-        manager.sessions[hashlib.sha256(browser.session.encode()).hexdigest()] = (
-            time.time() - 1, csrf)
+        # Canonical login expiry passes during the config read: expire the
+        # persisted admin session row in place.
+        digest = hashlib.sha256(browser.session.encode()).hexdigest()
+        value = manager.admin.load()
+        value["sessions"][digest]["expires"] = time.time() - 1
+        manager.admin.save(value)
         return snapshot
 
     monkeypatch.setattr(manager.store, "snapshot", expiring_snapshot)
@@ -777,7 +784,7 @@ async def test_changes_concurrent_replace_is_fixed_conflict_no_diff(
     state = _state(tmp_path)
     _write_profile(state, "east", "alpha")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     manager = _manager(browser)
     status, value = await browser.request(
         "POST", "/api/inventory/baseline", {"expected_baseline_id": None})
@@ -835,7 +842,7 @@ async def test_saved_impact_legacy_row_forces_explicit_unknown(tmp_path):
     _write_profile(state, "east", "alpha")
     _write_profile(state, "east", "beta")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     status, value = await browser.request(
         "POST", "/api/inventory/baseline", {"expected_baseline_id": None})
     baseline_id = value["baseline_id"]
@@ -867,7 +874,7 @@ async def test_saved_impact_exact_when_no_legacy_rows(tmp_path):
     _write_profile(state, "east", "alpha")
     _write_profile(state, "east", "beta")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     status, value = await browser.request(
         "POST", "/api/inventory/baseline", {"expected_baseline_id": None})
     baseline_id = value["baseline_id"]
@@ -889,7 +896,7 @@ async def test_saved_impact_unavailable_config_is_unknown_not_empty_exact(
     state = _state(tmp_path)
     _write_profile(state, "east", "alpha")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     manager = _manager(browser)
     status, value = await browser.request(
         "POST", "/api/inventory/baseline", {"expected_baseline_id": None})
@@ -915,7 +922,7 @@ async def test_counts_include_every_changed_class_and_previous_status(tmp_path):
     state = _state(tmp_path)
     _write_profile(state, "east", "alpha")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     status, value = await browser.request(
         "POST", "/api/inventory/baseline", {"expected_baseline_id": None})
     baseline_id = value["baseline_id"]
@@ -956,7 +963,7 @@ async def test_old_inventory_get_shape_unchanged(tmp_path):
     state = _state(tmp_path)
     _write_profile(state, "east", "alpha")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     status, value = await browser.request("GET", "/api/inventory")
     assert status == 200
     assert set(value) == {"endpoints", "live_verification"}
@@ -973,7 +980,7 @@ async def test_old_inventory_get_shape_unchanged(tmp_path):
 async def test_logout_preserves_acr_provider_semantics(tmp_path):
     state = _state(tmp_path)
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     manager = inspect.getclosurevars(browser.app.middlewares[0]).nonlocals["manager"]
     # Logout still cancels provider setup and account reviews (existing hooks).
     status, value = await browser.request("POST", "/api/logout", {})
@@ -1004,7 +1011,7 @@ async def test_c1_csrf_rotation_at_final_authority_withdraws_publication(
     state = _state(tmp_path)
     _write_profile(state, "east", "alpha")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     manager = _manager(browser)
 
     real_scan = inventory_review_module.bounded_scan
@@ -1012,9 +1019,11 @@ async def test_c1_csrf_rotation_at_final_authority_withdraws_publication(
     def csrf_rotating_scan(regions_dir):
         result = real_scan(regions_dir)
         digest = hashlib.sha256(browser.session.encode()).hexdigest()
-        expires, _csrf = manager.sessions[digest]
-        # CSRF rotated mid-flight; canonical expiry untouched (still live).
-        manager.sessions[digest] = (expires, "rotated-csrf-value")
+        # CSRF rotated mid-flight in the persisted canonical store; canonical
+        # expiry untouched (still live). The store requires a 43-char CSRF.
+        value = manager.admin.load()
+        value["sessions"][digest]["csrf"] = "r" * 43
+        manager.admin.save(value)
         return result
 
     monkeypatch.setattr(inventory_review_module, "bounded_scan", csrf_rotating_scan)
@@ -1035,7 +1044,7 @@ async def test_c1_transport_loss_at_final_authority_withdraws_publication(
     state = _state(tmp_path)
     _write_profile(state, "east", "alpha")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     manager = _manager(browser)
 
     real_scan = inventory_review_module.bounded_scan
@@ -1077,7 +1086,7 @@ async def test_c1_final_authority_failure_preserves_newer_replacement(
     state = _state(tmp_path)
     _write_profile(state, "east", "alpha")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     manager = _manager(browser)
 
     real_scan = inventory_review_module.bounded_scan
@@ -1085,8 +1094,11 @@ async def test_c1_final_authority_failure_preserves_newer_replacement(
     def csrf_rotating_scan(regions_dir):
         result = real_scan(regions_dir)
         digest = hashlib.sha256(browser.session.encode()).hexdigest()
-        expires, _csrf = manager.sessions[digest]
-        manager.sessions[digest] = (expires, "rotated-csrf-value")
+        # CSRF rotated mid-flight in the persisted canonical store; the store
+        # requires a 43-char CSRF.
+        value = manager.admin.load()
+        value["sessions"][digest]["csrf"] = "r" * 43
+        manager.admin.save(value)
         return result
 
     monkeypatch.setattr(inventory_review_module, "bounded_scan", csrf_rotating_scan)
@@ -1134,7 +1146,7 @@ async def test_c2_slot_supersession_mid_flight_is_fixed_conflict(
     state = _state(tmp_path)
     _write_profile(state, "east", "alpha")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     manager = _manager(browser)
     status, value = await browser.request(
         "POST", "/api/inventory/baseline", {"expected_baseline_id": None})
@@ -1147,7 +1159,7 @@ async def test_c2_slot_supersession_mid_flight_is_fixed_conflict(
     def superseding_report(baseline, regions_dir):
         report = real_report(baseline, regions_dir)
         digest = hashlib.sha256(browser.session.encode()).hexdigest()
-        expires, _csrf = manager.sessions[digest]
+        expires = manager.admin.load()["sessions"][digest]["expires"]
         # Slot purged (revoked) and re-ensured with the SAME live canonical
         # session; the new slot carries a DIFFERENT baseline identity.
         manager.inventory_review.revoke(browser.session)
@@ -1184,7 +1196,7 @@ async def test_c2_purge_without_reensure_is_canonical_401(tmp_path, monkeypatch)
     state = _state(tmp_path)
     _write_profile(state, "east", "alpha")
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     manager = _manager(browser)
     status, value = await browser.request(
         "POST", "/api/inventory/baseline", {"expected_baseline_id": None})

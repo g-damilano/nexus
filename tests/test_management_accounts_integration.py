@@ -13,12 +13,25 @@ from aiohttp.test_utils import make_mocked_request
 import pytest
 
 from nexus.management.accounts import AccountStore
+from nexus.management.admin_auth import AdminAuthentication
 from nexus.management.bootstrap import prepare_state
 from nexus.management.configuration import ConfigurationStore
 from nexus.management.integration import QualificationRegistry, build_managed_control
 from nexus.management.qualification_fence import ATTESTATION_HEADER, FENCE_CONTRACT
 from nexus.management.server import create_app
 from nexus.management.service_control import ManagedServiceControl, QualificationProof, ServiceIntent
+
+
+PASSWORD = "synthetic administrator test password"
+
+
+def _configured_state(path):
+    """Password-first fixture: a configured administrator before the app."""
+    state = prepare_state(path)
+    admin = AdminAuthentication(state.directory)
+    if not admin.configured:
+        admin.set_password(PASSWORD)
+    return state
 
 
 class Browser:
@@ -45,9 +58,9 @@ class Browser:
             value = {"error": "non_json_response"}
         return response.status, value
 
-    async def login(self, state):
+    async def login(self, password=PASSWORD):
         status, value = await self.request(
-            "POST", "/api/login", {"token": state.token_path.read_text().strip()})
+            "POST", "/api/login", {"password": password})
         assert status == 200
         self.session, self.csrf = value["session"], value["csrf"]
 
@@ -63,7 +76,7 @@ class Browser:
 
 @pytest.mark.asyncio
 async def test_saved_accounts_require_explicit_binding_and_rotation_preserves_retained_stop(tmp_path, monkeypatch):
-    state = prepare_state(tmp_path / "state")
+    state = _configured_state(tmp_path / "state")
     state.config_path.write_text(json.dumps({
         "host": "127.0.0.1", "dry_run": False, "port_map": {"19080": "east"},
         "port_redistribution": {},
@@ -76,7 +89,7 @@ async def test_saved_accounts_require_explicit_binding_and_rotation_preserves_re
         "client\ndev tun\nproto udp\nremote synthetic.invalid 1194\n<ca>\nSYNTHETIC CA\n</ca>\n")
     key_before = state.key_path.read_bytes()
     browser = Browser(create_app(state))
-    await browser.login(state)
+    await browser.login()
     status, before = await browser.request("GET", "/api/accounts")
     assert status == 200
     status, saved = await browser.request("PUT", "/api/accounts", {
@@ -93,7 +106,7 @@ async def test_saved_accounts_require_explicit_binding_and_rotation_preserves_re
     await browser.app.cleanup()
 
     # A new trusted embedding binds the exact newly saved configuration and key.
-    state = prepare_state(state.directory)
+    state = _configured_state(state.directory)
     registry = QualificationRegistry()
     captured = {}
 
@@ -107,7 +120,7 @@ async def test_saved_accounts_require_explicit_binding_and_rotation_preserves_re
         return control
 
     browser = Browser(create_app(state, control_factory=factory))
-    await browser.login(state)
+    await browser.login()
     control = captured["control"]
     runtime = control.adapter.runtime
     assert runtime.credentials_store.get_credentials("east:alpha") == (

@@ -4572,6 +4572,40 @@ README-only discovery links, not application merges.
   inferred. No staging/commit/push/network/live actions; no status inflation,
   terminal or efficiency claim. Old folds and evidence untouched.
 
+## 2026-12-13: inventory + log-UI committed union replayed; hygiene limitation recorded
+
+- Commit `945d80bc0ffd80de34d186d5368508f900b0f433` (parent
+  `e4a4843e93d16652d09dbe288951b9ab9ddf3e05`, verified) contains exactly 121
+  reviewed source/test/docs paths. This supersedes the earlier "all artifacts
+  remain uncommitted beyond the ACR candidate" fold above (preserved as history,
+  not rewritten): the inventory/log-UI work is now committed at this commit.
+  The independent committed replay receipt
+  [inventory-log-committed-replay-20261213.md](inventory-log-committed-replay-20261213.md)
+  itself remains uncommitted.
+- Independent committed replay: **392 collected / 392 passed**, native exit 0,
+  offline guard `[]`, 17.83s; 13/13 frozen custody hashes and all mirror pairs
+  match at the commit; path set identical to the 121-path allowlist.
+- Product scope at this commit: protected inventory baseline/changes are
+  **backend only**; bounded runtime-log QUERY/EXPORT UI exists as source. No
+  inventory UI existed at this commit. No installed/UI journey, acceptance or
+  H-gate closure is claimed.
+- Process noncompliance recorded (not cured): the commit worker ignored the
+  explicit clean `--check` precondition — `git show --check` on the commit exits
+  2 with 15 trailing-whitespace warnings in 3 immutable evidence captures. The
+  captures are preserved without rewrite; the commit must not be labeled fully
+  whitespace-clean (source code is clean; zero code-file warnings). This is a
+  hygiene limitation only, not a privacy or code defect.
+- Commit authority: the user authorized one mechanical commit only; no further
+  commit permission is inferred.
+- Active work: NEW inventory UI builder, static-only, supervised, with explicit
+  capture/review/replace boundaries. No tests yet for it; no acceptance.
+- H9/H12 and the other gates unchanged; register stays 34 scoped / 2 HOLD /
+  5 NOT_RUN; the latest full-suite result (7 failed / 4466 passed) predates
+  these features — the 392 run is a focused union, not a full-suite claim. No
+  fresh goal/method-conformance claim; native-method knowledge stays unknown.
+- No staging/commit/push/network/live actions; no shell tests run by this fold;
+  no status inflation.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

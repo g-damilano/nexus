@@ -104,7 +104,7 @@ async def operation(browser, name, revision, **extra):
 
 async def stage(browser, state):
     if not browser.session:
-        await browser.login(state)
+        await browser.login()
     response = await operation(browser, "credentials", "none", username=USER, password=PASSWORD)
     assert response.status == 200, response.text
     return row(json.loads(response.text))["revision"]
@@ -143,7 +143,7 @@ def test_real_protected_sample_proof_full_reader_and_no_activation(tmp_path, mon
     monkeypatch.setattr(setup.accounts, "save", lambda **_kw: pytest.fail("account mutation"))
     async def scenario():
         assert transport.calls == [] and not acq.plan.destination.exists()
-        await browser.login(state)
+        await browser.login()
         before_state.append(files(state.directory))
         revision = await stage(browser, state)
         assert transport.calls == [] and not acq.plan.destination.exists()
@@ -350,7 +350,7 @@ def test_hash_valid_archive_refused_whole(tmp_path, fault):
     before = []
     critical = state.config_path.read_bytes(), state.key_path.read_bytes()
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         before.append(files(state.directory))
         revision = await verify(browser, state)
         response = await operation(browser, "complete", revision)
@@ -375,7 +375,7 @@ def test_disjoint_readiness_failures_and_uncertainty(tmp_path, monkeypatch, faul
         acq.plan.destination.mkdir()
         (acq.plan.destination / "user.txt").write_text("preserve")
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         before.append((files(state.directory), files(source)))
         if fault in {"overlap", "existing"}:
             revision = await stage(browser, state)
@@ -435,7 +435,7 @@ def test_configured_eligibility_canonical_only(tmp_path, configured):
             provider_binding={"provider_id": "sample", "library_version": "2026.12.06.1",
                               "manifest_sha256": "c" * 64})
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await operation(browser, "credentials", "none", username=USER, password=PASSWORD)
         if not configured:
             assert response.status in {400, 409, 503}

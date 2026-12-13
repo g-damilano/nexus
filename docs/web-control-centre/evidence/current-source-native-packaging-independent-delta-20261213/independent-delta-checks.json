@@ -1,0 +1,85 @@
+{
+  "collected_utc": "2026-12-13T16:54:10Z",
+  "role": "independent delta-review subagent (source-qualified only)",
+  "head": "945d80bc0ffd80de34d186d5368508f900b0f433",
+  "committed": false,
+  "stage_commit_push_deploy": false,
+  "scope_written": [
+    "docs/web-control-centre/current-source-native-packaging-independent-delta-20261213.md",
+    "docs/web-control-centre/evidence/current-source-native-packaging-independent-delta-20261213/*"
+  ],
+  "scope_not_edited": "source files, tests, prior receipts/evidence untouched (git diff clean on all frozen paths; delta files still untracked, unmodified during review)",
+  "interpreter": "C:\\Users\\giaco\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "python_version": "3.12.10",
+  "custody_verification": {
+    "delta_files_vs_helper_render_evidence_v2delta": {
+      "scripts/package_linux_server_current.py": "4367b74db6471077a5d0da94e90c738847752ba9ba454452baf5c97f4496acfe (match, pre and post review)",
+      "tests/test_linux_server_package_current.py": "61cc26a6780442d120e4f8233fa30a7052a37c9217c1b31e88e6584b7c539deb (match, pre and post review)",
+      "tests/linux_server_package_current_replay.py": "5b76e124999bb060c0ca8dfac63d166652e477366414bcc59f4275e6d7118829 (match, pre and post review)"
+    },
+    "frozen_v1_assets_vs_evidence": "nexus-server-status 482dbceb..., preinst a670479f..., postinst 82471793..., prerm d14075a9..., postrm (all 5 match, pre and post review)",
+    "frozen_paths_git_diff": "git diff --exit-code HEAD on scripts/server-install-v1, scripts/package_linux_server.py, scripts/management_compose_bundle.py, tests/test_linux_server_package.py, tests/linux_server_package_replay.py, src/nexus/management/service_packaging.py, pyproject.toml -> exit 0",
+    "foreign_work_preserved": "uncommitted firsttimepassword/auth worktree edits (runtime, static, tests, logs, other receipts) present before and after; delta files untracked and unmodified throughout review"
+  },
+  "marker_semantics": {
+    "HELPER_TOKEN_PRINT_location": "builder scripts/package_linux_server_current.py only (constant line 55; count-check line 248; replacement line 250)",
+    "runtime_src_grep": "no user-facing token print in src/nexus; only pre-existing internal path references ('bootstrap-token' file path) in admin_auth.py and bootstrap.py, unchanged by this delta",
+    "frozen_helper_marker_count": 1,
+    "rendered_package_helper": {
+      "password_first_guidance_once": true,
+      "bootstrap_token_string_absent": true,
+      "expiry_language_absent": true,
+      "old_print_absent": true,
+      "port_8766_rendered": true,
+      "ready_systemd_loopback_listener_intact": true
+    },
+    "render_order": "PORT marker count-check + replace first, then token-print marker count-check + replace; frozen helper read once per build (line 242); no double-read of the helper",
+    "fail_closed_probes": {
+      "duplicate_marker_in_assets_copy": "rejected: management_helper_token_print_boundary_rejected, no output dir",
+      "zero_marker_in_assets_copy": "rejected: management_helper_token_print_boundary_rejected, no output dir",
+      "note": "producer tests cover removed/duplicated parametrization; independent probes confirmed both refusal paths with no output creation"
+    }
+  },
+  "rendered_bytes_binding": {
+    "manifest_files_helper_sha_equals_rendered_helper_sha256": true,
+    "deterministic_same_sha_across_two_fresh_outputs": true,
+    "version": "0.1.0+candidate.493a20de8758",
+    "matches_evidence_version": true,
+    "sha256": "5bab0d0af139b79b0cfbbc08e4d6d59d1ed5dd9d6a255b856a7bc25ca76690c3",
+    "matches_evidence_sha": true,
+    "bytes": 15064,
+    "matches_evidence_bytes": true,
+    "version_change_explained": "pre-delta smoke version was 342eb06b270c; version binds builder_files digests, which changed with the delta - expected per evidence v2delta note",
+    "rendered_equals_frozen_with_two_replacements": true
+  },
+  "manifest_truthfulness": {
+    "runtime_target_verbatim": "Password-first administrator setup (being qualified); status helper renders first-use password guidance; the 945 human bootstrap-token runtime is not ready for user deployment",
+    "flags_all_false": true,
+    "assessment": "No ready-for-deploy or actual-runtime-qualification claim in the builder wording; this review makes none either. The 945 candidate is not deployable; the eventual fresh wheel comes from the committed auth source (independently observed at 101 passed / 1 skipped in the parallel context), not from 945."
+  },
+  "test_reproduction": {
+    "command": "python scripts/safe_pytest.py tests/test_linux_server_package.py tests/test_linux_server_package_current.py -q --no-header",
+    "runs": "one canonical population run (plus two output-capture re-invocations of the same command; no extra populations, no broad held-out repeats, no Docker)",
+    "collected": {"tests/test_linux_server_package.py": 28, "tests/test_linux_server_package_current.py": 40, "total": 68},
+    "result": "exit 0; progress line at 100% with no failures/errors; one expected duplicate-member UserWarning",
+    "offline_guard_blocked_events": [],
+    "guard_self_check": "pass on prior full review; harness unchanged (frozen path, git-diff clean)"
+  },
+  "replay_helper_review": {
+    "file": "tests/linux_server_package_current_replay.py",
+    "executed": false,
+    "new_guard_verified_in_code": "installed candidate must not contain 'bootstrap-token' string (lines 177-178, raises human_token_print_present_in_candidate)",
+    "compile_and_import_check": "pass; module-level safety guards unchanged (uid 10001 + /.dockerenv gate, dpkg-deb extract-only, /bin/sh -n, offline pip --no-index, loopback-only health probe, sanitized reports, child terminated in finally)"
+  },
+  "findings": [
+    "D1 (informational): version digest still does not bind proof_sha256 directly (inherited from prior full review F1). For this delta the rendered-helper change is reflected in the version via builder_files digests (493a20de8758 vs 342eb06b270c), so no silent misrepresentation.",
+    "D2 (informational): the manifest runtime_target wording is honest self-description, not runtime qualification; no installed/runtime qualification is claimed or implied by this review. 945 candidate not deployable; fresh wheel required after auth commit.",
+    "D3 (informational): the marker constant containing the old token string exists in the builder transform only; runtime source and the rendered package helper contain no user-facing code instructions (grep + render probes confirm). Pre-existing internal bootstrap-token path references in runtime code are outside delta scope."
+  ],
+  "gates_unchanged": [
+    "Installed container replay (helper reviewed, not executed)",
+    "Fresh wheel + candidate after auth-source commit (945 candidate not deployable)",
+    "Target/deployment qualification (Debian 12/13, apt/systemd, first-access journey)",
+    "Proof remains self-reported custody; no publisher authentication"
+  ]
+}

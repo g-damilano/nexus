@@ -168,7 +168,7 @@ async def test_fixed_custody_routes_enforce_auth_before_parsing(tmp_path, operat
     client = Requests(state)
     path = "/api/history/archives/" + operation
     assert (await client.request("POST", path, raw=b"not json")).status == 401
-    await client.login(state)
+    await client.login()
     assert (await client.request("POST", path, {}, headers={"X-Nexus-CSRF": "wrong"})).status == 403
     assert (await client.request("POST", path, {"path": "../private"})).status == 400
     assert (await client.request("POST", path, raw=b"x" * (17*1024))).status == 413

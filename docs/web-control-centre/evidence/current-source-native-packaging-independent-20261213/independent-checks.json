@@ -1,0 +1,89 @@
+{
+  "collected_utc": "2026-12-13T15:40:00+00:00",
+  "role": "independent review/replay subagent",
+  "head": "945d80bc0ffd80de34d186d5368508f900b0f433",
+  "committed": false,
+  "stage_commit_push_deploy": false,
+  "interpreter": "C:\\Users\\giaco\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "python_version": "3.12.10",
+  "scope_written": [
+    "docs/web-control-centre/current-source-native-packaging-independent-20261213.md",
+    "docs/web-control-centre/evidence/current-source-native-packaging-independent-20261213/*"
+  ],
+  "custody_verification": {
+    "files_checked": 14,
+    "pre_run_mismatches": 0,
+    "post_run_mismatches": 0,
+    "note": "All protected retained files and the three new increment files byte-match file-custody.json before and after this review; git diff vs HEAD empty for all protected paths.",
+    "foreign_work_preserved": "Uncommitted firsttimepassword/auth worktree changes (bootstrap.py, container_transport.py, server.py, static assets, mirror copies, CURRENT-STATUS.md) present before and after, untouched."
+  },
+  "test_reproduction": {
+    "guard_self_check": "pass: asyncio internal socketpair allowed; application bind/connect/DNS/process blocked",
+    "command": "python scripts/safe_pytest.py tests/test_linux_server_package.py tests/test_linux_server_package_current.py -q",
+    "collected": 63,
+    "collected_split": {"retained_v1": 28, "new_v2": 35},
+    "passed": 63,
+    "failed": 0,
+    "exit_code": 0,
+    "offline_guard_blocked_events": [],
+    "expected_warning": "1 UserWarning from duplicate-member counterexample fixture, as disclosed"
+  },
+  "independent_counterexample_probes": {
+    "note": "Gaps NOT covered by the 35 producer tests; synthetic fixtures only; private temp working dir; audit guard blocked network/process events; every rejection created no output directory.",
+    "proof_duplicate_json_key": "rejected: proof_json_rejected",
+    "proof_json_nan_infinity_constant": "rejected: proof_json_rejected",
+    "proof_non_dict_json": "rejected: proof_json_rejected",
+    "proof_entries_non_string_value": "rejected: proof_entries_required",
+    "wheel_out_of_prefix_extra_member_with_consistent_proof": "rejected: candidate_wheel_content_rejected (canonical validator layer)",
+    "wheel_traversal_member_name_with_consistent_proof": "rejected: candidate_wheel_rejected (canonical validator layer)",
+    "cli_source_commit_proof_mismatch": "exit 1, ValueError source_commit_proof_mismatch, no output created"
+  },
+  "cli_smoke_replication": {
+    "fixture": "SYNTHETIC test-helper fixture; source_commit 40 x 'c'; port 8766",
+    "positive_exit": 0,
+    "package": "nexus-server_0.1.0+candidate.342eb06b270c_all.deb",
+    "sha256": "a4d109a170523cbb8d99ab1b51c950fc6906ed317a9f3755162c72980cce5630",
+    "matches_receipt_disclosed_sha": true,
+    "deterministic_same_sha": true,
+    "manifest": {"purpose": "nexus-current-source-first-install-candidate-v2", "package_count": 9, "management_port": 8766, "publisher_authenticated": false, "vpn_started": false, "upgrades_qualified": false}
+  },
+  "version_binding_probe": {
+    "observation": "Two proofs over the same wheel differing only in unbound fields (e.g. an extra annotation key) yield the SAME candidate version but DIFFERENT package bytes (manifest proof_sha256 differs).",
+    "same_version": true,
+    "same_package_sha": false,
+    "assessment": "Low-severity gap vs the review brief's 'binds proof' wording; the receipt's own claim (binds wheel SHA + source commit + builder/maintainer bytes + port) is accurate. Semantically-bound proof fields are fully determined by wheel+commit, so no silent misrepresentation; recorded as finding F1, not a defect."
+  },
+  "real_wheel_readonly": {
+    "wheel_reference": "worker private temp wheel (path withheld); SHA-256 2b9d93a1c67760f11c4c821b340fa697c2bdae68a4a5ced2b2cfad7f46370ffe; 359514 bytes",
+    "sha_matches_receipt": true,
+    "members": {"total": 113, "unique": 113, "nexus_package": 108, "dist_info": 5, "other": 0},
+    "inspect_current_wheel_with_freshly_derived_proof": {"pass": true, "package_count": 108, "console_targets": 5, "management_entry_bound": true},
+    "retained_pin_refusal": "wheel sha not in retained 93/95 pin set (pins 19d8ad49..., 302b52d1... untouched, read-only constants)",
+    "canonical_validator_packaging_mode": "PASS",
+    "canonical_validator_default_mode": "FAIL candidate_assets_mismatch (expected)",
+    "asset_byte_finding": "All six wheel service_assets members byte-equal the HEAD blobs; worktree copies differ ONLY by CRLF line endings (git-clean). The prior receipt attributes the default-mode FAIL to in-progress UI edits; the measured cause here is Windows CRLF checkout vs LF wheel members (match_current_assets compares service_assets only). Conclusion unchanged; builder uses packaging mode. Recorded as finding F2.",
+    "no_candidate_rebuilt": "Per brief: no real-wheel candidate rebuild; auth pending makes the 945 candidate not deployable regardless."
+  },
+  "replay_helper_review": {
+    "file": "tests/linux_server_package_current_replay.py",
+    "executed": false,
+    "compile_and_import_check": "pass (py_compile + read-only import; module-level code guarded, no side effects)",
+    "safety_observations": [
+      "Hard gate: linux + /.dockerenv + uid 10001 before any action.",
+      "Only dpkg-deb parse/extract into /work; /bin/sh -n syntax checks; preinst refusal must return 1 for install/upgrade.",
+      "Offline wheel install: pip --isolated --no-index --no-deps; no network beyond loopback health probe.",
+      "Installed population derived from proof length; port from manifest; no hardcoded 93/95/8765.",
+      "Mounted proof digest cross-checked against manifest proof_sha256; wheel digest cross-checked against release prefix.",
+      "Child management process terminated in finally; failures produce a sanitized report with private details suppressed.",
+      "Not executed here: container execution is a separate authority (gate 1 in the producer receipt)."
+    ]
+  },
+  "import_chain_verification": {
+    "scripts/package_linux_server_current.py": "imports nexus.management.service_packaging._wheel (file byte-identical to HEAD, git-diff clean) and read-only pin constants from scripts/management_compose_bundle.py (no import side effects)",
+    "transitive": "service_packaging imports .bootstrap (instance_lock/private_write/_unlinked) — bootstrap.py is being actively modified by the parallel auth worker; the current modified state imports cleanly (proven by the 63-test run and this review's builder executions). Finding F3: builder behaviour is transitively coupled to uncommitted runtime edits until committed."
+  },
+  "minor_observations": [
+    "F4: maintainer scripts are read twice (once for builder_files version digests, once for control rendering). External wheel/proof inputs are single-read (no TOCTOU as claimed); the double read is developer-machine-local and does not affect the wheel/proof custody claim.",
+    "F5: tar_members' unsafe_package_member guard is unreachable from build_current (all names are controlled: release prefix + validator-constrained wheel filename + fixed asset paths); defence-in-depth only."
+  ]
+}

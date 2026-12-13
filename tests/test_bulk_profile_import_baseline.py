@@ -24,7 +24,7 @@ def test_existing_discovery_and_mixed_singles_preserve_success_and_accounts(tmp_
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         discovered = json.loads((await browser.request("GET", "/api/inventory")).text)
         assert {r["endpoint_id"] for r in discovered["endpoints"]} == {"Library:existing"}
         cases = [
@@ -67,7 +67,7 @@ def test_postpublication_fault_rejected_response_does_not_prove_no_write(tmp_pat
         raise RuntimeError("SYNTHETIC PRIVATE POSTPUBLICATION FAULT")
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         # Real no-clobber publication occurs before this injected observation fault.
         with monkeypatch.context() as fault:
             fault.setattr(ProfileLibrary, "_sync_directory", staticmethod(fail_after_publish))
@@ -92,7 +92,7 @@ def test_confirmed_import_then_inventory_fault_keeps_success_without_reimport(tm
         raise RuntimeError("SYNTHETIC PRIVATE INVENTORY FAULT")
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("POST", "/api/profiles", upload())
         result(response, 201, "imported", [])
         target = state.profiles_path / "Test Region" / "endpoint.ovpn"
@@ -115,7 +115,7 @@ def test_current_route_has_no_batch_body_contract(tmp_path, body):
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("POST", "/api/profiles", body)
         assert response.status == 400
         assert not list(state.profiles_path.rglob("*.ovpn"))

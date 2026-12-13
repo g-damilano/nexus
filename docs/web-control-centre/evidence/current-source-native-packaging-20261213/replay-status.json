@@ -1,0 +1,15 @@
+{
+  "collected_utc": "2026-12-13T14:39:15+00:00",
+  "file": "tests/linux_server_package_current_replay.py",
+  "sha256": "979aa855c85fea27cf964e845bbeae3b2a19c9726c9d15b2f5c5e3295891ae9a",
+  "compile_check": "py_compile pass",
+  "import_check": "module imports read-only from tests.linux_server_package_replay; pass",
+  "executed": false,
+  "reason": "Container execution (linux, uid 10001, /proof mount, network isolation) is a separate authority; not performed in this increment.",
+  "difference_from_v1_replay": [
+    "Installed member population derived from v2 proof length, not hardcoded 95.",
+    "Management port taken from candidate manifest, not hardcoded 8765.",
+    "Cross-checks mounted proof digest against manifest proof_sha256 and v2 purpose.",
+    "Wheel path taken from manifest wheel_filename."
+  ]
+}

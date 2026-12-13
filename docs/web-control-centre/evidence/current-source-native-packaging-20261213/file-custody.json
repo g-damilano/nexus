@@ -1,0 +1,91 @@
+{
+  "collected_utc": "2026-12-13T14:39:15+00:00",
+  "branch": "feature/web-control-centre-v01",
+  "head": "945d80bc0ffd80de34d186d5368508f900b0f433",
+  "committed": false,
+  "commit_note": "No stage/commit/push performed; independent review precedes any commit.",
+  "interpreter": "C:\\Users\\giaco\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "python_version": "3.12.10",
+  "unrelated_worktree_changes_preserved": [
+    "docs/web-control-centre/CURRENT-STATUS.md",
+    "nexus/management/static/app.js",
+    "nexus/management/static/index.html",
+    "src/nexus/management/bootstrap.py",
+    "src/nexus/management/static/app.js",
+    "src/nexus/management/static/index.html"
+  ],
+  "protected_files": {
+    "scripts/package_linux_server.py": {
+      "sha256": "1ffcf7c0b96cf7ea62d913fbb7d604ac08108434b5468ee6f1e805a00e3be360",
+      "head_blob": "984a07b8fd07f50b51f2f3516d96330c37f39200",
+      "worktree_modified": false
+    },
+    "scripts/management_compose_bundle.py": {
+      "sha256": "caf143d85c952aeb1789084bf5736d6076a12281e6f3e6d80df4ab698d9300db",
+      "head_blob": "84cfa8cafbd38d138f276e4f9a581415295e85ea",
+      "worktree_modified": false
+    },
+    "scripts/server-install-v1/preinst": {
+      "sha256": "a670479f92eeed09b8f4f655c6bfc8d73ab399e1993f73ff58334d6e863b8808",
+      "head_blob": "179a1b7441cf87b1f283b74d022681170e98e04b",
+      "worktree_modified": false
+    },
+    "scripts/server-install-v1/postinst": {
+      "sha256": "824717931cfb3c8582b35814018ffd4403db7b022704f9c64250b0f5ea96a14c",
+      "head_blob": "d3948f4016f147c6d355da0bb23ea44d6e43adbb",
+      "worktree_modified": false
+    },
+    "scripts/server-install-v1/prerm": {
+      "sha256": "d14075a9fd7ea115c7d923ea41cd060b7b0b2ebde55261ab23ca3f47683e16f1",
+      "head_blob": "66555ea69a5d553d84f203d4ddda066d98628d41",
+      "worktree_modified": false
+    },
+    "scripts/server-install-v1/postrm": {
+      "sha256": "c2da7de51983e1998d23b04192b02391f1d68456c81f43b73eb0d4875223307b",
+      "head_blob": "110f35d7fefc09447edb10b956981129d239b986",
+      "worktree_modified": false
+    },
+    "scripts/server-install-v1/nexus-server-status": {
+      "sha256": "482dbcbefee619a8638993af90a5f437a7b3df1070f8f051ce317f43ff0eabf9",
+      "head_blob": "8e4ff2aafb214a204003eb442b0622f9ff52a715",
+      "worktree_modified": false
+    },
+    "tests/test_linux_server_package.py": {
+      "sha256": "0f5c521e1379027631c57fbbb773549f14c695a19076c7105cb737aef9c507d8",
+      "head_blob": "bc8f6ca71d2d67e2e2b4ce230747be84968df737",
+      "worktree_modified": false
+    },
+    "tests/linux_server_package_replay.py": {
+      "sha256": "333ccadb4943532d97512521c06a0424fc99d30c4d8b21eaaee5d61e4ba80b5a",
+      "head_blob": "c47ed8b24bbbeea7c0055e0c79e51c98fb58869a",
+      "worktree_modified": false
+    },
+    "src/nexus/management/service_packaging.py": {
+      "sha256": "630efa24e4208677be6ce970f2be1aaa8e2115414255927b6d2c6e587fa560bd",
+      "head_blob": "b2512bf74f6207e2ebadcd3b6629be44a5c8fd64",
+      "worktree_modified": false
+    },
+    "pyproject.toml": {
+      "sha256": "147937fdfd581dd641fa33eac2795ab7a13deebda2fee0ba61430caf0756959c",
+      "head_blob": "ebf7829ab9023eba257754ed3af471801482f5b2",
+      "worktree_modified": false
+    }
+  },
+  "new_files": {
+    "scripts/package_linux_server_current.py": {
+      "sha256": "bb5bf065bf4fcaff8df0c1f2a2e57861e1ed0588343cf4ff27fdbe1d8fd1607e",
+      "lines": 307,
+      "tracked": false
+    },
+    "tests/test_linux_server_package_current.py": {
+      "sha256": "aaef9109a879dddab48aab2b96432e7f47139cae6e8cec0de2a73dfac70e2a9b",
+      "lines": 418,
+      "tracked": false
+    },
+    "tests/linux_server_package_current_replay.py": {
+      "sha256": "979aa855c85fea27cf964e845bbeae3b2a19c9726c9d15b2f5c5e3295891ae9a",
+      "lines": 210,
+      "tracked": false
+    }
+  }
+}

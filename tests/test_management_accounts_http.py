@@ -54,7 +54,7 @@ def test_security_before_body_or_mutation(tmp_path, method, headers, status):
     before = state.config_path.read_bytes()
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request(method, "/api/accounts", body("x"), headers=headers)
         assert response.status == status
         browser.payload.readany.assert_not_called()
@@ -68,7 +68,7 @@ def test_put_requires_origin_and_csrf(tmp_path, headers):
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("PUT", "/api/accounts", body("x"), headers=headers)
         assert response.status == 403
         browser.payload.readany.assert_not_called()
@@ -87,7 +87,7 @@ def test_save_blocked_explicit_target_restart_cas_no_runtime_side_effect(tmp_pat
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         before = metadata(await browser.request("GET", "/api/accounts"))
         inventory = json.loads((await browser.request("GET", "/api/inventory")).text)
         assert any(row["endpoint_id"] == TARGET and row["status"] != "static_valid"
@@ -128,7 +128,7 @@ def test_invalid_targets_and_fields_preserve_disk(tmp_path, fields):
     before = state.config_path.read_bytes()
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         revision = metadata(await browser.request("GET", "/api/accounts"))["configuration_revision"]
         with patch.object(Management, "inventory", return_value=[{"endpoint_id": TARGET, "status": "blocked"}]):
             metadata(await browser.request("PUT", "/api/accounts", body(revision, **fields)), 400)
@@ -149,7 +149,7 @@ def test_bounded_unique_json(tmp_path, raw, status, headers):
     before = state.config_path.read_bytes()
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("PUT", "/api/accounts", raw=raw, headers=headers)
         assert response.status == status
         assert state.config_path.read_bytes() == before
@@ -169,7 +169,7 @@ def test_legacy_readonly_malformed_safe(tmp_path, section, state_name):
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("GET", "/api/accounts")
         if state_name:
             value = metadata(response)
@@ -191,7 +191,7 @@ def test_save_holds_shared_control_lock_and_allowlists_projection(tmp_path):
     observed = []
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         revision = metadata(await browser.request("GET", "/api/accounts"))["configuration_revision"]
 
         def save(_self, **kwargs):
@@ -216,7 +216,7 @@ def test_all_save_fields_required(tmp_path, missing):
     del request[missing]
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         before = state.config_path.read_bytes()
         metadata(await browser.request("PUT", "/api/accounts", request), 400)
         assert state.config_path.read_bytes() == before
@@ -228,7 +228,7 @@ def test_get_projection_and_no_credential_or_delete_http_api(tmp_path):
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         with patch("nexus.management.server.AccountStore.snapshot", return_value={
             "configuration_revision": "configuration", "account_revision": "account",
             "accounts": [{"endpoint_id": TARGET, "configured": True, "password": PASSWORD}],

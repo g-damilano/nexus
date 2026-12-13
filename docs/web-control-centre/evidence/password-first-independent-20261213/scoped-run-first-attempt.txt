@@ -1,0 +1,85 @@
+﻿python.exe : C:\Users\giaco\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:306: 
+PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:90
++ ... s-wcc-v01'; & C:\Users\giaco\AppData\Local\Programs\Python\Python312\ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\giaco\...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio 
+will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope 
+explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", 
+"module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+..........................................................s............. [ 70%]
+............................F.                                           [100%]
+================================== FAILURES ===================================
+_______________ test_fresh_claim_without_origin_header_rejected _______________
+
+tmp_path = WindowsPath('C:/Users/giaco/AppData/Local/Temp/opencode/nexus-offline-066s2z3v/pytest/test_fresh_claim_without_origi0')
+
+    @pytest.mark.asyncio
+    async def test_fresh_claim_without_origin_header_rejected(tmp_path):
+        """A first-run claim missing the Origin header is refused (non-GET
+        same-origin gate) and no password is persisted."""
+        state = prepare_state(tmp_path)
+        app = create_app(state)
+        app.freeze()
+        response = await _request(app, "POST", "/api/admin/initialise",
+                                  body={"password": PASSWORD, "confirmation": PASSWORD},
+                                  origin=False)
+        assert response.status == 403
+        auth = AdminAuthentication(tmp_path)
+        assert not auth.configured
+>       assert not auth.verify(PASSWORD)
+                   ^^^^^^^^^^^^^^^^^^^^^
+
+..\pfi-holdout\test_password_first_holdout.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+H:\nexus-wcc-v01\src\nexus\management\admin_auth.py:146: in verify
+    value = self.load()["password"]
+            ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <nexus.management.admin_auth.AdminAuthentication object at 0x000001140D05B740>
+
+    def load(self):
+        """Malformed/missing configured auth never permits bootstrap fallback."""
+        try:
+            self._ordinary(self.marker)
+            if self.marker.read_bytes() != b"password-v1\n":
+                raise ValueError()
+            info = self._ordinary(self.path)
+            if not 0 < info.st_size <= MAX_BYTES:
+                raise ValueError()
+            value = json.loads(self.path.read_bytes(), object_pairs_hook=_pairs)
+            if (set(value) != {"version", "password", "sessions"}
+                    or type(value["version"]) is not int or value["version"] != 1
+                    or set(value["password"]) != {"algorithm", "salt", "hash"}
+                    or value["password"]["algorithm"] != "scrypt-32768-8-1"
+                    or len(bytes.fromhex(value["password"]["salt"])) != 16
+                    or len(bytes.fromhex(value["password"]["hash"])) != 32
+                    or not isinstance(value["sessions"], dict)
+                    or len(value["sessions"]) > MAX_SESSIONS):
+                raise ValueError()
+            for key, session in value["sessions"].items():
+                if (len(bytes.fromhex(key)) != 32
+                        or set(session) != {"expires", "csrf"}
+                        or type(session["expires"]) not in (int, float)
+                        or not math.isfinite(session["expires"])
+                        or not isinstance(session["csrf"], str)
+                        or len(session["csrf"]) != 43):
+                    raise ValueError()
+            return value
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+>           raise BootstrapError("Administrator authentication state is unavailable. Use local administrator recovery.") from None
+E           nexus.management.bootstrap.BootstrapError: Administrator authentication state is unavailable. Use local administrator recovery.
+
+H:\nexus-wcc-v01\src\nexus\management\admin_auth.py:93: BootstrapError
+=========================== short test summary info ===========================
+FAILED H:\nexus-wcc-v01::test_fresh_claim_without_origin_header_rejected - ne...
+1 failed, 100 passed, 1 skipped in 8.11s
+Offline guard blocked events: []
+Note: isolated tempdir cleanup incomplete (PermissionError); exit code reflects the pytest result

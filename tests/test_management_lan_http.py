@@ -6,8 +6,11 @@ from unittest.mock import AsyncMock, PropertyMock, patch
 from aiohttp.test_utils import make_mocked_request
 import pytest
 
+from nexus.management.admin_auth import AdminAuthentication
 from nexus.management.bootstrap import insecure_lan_scope, main, prepare_state
 from nexus.management.server import create_app
+
+PASSWORD = "synthetic administrator test password"
 
 
 @pytest.mark.parametrize("address,network", [
@@ -36,6 +39,10 @@ def test_defaults_and_cli_refusal(tmp_path):
 def test_explicit_lan_same_origin_auth_csrf_and_loopback(tmp_path):
     async def scenario():
         state = prepare_state(tmp_path)
+        # Password-first: the operator creates the administrator password on
+        # the fresh instance (installer-level operation) before LAN use; a
+        # fresh first-run setup is loopback-only even in LAN mode.
+        AdminAuthentication(state.directory).set_password(PASSWORD)
         app = create_app(state, port=8766, insecure_lan_address="192.168.1.16",
                          insecure_lan_network="192.168.1.0/24")
         app.freeze()
@@ -63,9 +70,9 @@ def test_explicit_lan_same_origin_auth_csrf_and_loopback(tmp_path):
         for header in ("Forwarded", "X-Forwarded-For", "X-Forwarded-Host", "X-Forwarded-Proto"):
             assert (await request("/health", headers={header: "forged"})).status == 403
         assert (await request("/health", peer="127.0.0.1", host="127.0.0.1:8766")).status == 200
-        token = state.token_path.read_text().strip()
         origin = "http://192.168.1.16:8766"
-        response = await request("/api/login", method="POST", origin=origin, body={"token": token})
+        response = await request("/api/login", method="POST", origin=origin,
+                                 body={"password": PASSWORD})
         assert response.status == 200
         result = json.loads(response.text)
         session, csrf = result["session"], result["csrf"]

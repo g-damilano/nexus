@@ -68,7 +68,7 @@ def test_mixed_same_target_retention_optin_and_unrelated_state(tmp_path, monkeyp
     monkeypatch.setattr(library.ProfileLibrary, "import_profile", observed)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         # Existing exact service member remains separate from newly imported IDs.
         assert (await browser.request("POST", "/api/profiles", upload(filename="existing.ovpn"))).status == 201
         config = json.loads((await browser.request("GET", "/api/configuration")).text)
@@ -120,7 +120,7 @@ def test_security_before_batch_body(tmp_path, headers, status):
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("POST", ROUTE, batch(), headers=headers)
         assert response.status == status
         browser.payload.readany.assert_not_called()
@@ -143,7 +143,7 @@ def test_json_refusals_before_import(tmp_path, monkeypatch, raw):
     monkeypatch.setattr(library.ProfileLibrary, "import_profile", writer)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         rejected(await browser.request("POST", ROUTE, raw=raw), 400, "invalid_request_body")
         writer.assert_not_called()
     asyncio.run(scenario())
@@ -163,7 +163,7 @@ def test_envelope_refusals(tmp_path, monkeypatch, body, reason):
     monkeypatch.setattr(library.ProfileLibrary, "import_profile", writer)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         rejected(await browser.request("POST", ROUTE, body), 400, reason)
         writer.assert_not_called()
         assert not list(state.profiles_path.rglob("*.ovpn"))
@@ -195,7 +195,7 @@ def test_invalid_last_item_is_preflight_not_partial_import(tmp_path, monkeypatch
     monkeypatch.setattr(library.ProfileLibrary, "import_profile", writer)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         rejected(await browser.request("POST", ROUTE, {"files": [upload(), last]}), 400, reason)
         writer.assert_not_called()
         assert not list(state.profiles_path.rglob("*.ovpn"))
@@ -224,7 +224,7 @@ def test_all_byte_overflows_before_any_import(tmp_path, monkeypatch, case):
         reason = "batch_too_large"
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         rejected(await browser.request("POST", ROUTE, {"files": entries}), 413, reason)
         writer.assert_not_called()
     asyncio.run(scenario())
@@ -236,7 +236,7 @@ def test_individual_at_and_below_limit(tmp_path, size):
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         body = decoded(await browser.request("POST", ROUTE, batch(upload(sized(size)))))
         assert body["results"][0]["outcome"] == "accepted"
         assert (state.profiles_path / "Test Region" / "endpoint.ovpn").stat().st_size == size
@@ -259,7 +259,7 @@ def test_encoded_aggregate_exact_edge_precedes_decode(tmp_path, monkeypatch, del
         upload(content_base64="A" * tail)]
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         rejected(await browser.request("POST", ROUTE, {"files": entries}), 413, reason)
         writer.assert_not_called()
         assert decoder.call_count == decode_calls
@@ -278,7 +278,7 @@ def test_count_and_exact_aggregate_limits(tmp_path, count):
         entries = [upload(sized(library.MAX_BATCH_BYTES // 32), filename=f"e{i}.ovpn") for i in range(32)]
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         body = decoded(await browser.request("POST", ROUTE, {"files": entries}))
         assert all(r["outcome"] == "accepted" for r in body["results"])
         assert len(list(state.profiles_path.rglob("*.ovpn"))) == count
@@ -293,7 +293,7 @@ def test_raw_cap_at_below_above_and_other_caps_unchanged(tmp_path, delta, status
     raw += b" " * (library.MAX_BATCH_REQUEST + delta - len(raw))
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("POST", ROUTE, raw=raw)
         if status == 200:
             assert decoded(response)["results"][0]["outcome"] == "accepted"
@@ -313,7 +313,7 @@ def test_encoding_before_read(tmp_path, encoding):
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         rejected(await browser.request("POST", ROUTE, batch(), headers={"Content-Encoding": encoding}),
                  400, "content_encoding_not_supported")
         browser.payload.readany.assert_not_called()
@@ -325,7 +325,7 @@ def test_media_type(tmp_path):
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         rejected(await browser.request("POST", ROUTE, batch(), headers={"Content-Type": "text/plain"}),
                  415, "invalid_request_body")
     asyncio.run(scenario())
@@ -342,7 +342,7 @@ def test_canonical_names_are_per_item_without_echo_or_renaming(tmp_path, name):
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         body = decoded(await browser.request("POST", ROUTE, batch(
             upload(filename="good.ovpn"), upload(filename=name), upload(filename="last.ovpn"))))
         assert [r["outcome"] for r in body["results"]] == ["accepted", "blocked", "accepted"]
@@ -357,7 +357,7 @@ def test_case_alias_and_existing_dependency_policy_unchanged(tmp_path):
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         body = decoded(await browser.request("POST", ROUTE, batch(
             upload(filename="Endpoint.ovpn"), upload(filename="endpoint.ovpn"),
             upload(PROFILE + b"tls-crypt missing.key\n", filename="dependent.ovpn"),
@@ -375,7 +375,7 @@ def test_canonical_region_refusal_is_not_a_target_path(tmp_path, region):
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         body = decoded(await browser.request("POST", ROUTE, batch(upload(region=region))))
         assert body["results"][0]["outcome"] == "blocked"
         assert body["results"][0]["reasons"] == ["invalid_region"]
@@ -403,7 +403,7 @@ def test_link_targets_not_touched(tmp_path, where):
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         body = decoded(await browser.request("POST", ROUTE, batch()))
         assert body["results"][0]["outcome"] == "blocked"
         assert marker.read_bytes() == b"SYNTHETIC EXISTING FILE"
@@ -435,7 +435,7 @@ def test_ambiguous_postwrite_failure_stops_suffix_preserves_prefix(tmp_path, mon
     monkeypatch.setattr(library.ProfileLibrary, "import_profile", injected)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         body = decoded(await browser.request("POST", ROUTE, batch(
             upload(filename="first.ovpn"), upload(filename="uncertain.ovpn"), upload(filename="suffix.ovpn"))))
         assert body["outcome"] == "unconfirmed" and body["reasons"] == ["import_unconfirmed"]
@@ -458,7 +458,7 @@ def test_real_postpublication_exception_path_is_unconfirmed(tmp_path, monkeypatc
     monkeypatch.setattr(library.ProfileLibrary, "_sync_directory", staticmethod(failed_sync))
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         body = decoded(await browser.request("POST", ROUTE, batch(
             upload(filename="uncertain.ovpn"), upload(filename="suffix.ovpn"))))
         assert body["results"][0]["outcome"] == "unconfirmed"
@@ -475,7 +475,7 @@ def test_unexpected_before_write_is_conservatively_unconfirmed(tmp_path, monkeyp
     monkeypatch.setattr(library.ProfileLibrary, "import_profile", writer)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         body = decoded(await browser.request("POST", ROUTE, batch(upload(), upload(filename="suffix.ovpn"))))
         assert [r["outcome"] for r in body["results"]] == ["unconfirmed", "not_attempted"]
         writer.assert_called_once()
@@ -499,7 +499,7 @@ def test_task_cancellation_cannot_promise_to_stop_synchronous_imports(tmp_path, 
     monkeypatch.setattr(library.ProfileLibrary, "import_profile", cancel_after_first_publish)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         # Synthetic cancellation of this owned request task, not a network test.
         task = asyncio.create_task(browser.request("POST", ROUTE, batch(
             upload(filename="a.ovpn"), upload(filename="b.ovpn"))))
@@ -524,7 +524,7 @@ def test_lost_delivery_and_refresh_failure_do_not_cause_retry_or_rollback(tmp_pa
     monkeypatch.setattr(library.ProfileLibrary, "import_profile", counted)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
 
         async def lose_after_handler():
             await browser.request("POST", ROUTE, batch(

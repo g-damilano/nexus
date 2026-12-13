@@ -28,8 +28,11 @@ from unittest.mock import AsyncMock, patch
 from aiohttp.test_utils import make_mocked_request
 import pytest
 
+from nexus.management.admin_auth import AdminAuthentication
 from nexus.management.bootstrap import prepare_state
 from nexus.management.server import SESSION_HEADER, create_app
+
+PASSWORD = "synthetic administrator test password"
 from nexus.management.status_projection import (
     PUBLIC_CONTRACT, CORE_COMPONENTS, DNS_COMPONENT, DESIGN_SAME_PROCESS, EVIDENCE_STATES,
     FLAGS, STATES, project_status,
@@ -95,9 +98,9 @@ class Browser:
         with patch.object(type(request), "json", AsyncMock(return_value=body)):
             return await self.app._handle(request)
 
-    async def login(self, state):
+    async def login(self, password=PASSWORD):
         response = await self.request(
-            "POST", "/api/login", {"token": state.token_path.read_text().strip()})
+            "POST", "/api/login", {"password": password})
         assert response.status == 200
         self.cookie = json.loads(response.text)["session"]
         self.csrf = json.loads(response.text)["csrf"]
@@ -109,6 +112,7 @@ def run(coro):
 
 def setup(tmp_path):
     state = prepare_state(tmp_path)
+    AdminAuthentication(state.directory).set_password(PASSWORD)
     app = create_app(state)
     app.freeze()
     return state, Browser(app)
@@ -210,7 +214,7 @@ def test_status_route_is_read_only_get_head_and_preserves_non_get_conventions(tm
         assert "Reload the page" in no_session.text
         # Authenticated non-GET passes the middleware, then the GET-only
         # router registration yields 405 Method Not Allowed.
-        await browser.login(state)
+        await browser.login()
         allowed = await browser.request("POST", "/status", {})
         assert allowed.status == 405
         # PUT carries the same origin and (post-login) CSRF, so the routing
@@ -234,11 +238,11 @@ def test_existing_health_and_session_gated_apis_are_unchanged(tmp_path):
         assert internal.status == 401
         for path in ("/api/inventory", "/api/configuration", "/api/session"):
             assert (await browser.request("GET", path, origin=None)).status == 401
-        # Public route remains reachable without consuming the token.
-        assert state.token_path.exists()
-        status = await browser.request("GET", "/status", origin=None)
+        # Public route remains reachable without a session and leaks no secret.
+        await browser.login()
+        status = await browser.request("GET", "/status", origin=None, cookie=False)
         assert status.status == 200
-        assert state.token_path.read_text().strip() not in status.text
+        assert PASSWORD not in status.text and browser.cookie not in status.text
 
     run(scenario())
 

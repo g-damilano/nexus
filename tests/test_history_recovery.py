@@ -207,7 +207,7 @@ async def test_history_routes_authenticate_before_parsing_or_mutating(tmp_path, 
     browser = Requests(state)
     response = await browser.request("POST", f"/api/history/{path}", raw=b"not JSON")
     assert response.status == 401
-    await browser.login(state)
+    await browser.login()
     response = await browser.request("POST", f"/api/history/{path}", {}, headers={"X-Nexus-CSRF": "wrong"})
     assert response.status == 403
     assert not list((state.directory / "diagnostic-history").glob("recovery-*"))
@@ -218,7 +218,7 @@ async def test_real_parser_oversize_duplicate_fields_and_unknown_fields(tmp_path
     from nexus.management.bootstrap import prepare_state
     state = prepare_state(tmp_path)
     browser = Requests(state)
-    await browser.login(state)
+    await browser.login()
     assert (await browser.request("POST", "/api/history/preview", raw=b'{"backup":1,"backup":2}')).status == 400
     assert (await browser.request("POST", "/api/history/confirm", {"preview_token": "x", "path": "unsafe"})).status == 400
     assert (await browser.request("POST", "/api/history/preview",

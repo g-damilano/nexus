@@ -1,0 +1,28 @@
+{
+  "collected_utc": "2026-12-13T14:39:15+00:00",
+  "harness": "python scripts/safe_pytest.py (packaged src imports; offline audit guard active)",
+  "guard_self_check": "pass: asyncio internal socketpair allowed; application bind/connect/DNS/process blocked before execution",
+  "commands": [
+    {
+      "cmd": "tests/test_linux_server_package.py tests/test_linux_server_package_current.py -q",
+      "collected": 63,
+      "passed": 63,
+      "failed": 0,
+      "exit_code": 0,
+      "offline_guard_blocked_events": []
+    },
+    {
+      "cmd": "tests/test_linux_server_package.py --collect-only",
+      "collected": 28
+    },
+    {
+      "cmd": "tests/test_linux_server_package_current.py --collect-only",
+      "collected": 35
+    }
+  ],
+  "notes": [
+    "Retained v1 population (28 tests) ran unchanged in the same session and passed.",
+    "New v2 population (35 tests) is synthetic-fixture only; no real wheel qualified.",
+    "One expected UserWarning from the duplicate-member counterexample fixture."
+  ]
+}

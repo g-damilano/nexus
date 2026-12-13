@@ -120,7 +120,7 @@ def poison_writes(e, monkeypatch):
 @pytest.mark.asyncio
 async def test_reconstructed_saved_pair_actual_protected_stage_then_separate_sample(env, monkeypatch):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     before = values(e.state.directory), values(e.root)
     forbidden = poison_writes(e, monkeypatch)
     monkeypatch.setattr(CredentialsStore, "get_credentials", Mock(side_effect=AssertionError("fallback")))
@@ -198,7 +198,7 @@ def test_trusted_lookup_never_falls_back(env, change):
                                   "duplicate", "corrupt", "legacy", "malformed"])
 async def test_saved_sample_refusal_clears_matching_predecessor_without_saved_write(env, monkeypatch, change):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     # Legitimate manual predecessor: new saved staging owns cleanup, not manual.
     response = await e.browser.request("POST", ROUTE, {"operation": "credentials", "provider_id": "alpha",
         "expected_revision": "none", "username": "manual-user", "password": "manual-password"})
@@ -249,7 +249,7 @@ async def test_saved_sample_refusal_clears_matching_predecessor_without_saved_wr
 @pytest.mark.parametrize("change", ["config", "ciphertext", "binding"])
 async def test_original_cas_never_refreshes_after_mutation(env, monkeypatch, point, change):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     original = e.revision
     def mutate():
         document = json.loads(e.state.config_path.read_bytes())
@@ -291,7 +291,7 @@ async def test_original_cas_never_refreshes_after_mutation(env, monkeypatch, poi
                                   "inflight", "expiry", "auth"])
 async def test_after_secret_read_final_authority_checks_and_captured_only_cleanup(env, monkeypatch, change):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     previous_response = await e.browser.request("POST", ROUTE, body(e))
     assert previous_response.status == 200
     previous = draft(e)
@@ -326,7 +326,7 @@ async def test_after_secret_read_final_authority_checks_and_captured_only_cleanu
         elif change == "expiry":
             e.now[0] += 600
         else:
-            manager(e).sessions.clear()
+            manager(e).admin.revoke(e.browser.session)
         return result
     monkeypatch.setattr(e.setup.accounts, "load_provider_sample", load)
     response = await e.browser.request("POST", ROUTE, body(e, revision))
@@ -351,7 +351,7 @@ async def test_uncertainty_no_usable_draft_and_no_saved_write(env, monkeypatch, 
     import nexus.management.provider_setup as setup_module
     import nexus.management.server as server_module
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     before = values(e.state.directory)
     forbidden = poison_writes(e, monkeypatch)
     if which in (1, 2):
@@ -378,7 +378,7 @@ async def test_uncertainty_no_usable_draft_and_no_saved_write(env, monkeypatch, 
         real = e.setup.stage_saved
         def stage(*args, **kwargs):
             value = real(*args, **kwargs)
-            manager(e).sessions.clear()
+            manager(e).admin.revoke(e.browser.session)
             return value
         monkeypatch.setattr(e.setup, "stage_saved", stage)
     response = await e.browser.request("POST", ROUTE, body(e))
@@ -386,7 +386,11 @@ async def test_uncertainty_no_usable_draft_and_no_saved_write(env, monkeypatch, 
     safe_response(response, e)
     assert not draft(e) or (not draft(e).username and not draft(e).password and draft(e).verified_until == 0)
     assert not e.setup._acquisition_proofs and not e.setup._cleanup_hold
-    assert values(e.state.directory) == before
+    after = values(e.state.directory)
+    changed = {name for name in set(after) | set(before) if after.get(name) != before.get(name)}
+    # The delivery case's own revoke seam rewrites the persisted auth session
+    # store; the no-saved-write oracle covers every other state file exactly.
+    assert changed <= {"admin-auth.json"}
     for mock in forbidden:
         mock.assert_not_called()
 
@@ -395,7 +399,7 @@ async def test_uncertainty_no_usable_draft_and_no_saved_write(env, monkeypatch, 
 @pytest.mark.parametrize("mode", ["default", "acquisition", "duck", "nondurable"])
 async def test_unsupported_before_lookup_no_activity(env, monkeypatch, mode):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     secret_read = Mock(side_effect=AssertionError("PRIVATE CANARY"))
     monkeypatch.setattr(e.setup.accounts, "load_provider_sample", secret_read)
     if mode == "default":
@@ -416,7 +420,7 @@ async def test_unsupported_before_lookup_no_activity(env, monkeypatch, mode):
 @pytest.mark.parametrize("failure", ["missing", "wrong", "malformed"])
 async def test_initial_key_failure_is_unavailable_and_clears_captured_manual_row(env, failure):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     assert (await e.browser.request("POST", ROUTE, {"operation": "credentials", "provider_id": "alpha",
         "expected_revision": "none", "username": "manual", "password": "manual"})).status == 200
     previous = draft(e)
@@ -440,7 +444,7 @@ async def test_initial_key_failure_is_unavailable_and_clears_captured_manual_row
 @pytest.mark.asyncio
 async def test_verified_predecessor_unreadable_account_uses_lookup_failure_phase(env):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     assert (await e.browser.request("POST", ROUTE, body(e))).status == 200
     previous = draft(e)
     # Establish the proof using the actual protected consented verifier.
@@ -462,7 +466,7 @@ async def test_verified_predecessor_unreadable_account_uses_lookup_failure_phase
 @pytest.mark.parametrize("stale", [False, True])
 async def test_separate_explicit_completion_uses_original_saved_draft_cas(env, monkeypatch, stale):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     assert (await e.browser.request("POST", ROUTE, body(e))).status == 200
     row = draft(e)
     assert (await e.browser.request("POST", ROUTE, {"operation": "sample", "provider_id": "alpha",
@@ -490,7 +494,7 @@ async def test_separate_explicit_completion_uses_original_saved_draft_cas(env, m
 @pytest.mark.parametrize("change", ["cleanup", "hold", "inflight", "capacity", "stale"])
 async def test_initial_guard_refusal_preserves_draft(env, monkeypatch, change):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     assert (await e.browser.request("POST", ROUTE, body(e))).status == 200
     previous = draft(e)
     revision = previous.revision
@@ -518,7 +522,7 @@ async def test_initial_guard_refusal_preserves_draft(env, monkeypatch, change):
 @pytest.mark.parametrize("action", ["cancel", "logout", "expiry", "override", "manual_unchanged"])
 async def test_lifecycle_and_only_saved_branch_cleans_predecessor(env, action):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     assert (await e.browser.request("POST", ROUTE, body(e))).status == 200
     previous = draft(e)
     revision = previous.revision
@@ -552,7 +556,7 @@ async def test_lifecycle_and_only_saved_branch_cleans_predecessor(env, action):
 @pytest.mark.asyncio
 async def test_control_lock_wait_rechecks_auth_before_decryption(env, monkeypatch):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     loader = Mock(side_effect=AssertionError("PRIVATE CANARY"))
     monkeypatch.setattr(e.setup.accounts, "load_provider_sample", loader)
     lock = e.browser.control.lock
@@ -560,7 +564,7 @@ async def test_control_lock_wait_rechecks_auth_before_decryption(env, monkeypatc
     task = asyncio.create_task(e.browser.request("POST", ROUTE, body(e)))
     await asyncio.sleep(0)
     assert not task.done()
-    manager(e).sessions.clear()
+    manager(e).admin.revoke(e.browser.session)
     lock.release()
     response = await task
     assert response.status == 401
@@ -573,7 +577,7 @@ async def test_control_lock_wait_rechecks_auth_before_decryption(env, monkeypatc
                                   "password", "consent", "proof", "scope"])
 async def test_http_rejects_lookup_policy_and_secrets(env, monkeypatch, extra):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     loader = Mock(side_effect=AssertionError("PRIVATE CANARY"))
     monkeypatch.setattr(e.setup.accounts, "load_provider_sample", loader)
     response = await e.browser.request("POST", ROUTE, dict(body(e), **{extra: "PRIVATE CANARY"}))
@@ -586,7 +590,7 @@ async def test_http_rejects_lookup_policy_and_secrets(env, monkeypatch, extra):
 @pytest.mark.parametrize("revision", [None, True, 0, "", "A" * 64, "a" * 63, "g" * 64])
 async def test_http_exact_config_revision_shape(env, monkeypatch, revision):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     loader = Mock(side_effect=AssertionError("PRIVATE CANARY"))
     monkeypatch.setattr(e.setup.accounts, "load_provider_sample", loader)
     response = await e.browser.request("POST", ROUTE, body(e, expected_configuration_revision=revision))
@@ -602,7 +606,7 @@ async def test_http_exact_config_revision_shape(env, monkeypatch, revision):
 ])
 async def test_security_precedes_secret_lookup(env, monkeypatch, headers, code):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     loader = Mock(side_effect=AssertionError("PRIVATE CANARY"))
     monkeypatch.setattr(e.setup.accounts, "load_provider_sample", loader)
     response = await e.browser.request("POST", ROUTE, body(e), headers=headers)
@@ -613,7 +617,7 @@ async def test_security_precedes_secret_lookup(env, monkeypatch, headers, code):
 @pytest.mark.asyncio
 async def test_strict_json_queries_duplicate_headers_and_get_no_action(env, monkeypatch):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     loader = Mock(side_effect=AssertionError("PRIVATE CANARY"))
     monkeypatch.setattr(e.setup.accounts, "load_provider_sample", loader)
     for raw in (

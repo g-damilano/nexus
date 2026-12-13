@@ -11,8 +11,6 @@ import hashlib
 import inspect
 import json
 from pathlib import Path
-import secrets
-import time
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
@@ -121,7 +119,7 @@ def safe(response, e):
 
 
 async def start(e):
-    await e.browser.login(e.state)
+    await e.browser.login()
     response = await preview(e)
     assert response.status == 200
     return json.loads(response.text)["preview_token"]
@@ -129,15 +127,16 @@ async def start(e):
 
 def other_session(e):
     other = copy(e.browser)
-    other.session, other.csrf = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
-    e.manager.sessions[hashlib.sha256(other.session.encode()).hexdigest()] = (time.time() + 3600, other.csrf)
+    # Password-first: a second canonical session issues through the admin store,
+    # the only authority the managed session check consults.
+    other.session, other.csrf = e.manager.admin.issue()
     return other
 
 
 @pytest.mark.asyncio
 async def test_actual_review_exact_impact_confirm_canonical_save_and_bindings(env, monkeypatch):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     before, original = facts(e), revision(e)
     key_before = e.state.key_path.read_bytes()
     prior = json.loads(e.state.config_path.read_bytes())
@@ -194,7 +193,7 @@ async def test_actual_review_exact_impact_confirm_canonical_save_and_bindings(en
 @pytest.mark.asyncio
 async def test_zero_saved_matches_unbound_selection_and_same_plaintext_reencrypt(env):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     # An imported endpoint with no explicit saved membership is not "no impact".
     extra = e.state.profiles_path / "Synthetic" / "extra.ovpn"
     extra.write_bytes((e.state.profiles_path / "Synthetic" / "endpoint-0.ovpn").read_bytes())
@@ -230,9 +229,12 @@ async def test_same_owner_replace_failed_preview_foreign_busy_and_wrong_token(en
     assert (await confirm(e, token)).status == 409
     second = e.accounts._review
     key = hashlib.sha256(e.browser.session.encode()).hexdigest()
-    expires, _ = e.manager.sessions[key]
-    e.manager.sessions[key] = (expires, "rotated-csrf")
-    e.browser.csrf = "rotated-csrf"
+    value = e.manager.admin.load()
+    # The canonical store admits only 43-character CSRF values, so rotate to
+    # a valid-length value; the plan's captured CSRF digest then mismatches.
+    value["sessions"][key]["csrf"] = "rotated-csrf" + "x" * 31
+    e.manager.admin.save(value)
+    e.browser.csrf = "rotated-csrf" + "x" * 31
     assert (await confirm(e, second.token)).status == 409
     assert e.accounts._review is second
 
@@ -274,7 +276,7 @@ async def test_exact_expiry_and_matching_invalid_clock_consumed(env, age, allowe
 @pytest.mark.parametrize("tick", [None, True, float("nan"), float("inf"), "100"])
 async def test_invalid_creation_clock_never_installs_plan(env, tick):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     e.accounts._review_clock = lambda: tick
     response = await preview(e)
     assert response.status == 503 and e.accounts._review is None
@@ -373,14 +375,14 @@ async def test_authority_rechecked_after_await_and_costly_validation(env, monkey
                 elif when == "scope_final":
                     e.state.identity_path.write_text("changed-instance")
                 else:
-                    e.manager.sessions.clear()
+                    e.manager.admin.revoke(e.browser.session)
             return rows
         monkeypatch.setattr(e.manager, "provider_inventory", inventory)
     elif when == "body":
         def hook(req):
             chunks = iter(e.browser.payload.readany.side_effect)
             async def read():
-                e.manager.sessions.clear()
+                e.manager.admin.revoke(e.browser.session)
                 return next(chunks)
             e.browser.payload.readany.side_effect = read
         e.hook = hook
@@ -391,7 +393,7 @@ async def test_authority_rechecked_after_await_and_costly_validation(env, monkey
         task = asyncio.create_task(confirm(e, token))
         await asyncio.sleep(0)
         assert not task.done()
-        e.manager.sessions.clear()
+        e.manager.admin.revoke(e.browser.session)
         e.browser.control.lock.release()
         response = await task
     else:
@@ -404,14 +406,16 @@ async def test_authority_rechecked_after_await_and_costly_validation(env, monkey
 
 @pytest.mark.asyncio
 async def test_final_config_read_wall_expiry_prevents_save_and_consumes_plan(env, monkeypatch):
-    import nexus.management.server as server
+    import nexus.management.admin_auth as admin_auth
     e = env
     token = await start(e)
     assert e.accounts._review is not None
     key = hashlib.sha256(e.browser.session.encode()).hexdigest()
-    expiry, _ = e.manager.sessions[key]
+    # Password-first: the canonical session clock lives in the admin store and
+    # the managed session check reads it there, so age the admin auth clock.
+    expiry = e.manager.admin.load()["sessions"][key]["expires"]
     wall = [expiry - 1.0]
-    monkeypatch.setattr(server, "time", SimpleNamespace(time=lambda: wall[0]))
+    monkeypatch.setattr(admin_auth, "time", SimpleNamespace(time=lambda: wall[0]))
     original_review_read, reads = e.accounts._review_read, []
     def review_read(revision):
         result = original_review_read(revision)
@@ -510,7 +514,7 @@ async def test_invoked_save_uncertainty_consumes_no_retry_and_records_actual_com
         if failure == "after_save":
             raise ValueError("PRIVATE-CANARY")
         if failure == "auth":
-            e.manager.sessions.clear()
+            e.manager.admin.revoke(e.browser.session)
         elif failure == "cancel":
             asyncio.current_task().cancel()
         return result
@@ -542,13 +546,13 @@ async def test_invoked_save_uncertainty_consumes_no_retry_and_records_actual_com
 async def test_preview_delivery_cleanup_captured_plan_only(env, monkeypatch, failure):
     import nexus.management.server as server
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     original, newer = server.web.json_response, []
     def response(data, **kwargs):
         if "preview_token" in data:
             if failure == "auth":
                 result = original(data, **kwargs)
-                e.manager.sessions.clear()
+                e.manager.admin.revoke(e.browser.session)
                 return result
             if failure == "newer":
                 plan = replace(e.accounts._review, token="a" * 43)
@@ -631,7 +635,7 @@ async def test_confirm_shape_failure_does_not_consume(env, changes):
 @pytest.mark.asyncio
 async def test_json_media_encoding_and_post_security_before_review(env, monkeypatch):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     poison = Mock(side_effect=AssertionError("PRIVATE-CANARY"))
     monkeypatch.setattr(e.accounts, "preview_change", poison)
     path = BASE + "preview"
@@ -655,7 +659,7 @@ async def test_json_media_encoding_and_post_security_before_review(env, monkeypa
 @pytest.mark.asyncio
 async def test_privacy_no_runtime_effects_mirrors_and_unbound_selection(env, monkeypatch):
     e = env
-    await e.browser.login(e.state)
+    await e.browser.login()
     poison = Mock(side_effect=AssertionError("PRIVATE-CANARY"))
     with monkeypatch.context() as scoped:
         for obj, names in [(e.browser.control, ["act", "plan", "snapshot"]),

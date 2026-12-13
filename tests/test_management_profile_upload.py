@@ -7,12 +7,25 @@ from unittest.mock import AsyncMock, Mock
 from aiohttp.test_utils import make_mocked_request
 import pytest
 
+from nexus.management.admin_auth import AdminAuthentication
 from nexus.management.bootstrap import prepare_state
 from nexus.management.qualification_fence import ATTESTATION_HEADER, FENCE_CONTRACT
 from nexus.management.server import (
     MAX_PROFILE_BASE64, MAX_PROFILE_BYTES, MAX_PROFILE_REQUEST,
     SESSION_HEADER, create_app,
 )
+from tests.test_management_service_control_http import configure_password
+
+PASSWORD = "synthetic administrator test password"
+
+
+def _configured_state(path):
+    """Password-first fixture: a configured administrator before the app."""
+    state = prepare_state(path)
+    admin = AdminAuthentication(state.directory)
+    if not admin.configured:
+        admin.set_password(PASSWORD)
+    return state
 
 
 PROFILE = (
@@ -31,6 +44,7 @@ def upload(content=PROFILE, **fields):
 
 class Requests:
     def __init__(self, state):
+        configure_password(state)  # Password-first: admin is cached at app creation.
         self.app = create_app(state)
         self.app.freeze()
         self.session = ""
@@ -57,9 +71,9 @@ class Requests:
         # Neither Request.read/json nor the application's JSON parser is mocked.
         return await self.app._handle(request)
 
-    async def login(self, state):
+    async def login(self, password=PASSWORD):
         response = await self.request(
-            "POST", "/api/login", {"token": state.token_path.read_text().strip()},
+            "POST", "/api/login", {"password": password},
         )
         assert response.status == 200, response.text
         self.session = json.loads(response.text)["session"]
@@ -92,11 +106,11 @@ def result(response, status, outcome, reasons=None):
     ({"Sec-Fetch-Site": "cross-site"}, 403),
 ])
 def test_security_precedes_body_read(tmp_path, headers, status):
-    state = prepare_state(tmp_path / "state")
+    state = _configured_state(tmp_path / "state")
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("POST", "/api/profiles", upload(), headers=headers)
         assert response.status == status
         browser.payload.readany.assert_not_called()
@@ -111,11 +125,11 @@ def test_security_precedes_body_read(tmp_path, headers, status):
     b'{"region":NaN,"filename":"a.ovpn","content_base64":""}',
 ])
 def test_invalid_and_duplicate_json(tmp_path, raw):
-    state = prepare_state(tmp_path / "state")
+    state = _configured_state(tmp_path / "state")
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         result(await browser.request("POST", "/api/profiles", raw=raw), 400, "rejected")
         assert not list(state.profiles_path.rglob("*.ovpn"))
     asyncio.run(scenario())
@@ -126,11 +140,11 @@ def test_invalid_and_duplicate_json(tmp_path, raw):
     {"region": None}, {"filename": 123}, {"content_base64": []},
 ])
 def test_exact_create_only_fields(tmp_path, fields):
-    state = prepare_state(tmp_path / "state")
+    state = _configured_state(tmp_path / "state")
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         result(await browser.request("POST", "/api/profiles", upload(**fields)),
                400, "rejected", ["invalid_upload_fields"])
     asyncio.run(scenario())
@@ -138,11 +152,11 @@ def test_exact_create_only_fields(tmp_path, fields):
 
 @pytest.mark.parametrize("encoded", ["!!!!", "YQ", "YQ==\n", "é", "YQ==junk"])
 def test_base64_strict_validation(tmp_path, encoded):
-    state = prepare_state(tmp_path / "state")
+    state = _configured_state(tmp_path / "state")
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         result(await browser.request("POST", "/api/profiles", upload(content_base64=encoded)),
                400, "rejected", ["invalid_base64"])
     asyncio.run(scenario())
@@ -150,7 +164,7 @@ def test_base64_strict_validation(tmp_path, encoded):
 
 @pytest.mark.parametrize("case", ["raw", "encoded", "decoded"])
 def test_each_size_boundary(tmp_path, case):
-    state = prepare_state(tmp_path / "state")
+    state = _configured_state(tmp_path / "state")
     browser = Requests(state)
     if case == "raw":
         raw = json.dumps(upload()).encode() + b" " * MAX_PROFILE_REQUEST
@@ -162,7 +176,7 @@ def test_each_size_boundary(tmp_path, case):
         assert len(base64.b64encode(b"x" * (MAX_PROFILE_BYTES + 1))) == MAX_PROFILE_BASE64
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         result(await browser.request("POST", "/api/profiles", raw=raw),
                413, "rejected", ["profile_too_large"])
         assert not list(state.profiles_path.rglob("*.ovpn"))
@@ -170,13 +184,13 @@ def test_each_size_boundary(tmp_path, case):
 
 
 def test_maximum_profile_and_other_routes_still_bounded(tmp_path):
-    state = prepare_state(tmp_path / "state")
+    state = _configured_state(tmp_path / "state")
     browser = Requests(state)
     content = PROFILE + b"#" + b"x" * (MAX_PROFILE_BYTES - len(PROFILE) - 2) + b"\n"
     assert len(content) == MAX_PROFILE_BYTES
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         result(await browser.request("POST", "/api/profiles", upload(content)),
                201, "imported", [])
         assert (state.profiles_path / "Test Region" / "endpoint.ovpn").read_bytes() == content
@@ -188,11 +202,11 @@ def test_maximum_profile_and_other_routes_still_bounded(tmp_path):
 
 @pytest.mark.parametrize("encoding", ["gzip", "deflate", "br", "identity, gzip", ""])
 def test_content_encoding_rejected_before_read(tmp_path, encoding):
-    state = prepare_state(tmp_path / "state")
+    state = _configured_state(tmp_path / "state")
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         result(await browser.request("POST", "/api/profiles", upload(),
                                      headers={"Content-Encoding": encoding}),
                400, "rejected", ["content_encoding_not_supported"])
@@ -201,11 +215,11 @@ def test_content_encoding_rejected_before_read(tmp_path, encoding):
 
 
 def test_media_type(tmp_path):
-    state = prepare_state(tmp_path / "state")
+    state = _configured_state(tmp_path / "state")
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         result(await browser.request("POST", "/api/profiles", upload(),
                                      headers={"Content-Type": "text/plain"}),
                415, "rejected", ["invalid_request_body"])
@@ -223,12 +237,12 @@ def test_media_type(tmp_path):
     ({}, PROFILE + b"tls-crypt ../private.key\n", 422, "validation_hold", "unsafe_dependency_path"),
 ])
 def test_library_validation_and_safe_projection(tmp_path, fields, content, status, outcome, reason):
-    state = prepare_state(tmp_path / "state")
+    state = _configured_state(tmp_path / "state")
     original = state.config_path.read_bytes()
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("POST", "/api/profiles", upload(content, **fields))
         result(response, status, outcome, [reason])
         assert "private-" not in response.text
@@ -239,11 +253,11 @@ def test_library_validation_and_safe_projection(tmp_path, fields, content, statu
 
 
 def test_persistence_conflict_fresh_inventory_and_membership_unchanged(tmp_path):
-    state = prepare_state(tmp_path / "state")
+    state = _configured_state(tmp_path / "state")
     browser = Requests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         result(await browser.request("POST", "/api/profiles", upload(filename="existing.ovpn")),
                201, "imported", [])
         config = json.loads((await browser.request("GET", "/api/configuration")).text)
@@ -269,7 +283,7 @@ def test_persistence_conflict_fresh_inventory_and_membership_unchanged(tmp_path)
         inventory = json.loads((await browser.request("GET", "/api/inventory")).text)
         restarted = prepare_state(state.directory)
         fresh = Requests(restarted)
-        await fresh.login(restarted)
+        await fresh.login()
         after = json.loads((await fresh.request("GET", "/api/inventory")).text)
         assert {r["endpoint_id"] for r in inventory["endpoints"]} == {
             "Test Region:existing", "Test Region:endpoint",

@@ -38,6 +38,16 @@ let runtimeLogFresh = null;
 // clear it and re-enable the buttons, so a late response from an older request
 // never clobbers a newer request or the signed-out state.
 let runtimeLogRequestOwner = null;
+// Inventory change review (Library task). The baseline id is memory-only and
+// bound to the exact session token that captured it; it is cleared on
+// sign-out, on any 401 and on every new login. No persistence, no auto-advance
+// and no auto-retry: every capture/review/replace is one explicit action.
+let inventoryBaseline = null; // {session, id} of the captured baseline, or null
+let inventoryReviewGeneration = 0;
+let inventoryReviewPending = false;
+let inventoryReviewOwner = null;
+let inventoryConflict = null; // {reason, current} awaiting an explicit operator choice
+let inventoryReplaceConfirm = false; // Replace baseline needs its own confirm step
 let mode = "control";
 let controlView = "overview";
 let libraryOrigin = "overview";
@@ -105,26 +115,18 @@ function renderLoginMode() {
     $("token").autocomplete = "new-password";
     $("login-guidance").textContent = "Set your administrator password once, here in Nexus. Use it for normal sign-in on your devices.";
     $("login-help").textContent = "Use 8–256 characters and confirm the same password. No VPN starts. HTTP on a trusted LAN does not encrypt your password or session.";
-  } else if (adminPasswordMode) {
+  } else {
     $("login-title").textContent = "Administrator sign in";
     $("login-secret-label").textContent = "Administrator password";
     $("token").autocomplete = "current-password";
-    $("login-guidance").textContent = "Sign in to manage Nexus. No SSH or one-time code is needed for normal access.";
+    $("login-guidance").textContent = "Sign in to manage Nexus with your administrator password.";
     $("login-help").textContent = "Remembered devices stay signed in for 30 days, including management restarts. HTTP on a trusted LAN does not encrypt your password or session.";
-  } else {
-    $("login-title").textContent = "Initialise Nexus";
-    $("login-secret-label").textContent = "Installation access code";
-    $("token").autocomplete = "off";
-    $("login-guidance").textContent = "Open the protected first-access entry supplied by your installation. Once access is approved, create your administrator password here.";
-    $("login-help").textContent = "Installation approval is needed only for first setup. Normal sign-in uses your administrator password, not an installation code.";
   }
 }
 function signedOut(reason = "expired") {
   if (initialisationMode) { initialisationMode = false; adminPasswordMode = false; }
   authorizationNotice = reason === "logout"
-    ? (adminPasswordMode
-      ? "Signed out. Local drafts and temporary inputs were cleared. Sign in again with your administrator password."
-      : "Signed out. Local drafts and temporary inputs were cleared. Nothing will be replayed. Restart management to issue a new local one-time token.")
+    ? "Signed out. Local drafts and temporary inputs were cleared. Sign in again with your administrator password."
     : "Local authorization ended. Local service drafts and temporary inputs were cleared. Drafts are not retained across sign-in because operator and instance continuity cannot be proved. No operation will be replayed. Sign in again to start a new draft.";
   clearDraft();
   runtimeLogGeneration += 1;
@@ -141,6 +143,19 @@ function signedOut(reason = "expired") {
   $("runtime-log-limit").value = "64";
   $("runtime-log-run").disabled = false;
   $("runtime-log-export").disabled = true;
+  // Inventory review state is session-bound: never survives sign-out or 401.
+  inventoryReviewGeneration += 1;
+  inventoryReviewPending = false;
+  inventoryReviewOwner = null;
+  inventoryBaseline = null;
+  inventoryConflict = null;
+  inventoryReplaceConfirm = false;
+  inventoryReviewStatus("");
+  $("inventory-review-results").replaceChildren();
+  $("inventory-review-results").hidden = true;
+  $("inventory-conflict").hidden = true;
+  $("inventory-replace-confirm").hidden = true;
+  updateInventoryReviewControls();
   libraryTask = "overview";
   libraryReturnFocus = null;
   accountContext = null;
@@ -213,13 +228,17 @@ function signedOut(reason = "expired") {
   $("token").focus();
 }
 async function api(path, method = "GET", body) {
+  // Bind the 401 sign-out to the exact session this request used: a late 401
+  // from an older session must never clear a newer signed-in session. The
+  // initial anonymous first-run setup keeps its 401 sign-out semantics.
+  const sentSession = session;
   const response = await fetch(path, {
     method, credentials: "omit",
     headers: {"Content-Type": "application/json", "X-Nexus-CSRF": csrf, "X-Nexus-Session": session,
       ...(["/api/configuration", "/api/services"].includes(path) ? {"X-Nexus-Configuration-Protocol": "incarnation-v1"} : {})},
     body: body === undefined ? undefined : JSON.stringify(body)
   });
-  if (response.status === 401) signedOut();
+  if (response.status === 401 && session === sentSession) signedOut();
   const text = await response.text();
   let value;
   try { value = JSON.parse(text); } catch (_) { value = {error: text}; }
@@ -228,6 +247,16 @@ async function api(path, method = "GET", body) {
     error.status = response.status;
     error.reason = value.reason;
     error.reasons = Array.isArray(value.reasons) ? value.reasons : [];
+    // Bounded inventory enrichment: ONLY the two inventory review endpoints
+    // and ONLY the fixed conflict reason retain the validated opaque
+    // current_baseline_id (shape-checked string, or explicit null). Nothing
+    // beyond this allowlist is copied; every other error semantic is unchanged.
+    if ((path === "/api/inventory/baseline" || path === "/api/inventory/changes")
+        && response.status === 409 && value.reason === "inventory_baseline_conflict") {
+      const current = value.current_baseline_id;
+      if (typeof current === "string" && INVENTORY_BASELINE_ID_SHAPE.test(current)) error.current_baseline_id = current;
+      else if (current === null) error.current_baseline_id = null;
+    }
     throw error;
   }
   return value;
@@ -305,8 +334,11 @@ function renderLibraryTask() {
   $("profile-import").hidden = libraryTask !== "import";
   $("profile-import").open = libraryTask === "import";
   $("library-import-help").hidden = libraryTask !== "import";
+  $("inventory-review").hidden = libraryTask !== "review";
+  $("inventory-replace-confirm").hidden = libraryTask !== "review" || !inventoryReplaceConfirm;
   $("library-task-title").textContent = libraryTask === "accounts" ? "Manage endpoint accounts"
-    : libraryTask === "import" ? "Import one VPN profile" : "VPN library tasks";
+    : libraryTask === "import" ? "Import one VPN profile"
+    : libraryTask === "review" ? "Review inventory changes" : "VPN library tasks";
   $("account-context").hidden = !accountContext;
   $("account-context-targets").textContent = accountContext
     ? `Requested endpoint: ${accountContext.endpoint_id}. ${accountSelected.size} endpoint${accountSelected.size === 1 ? "" : "s"} currently selected for accounts; exact targets remain listed below.` : "";
@@ -317,6 +349,7 @@ function renderLibraryTask() {
   $("import-account-action").textContent = importedAccountTarget
     ? `Set up account for ${importedAccountTarget}` : "Set up imported endpoint account";
   updateAccountSave();
+  updateInventoryReviewControls();
 }
 function openLibrary(origin = "overview", importProfile = false, task = importProfile ? "import" : "overview") {
   if (busy || !session) return;
@@ -1479,6 +1512,328 @@ $("runtime-log-export").addEventListener("click", async () => {
     }
   }
 });
+// ---------------------------------------------------------------------------
+// Inventory change review (Library task) — bounded and explicit. One canonical
+// control plane: only the existing backend endpoints POST /api/inventory/baseline
+// and POST /api/inventory/changes. No request is sent on page load, library
+// disclosure, task navigation or refresh; every capture/review/replace is one
+// explicit operator action. No auto-advance (a review never replaces the
+// baseline), no auto-retry after any failure, and no persistence: the baseline
+// id is memory-only and bound to the exact session that captured it.
+const INVENTORY_BASELINE_PATH = "/api/inventory/baseline";
+const INVENTORY_CHANGES_PATH = "/api/inventory/changes";
+// Opaque urlsafe token shape (backend: non-empty ASCII, at most 64 chars).
+const INVENTORY_BASELINE_ID_SHAPE = /^[A-Za-z0-9_-]{1,64}$/;
+// Fixed backend verdict reason codes only; anything else is never echoed.
+const INVENTORY_SCAN_REASON_SHAPE = /^[a-z][a-z0-9_]{0,63}$/;
+const INVENTORY_CLASSIFICATION_LABELS = {
+  added: "Added since the baseline",
+  missing: "Missing since the baseline",
+  changed_profile: "Profile content changed",
+  changed_status: "Readiness status changed",
+  changed_dependencies: "Dependencies changed",
+  changed_reasons: "Qualification reasons changed",
+};
+const INVENTORY_FIELD_LABELS = {
+  region: "region", status: "status", profile_sha256: "profile_sha256",
+  dependencies: "dependencies", reasons: "reasons",
+  credential_requirement: "credential_requirement",
+};
+function inventoryReviewStatus(text, error = false) {
+  $("inventory-review-status").textContent = text;
+  $("inventory-review-status").hidden = !text;
+  $("inventory-review-status").classList.toggle("nx-note-error", error);
+}
+function inventoryBaselineActive() {
+  return Boolean(inventoryBaseline && session && inventoryBaseline.session === session
+    && INVENTORY_BASELINE_ID_SHAPE.test(inventoryBaseline.id));
+}
+function updateInventoryReviewControls() {
+  const active = inventoryBaselineActive();
+  const locked = busy || inventoryReviewPending;
+  $("inventory-capture").disabled = locked;
+  $("inventory-review-run").disabled = locked || !active;
+  $("inventory-baseline-replace").disabled = locked || !active;
+  $("inventory-baseline-note").textContent = active
+    ? "A baseline is captured in this sign-in. Review changes compares the current files with it; Replace baseline needs its own explicit confirmation."
+    : "No baseline is captured in this sign-in. Capture a baseline first; nothing is compared until you do.";
+}
+function inventoryReviewErrorText(error, action) {
+  // Fixed operator guidance keyed ONLY on settled fixed reason codes. No
+  // exception text, paths or request contents are ever echoed.
+  if (error.reason === "inventory_baseline_conflict") {
+    return action === "capture"
+      ? "The stored baseline changed since this page last learned it. Nothing was captured or replaced, and the request was not retried."
+      : "The baseline used for this review is no longer the stored baseline. No comparison was produced, and the request was not retried.";
+  }
+  if (error.reason === "inventory_baseline_required") {
+    return "No baseline exists in this sign-in (for example after a management restart). Nothing was compared, and the request was not retried.";
+  }
+  if (error.reason === "inventory_baseline_slots_full") {
+    return "Review capacity for active sign-ins is full. Nothing was captured or replaced, and the request was not retried.";
+  }
+  if (error.reason === "inventory_scan_incomplete") {
+    return action === "capture"
+      ? "The inventory scan was incomplete, so no baseline was captured. The previous baseline, if any, is unchanged."
+      : "The inventory scan was incomplete, so no comparison was produced. The baseline is unchanged and any earlier result is stale, not a current diff.";
+  }
+  if (error.status === 400) return "The request was rejected as malformed. Nothing was captured, replaced or compared, and the request was not retried.";
+  return "The request did not complete. Nothing was captured, replaced or compared, and the request was not retried.";
+}
+function inventoryScanReasonTexts(error) {
+  const texts = [];
+  for (const reason of Array.isArray(error.reasons) ? error.reasons : []) {
+    if (typeof reason === "string" && INVENTORY_SCAN_REASON_SHAPE.test(reason)) texts.push(reason);
+  }
+  return texts;
+}
+function showInventoryConflict(error, action) {
+  // Explicit operator choice only; the failed request is never retried.
+  inventoryConflict = {reason: error.reason, current: error.current_baseline_id ?? null, action};
+  const current = typeof inventoryConflict.current === "string" ? inventoryConflict.current : null;
+  $("inventory-conflict-detail").textContent = current
+    ? `${inventoryReviewStatusTextForConflict(inventoryConflict)} The stored baseline id is ${current}. Choose explicitly: use it for the next review, or capture a new baseline.`
+    : `${inventoryReviewStatusTextForConflict(inventoryConflict)} No current baseline id is available. Choose explicitly: capture a new baseline.`;
+  $("inventory-conflict-use-current").hidden = !current;
+  $("inventory-conflict").hidden = false;
+  updateInventoryReviewControls();
+}
+function inventoryReviewStatusTextForConflict(conflict) {
+  return conflict.reason === "inventory_baseline_conflict"
+    ? "Baseline conflict: the stored baseline no longer matches the one this page last learned about."
+    : "No baseline is stored in this sign-in, so the local baseline reference is stale.";
+}
+async function captureInventoryBaseline(expectedId) {
+  if (busy || !session || inventoryReviewPending) return;
+  inventoryReplaceConfirm = false;
+  $("inventory-replace-confirm").hidden = true;
+  const owner = {};
+  inventoryReviewOwner = owner;
+  inventoryReviewPending = true;
+  const generation = ++inventoryReviewGeneration;
+  const sessionAtStart = session;
+  updateInventoryReviewControls();
+  inventoryReviewStatus(expectedId === null ? "Capturing a new baseline…" : "Replacing the baseline with a fresh capture…");
+  try {
+    const result = await api(INVENTORY_BASELINE_PATH, "POST", {expected_baseline_id: expectedId});
+    // Relevance guard BEFORE any state change: sign-out, a generation bump or
+    // a newer owning request makes this response stale; nothing is stored.
+    if (generation !== inventoryReviewGeneration || !session || sessionAtStart !== session
+        || inventoryReviewOwner !== owner) return;
+    // Explicit id shape required: a malformed reply is never a fresh baseline.
+    if (!result || typeof result !== "object" || typeof result.baseline_id !== "string"
+        || !INVENTORY_BASELINE_ID_SHAPE.test(result.baseline_id)) {
+      inventoryReviewStatus("The baseline response was malformed. No baseline was adopted, stored or displayed, and nothing was retried.", true);
+      return;
+    }
+    inventoryBaseline = {session, id: result.baseline_id};
+    inventoryConflict = null;
+    $("inventory-conflict").hidden = true;
+    const counts = result.counts && typeof result.counts === "object" ? result.counts : null;
+    inventoryReviewStatus(counts
+      ? `Baseline captured: ${counts.endpoints} endpoint${counts.endpoints === 1 ? "" : "s"} in ${counts.regions} region${counts.regions === 1 ? "" : "s"}. Per-file consistency only; connectivity is unverified. The baseline id is held in memory for this sign-in only.`
+      : "Baseline captured. Per-file consistency only; connectivity is unverified. The baseline id is held in memory for this sign-in only.");
+  } catch (error) {
+    if (generation !== inventoryReviewGeneration || !session || sessionAtStart !== session
+        || inventoryReviewOwner !== owner) return;
+    handleInventoryReviewError(error, "capture");
+  } finally {
+    // Only this request's own completion cleans the pending slot.
+    if (inventoryReviewOwner === owner) {
+      inventoryReviewOwner = null;
+      inventoryReviewPending = false;
+      updateInventoryReviewControls();
+    }
+  }
+}
+async function reviewInventoryChanges() {
+  if (busy || !session || inventoryReviewPending || !inventoryBaselineActive()) return;
+  const baselineId = inventoryBaseline.id; // Frozen at call time; never re-read.
+  const owner = {};
+  inventoryReviewOwner = owner;
+  inventoryReviewPending = true;
+  const generation = ++inventoryReviewGeneration;
+  const sessionAtStart = session;
+  updateInventoryReviewControls();
+  inventoryReviewStatus("Reviewing changes against the captured baseline…");
+  try {
+    const result = await api(INVENTORY_CHANGES_PATH, "POST", {baseline_id: baselineId});
+    if (generation !== inventoryReviewGeneration || !session || sessionAtStart !== session
+        || inventoryReviewOwner !== owner) return;
+    if (!inventoryReviewResultShapeOk(result)) {
+      inventoryReviewStatus("The review response was malformed. No comparison is displayed and the baseline is unchanged; nothing was retried.", true);
+      return;
+    }
+    // Explicit shape gate first, then render. A review never advances or
+    // replaces the baseline: the stored id is untouched by any review.
+    renderInventoryReview(result);
+    inventoryReviewStatus(`Review complete for the captured baseline. Per-file consistency only; connectivity is unverified. The baseline is unchanged by this review.`);
+  } catch (error) {
+    if (generation !== inventoryReviewGeneration || !session || sessionAtStart !== session
+        || inventoryReviewOwner !== owner) return;
+    handleInventoryReviewError(error, "review");
+  } finally {
+    if (inventoryReviewOwner === owner) {
+      inventoryReviewOwner = null;
+      inventoryReviewPending = false;
+      updateInventoryReviewControls();
+    }
+  }
+}
+function inventoryReviewResultShapeOk(result) {
+  return Boolean(result) && typeof result === "object" && !Array.isArray(result)
+    && result.contract === "nexus.inventory-change-report/1"
+    && typeof result.baseline_id === "string" && INVENTORY_BASELINE_ID_SHAPE.test(result.baseline_id)
+    && result.scan_complete === true && Array.isArray(result.changes)
+    && result.counts && typeof result.counts === "object" && !Array.isArray(result.counts)
+    && typeof result.impact_truncated === "boolean" && typeof result.detail_truncated === "boolean";
+}
+function handleInventoryReviewError(error, action) {
+  const reasons = inventoryScanReasonTexts(error);
+  const reasonLine = reasons.length ? ` Scan reasons: ${reasons.join(", ")}.` : "";
+  inventoryReviewStatus(`${inventoryReviewErrorText(error, action)}${reasonLine}`, true);
+  if (action === "review" && !$("inventory-review-results").hidden) {
+    // A failed review never yields a diff: mark any displayed results stale.
+    const notice = $("inventory-review-notice");
+    const stale = "This review produced no diff, so any results displayed are stale and not a current comparison. The baseline is unchanged.";
+    if (!notice.textContent.includes("stale and not a current comparison")) {
+      notice.textContent = notice.hidden ? stale : `${notice.textContent} ${stale}`;
+      notice.hidden = false;
+    }
+  }
+  if (error.status === 409
+      && ["inventory_baseline_conflict", "inventory_baseline_required"].includes(error.reason)) {
+    showInventoryConflict(error, action);
+    return;
+  }
+  // inventory_baseline_slots_full and inventory_scan_incomplete: message only.
+  // No choice is offered and nothing is retried; a failed capture/review
+  // leaves any previous baseline and its local reference untouched.
+  updateInventoryReviewControls();
+}
+function renderInventoryReview(result) {
+  const rows = $("inventory-review-rows");
+  rows.replaceChildren();
+  const counts = result.counts;
+  const summary = element("p", `Added: ${counts.added} · Missing: ${counts.missing} · Changed profile: ${counts.changed_profile} · Changed status: ${counts.changed_status} · Changed dependencies: ${counts.changed_dependencies} · Changed reasons: ${counts.changed_reasons} · Unchanged: ${counts.unchanged}`);
+  rows.append(summary);
+  const notices = [];
+  if (result.detail_truncated) {
+    notices.push("The per-endpoint detail was too large and was replaced by these counts only. No missing endpoint is claimed: a count of zero missing is not proven by a truncated report.");
+  }
+  if (result.impact_truncated) {
+    notices.push("Saved-reference detail capped; not a complete list.");
+  }
+  if (result.consistency !== "static" && result.consistency !== "exact") {
+    notices.push("Consistency is per file only; no cross-file or whole-inventory snapshot is claimed.");
+  }
+  const notice = $("inventory-review-notice");
+  notice.textContent = notices.length ? notices.join(" ") : "";
+  notice.hidden = notices.length === 0;
+  // affected_services_total is deliberately never displayed: it counts
+  // (service, endpoint) pairs, not distinct services, and may hide counts
+  // when saved references are unknown. Only per-row saved references are shown.
+  $("inventory-review-results").hidden = false;
+  if (!result.changes.length) {
+    // A true no-change claim requires a complete, untruncated report with
+    // every change class at zero. A detail-truncated report renders counts
+    // only and must never claim "no changes"; when counts are non-zero with
+    // no detail, the report must say explicitly that detail is unavailable.
+    const zeroChangeCounts = counts.added === 0 && counts.missing === 0 &&
+      counts.changed_profile === 0 && counts.changed_status === 0 &&
+      counts.changed_dependencies === 0 && counts.changed_reasons === 0;
+    if (!result.detail_truncated && !result.impact_truncated && zeroChangeCounts) {
+      rows.append(element("p", "No added, missing or changed endpoints in this comparison. Unchanged endpoints are counted above; this is not a connectivity or health claim.", "nx-muted"));
+    } else if (result.detail_truncated) {
+      rows.append(element("p", "Per-endpoint detail is unavailable for this truncated report; the counts above are the only comparison evidence. No claim is made that no changes occurred.", "nx-muted"));
+    } else {
+      rows.append(element("p", "No per-endpoint rows to display in this report; impact detail is capped. No claim is made that no changes occurred.", "nx-muted"));
+    }
+    return;
+  }
+  for (const change of result.changes) {
+    const row = element("div", undefined, "nx-service");
+    row.dataset.inventoryEndpoint = String(change.endpoint_id);
+    const label = INVENTORY_CLASSIFICATION_LABELS[change.classification];
+    row.append(element("p", `${change.endpoint_id} — ${label || "Changed"}`));
+    if (Array.isArray(change.changed_fields) && change.changed_fields.length) {
+      const fields = change.changed_fields
+        .map((field) => INVENTORY_FIELD_LABELS[field] || field)
+        .join(", ");
+      row.append(element("p", `Changed fields: ${fields}`, "nx-muted"));
+    }
+    if (change.previous_status !== null && change.previous_status !== undefined) {
+      row.append(element("p", `Previous status: ${change.previous_status}`, "nx-muted"));
+    }
+    if (change.current_status !== null && change.current_status !== undefined) {
+      row.append(element("p", `Current status: ${change.current_status}`, "nx-muted"));
+    }
+    if (Array.isArray(change.reasons) && change.reasons.length) {
+      row.append(element("p", `Reasons: ${change.reasons.join(", ")}`, "nx-muted"));
+    }
+    if (typeof change.changed_dependency_count === "number") {
+      row.append(element("p", `Dependency changes: ${change.changed_dependency_count}`, "nx-muted"));
+    }
+    if (change.classification === "missing") {
+      row.append(element("p", "The endpoint was present in the baseline and is absent from the current complete enumeration. Nothing about connectivity is inferred.", "nx-muted"));
+    }
+    if (Array.isArray(change.affected_services)) {
+      row.append(element("p", change.affected_services.length
+        ? `Saved services referencing this endpoint: ${change.affected_services.join(", ")}`
+        : "Saved services referencing this endpoint: none in the saved configuration.", "nx-muted"));
+    } else if (change.affected_services === "unknown") {
+      row.append(element("p", "Saved-service impact is unknown: the saved configuration could not be proven exact for this endpoint.", "nx-muted"));
+    }
+    row.append(element("p", "Connectivity is unverified.", "nx-muted"));
+    rows.append(row);
+  }
+}
+$("inventory-capture").addEventListener("click", () => captureInventoryBaseline(null));
+$("inventory-review-run").addEventListener("click", () => reviewInventoryChanges());
+$("inventory-baseline-replace").addEventListener("click", () => {
+  // Replace is its own explicit review/confirm/cancel flow; the click only
+  // opens the confirmation, it never captures directly.
+  if (busy || !session || inventoryReviewPending || !inventoryBaselineActive()) return;
+  inventoryConflict = null;
+  $("inventory-conflict").hidden = true;
+  inventoryReplaceConfirm = true;
+  $("inventory-replace-confirm").hidden = false;
+  $("inventory-replace-confirm-yes").focus();
+});
+$("inventory-replace-confirm-yes").addEventListener("click", () => {
+  if (busy || !session || inventoryReviewPending || !inventoryBaselineActive()) return;
+  inventoryReplaceConfirm = false;
+  $("inventory-replace-confirm").hidden = true;
+  captureInventoryBaseline(inventoryBaseline.id); // Confirmed: expected = captured id.
+});
+$("inventory-replace-confirm-no").addEventListener("click", () => {
+  inventoryReplaceConfirm = false;
+  $("inventory-replace-confirm").hidden = true;
+  inventoryReviewStatus("Baseline replacement was cancelled. Nothing was captured or replaced.");
+  updateInventoryReviewControls();
+});
+$("inventory-conflict-use-current").addEventListener("click", () => {
+  // Explicit adoption of the server-reported current baseline id. The choice
+  // only settles the local reference; no request runs automatically.
+  if (busy || !session || !inventoryConflict) return;
+  const current = inventoryConflict.current;
+  if (typeof current !== "string" || !INVENTORY_BASELINE_ID_SHAPE.test(current)) return;
+  inventoryBaseline = {session, id: current};
+  inventoryConflict = null;
+  $("inventory-conflict").hidden = true;
+  inventoryReviewStatus("The current stored baseline is adopted for this sign-in. No review or capture ran automatically; run an action explicitly when ready.");
+  updateInventoryReviewControls();
+});
+$("inventory-conflict-capture-new").addEventListener("click", () => {
+  // Explicit fresh-capture choice: clears the stale local reference first.
+  // No request runs automatically; Capture baseline remains an explicit action.
+  if (busy || !session || inventoryReviewPending) return;
+  inventoryBaseline = null;
+  inventoryConflict = null;
+  $("inventory-conflict").hidden = true;
+  inventoryReviewStatus("The stale local baseline reference was cleared. Nothing was captured automatically; choose Capture baseline to capture a new baseline explicitly.");
+  updateInventoryReviewControls();
+});
 function availabilityState(service) {
   const seconds = service?.fresh_for_seconds;
   const age = performance.now() - statusReceivedAt;
@@ -1735,7 +2090,7 @@ function setBusy(value) {
   $("initialise-cancel").disabled = value;
   for (const id of ["settings-open", "settings-import", "settings-accounts", "settings-sessions"]) $(id).disabled = value;
   renderProviderSetup();
-  for (const id of ["save", "add-service", "cancel-edit", "editor-back", "resume-edit", "editor-library", "library-open", "library-close", "library-import", "library-accounts", "library-overview", "import-account-action", "refresh", "logout", "sign-in", "editor-import", "import-submit", "return-to-selection", "history-export", "history-preview", "history-repair-open", "history-archives-open", "history-task-back", "history-close", "history-capacity-action", "history-return-repair", "archive-list", "archive-preview"]) $(id).disabled = value || $(id).dataset.blocked === "true";
+  for (const id of ["save", "add-service", "cancel-edit", "editor-back", "resume-edit", "editor-library", "library-open", "library-close", "library-import", "library-accounts", "library-overview", "library-review", "inventory-capture", "inventory-review-run", "inventory-baseline-replace", "inventory-replace-confirm-yes", "inventory-replace-confirm-no", "import-account-action", "refresh", "logout", "sign-in", "editor-import", "import-submit", "return-to-selection", "history-export", "history-preview", "history-repair-open", "history-archives-open", "history-task-back", "history-close", "history-capacity-action", "history-return-repair", "archive-list", "archive-preview"]) $(id).disabled = value || $(id).dataset.blocked === "true";
   $("archive-fields").disabled = value;
   for (const button of $("archive-items").querySelectorAll("button")) button.disabled = value;
   $("history-fields").disabled = value;
@@ -2298,9 +2653,12 @@ $("batch-submit").addEventListener("click", async () => {
       return;
     }
     sent = true;
+    const sentBatchSession = session;
     const response = await fetch("/api/profiles/batch", {method: "POST",
       headers: {"Content-Type": "application/json", "X-Nexus-CSRF": csrf, "X-Nexus-Session": session}, body});
-    if (response.status === 401) { signedOut(); return; }
+    // Same session binding as api(): a late 401 from an older session never
+    // clears the newer session that replaced it.
+    if (response.status === 401 && session === sentBatchSession) { signedOut(); return; }
     const value = JSON.parse(await response.text());
     const prewrite = batchPrewrite(response.status, value);
     const valid = response.status === 200 && batchLedger(value, reviewed);
@@ -2409,6 +2767,7 @@ $("library-close").addEventListener("click", closeLibrary);
 $("library-import").addEventListener("click", () => openLibrary(libraryOrigin, true));
 $("library-accounts").addEventListener("click", () => openLibrary(libraryOrigin, false, "accounts"));
 $("library-overview").addEventListener("click", () => openLibrary(libraryOrigin));
+$("library-review").addEventListener("click", () => openLibrary(libraryOrigin, false, "review"));
 $("import-account-action").addEventListener("click", () => {
   if (importedAccountTarget) openAccountTask(importedAccountTarget);
 });
@@ -2646,22 +3005,16 @@ $("login-form").addEventListener("submit", async (event) => {
   try {
     const result = initialising
       ? await api("/api/admin/initialise", "POST", {password: token, confirmation, remember})
-      : await api("/api/login", "POST", adminPasswordMode ? {password: token, remember} : {token});
+      : await api("/api/login", "POST", {password: token, remember});
     csrf = result.csrf;
     session = result.session;
+    inventoryBaseline = null; // A new login never inherits a prior baseline.
+    inventoryConflict = null;
     authorizationNotice = "";
     sessionStorage.removeItem("nexus.management.session");
     localStorage.removeItem("nexus.management.session");
     (remember ? localStorage : sessionStorage)
       .setItem("nexus.management.session", session);
-    if (result.setup_required) {
-      initialisationMode = true;
-      adminPasswordMode = true;
-      renderLoginMode();
-      message("Installation access approved. Create your administrator password to open Nexus.");
-      $("token").focus();
-      return;
-    }
     initialisationMode = false;
     adminPasswordMode = true;
     renderLoginMode();
@@ -2784,19 +3137,15 @@ window.addEventListener("beforeunload", (event) => {
   if (draft && draft.dirty) { event.preventDefault(); event.returnValue = ""; }
 });
 api("/api/auth").then(async (configuration) => {
-  adminPasswordMode = configuration.mode === "password";
+  // Password-first first run: a fresh instance opens directly on "Create
+  // administrator password" + confirmation. No bootstrap token step exists.
+  initialisationMode = configuration.mode === "setup";
+  adminPasswordMode = configuration.mode === "password" || initialisationMode;
   renderLoginMode();
   $("sign-in").disabled = false;
   if (session) {
     const result = await api("/api/session");
     csrf = result.csrf;
-    if (result.setup_required) {
-      initialisationMode = true;
-      adminPasswordMode = true;
-      renderLoginMode();
-      $("token").focus();
-    } else {
-      await openWorkspace();
-    }
+    await openWorkspace();
   }
 }).catch((error) => { message(error.message, true); });

@@ -237,7 +237,7 @@ def test_http_real_parser_save_reload_cas_no_runtime_actions_or_rollback_leak(tm
 
     async def scenario():
         client = Requests(state)
-        await client.login(state)
+        await client.login()
         response = await client.request("GET", ROUTE)
         assert response.status == 200
         before = json.loads(response.text)
@@ -272,7 +272,7 @@ def test_http_existing_security_precedes_body_and_preserves_file(tmp_path, metho
 
     async def scenario():
         client = Requests(state)
-        await client.login(state)
+        await client.login()
         values = {SESSION_HEADER: ""} if "X-Nexus-Session" in headers else headers
         before = state.config_path.read_bytes()
         response = await client.request(method, ROUTE, {}, headers=values)
@@ -289,7 +289,7 @@ def test_http_csrf_required_and_request_fields_strict(tmp_path):
 
     async def scenario():
         client = Requests(state)
-        await client.login(state)
+        await client.login()
         before = state.config_path.read_bytes()
         body = {"expected_revision": ConfigurationStore(state.config_path).snapshot()["revision"],
                 "region": "east", "main": 5}

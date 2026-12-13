@@ -1,0 +1,68 @@
+{
+  "evidence_version": "v2delta-1",
+  "scope": "Password-first helper rendering delta on the NEW current builder only. No edit to the byte-frozen v1 helper, maintainer scripts, retained builder, pins, runtime, auth or static sources. Not committed, not deployed.",
+  "collected_utc": "2026-12-13T15:20:00+00:00",
+  "delta_files_sha256": {
+    "scripts/package_linux_server_current.py": "4367b74db6471077a5d0da94e90c738847752ba9ba454452baf5c97f4496acfe",
+    "tests/test_linux_server_package_current.py": "61cc26a6780442d120e4f8233fa30a7052a37c9217c1b31e88e6584b7c539deb",
+    "tests/linux_server_package_current_replay.py": "5b76e124999bb060c0ca8dfac63d166652e477366414bcc59f4275e6d7118829"
+  },
+  "frozen_v1_assets_unchanged_sha256": {
+    "nexus-server-status": "482dbcbefee619a8638993af90a5f437a7b3df1070f8f051ce317f43ff0eabf9",
+    "preinst": "a670479f92eeed09b8f4f655c6bfc8d73ab399e1993f73ff58334d6e863b8808",
+    "postinst": "824717931cfb3c8582b35814018ffd4403db7b022704f9c64250b0f5ea96a14c",
+    "prerm": "d14075a9fd7ea115c7d923ea41cd060b7b0b2ebde55261ab23ca3f47683e16f1",
+    "postrm": "c2da7de51983e1998d23b04192b02391f1d68456c81f43b73eb0d4875223307b"
+  },
+  "frozen_files_git_diff_vs_HEAD": "clean (git diff --exit-code on scripts/server-install-v1/, scripts/package_linux_server.py, scripts/management_compose_bundle.py, v1 tests/replay, service_packaging.py, pyproject.toml -> exit 0)",
+  "render_contract": {
+    "marker_replaced": "print(\"One-time sign-in token: /var/lib/nexus-management/bootstrap-token (private; expires in 15 minutes).\")",
+    "replacement": "print(\"Open the management URL to create your administrator password on first use; later sign in with that password.\")",
+    "match_rule": "exact single-marker match; zero or duplicate matches -> management_helper_token_print_boundary_rejected, build refused, no output",
+    "unchanged": "ready/systemd/loopback/listener machinery and PORT replacement; no credential reads added",
+    "binding": "rendered helper bytes are bound by the manifest installation.json files hash"
+  },
+  "tests": {
+    "command": "python scripts/safe_pytest.py tests/test_linux_server_package.py tests/test_linux_server_package_current.py -q --no-header",
+    "collected": {"test_linux_server_package.py": 28, "test_linux_server_package_current.py": 40},
+    "passed": 68,
+    "failed": 0,
+    "exit": 0,
+    "offline_guard_blocked_events": [],
+    "guard_self_check": "PASS (packaged imports, guard active)",
+    "new_cases_in_delta": [
+      "test_packaged_helper_renders_password_first_guidance (positive: guidance present once, no token file/expiry language, PORT/ready/systemd/loopback intact, manifest hash bound, frozen helper differs only by the two exact substitutions)",
+      "test_helper_token_print_marker_must_match_exactly_once[removed] (refusal)",
+      "test_helper_token_print_marker_must_match_exactly_once[duplicated] (refusal)",
+      "test_frozen_v1_helper_and_maintainers_stay_byte_identical",
+      "test_manifest_documents_password_first_target_without_ready_claim"
+    ]
+  },
+  "cli_smoke_v2delta": {
+    "fixture": "SYNTHETIC TEST FIXTURE from test module helpers; not a real wheel",
+    "positive_build": "exit 0",
+    "deterministic_same_sha_across_fresh_outputs": true,
+    "package": "nexus-server_0.1.0+candidate.493a20de8758_all.deb",
+    "sha256": "5bab0d0af139b79b0cfbbc08e4d6d59d1ed5dd9d6a255b856a7bc25ca76690c3",
+    "bytes": 15064,
+    "version_note": "candidate version hash changed from the pre-delta smoke (342eb06b270c -> 493a20de8758) because version binds builder/helper bytes; expected",
+    "mismatch_source_commit": "valid 40-hex 'd'*40 differing from proof pin -> exit 1, source_commit_proof_mismatch, no output created",
+    "packaged_helper_checks": {
+      "password_first_guidance_once": true,
+      "no_bootstrap_token_string": true,
+      "no_expiry_language": true,
+      "port_8766_rendered": true,
+      "manifest_helper_hash_bound": true
+    },
+    "runtime_target_manifest": "Password-first administrator setup (being qualified); status helper renders first-use password guidance; the 945 human bootstrap-token runtime is not ready for user deployment",
+    "location": "private temp only; not published, not installed"
+  },
+  "replay": "tests/linux_server_package_current_replay.py updated with installed-candidate guard (bootstrap-token string must be absent); py_compile OK; still NOT executed - container authority separate",
+  "review_note": "Prior independent-review source hashes are superseded for the three delta files by delta_files_sha256 above; delta review required before commit.",
+  "disclosed_limitations": [
+    "Rendered candidate targets the password-first runtime being qualified; the 945 human-token runtime is not ready for user deployment.",
+    "No stage/commit/push, no Docker/server, no global settings, no source auth/static modifications in this delta.",
+    "Real-wheel installed replay remains open; once firsttimepassword auth work is committed, a fresh wheel and fresh candidate are required.",
+    "Old historical install surfaces are kept byte-frozen; ordinary current v2 output no longer instructs users to use codes."
+  ]
+}

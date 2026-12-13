@@ -60,7 +60,7 @@ def test_provider_library_requires_local_session(tmp_path):
     async def scenario():
         anonymous = await browser.request("GET", "/api/provider-library")
         assert anonymous.status == 401
-        await browser.login(state)
+        await browser.login()
         forged = await browser.request("GET", "/api/provider-library",
                                        headers={SESSION_HEADER: "forged"})
         assert forged.status == 401
@@ -76,7 +76,7 @@ def test_shipped_catalogue_is_empty_and_field_set_is_exact(tmp_path):
     assert shipped["providers"] == []
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("GET", "/api/provider-library")
         assert response.status == 200
         payload = json.loads(response.text)
@@ -91,7 +91,7 @@ def test_populated_catalogue_rows_match_contract_exactly(tmp_path):
     browser = Requests(state, provider_setup_factory=_factory(library))
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("GET", "/api/provider-library")
         assert response.status == 200
         payload = json.loads(response.text)
@@ -111,7 +111,7 @@ def test_invalid_index_returns_fixed_503_mapping(tmp_path):
     browser = Requests(state, provider_setup_factory=_factory(library))
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("GET", "/api/provider-library")
         assert response.status == 503
         assert json.loads(response.text) == {
@@ -128,7 +128,7 @@ def test_missing_library_version_returns_fixed_503_mapping(tmp_path):
     browser = Requests(state, provider_setup_factory=_factory(library))
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("GET", "/api/provider-library")
         assert response.status == 503
         assert json.loads(response.text) == {
@@ -144,7 +144,7 @@ def test_changed_manifest_returns_fixed_503_mapping(tmp_path):
     browser = Requests(state, provider_setup_factory=_factory(library))
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("GET", "/api/provider-library")
         assert response.status == 503
         assert json.loads(response.text) == {
@@ -163,7 +163,7 @@ def test_read_seam_has_no_side_effects(tmp_path):
     before_manifest = (tmp_path / "library" / "synthetic-alpha" / "manifest.json").read_bytes()
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         first = await browser.request("GET", "/api/provider-library")
         second = await browser.request("GET", "/api/provider-library")
         assert first.status == second.status == 200
@@ -183,7 +183,7 @@ def test_read_response_carries_no_store_and_nosniff(tmp_path):
     browser = Requests(state, provider_setup_factory=_factory(library))
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("GET", "/api/provider-library")
         assert response.status == 200
         assert response.headers["Cache-Control"] == "no-store"

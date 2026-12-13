@@ -29,7 +29,7 @@
       <p>Configure your services without starting VPN routing.</p>
       <p id="login-guidance" class="nx-muted">Loading sign-in options…</p>
       <form id="login-form" class="nx-stack">
-        <div class="nx-field"><label id="login-secret-label" for="token">Password or access code</label><input class="nx-input" id="token" type="password" autocomplete="off" required maxlength="256" aria-describedby="login-help"></div>
+        <div class="nx-field"><label id="login-secret-label" for="token">Administrator password</label><input class="nx-input" id="token" type="password" autocomplete="off" required maxlength="256" aria-describedby="login-help"></div>
         <div id="initialise-confirm" class="nx-field" hidden><label for="confirm-password">Confirm administrator password</label><input class="nx-input" id="confirm-password" type="password" autocomplete="new-password" maxlength="256"></div>
         <label id="remember-choice" class="nx-check" hidden><input id="remember-device" type="checkbox">Remember this device for 30 days</label>
         <div class="nx-row"><button class="nx-btn nx-btn-primary" id="sign-in" type="submit" disabled>Sign in</button><button class="nx-btn nx-btn-quiet" id="initialise-cancel" type="button" hidden>Cancel</button></div>
@@ -100,7 +100,7 @@
           <div class="nx-stack">
           <h3 id="library-task-title" tabindex="-1">VPN library tasks</h3>
           <div><button id="library-close" class="nx-btn nx-btn-quiet" type="button">Close library</button></div>
-          <div id="library-actions" class="nx-row"><button id="library-import" class="nx-btn" type="button">Import a VPN profile</button><button id="library-accounts" class="nx-btn" type="button">Manage endpoint accounts</button></div>
+          <div id="library-actions" class="nx-row"><button id="library-import" class="nx-btn" type="button">Import a VPN profile</button><button id="library-accounts" class="nx-btn" type="button">Manage endpoint accounts</button><button id="library-review" class="nx-btn" type="button">Review inventory changes</button></div>
           <div><button id="library-overview" class="nx-btn nx-btn-quiet" type="button" hidden>Back to library overview</button></div>
           <p id="library-import-help" class="nx-muted" hidden>Check the existing profile inventory in endpoint selection first: discovered profiles need no reimport. Import only additional .ovpn files. Profiles are inspected without running scripts or VPNs. Account setup does not verify connectivity or make blocked profiles ready.</p>
           <form id="account-form" class="nx-form nx-stack" autocomplete="off">
@@ -160,6 +160,29 @@
               <div><button id="return-to-selection" class="nx-btn" type="button" hidden>Return to endpoint selection</button></div>
             </form>
           </details>
+          <section id="inventory-review" class="nx-stack" aria-labelledby="inventory-review-title" hidden>
+            <h4 id="inventory-review-title" tabindex="-1">Inventory change review</h4>
+            <p class="nx-muted">Compare the current VPN file inventory with a baseline captured in this sign-in. The baseline id is held in memory only for this browser session, is never stored on disk, and is never carried across sign-in. This review never verifies connectivity, never changes service membership, accounts or routing, and per-file consistency is the only consistency claim.</p>
+            <div class="nx-row"><button id="inventory-capture" class="nx-btn nx-btn-primary" type="button">Capture baseline</button><button id="inventory-review-run" class="nx-btn" type="button" disabled>Review changes</button><button id="inventory-baseline-replace" class="nx-btn" type="button" disabled>Replace baseline</button></div>
+            <p id="inventory-baseline-note" class="nx-muted" role="status" aria-live="polite"></p>
+            <p id="inventory-review-status" class="nx-note" role="status" aria-live="polite" hidden></p>
+            <section id="inventory-conflict" class="nx-note nx-note-warn nx-tight" aria-labelledby="inventory-conflict-title" hidden>
+              <h4 id="inventory-conflict-title">Baseline conflict</h4>
+              <p id="inventory-conflict-detail"></p>
+              <div class="nx-row"><button id="inventory-conflict-use-current" class="nx-btn" type="button" hidden>Use current baseline</button><button id="inventory-conflict-capture-new" class="nx-btn" type="button">Capture new baseline</button></div>
+              <p class="nx-muted">The failed request was not retried. Choosing an option only settles the local baseline reference; run Capture baseline or Review changes explicitly afterwards.</p>
+            </section>
+            <section id="inventory-replace-confirm" class="nx-note nx-note-warn nx-tight" aria-labelledby="inventory-replace-confirm-title" hidden>
+              <h4 id="inventory-replace-confirm-title">Replace the captured baseline?</h4>
+              <p>The baseline captured in this sign-in will be replaced by a fresh capture of the current files, using the captured baseline id as the expected value. The previous baseline stops being usable for review afterwards. This cannot be undone; nothing else changes.</p>
+              <div class="nx-row"><button id="inventory-replace-confirm-yes" class="nx-btn nx-btn-primary" type="button">Replace baseline now</button><button id="inventory-replace-confirm-no" class="nx-btn" type="button">Cancel replacement</button></div>
+            </section>
+            <section id="inventory-review-results" class="nx-stack" aria-labelledby="inventory-review-results-title" aria-live="polite" hidden>
+              <h4 id="inventory-review-results-title">Review results</h4>
+              <p id="inventory-review-notice" class="nx-muted" hidden></p>
+              <div id="inventory-review-rows" class="nx-stack"></div>
+            </section>
+          </section>
           </div>
           </details>
         </section>

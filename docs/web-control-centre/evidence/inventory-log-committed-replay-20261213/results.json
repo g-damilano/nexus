@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "date": "2026-12-13",
+  "scope": "independent replay of committed inventory+logUI union at commit 945d80bc",
+  "label": "committed source replay only; no acceptance; no H9/H12/register promotions; no deployment authority",
+  "commit": "945d80bc0ffd80de34d186d5368508f900b0f433 (verified pre and post HEAD, unchanged)",
+  "parent": "e4a4843e93d16652d09dbe288951b9ab9ddf3e05 (verified via git rev-parse 945d80bc^)",
+  "working_tree": "clean pre and post (git status --porcelain -uall empty both)",
+  "path_enumeration": {
+    "committed_paths": "git diff --name-only e4a4843e 945d80bc = 121",
+    "allowlist": "evidence/inventory-log-integration-20261213/path-allowlist.txt (113 existing + 8 slice artifacts = 121)",
+    "comparison": "Compare-Object: IDENTICAL, zero divergence"
+  },
+  "custody_13_of_13_match_pre_and_post": {
+    "inventory_report.py+mirror": "ADD4C0D85753FDDCF7FD66CD124DE1C720852D5909AEBA942657433374F4B9B9",
+    "inventory_review.py+mirror": "321E11D8067AD916560883B7F830B2F195A54C64D9959073A73DBAC4B4C12DCF",
+    "server.py+mirror": "A94F0AA904AC5F7F3F88FF3EE855A0EA6E5E8023E4C79CA0D821A12A3CDCC5FB",
+    "static/app.js+mirror": "FBBDC616913174248C054023F2E694D7A501FA45B4DCBD19C039D481431859A2",
+    "static/index.html+mirror": "34F6C226FD1902F890DE3AFF350636BF6CEF3A519F6E51DDAF5134B877F1CE32",
+    "tests/test_inventory_report.py": "414ACE03DD8C8BA59DCC9F873D0664F42B57B08FF9B37D9AE581916887A014E5",
+    "tests/test_inventory_report_http.py": "96E38039B0D6B100D09BB5E85B3649EE8CC169A0C19EA986870FE1F91FCC1241",
+    "tests/test_runtime_log_ui_contract.py": "C1C3E16811B161DC0AECE4943E363E7CBEBDD3DBFE9C5785C713D1665D351B21",
+    "preload zt_real_loguru.py": "C56915F7E8765FE99F28C3DAFCC5607464F39E7070696E6806AED7C45A279934 (H:\\nexus-fullsuite-wt, re-verified)",
+    "harness scripts/safe_pytest.py committed blob": "dbce382ad769fb62eca143facdd841704f7a0452 (unchanged)",
+    "committed_blob_table": "git ls-tree matches custody-manifest blob table exactly for all relevant paths (CURRENT-STATUS ec48abb2, server 51b60df5 both, app.js 88880145, index.html dff85ee6 both, inventory_report b35345e2 both, inventory_review 757e131a both, tests 6c329782/1829e3f4/95e306ae/a14248bc)"
+  },
+  "no_source_changes_by_this_review": true,
+  "js_holdout": "not repeated - custody matched, no mismatch (per directive)",
+  "interpreter": "CPython 3.12.10; pytest 9.2.0; pytest-asyncio 1.5.0; loguru 0.8.0; aiohttp 3.14.5",
+  "commands": [
+    {"phase": "collect", "cmd": "python -B -P scripts/safe_pytest.py -q --tb=short -o addopts= -p pytest_asyncio.plugin -p zt_real_loguru -p scripts.egress_diagnostic_test_cleanup --collect-only <10 files> (PYTHONPATH=H:\\nexus-fullsuite-wt;H:\\nexus-wcc-v01; PYTHONIOENCODING=utf-8)", "result": "392 tests collected in 1.58s", "exit": 0, "guard": []},
+    {"phase": "union-run", "cmd": "same qualified invocation without --collect-only, 10 files", "result": "392 passed, 0 failed, 0 errors, 0 skipped, 1 warning (pre-existing NotAppKeyWarning server.py:484 + pytest-asyncio loop-scope deprecation), 17.83s", "exit": 0, "guard": []}
+  ],
+  "union_files_and_counts": {
+    "test_account_change_review.py": 78,
+    "test_inventory_report.py": 42,
+    "test_inventory_report_http.py": 34,
+    "test_management_accounts_integration.py": 1,
+    "test_management_status_workspace.py": 12,
+    "test_management_visual_contract.py": 16,
+    "test_profile_inventory.py": 86,
+    "test_runtime_log_query.py": 95,
+    "test_runtime_log_ui_contract.py": 16,
+    "test_vpn_utils.py": 12,
+    "total": 392,
+    "note": "per-file counts identical to producer record; no drift against known lane populations"
+  },
+  "full_suite_H12": "not rerun; no full-green claim (focused union only)",
+  "hygiene_limitation": {
+    "method": "git show --check 945d80bc0ffd80de34d186d5368508f900b0f433 (read-only)",
+    "exit": 2,
+    "warnings": 15,
+    "types": "all trailing whitespace; zero space-before-tab, zero new-line-at-eof",
+    "files": [
+      "docs/web-control-centre/evidence/runtime-log-ui-c1c2-correction-20261213/python-population.txt (lines 1,8,9,10,11)",
+      "docs/web-control-centre/evidence/runtime-log-ui-correction-20261213/python-population.txt (lines 1,8,9,10,11)",
+      "docs/web-control-centre/evidence/runtime-log-ui-generation-guard-correction-20261213/python-population.txt (lines 1,8,9,10,11)"
+    ],
+    "process_noncompliance": "committer disclosed staged --check emitted 15 warnings despite explicit clean precondition; independently confirmed on the COMMIT; recorded, not cured",
+    "sealed_evidence": "not rewritten, not amended, not cleaned (immutable)",
+    "label_constraint": "commit must NOT be labeled fully whitespace-clean; the integration receipt's 'whitespace clean' applied to code files (.py/.js/.html/.css) and the tracked working-tree diff at checkpoint time, when these .txt captures were untracked",
+    "defect_classification": "no code-hygiene or privacy defect: warnings are in documentation/evidence .txt captures; no credentials/secrets; replay green; therefore DONE with recorded limitation, not BLOCKED"
+  },
+  "raw_captures_in_approved_temp": [
+    "committed-union-collect.txt", "committed-union-run.txt", "show-check.txt", "committed-paths.txt"
+  ],
+  "verdict": "DONE source replay: committed union reproduces exactly (392 collected, 392 passed, native exit 0, guard [] both phases); 121-path committed set identical to allowlist; 13/13 custody match pre and post; one process noncompliance recorded (15 trailing-whitespace warnings in 3 immutable evidence captures, git show --check exit 2 on the COMMIT; sealed evidence preserved, commit not labeled fully whitespace-clean). No acceptance, no register promotions."
+}

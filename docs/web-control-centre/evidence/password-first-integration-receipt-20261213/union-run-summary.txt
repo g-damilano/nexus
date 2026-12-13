@@ -1,0 +1,56 @@
+Combined focused-union pytest run — 2026-12-13 (integration readiness)
+
+Interpreter: C:\Users\giaco\AppData\Local\Programs\Python\Python312\python.exe (3.12.10)
+Invocation (canonical harness, explicit paths — safe_pytest defaults to tests-only
+with no args, so the union was passed explicitly):
+  $env:PYTHONPATH = "H:\nexus-fullsuite-wt;H:\nexus-wcc-v01"
+  python -B -P scripts/safe_pytest.py -q --collect-only -o addopts= \
+    -p pytest_asyncio.plugin -p zt_real_loguru -p scripts.egress_diagnostic_test_cleanup <files>
+  (same file set for the actual run, --collect-only removed)
+
+Files (11):
+  tests/test_account_change_review.py
+  tests/test_management_accounts_integration.py
+  tests/test_management_accounts_http.py
+  tests/test_management_accounts_review.py
+  tests/test_provider_saved_account_reuse.py
+  tests/test_runtime_log_query.py
+  tests/test_inventory_report.py
+  tests/test_inventory_report_http.py
+  tests/test_inventory_review_ui_contract.py
+  tests/test_linux_server_package.py
+  tests/test_linux_server_package_current.py
+
+Collect: 485 collected, collect exit 0.
+Run: 485 passed, 2 warnings, native exit 0 (UNION-EXIT=0), 70.94s.
+Failures: 0. Errors: 0. Skips: 0 reported.
+Offline guard: "Offline guard blocked events: []" (empty).
+
+Per-file counts (from collect output, union-collect-full-output.txt):
+  95  tests/test_runtime_log_query.py
+  90  tests/test_provider_saved_account_reuse.py
+  78  tests/test_account_change_review.py
+  44  tests/test_management_accounts_http.py
+  42  tests/test_inventory_report.py
+  40  tests/test_linux_server_package_current.py
+  34  tests/test_inventory_report_http.py
+  28  tests/test_linux_server_package.py
+  19  tests/test_management_accounts_review.py
+  14  tests/test_inventory_review_ui_contract.py
+   1  tests/test_management_accounts_integration.py
+  Total: 95+90+78+44+42+40+34+28+19+14+1 = 485 ✓ (matches collect total).
+
+Warnings (both pre-existing, non-blocking):
+  1. PytestDeprecationWarning: asyncio_default_fixture_loop_scope unset.
+  2. NotAppKeyWarning from src/nexus/management/server.py:512 (web.RequestKey
+     recommendation) — surfaced during a native-package build test.
+
+Scope note: this is ONE combined focused union resolving the named risk that
+the password-first + inventory-UI + native-packager uncommitted slices are
+mutually compatible on the current tree. It is NOT a full-suite replay, NOT a
+commit, and confers no gate promotion. The 7 AMBIGUOUS-H12 HOLD-floor tests
+(test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected
+[app.js]/[index.html] and test_management_batch_composition.py members) were
+NOT included: their two test files are confirmed unmodified this session
+(git status/diff empty), so the recorded static-asset drift failures remain
+HOLD as-is and were not re-run, not fixed, not weakened.

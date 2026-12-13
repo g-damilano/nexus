@@ -10,9 +10,21 @@ from cryptography.fernet import Fernet
 import pytest
 from yarl import URL
 
+from nexus.management.admin_auth import AdminAuthentication
 from nexus.management.bootstrap import BootstrapError, prepare_state
 from nexus.management.qualification_fence import ATTESTATION_HEADER, FENCE_CONTRACT
 from nexus.management.server import COOKIE, SESSION_HEADER, create_app
+
+PASSWORD = "synthetic administrator test password"
+
+
+def _configured_state(path):
+    """Password-first fixture: a configured administrator before the app."""
+    state = prepare_state(path)
+    admin = AdminAuthentication(state.directory)
+    if not admin.configured:
+        admin.set_password(PASSWORD)
+    return state
 
 
 class LocalRequests:
@@ -40,10 +52,9 @@ class LocalRequests:
         with patch.object(type(request), "read", AsyncMock(return_value=raw)):
             return await self.app._handle(request)
 
-    async def login(self, state):
+    async def login(self, password=PASSWORD):
         response = await self.request(
-            "POST", "/api/login",
-            json.dumps({"token": state.token_path.read_text().strip()}).encode(),
+            "POST", "/api/login", json.dumps({"password": password}).encode(),
         )
         assert response.status == 200, response.text
         self.cookie = json.loads(response.text)["session"]
@@ -51,24 +62,25 @@ class LocalRequests:
         return response
 
 
-def test_duplicate_login_token_is_rejected_without_consuming_capability(tmp_path):
-    state = prepare_state(tmp_path / "state")
-    token = state.token_path.read_text().strip()
-    auth = state.auth_path.read_bytes()
+def test_duplicate_login_password_is_rejected_without_consuming_capability(tmp_path):
+    state = _configured_state(tmp_path / "state")
+    admin = AdminAuthentication(state.directory)
     browser = LocalRequests(state)
+    before = admin.load()
 
     async def scenario():
-        raw = ('{"token":"wrong","token":' + json.dumps(token) + "}").encode()
+        raw = ('{"password":"wrong","password":' + json.dumps(PASSWORD) + "}").encode()
         response = await browser.request("POST", "/api/login", raw)
         assert response.status == 400, response.text
-        assert state.auth_path.read_bytes() == auth
-        assert state.token_path.read_text().strip() == token
+        # The duplicate-key body never reached the verifier: the store is
+        # untouched and no session was issued.
+        assert admin.load() == before
 
     asyncio.run(scenario())
 
 
 def test_duplicate_membership_is_rejected_without_persisting_last_value(tmp_path):
-    state = prepare_state(tmp_path / "state")
+    state = _configured_state(tmp_path / "state")
     region = state.profiles_path / "east"
     region.mkdir()
     (region / "safe.ovpn").write_text(
@@ -80,7 +92,7 @@ def test_duplicate_membership_is_rejected_without_persisting_last_value(tmp_path
     browser = LocalRequests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request("GET", "/api/configuration")
         revision = json.loads(response.text)["revision"]
         raw = (
@@ -123,6 +135,11 @@ def test_existing_hardlinked_state_rejected_before_target_modification(tmp_path,
     external = tmp_path / "outside"
     external.write_bytes(b"synthetic-outside-content")
     path = state.directory / filename
+    if not path.exists():
+        # Legacy inert reference: fresh instances no longer write it, but an
+        # existing installation may still carry it; the rejection must not
+        # depend on which state files a fresh instance happens to create.
+        path.write_bytes(b"legacy-inert-synthetic\n")
     path.unlink()
     try:
         os.link(external, path)
@@ -135,11 +152,11 @@ def test_existing_hardlinked_state_rejected_before_target_modification(tmp_path,
 
 
 def test_wrong_csrf_rejects_logout_and_preserves_valid_session(tmp_path):
-    state = prepare_state(tmp_path / "state")
+    state = _configured_state(tmp_path / "state")
     browser = LocalRequests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         response = await browser.request(
             "POST", "/api/logout", b"{}", **{"X-Nexus-CSRF": "incorrect"},
         )
@@ -152,11 +169,11 @@ def test_wrong_csrf_rejects_logout_and_preserves_valid_session(tmp_path):
 
 
 def test_session_capability_is_not_exposed_to_another_loopback_port(tmp_path):
-    state = prepare_state(tmp_path / "state")
+    state = _configured_state(tmp_path / "state")
     browser = LocalRequests(state)
 
     async def scenario():
-        response = await browser.login(state)
+        response = await browser.login()
         # Browser cookie scope excludes ports. Both URLs are same-site, so
         # SameSite=Strict does not protect requests to the other local service.
         jar = CookieJar(unsafe=True)  # Permit literal-IP cookies as browsers do.
@@ -181,11 +198,11 @@ def test_session_capability_is_not_exposed_to_another_loopback_port(tmp_path):
 ])
 @pytest.mark.parametrize("variant", ["identical", "mixed_case", "conflicting"])
 def test_duplicate_security_header_rejected_before_logout(tmp_path, name, variant):
-    state = prepare_state(tmp_path / "state")
+    state = _configured_state(tmp_path / "state")
     browser = LocalRequests(state)
 
     async def scenario():
-        await browser.login(state)
+        await browser.login()
         before = state.config_path.read_bytes(), state.key_path.read_bytes()
         valid = {
             "Host": "127.0.0.1:8765",
@@ -214,13 +231,13 @@ def test_duplicate_security_header_rejected_before_logout(tmp_path, name, varian
 @pytest.mark.parametrize("name", [
     "Host", "Origin", "Sec-Fetch-Site", SESSION_HEADER, "X-Nexus-CSRF",
 ])
-def test_duplicate_security_header_does_not_consume_login_token(tmp_path, name):
-    state = prepare_state(tmp_path / "state")
+def test_duplicate_security_header_does_not_consume_login_password(tmp_path, name):
+    state = _configured_state(tmp_path / "state")
+    admin = AdminAuthentication(state.directory)
     browser = LocalRequests(state)
 
     async def scenario():
-        before = state.token_path.read_bytes(), state.auth_path.read_bytes()
-        token = state.token_path.read_text().strip()
+        before = admin.load()
         values = {
             "Host": "127.0.0.1:8765",
             "Origin": "http://127.0.0.1:8765",
@@ -229,15 +246,16 @@ def test_duplicate_security_header_does_not_consume_login_token(tmp_path, name):
             "X-Nexus-CSRF": "",
         }
         response = await browser.request(
-            "POST", "/api/login", json.dumps({"token": token}).encode(),
+            "POST", "/api/login", json.dumps({"password": PASSWORD}).encode(),
             extra_headers=[(name.swapcase(), values[name])],
             **{"Sec-Fetch-Site": "same-origin", SESSION_HEADER: "unused"},
         )
         assert response.status == 400
         assert response.headers["Cache-Control"] == "no-store"
-        assert (state.token_path.read_bytes(), state.auth_path.read_bytes()) == before
-        await browser.login(state)
-        assert not state.token_path.exists() and not state.auth_path.exists()
+        assert admin.load() == before
+        await browser.login()
+        # The rejected attempt issued nothing; the real login issued one session.
+        assert len(admin.load()["sessions"]) == 1
 
     asyncio.run(scenario())
 

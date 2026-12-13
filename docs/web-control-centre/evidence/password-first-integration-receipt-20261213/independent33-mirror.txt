@@ -1,0 +1,34 @@
+﻿PASS    A1-boot-only-auth-probe - calls=["/api/auth"]
+PASS    A2-nav-no-review-requests - reviewCalls=0
+PASS    B1-capture-exact-null-payload - body={"expected_baseline_id":null} session=sess-A
+PASS    B2-baseline-stored-and-reported - baseline={"session":"sess-A","id":"base_A1"}
+PASS    B3-capture-claim-per-file-unverified - status='Baseline captured: 3 endpoints in 2 regions. Per-file consistency only; connectivity is unverified. The baseline id is held in memory for this sign-in only.'
+PASS    B4-review-exact-frozen-id-payload - body={"baseline_id":"base_A1"}
+PASS    B5-replace-open-no-request - calls=2
+PASS    B6-replace-cancel-no-change - calls=2
+PASS    B7-replace-confirm-uses-expected-old-id - body={"expected_baseline_id":"base_A1"} new=base_A2
+PASS    B8-confirm-panel-closed-after-replace - hidden=true
+PASS    B9-double-click-confirm-blocked-while-pending - calls=4 pending=true
+PASS    B10-pending-cleared-own-completion-only - pending=false id=base_A3
+PASS    C1-confirm-panel-open - hidden=false
+PASS    C2-direct-capture-closes-stale-panel - hidden=true id=base_A4
+PASS    D1-conflict-shown-no-auto-retry - calls=6
+PASS    D2-use-current-adopts-no-request - id=base_CUR calls=6
+PASS    D3-explicit-review-after-choice-uses-adopted-id - calls=7
+PASS    E1-slots-full-message-only-no-panel - hidden=true calls=8
+PASS    E2-slots-full-fixed-guidance-no-exception-text - status=Review capacity for active sign-ins is full. Nothing was captured or replaced, and the request was not retried.
+PASS    F1-transport-failure-no-retry - calls=9 pending=false
+PASS    F2-transport-keeps-local-baseline - id=base_CUR
+PASS    F3-transport-honest-guidance - status=The request did not complete. Nothing was captured, replaced or compared, and the request was not retried.
+PASS    G1-signedout-clears-review-state - baseline=null
+PASS    G2-new-baseline-after-relogin - baseline={"session":"sess-B","id":"base_B1"}
+PASS    G3-late-409-no-resurrection-no-clobber - conflict=null id=base_B1 pending=false
+DEFECT  H1-late-401-signs-out-current-session-existing-behaviour - new session wiped by old-request 401 = false (api() 401->signedOut() exists at base 945d80b; NOT introduced by this slice; a bounded fix would require request-session binding inside api(), which is shared production code outside this slice's authority)
+PASS    H2-review-state-stays-clean-after-late-401 - baseline=null conflict=null
+PASS    I1-401-no-conflict-panel-signed-out - hidden=true session=''
+PASS    J1-malformed-capture-not-adopted - id=base_E0 calls=15
+PASS    K1-truncation-notice-and-counts - counts=true notice=The per-endpoint detail was too large and was replaced by these counts only. No missing endpoint is claimed: a count of zero missing is not proven by a truncated report. Consistency is per file only; no cross-file or whole-inventory snapshot is claimed.
+PASS    K2-no-false-empty-comparison-claim-under-truncation - rendered='No added, missing or changed endpoints in this comparison' alongside non-zero counts (Added: 3, Missing: 1) and detail_truncated=true ÔÇö the empty-state sentence contradicts the rendered counts
+PASS    L1-draft-selection-preserved-across-nav - selected=["ep-keep","ep-two"] dirty=true
+PASS    L2-navigation-sends-no-requests - calls=17 (was 17)
+SUMMARY checks=33 defects=1

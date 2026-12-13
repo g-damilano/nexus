@@ -269,7 +269,7 @@ def test_malformed_identity_precondition_never_mutates(tmp_path, proof):
     assert store.path.read_bytes() == before and token(store) == old
 
 
-def test_versioned_HTTP_proof_enforced_legacy_exact_and_restart401(tmp_path):
+def test_versioned_HTTP_proof_enforced_legacy_exact_and_restart_session_persistence(tmp_path):
     import asyncio
     import json
     from unittest.mock import patch
@@ -333,5 +333,8 @@ def test_versioned_HTTP_proof_enforced_legacy_exact_and_restart401(tmp_path):
         restarted.freeze()
         foreign = Browser(restarted)
         foreign.cookie, foreign.csrf = client.cookie, client.csrf
-        assert (await foreign.request("GET", "/api/configuration", headers=headers)).status == 401
+        # Password-era sessions persist in instance state: the same cookie is
+        # still accepted after restart. Before, bootstrap-token logins held
+        # in-memory sessions and a restart refused the old cookie.
+        assert (await foreign.request("GET", "/api/configuration", headers=headers)).status == 200
     asyncio.run(scenario())

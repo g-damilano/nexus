@@ -48,7 +48,7 @@ def test_container_validation_before_server_import_or_state(monkeypatch, tmp_pat
 @pytest.mark.parametrize("secret", ["PRIVATE_PATH_TOKEN", "/secret/credential.key"])
 def test_oserror_caught_before_server_import_without_disclosure(monkeypatch, capsys, secret):
     reject_server_import(monkeypatch)
-    def fail(*args):
+    def fail(*args, **kwargs):
         raise OSError(30, secret)
     monkeypatch.setattr(container_transport, "serve", fail)
     assert bootstrap.main(["--container-gateway"]) == 1
@@ -63,12 +63,14 @@ def test_oserror_caught_before_server_import_without_disclosure(monkeypatch, cap
 @pytest.mark.parametrize("argv", [
     ["--container-gateway", "--state-dir", "synthetic", "--port", "18769"],
     ["--port", "12345", "--data-dir", "synthetic", "--container-gateway"],
+    ["--container-gateway", "--container-first-setup", "--state-dir", "synthetic", "--port", "18770"],
 ])
 def test_container_arguments_forwarded_exactly(monkeypatch, argv):
     calls = []
-    monkeypatch.setattr(container_transport, "serve", lambda *args: calls.append(args) or 17)
+    monkeypatch.setattr(container_transport, "serve", lambda *args, **kwargs: calls.append((args, kwargs)) or 17)
     assert bootstrap.main(argv) == 17
-    assert calls == [(Path("synthetic"), int(argv[argv.index("--port") + 1]))]
+    assert calls == [((Path("synthetic"), int(argv[argv.index("--port") + 1])),
+                      {"local_owner_setup": "--container-first-setup" in argv})]
 
 
 @pytest.mark.parametrize("argv,exitcode", [(["--help"], 0), (["--unknown"], 2), (["--port", "0"], 2)])

@@ -1,0 +1,29 @@
+Source custody hash check — password-first sign-in text fix, 2026-12-13
+Base: verified working-tree candidate adopted from
+docs/web-control-centre/password-first-independent-20261213.md (HEAD 945d80bc,
+feature branch; candidate itself uncommitted).
+
+FROZEN FIVE (per password-first-independent-20261213 evidence
+source-hash-drift-check.txt):
+
+PRE-EDIT (working tree, before this slice) — identical to frozen hashes:
+  48A3D69E373B52DE7B56D7EEE6F0F402372E77365845EBBB341EDC8ECA47FE9B  src\nexus\management\bootstrap.py
+  AAE81EFC1DDDBD8895D0624260914F3CC10F8B5A82C268D6EB6E4FF0D948FE79  src\nexus\management\container_transport.py
+  F154184A89A39ABD6C554D0D5DEA76D2E430CC34EB84A0FEF1C66EBD9CDF02AA  src\nexus\management\server.py
+  7CBCF019F0FE27FE06E25618925087C0A40A0AFD5DA1BCE26E64A3DCDC50C9FC  src\nexus\management\static\app.js
+  E3E6C3A8332D0C4A63D4673823BF543610E3A1890D07769AFE2AB934AC1193CF  src\nexus\management\static\index.html
+
+POST-EDIT (after this slice):
+  UNCHANGED  48A3D69E373B52DE7B56D7EEE6F0F402372E77365845EBBB341EDC8ECA47FE9B  src\nexus\management\bootstrap.py
+  UNCHANGED  AAE81EFC1DDDBD8895D0624260914F3CC10F8B5A82C268D6EB6E4FF0D948FE79  src\nexus\management\container_transport.py
+  UNCHANGED  F154184A89A39ABD6C554D0D5DEA76D2E430CC34EB84A0FEF1C66EBD9CDF02AA  src\nexus\management\server.py
+  CHANGED    91792E1AC4081B3CBC25C8F0667F31EAD4C451499FC3E11ECF6449299B763364  src\nexus\management\static\app.js  (one text line, see one-line-signin-text-diff.txt)
+  UNCHANGED  E3E6C3A8332D0C4A63D4673823BF543610E3A1890D07769AFE2AB934AC1193CF  src\nexus\management\static\index.html
+
+Root mirror (nexus\management\static\app.js):
+  PRE-EDIT  7CBCF019F0FE27FE06E25618925087C0A40A0AFD5DA1BCE26E64A3DCDC50C9FC (mirror-equal to src)
+  POST-EDIT 91792E1AC4081B3CBC25C8F0667F31EAD4C451499FC3E11ECF6449299B763364 (byte-equal to src; same SHA-256)
+
+Verdict: exactly one source file changed (app.js, one text line); the other four
+frozen files are byte-identical to the frozen evidence hashes; src/mirror equality
+preserved. No repo file outside this slice's declared scope was created or modified.

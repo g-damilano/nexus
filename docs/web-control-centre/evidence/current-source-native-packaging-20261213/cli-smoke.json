@@ -1,0 +1,23 @@
+{
+  "collected_utc": "2026-12-13T14:39:15+00:00",
+  "fixture": "SYNTHETIC TEST FIXTURE; source_commit is 40 x 'c', not a real commit",
+  "cli": "python scripts/package_linux_server_current.py --output ... --wheel ... --artifact ... --source-commit <40x c> --port 8766",
+  "positive_exit": 0,
+  "deterministic_same_sha": true,
+  "mismatch_exit": 1,
+  "mismatch_error": "source_commit_proof_mismatch",
+  "mismatch_rejected_without_output": true,
+  "package": "nexus-server_0.1.0+candidate.342eb06b270c_all.deb",
+  "sha256": "a4d109a170523cbb8d99ab1b51c950fc6906ed317a9f3755162c72980cce5630",
+  "bytes": 14940,
+  "manifest_checked": {
+    "purpose": "nexus-current-source-first-install-candidate-v2",
+    "wheel_source_commit": "cccccccccccccccccccccccccccccccccccccccc",
+    "package_count": 9,
+    "management_port": 8766,
+    "management_url": "http://127.0.0.1:8766/",
+    "publisher_authenticated": false,
+    "vpn_started": false,
+    "upgrades_qualified": false
+  }
+}

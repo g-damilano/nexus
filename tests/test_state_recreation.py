@@ -10,10 +10,13 @@ import pytest
 
 from nexus.management import state_recreation as recovery
 from nexus.management.accounts import AccountStore
+from nexus.management.admin_auth import AdminAuthentication
 from nexus.management.bootstrap import BootstrapError, instance_lock, main, prepare_state, private_write
 from nexus.management.configuration import ConfigurationStore
 from nexus.management.qualification_fence import ATTESTATION_HEADER, FENCE_CONTRACT
 from nexus.management.server import SESSION_HEADER, create_app
+
+PASSWORD = "synthetic administrator test password"
 
 PROFILE = (
     b"client\ndev tun\nproto udp\nremote synthetic.invalid 1194\n"
@@ -45,11 +48,13 @@ def app_for(state):
 
 def test_recreated_state_authentication_and_accounts(tmp_path):
     source = prepare_state(tmp_path / "source")
+    # Password-first: the operator creates the administrator password on the
+    # fresh source before first use; no bootstrap token is ever issued.
+    AdminAuthentication(source.directory).set_password(PASSWORD)
     app = app_for(source)
 
     async def scenario():
-        token = source.token_path.read_text().strip()
-        login = await request(app, "POST", "/api/login", {"token": token})
+        login = await request(app, "POST", "/api/login", {"password": PASSWORD})
         assert login.status == 200
         auth = json.loads(login.text)
         session, csrf = auth["session"], auth["csrf"]
@@ -69,12 +74,14 @@ def test_recreated_state_authentication_and_accounts(tmp_path):
                                 {"expected_revision": revision, "service_id": "recovery-scope", "port": 19080,
                                  "region": "*", "endpoint_ids": MEMBERS}, session, csrf)
         assert service.status == 200
-        prepare_state(source.directory)  # Fresh still-valid source capability, not a copied/consumed token.
-        old_token = source.token_path.read_text().strip()
+        prepare_state(source.directory)  # Source still boots configured; no new login capability is issued.
         before = bytes_of(source)
         destination = recovery.recreate_state(source.directory, tmp_path / "destination")
         assert bytes_of(source) == before
+        # Login capabilities are never copied: neither the inert legacy token
+        # files nor the admin password store travel to the destination.
         assert not destination.token_path.exists() and not destination.auth_path.exists()
+        assert not (destination.directory / "admin-auth.json").exists()
         copied = bytes_of(destination)
         assert set(copied) == {"instance-id", "credential.key", "configuration.json",
                                "profiles/North/alpha.ovpn", "profiles/North/spare.ovpn", "profiles/South/beta.ovpn"}
@@ -88,13 +95,17 @@ def test_recreated_state_authentication_and_accounts(tmp_path):
         loaded = AccountStore(store, destination.key_path).load_credentials()
         assert all(loaded.get_credentials(m) == ("synthetic-recovery-user", "synthetic-recovery-password") for m in MEMBERS)
         with instance_lock(destination.directory):
+            # The recreated destination carries no login capability, so the
+            # operator creates a fresh administrator password there (first-run
+            # screen semantics), then signs in with that password.
             started = prepare_state(destination.directory)
-            fresh = started.token_path.read_text().strip()
-            assert fresh != old_token
+            AdminAuthentication(started.directory).set_password(PASSWORD)
             new_app = app_for(started)
             assert (await request(new_app, "GET", "/api/session", session=session)).status == 401
-            assert (await request(new_app, "POST", "/api/login", {"token": old_token})).status == 401
-            response = await request(new_app, "POST", "/api/login", {"token": fresh})
+            # A wrong password on the fresh destination is refused and charged.
+            assert (await request(new_app, "POST", "/api/login",
+                                  {"password": "wrong-synthetic-password"})).status == 401
+            response = await request(new_app, "POST", "/api/login", {"password": PASSWORD})
             assert response.status == 200
             current = json.loads(response.text)
             current_session, current_csrf = current["session"], current["csrf"]
@@ -231,7 +242,9 @@ def test_interrupted_copy_is_retained_and_cannot_boot_or_resume(tmp_path, monkey
     with pytest.raises(BootstrapError, match="must not exist"):
         recovery.recreate_state(source.directory, target)
     assert bytes_of(source) == before
+    # An interrupted copy receives no login capability of any kind.
     assert not (target / "bootstrap-token").exists()
+    assert not (target / "admin-auth.json").exists()
 
 
 def test_cli_recovery_is_explicit_and_uses_normal_management_boot(tmp_path):
@@ -245,7 +258,12 @@ def test_cli_recovery_is_explicit_and_uses_normal_management_boot(tmp_path):
         assert main(["--recreate-from", str(source.directory), "--state-dir", str(tmp_path / "target")]) == 0
     assert run.call_args.kwargs["host"] == "127.0.0.1"
     assert run.call_args.kwargs["access_log"] is None
-    assert (tmp_path / "target/bootstrap-token").exists()
+    # Password-first recovery boots the target without issuing any login
+    # credential; the operator creates the administrator password in the
+    # browser (before: a fresh bootstrap token file existed here).
+    assert (tmp_path / "target/configuration.json").exists()
+    assert not (tmp_path / "target/bootstrap-token").exists()
+    assert not (tmp_path / "target/admin-auth.json").exists()
 
 
 @pytest.mark.parametrize("kind", ["files", "regions", "bytes"])
@@ -313,17 +331,28 @@ def test_mistyped_noncanonical_source_gets_no_lock_or_write(tmp_path):
 def test_broken_link_marker_cannot_be_ignored(tmp_path):
     source = prepare_state(tmp_path / "source")
     (source.directory / recovery.MARKER).symlink_to(tmp_path / "absent")
-    token = source.token_path.read_bytes()
+    # Password-first sentinel: the administrator password store is the
+    # critical credential a blocked re-prepare/recreation must not touch
+    # (before, the fresh bootstrap token file played this role).
+    AdminAuthentication(source.directory).set_password(PASSWORD)
+    admin_bytes = (source.directory / "admin-auth.json").read_bytes()
     with pytest.raises(BootstrapError, match="Incomplete"):
         prepare_state(source.directory)
     with pytest.raises(BootstrapError, match="Incomplete"):
         recovery.recreate_state(source.directory, tmp_path / "destination")
-    assert source.token_path.read_bytes() == token
+    assert (source.directory / "admin-auth.json").read_bytes() == admin_bytes
     assert not (tmp_path / "destination").exists()
 
 
 def test_original_independent_dotdot_regression(tmp_path):
-    """Run the exact retained independent oracle; only relocate its fixture root."""
+    """Run the exact retained independent oracle; only relocate its fixture root.
+
+    Password-first adaptation: the pinned oracle's critical() snapshot includes
+    the legacy bootstrap-token/bootstrap-auth.json files that fresh state used
+    to contain. Current versions issue neither, so the wrapper's prepare_state
+    shim leaves inert legacy stand-ins in place and the oracle's mechanics run
+    unchanged; the pinned oracle file itself is never modified.
+    """
     from hashlib import sha256
     import importlib.util
     from pathlib import Path
@@ -334,6 +363,19 @@ def test_original_independent_dotdot_regression(tmp_path):
     witness = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(witness)
     witness.ROOT = tmp_path
+
+    real_prepare = witness.prepare_state
+
+    def prepare_with_legacy_inert_files(directory, **kwargs):
+        state = real_prepare(directory, **kwargs)
+        # Older versions issued these capability files on fresh state; current
+        # versions never write them. Leave synthetic inert stand-ins so the
+        # oracle's unchanged critical() snapshot still exercises them.
+        state.token_path.write_bytes(b"synthetic inert legacy token\n")
+        state.auth_path.write_bytes(b"{}\n")
+        return state
+
+    witness.prepare_state = prepare_with_legacy_inert_files
     witness.test_dotdot_alias_into_source_must_refuse_before_mutation()
 
 
