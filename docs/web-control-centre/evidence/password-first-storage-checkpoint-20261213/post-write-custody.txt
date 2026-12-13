@@ -1,0 +1,58 @@
+Storage-overlay checkpoint fold — post-write custody (2026-12-13)
+
+Measured after this fold wrote its record, CURRENT-STATUS append and the two
+prior evidence files. This file (post-write-custody.txt) is the third and last
+fold-owned evidence file; its own blob cannot be mapped inside itself.
+
+== post-write git status --porcelain (11 entries / 20 files) ==
+ M docs/web-control-centre/CURRENT-STATUS.md
+ M scripts/Start-NexusPasswordFirstCandidate.ps1
+?? docs/web-control-centre/evidence/password-first-launcher-committed-custody-20261213/
+?? docs/web-control-centre/evidence/password-first-storage-checkpoint-20261213/
+?? docs/web-control-centre/evidence/password-first-storage-independent-20261213/
+?? docs/web-control-centre/evidence/password-first-storage-receipt-20261213/
+?? docs/web-control-centre/password-first-launcher-committed-custody-20261213.md
+?? docs/web-control-centre/password-first-storage-checkpoint-20261213.md
+?? docs/web-control-centre/password-first-storage-independent-20261213.md
+?? docs/web-control-centre/password-first-storage-receipt-20261213.md
+?? tests/management_password_first_storage_offline.ps1
+
+File census: 2 sources (1 M + 1 ??) + 13 evidence files across 4 dirs
+(3 launcher-committed-custody + 3 storage-independent + 4 storage-receipt +
+3 this fold) + 4 lane records + 1 modified CURRENT-STATUS.md = 20 files.
+
+== post-write sha256 re-verification (all six MATCH pre-write exactly) ==
+  scripts/Start-NexusPasswordFirstCandidate.ps1            6e3ab99f79ac4402dc94e92b3d2a532358050573c269568371ce44f190b0429f  MATCH
+  scripts/Start-NexusManagementCandidate.ps1               245eeaa2f1fd935516aa8ac28b208b5b606210f0cf0a055988394bdf6445d6da  MATCH
+  tests/management_password_first_launch_offline.ps1       cf9fd2bac8026849b06689efcc811eb66fa49ef15f05af612dc53aed6a27a24b  MATCH
+  tests/management_password_first_storage_offline.ps1      8eb67dbd3d608a44a201e14eb65a306f379e3b1e12bfdbfc8b01cbd935bf0750  MATCH
+  scripts/Start-NexusComposeCandidate.ps1                  1a2942b7175725e4c21a5504c28f955c4effcf4a26b8f90331121fbd1be0f699  MATCH
+  tests/management_launch_candidate_offline.ps1            45c731df79ad34f90cae4cf3effbd13fff835f29afbc297b00ff5d9b632ef64a  MATCH
+
+This fold's docs-only writes changed no source or test file. Runtime still
+clean: git diff --exit-code HEAD over src/, nexus/ and docker/ = 0; over the
+core launcher = 0; over the 67-harness = 0.
+
+== stash post-write (unchanged; metadata only) ==
+stash@{0}: b65b6e51b1017b8def735b2ce14e880f2581a358 on base b2f44a8e,
+single file scripts/Start-NexusPasswordFirstCandidate.ps1 (+206/-22). Not
+popped, dropped, edited or committed at any point in this fold.
+
+== fold-owned blob map (git hash-object, measured post-write) ==
+  e8ac6fabb92157d85a7e1afd1daa32632db40a5b  docs/web-control-centre/password-first-storage-checkpoint-20261213.md
+  6982e42da67b132b768bbcd9f1ab4a3b5ffad309  docs/web-control-centre/evidence/password-first-storage-checkpoint-20261213/custody-status-stash.txt
+  9ae21d35cf58453c73113a70e7ae832e27f86533  docs/web-control-centre/evidence/password-first-storage-checkpoint-20261213/allowlist-blob-map.txt
+  5bd8609eaaf4cb2c4cdecc5df812b88dd6b1394c  docs/web-control-centre/CURRENT-STATUS.md (append-only; newest dated section appended at end; no existing line rewritten)
+  (this file: docs/web-control-centre/evidence/password-first-storage-checkpoint-20261213/post-write-custody.txt — self-blob not mappable here)
+
+== whitespace / privacy (fold-owned files) ==
+0 trailing-whitespace lines in all four mapped fold-owned files (measured).
+0 credential-pattern hits across the full 15-path allowlist (see
+allowlist-blob-map.txt). CURRENT-STATUS.md append verified as clean UTF-8
+(em-dash U+2014 intact; zero mojibake signature bytes).
+
+== verdict ==
+Docs-only checkpoint complete. Verdict carried forward: SOURCE-QUALIFIED ONLY.
+No tests, app, mock, browser, container or network processes ran in this fold;
+only read-only git/hash/line measurements. No staging, commit or push; future
+mechanical commit permission is NOT inferred from this record.

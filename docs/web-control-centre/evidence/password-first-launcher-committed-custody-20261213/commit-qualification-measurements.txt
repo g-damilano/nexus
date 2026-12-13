@@ -1,0 +1,29 @@
+﻿exit=0
+pathset: diff_count=44 allowlist_count=44
+missing_in_commit=0 extra_in_commit=0
+PATHSET_EXACT: True
+status_type_mismatches=0
+HASH scripts/Start-NexusPasswordFirstCandidate.ps1 : MATCH
+HASH tests/management_password_first_launch_offline.ps1 : MATCH
+HASH scripts/Start-NexusManagementCandidate.ps1 : MATCH
+HASH scripts/Start-NexusComposeCandidate.ps1 : MATCH
+HASH tests/management_launch_candidate_offline.ps1 : MATCH
+core_compose_template_in_commit_diff=0
+map_entries_parsed=42
+map_blob_hash_mismatches_vs_COMMITTED=0
+map_size_notes_vs_worktree=0
+TRANSCRIPTION docs/web-control-centre/evidence/password-first-launcher-checkpoint-20261213/prospective-path-allowlist.txt
+  record_blob=a878c9cd5f1f8f86010636b558073449cf85489f in_record=True committed_blob=a878c9cd3f1f8f86010636b558073449cf85489f match=False
+  record_size=5568 worktree_size=5568 size_match=True
+TRANSCRIPTION docs/web-control-centre/evidence/password-first-launcher-checkpoint-20261213/privacy-hygiene-exceptions.md
+  record_blob=d27557080f82471f73df3caf73e0c8ef81f156b9 in_record=True committed_blob=d27557080f82471f73df3caf73e0c8ef81f156b9 match=True
+  record_size=4666 worktree_size=4666 size_match=True
+TRANSCRIPTION docs/web-control-centre/evidence/password-first-launcher-checkpoint-20261213/blob-hash-map.txt
+  record_blob=d0a092c4e8cd19167950f2bde49b52938ed2af3a in_record=True committed_blob=d0a092c4e8cd19167950f2bde49b52938ed2af3a match=True
+  record_size=6690 worktree_size=6690 size_match=True
+WS_CLAIM docs/web-control-centre/evidence/password-first-committed-replay-20261213/union-run-output.txt claimed=5 measured=5 match=True
+WS_CLAIM docs/web-control-centre/evidence/password-first-committed-replay-20261213/git-show-check-capture.txt claimed=21 measured=21 match=True
+other_files_with_trailing_ws=0
+runtime_mirror_docker_paths_in_commit=0
+parent_of_HEAD=a97f0b5f553b26d0ce49383c5e82cdf2397e7cfb expected=a97f0b5f553b26d0ce49383c5e82cdf2397e7cfb match=True
+

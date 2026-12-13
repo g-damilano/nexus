@@ -1,0 +1,57 @@
+Storage-overlay checkpoint fold — exact prospective allowlist + blob map + privacy census (2026-12-13)
+
+Scope: the 15 pre-existing uncommitted paths that a future mechanical commit would
+carry (producer storage lane 7 paths, independent validation lane 4 paths, launcher
+committed-custody carry-forward lane 4 paths), measured before this fold wrote
+anything. Blobs are `git hash-object` (worktree, attribute-filtered). All 15 blobs
+are distinct; no duplicate-content collision exists in the allowlist.
+
+== allowlist (15 paths) ==
+  scripts/Start-NexusPasswordFirstCandidate.ps1
+  tests/management_password_first_storage_offline.ps1
+  docs/web-control-centre/password-first-storage-receipt-20261213.md
+  docs/web-control-centre/evidence/password-first-storage-receipt-20261213/actual-preflight.txt
+  docs/web-control-centre/evidence/password-first-storage-receipt-20261213/offline-launch-67-cases.txt
+  docs/web-control-centre/evidence/password-first-storage-receipt-20261213/offline-storage-25-cases.txt
+  docs/web-control-centre/evidence/password-first-storage-receipt-20261213/source-custody.txt
+  docs/web-control-centre/password-first-storage-independent-20261213.md
+  docs/web-control-centre/evidence/password-first-storage-independent-20261213/custody-and-stash.txt
+  docs/web-control-centre/evidence/password-first-storage-independent-20261213/host-seam-and-preflight.txt
+  docs/web-control-centre/evidence/password-first-storage-independent-20261213/offline-test-runs.txt
+  docs/web-control-centre/password-first-launcher-committed-custody-20261213.md
+  docs/web-control-centre/evidence/password-first-launcher-committed-custody-20261213/commit-qualification-measurements.txt
+  docs/web-control-centre/evidence/password-first-launcher-committed-custody-20261213/commit-qualification.ps1
+  docs/web-control-centre/evidence/password-first-launcher-committed-custody-20261213/pre-post-tree-state.json
+
+== blob map (sha1 blob | bytes | trailing-ws lines | privacy-pattern hits | path) ==
+  4ed1eb81417273c4c501dc6514ccc8114149b91b  25208 B  ws=0  hits=0  scripts/Start-NexusPasswordFirstCandidate.ps1  [M]
+  8a49b285ce52ad544718cfa430750ed9e231260c  19593 B  ws=0  hits=0  tests/management_password_first_storage_offline.ps1  [??]
+  c24155094035fe061d69b0e66bff73e5ca5bd677  10141 B  ws=0  hits=0  docs/web-control-centre/password-first-storage-receipt-20261213.md
+  25484c5d021672d614fd728f3ca26f3c65a3c893   3535 B  ws=0  hits=0  docs/web-control-centre/evidence/password-first-storage-receipt-20261213/actual-preflight.txt
+  a805165ab45f0baa7158e9b58bc550aefbf60070     29 B  ws=0  hits=0  docs/web-control-centre/evidence/password-first-storage-receipt-20261213/offline-launch-67-cases.txt
+  54649882c35483f59e7f45f9d732c4b4df8fc4b8   1021 B  ws=0  hits=0  docs/web-control-centre/evidence/password-first-storage-receipt-20261213/offline-storage-25-cases.txt
+  f807d37ab1f09cb79932a60d9dd8022ab56fbe05    717 B  ws=0  hits=0  docs/web-control-centre/evidence/password-first-storage-receipt-20261213/source-custody.txt
+  f6adb61a2ce2c1c7844918b93a77b56cfae7ee2d   8659 B  ws=0  hits=0  docs/web-control-centre/password-first-storage-independent-20261213.md
+  ee9b8a81f3b900aa7930668631b656258315493a   3374 B  ws=0  hits=0  docs/web-control-centre/evidence/password-first-storage-independent-20261213/custody-and-stash.txt
+  35566297ed9ae57b3b75bf50147266d0ea307631   3788 B  ws=0  hits=0  docs/web-control-centre/evidence/password-first-storage-independent-20261213/host-seam-and-preflight.txt
+  6be0d410b61ccd0bd43beb92b2e0483911f31c72   2273 B  ws=0  hits=0  docs/web-control-centre/evidence/password-first-storage-independent-20261213/offline-test-runs.txt
+  731afae1147d411ccd0bbdfb6d947bc94d1fe860   7719 B  ws=0  hits=0  docs/web-control-centre/password-first-launcher-committed-custody-20261213.md
+  a4f87a01dcf6987088e04888cf21008210e30c12   1980 B  ws=0  hits=0  docs/web-control-centre/evidence/password-first-launcher-committed-custody-20261213/commit-qualification-measurements.txt
+  e829475e37d08a590d9748d63c0cab66a14cf979   7391 B  ws=0  hits=0  docs/web-control-centre/evidence/password-first-launcher-committed-custody-20261213/commit-qualification.ps1
+  b13f81f442a0a045e0fc9ce3a06dfab378ca41b4    495 B  ws=0  hits=0  docs/web-control-centre/evidence/password-first-launcher-committed-custody-20261213/pre-post-tree-state.json
+
+== privacy scan ==
+Pattern set applied to every allowlisted file: password/token literal assignments
+with >=6/16 alphanumeric values, PRIVATE KEY blocks, AKIA access-key ids.
+Result: 0 hits on all 15 files. No credentials, tokens, private keys or
+customer-identifying content are present. The probe/temp paths referenced
+(C:\Users\giaco\AppData\Local\Temp\opencode\pwf-storage-probe\rewritten.ps1)
+are user-scoped temp locations only, not secrets.
+
+== whitespace census ==
+Measured in this fold: 0 trailing-whitespace lines in all 15 allowlisted files.
+The trailing-whitespace exceptions recorded in earlier sealed custody records
+belong to other lanes' verbatim capture files outside this allowlist and are not
+re-adjudicated here. This fold's own NEW files (checkpoint record + evidence dir)
+are written with no trailing whitespace on any line (stated as this fold's own
+exception record; verified at write time).

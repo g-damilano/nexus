@@ -15,6 +15,21 @@ published on 127.0.0.1 only. Every core invariant check is preserved; the
 stopped-binding overlay only requires the password-first command. No image/plan is
 ever rewritten to a legacy pin.
 
+Storage profile (2026-12-13 overlay addition): this overlay replaces
+Test-NexusCandidateStorage for the password-first pin only. The legacy G: gate in
+the core is NOT removed or edited; it still governs every legacy launcher. The new
+profile discovers the actual Docker data location from trusted OS sources only
+(SHGetFolderPathW known Roaming AppData, Docker settings-store.json selected field,
+HKCU Lxss registry, observed filesystem state); requires a non-system FIXED drive
+with >=10 GiB free, exactly one docker-desktop WSL2 root at <dir>\main, an observed
+non-reparse root\disk\docker_data.vhdx, a clean ancestor chain, and no legacy
+default-C VHD. No drive letter is hardcoded; no caller input, proof file or
+environment override can select or relax the source. Docker/WSL are never moved,
+reinstalled or reconfigured by this script. This profile qualifies the observed
+current Docker Desktop layout only. Note: storage-phase failure recovery text is
+still the core's (it names the legacy G: qualification host); the thrown failure
+code carries the actual reason for this profile.
+
 Public output is health-only: the result object's token_file and token_handling
 fields are removed before any printing. No password-created or token claim is made.
 Run without -ApproveCreation to review the plan. Consent applies to this fresh
@@ -165,6 +180,218 @@ function Assert-NexusStoppedBinding {
     $networks = @($Info.NetworkSettings.Networks.PSObject.Properties)
     Assert-NexusCandidate ($networks.Count -eq 1 -and $networks[0].Name -ceq $Plan.network) 'network_membership_mismatch'
 }
+
+# ============================================================================
+# NEW storage profile (2026-12-13): current-profile Docker data storage check
+# for the password-first pin only. The legacy G: gate in the core is untouched
+# and still governs legacy launchers; this overlay replaces Test-NexusCandidateStorage
+# for this launcher only. All OS sources are discovered at run time from trusted
+# Windows APIs; no drive letter is hardcoded and no caller-supplied value can
+# select or relax the source. Docker/WSL are never moved or reconfigured here.
+# ============================================================================
+
+function Get-NexusCurrentStorageKnownRoamingFolder {
+    # OS-known Roaming AppData via SHGetFolderPathW (CSIDL_APPDATA 0x1A). The
+    # caller-overridable APPDATA environment variable is never read here.
+    if (-not ('NexusCandidateKnownFolder' -as [type])) {
+        Add-Type -TypeDefinition @'
+using System;
+using System.Text;
+using System.Runtime.InteropServices;
+public static class NexusCandidateKnownFolder {
+    [DllImport("shell32.dll", CharSet=CharSet.Unicode)]
+    public static extern int SHGetFolderPathW(IntPtr a, int b, IntPtr c, int d, StringBuilder e);
+}
+'@
+    }
+    $folder = New-Object Text.StringBuilder(32768)
+    Assert-NexusCandidate ([NexusCandidateKnownFolder]::SHGetFolderPathW(
+        [IntPtr]::Zero, 0x1A, [IntPtr]::Zero, 0, $folder) -eq 0) 'known_folder_unknown'
+    return $folder.ToString()
+}
+
+function Get-NexusCurrentStorageKnownLocalFolder {
+    # OS-known LocalAppData via SHGetFolderPathW (CSIDL_LOCAL_APPDATA 0x1C).
+    # The caller-overridable LOCALAPPDATA environment variable is never read.
+    if (-not ('NexusCandidateKnownFolder' -as [type])) {
+        Add-Type -TypeDefinition @'
+using System;
+using System.Text;
+using System.Runtime.InteropServices;
+public static class NexusCandidateKnownFolder {
+    [DllImport("shell32.dll", CharSet=CharSet.Unicode)]
+    public static extern int SHGetFolderPathW(IntPtr a, int b, IntPtr c, int d, StringBuilder e);
+}
+'@
+    }
+    $folder = New-Object Text.StringBuilder(32768)
+    Assert-NexusCandidate ([NexusCandidateKnownFolder]::SHGetFolderPathW(
+        [IntPtr]::Zero, 0x1C, [IntPtr]::Zero, 0, $folder) -eq 0) 'known_folder_unknown'
+    return $folder.ToString()
+}
+
+function Get-NexusCurrentStorageDrive {
+    # Single drive-metadata seam: builds the real OS DriveInfo for a drive root.
+    # PowerShell 5.1 runs on .NET Framework, whose DriveInfo does not expose the
+    # IsSystem property, so IsSystem is computed from the OS-provided Windows
+    # directory location instead (trusted API; never caller input). If the system
+    # location cannot be observed, the check fails closed as a rejection.
+    # Offline storage tests replace this function with fabricated drive metadata;
+    # on a real host this always returns the OS source, never caller input.
+    param([string]$Root)
+    $drive = $null
+    try { $drive = New-Object IO.DriveInfo($Root) } catch { throw 'storage_drive_unavailable' }
+    $systemFolder = $null
+    try { $systemFolder = [Environment]::GetFolderPath([Environment+SpecialFolder]::Windows) }
+    catch { throw 'storage_system_drive_rejected' }
+    if ($systemFolder -notmatch '^([A-Za-z]):\\') { throw 'storage_system_drive_rejected' }
+    $systemRoot = $Matches[1] + ':\'
+    return [pscustomobject]@{
+        IsReady = $drive.IsReady
+        DriveType = $drive.DriveType
+        AvailableFreeSpace = $drive.AvailableFreeSpace
+        IsSystem = ($Root.TrimEnd('\') -ceq $systemRoot.TrimEnd('\'))
+    }
+}
+
+function Get-NexusCurrentStorageSettingsDistroDir {
+    # Reads only the selected CustomWslDistroDir field of Docker's
+    # settings-store.json under the OS-known Roaming folder. The full file is
+    # never printed, logged or returned; other fields (potentially sensitive)
+    # are not read. Strict JSON: missing file, unparseable JSON, missing field
+    # or wrong type all fail closed.
+    $folder = Get-NexusCurrentStorageKnownRoamingFolder
+    $settings = Join-Path $folder 'Docker\settings-store.json'
+    Assert-NexusCandidate (Test-Path -LiteralPath $settings -PathType Leaf) 'docker_settings_store_missing'
+    $json = $null
+    try { $json = [IO.File]::ReadAllText($settings) | ConvertFrom-Json }
+    catch { throw 'docker_settings_store_unparsable' }
+    Assert-NexusCandidate ($null -ne $json -and $json.PSObject.Properties.Name -ccontains 'CustomWslDistroDir') 'docker_settings_distro_field_missing'
+    $value = $json.CustomWslDistroDir
+    Assert-NexusCandidate ($value -is [string] -and $value.Length -gt 0) 'docker_settings_distro_field_invalid'
+    return $value
+}
+
+function Get-NexusCurrentStorageLxssDockerDesktop {
+    # HKCU Lxss registry: exactly one docker-desktop WSL2 distro entry.
+    # Returns a single object; zero, multiple or malformed entries fail closed.
+    Assert-NexusCandidate (Test-Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Lxss') 'docker_storage_registry_missing'
+    $entries = @(Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Lxss' -ErrorAction Stop |
+        ForEach-Object { Get-ItemProperty $_.PSPath } |
+        Where-Object { $_.DistributionName -ceq 'docker-desktop' })
+    Assert-NexusCandidate ($entries.Count -eq 1) 'docker_storage_registry_ambiguous'
+    $entry = $entries[0]
+    Assert-NexusCandidate ($entry.BasePath -is [string] -and $entry.BasePath.Length -gt 0) 'docker_storage_registry_basepath_invalid'
+    Assert-NexusCandidate ($entry.Version -eq 2) 'docker_storage_registry_not_wsl2'
+    return $entry
+}
+
+function Test-NexusCurrentStoragePathSafety {
+    # Strict lexical safety for a discovered path: absolute, local fixed-drive
+    # form only. Rejects UNC, relative, wildcard, ADS, alternate data streams,
+    # environment-variable forms, device/\\?\ prefixes and non-fixed drives.
+    param([string]$Path, [string]$FailureCode)
+    Assert-NexusCandidate (-not [string]::IsNullOrWhiteSpace($Path)) $FailureCode
+    if ($Path -match '[*?\[\]]') { throw $FailureCode }
+    if ($Path -match '%') { throw $FailureCode }
+    if ($Path -match '^\\\\') { throw $FailureCode }          # UNC / device prefix
+    if ($Path -match '^[A-Za-z]:.*:') { throw $FailureCode }  # ADS (colon after drive root)
+    $full = $null
+    try { $full = [IO.Path]::GetFullPath($Path) } catch { throw $FailureCode }
+    if (-not [IO.Path]::IsPathRooted($full)) { throw $FailureCode }
+    if ($full -notmatch '^[A-Za-z]:\\') { throw $FailureCode }
+    if ($full -match '[*?\[\]]') { throw $FailureCode }
+    return $full
+}
+
+function Get-NexusCurrentStorageDriveRoot {
+    # Returns the drive root (e.g. 'D:\') of an absolute local path, verifying
+    # the drive exists and is a non-system FIXED drive. System drive (the drive
+    # Windows is installed on) and non-fixed drives (removable/network) are
+    # rejected. No drive letter is ever assumed.
+    param([string]$FullPath)
+    Assert-NexusCandidate ($FullPath -match '^([A-Za-z]):\\') 'storage_drive_root_invalid'
+    $root = $Matches[1] + ':\'
+    $drive = Get-NexusCurrentStorageDrive $root
+    Assert-NexusCandidate ($drive.IsReady -or $drive.DriveType -ne [IO.DriveType]::NoRootDirectory) 'storage_drive_unavailable'
+    Assert-NexusCandidate ($drive.DriveType -eq [IO.DriveType]::Fixed) 'storage_drive_not_fixed'
+    Assert-NexusCandidate (-not $drive.IsSystem) 'storage_system_drive_rejected'
+    return $root
+}
+
+function Assert-NexusCurrentStorageNoReparseChain {
+    # Every ancestor of the given existing path (inclusive) must be a real
+    # directory/file with no reparse point (junction/symlink/one drive).
+    param([string]$Path)
+    $current = $Path
+    while ($true) {
+        $item = Get-Item -LiteralPath $current -ErrorAction SilentlyContinue
+        Assert-NexusCandidate ($null -ne $item) 'storage_path_not_observed'
+        Assert-NexusCandidate (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -eq 0) 'storage_reparse_rejected'
+        $parent = [IO.Directory]::GetParent($current)
+        if ($null -eq $parent -or $parent.FullName -eq $current) { break }
+        $current = $parent.FullName
+    }
+}
+
+function Test-NexusCandidateStorage {
+    param([string]$Directory, [bool]$RequireFreeSpace = $true)
+    Assert-NexusCandidate ([Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT) 'windows_host_required'
+    Assert-NexusCandidate ([IntPtr]::Size -eq 8) 'host_arch_not_qualified'
+
+    # Evidence directory: new, existing non-reparse parent, same drive as the
+    # observed Docker data (checked after the data root is discovered).
+    Assert-NexusCandidate (-not [string]::IsNullOrWhiteSpace($Directory)) 'evidence_path_not_qualified'
+    $full = $null
+    try { $full = [IO.Path]::GetFullPath($Directory) } catch { throw 'evidence_path_not_qualified' }
+    Assert-NexusCandidate ($full -notmatch '[*?\[\]]') 'evidence_path_not_qualified'
+    $parent = [IO.Directory]::GetParent($full)
+    Assert-NexusCandidate ($null -ne $parent -and (Test-Path -LiteralPath $parent.FullName -PathType Container)) 'evidence_parent_missing'
+    Assert-NexusCurrentStorageNoReparseChain $parent.FullName
+
+    # Trusted OS sources only. The caller's Directory/EvidenceDirectory value is
+    # never used to locate Docker data; it is only the evidence location.
+    $distroDirRaw = Get-NexusCurrentStorageSettingsDistroDir
+    $distroDir = Test-NexusCurrentStoragePathSafety $distroDirRaw 'docker_settings_distro_path_unsafe'
+    $dataRoot = Get-NexusCurrentStorageDriveRoot $distroDir
+    Assert-NexusCandidate (Test-Path -LiteralPath $distroDir -PathType Container) 'docker_data_root_missing'
+    Assert-NexusCurrentStorageNoReparseChain $distroDir
+
+    # Registry corroboration: exactly one docker-desktop WSL2 distro whose
+    # BasePath is <distroDir>\main (allowing the documented \\?\ local prefix).
+    $lxss = Get-NexusCurrentStorageLxssDockerDesktop
+    $basePath = $lxss.BasePath
+    if ($basePath -match '^\\\\\?\\(?=[A-Za-z]:\\)') { $basePath = $basePath.Substring(4) }
+    Assert-NexusCandidate ($basePath -notmatch '^\\\\') 'docker_storage_registry_basepath_unsafe'
+    $expectedMain = $distroDir.TrimEnd('\') + '\main'
+    Assert-NexusCandidate ($basePath.TrimEnd('\') -ceq $expectedMain) 'docker_storage_registry_mismatch'
+
+    # Observed data disk: root\disk\docker_data.vhdx must exist as a regular
+    # file with no reparse point, and its whole ancestor chain must be clean.
+    $vhdx = Join-Path $distroDir 'disk\docker_data.vhdx'
+    Assert-NexusCandidate (Test-Path -LiteralPath $vhdx -PathType Leaf) 'docker_data_vhdx_missing'
+    $vhdxItem = Get-Item -LiteralPath $vhdx
+    Assert-NexusCandidate (($vhdxItem.Attributes -band [IO.FileAttributes]::ReparsePoint) -eq 0) 'docker_data_vhdx_reparse_rejected'
+    Assert-NexusCurrentStorageNoReparseChain (Join-Path $distroDir 'disk')
+
+    # Legacy default-C VHD must remain absent (preserve original no-C fill).
+    # Uses the OS-known LocalAppData folder (CSIDL 0x1C), never an environment
+    # override; same boundary as the legacy guard, which stays in the core.
+    $legacy = Join-Path (Get-NexusCurrentStorageKnownLocalFolder) 'Docker\wsl'
+    if (Test-Path -LiteralPath $legacy) {
+        Assert-NexusCandidate (@(Get-ChildItem -LiteralPath $legacy -Filter '*.vhdx' -Recurse -File -ErrorAction Stop).Count -eq 0) 'default_c_docker_vhd_present'
+    }
+
+    # Evidence must live on the same non-system FIXED drive as the observed data.
+    $evidenceRoot = Get-NexusCurrentStorageDriveRoot $full
+    Assert-NexusCandidate ($evidenceRoot -ieq $dataRoot) 'evidence_drive_mismatch'
+
+    if ($RequireFreeSpace) {
+        $drive = Get-NexusCurrentStorageDrive $dataRoot
+        Assert-NexusCandidate ($drive.AvailableFreeSpace -ge 10GB) 'storage_free_space_insufficient'
+    }
+}
+
 
 function Invoke-NexusPasswordFirstCandidate {
     param($ImageId, $InstanceName, $StateVolume, $StateTarget, $Port, $EvidenceDirectory,

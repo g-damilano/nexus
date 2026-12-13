@@ -1,0 +1,48 @@
+﻿Independent source custody + stash metadata (measured read-only) - 2026-12-13
+
+HEAD: b2f44a8e429a8150e77c98595c518e7e0ba65aeb
+branch: feature/web-control-centre-v01
+
+== Pre-run custody (worktree, measured before this validation wrote anything) ==
+  scripts/Start-NexusPasswordFirstCandidate.ps1  sha256=6e3ab99f79ac4402dc94e92b3d2a532358050573c269568371ce44f190b0429f
+  scripts/Start-NexusManagementCandidate.ps1  sha256=245eeaa2f1fd935516aa8ac28b208b5b606210f0cf0a055988394bdf6445d6da
+  tests/management_password_first_launch_offline.ps1  sha256=cf9fd2bac8026849b06689efcc811eb66fa49ef15f05af612dc53aed6a27a24b
+  tests/management_password_first_storage_offline.ps1  sha256=8eb67dbd3d608a44a201e14eb65a306f379e3b1e12bfdbfc8b01cbd935bf0750
+  scripts/Start-NexusComposeCandidate.ps1  sha256=1a2942b7175725e4c21a5504c28f955c4effcf4a26b8f90331121fbd1be0f699
+  tests/management_launch_candidate_offline.ps1  sha256=45c731df79ad34f90cae4cf3effbd13fff835f29afbc297b00ff5d9b632ef64a
+  HEAD-blob scripts/Start-NexusPasswordFirstCandidate.ps1  sha256=a44d2ff3d0075ca9e073ecef28b2edf611848ee57fdc0b2c7446a36795e73c1a
+
+== Launcher diff vs HEAD ==
+  227	0	scripts/Start-NexusPasswordFirstCandidate.ps1
+  core git diff --exit-code: 0
+  67-harness git diff --exit-code: 0
+
+== git stash (read-only metadata; NOT popped/dropped/edited) ==
+  stash@{0}: WIP on feature/web-control-centre-v01: b2f44a8e feat(installer): add password-first Docker candidate launcher
+  stash@{0} commit: b65b6e51b1017b8def735b2ce14e880f2581a358
+  stash@{0} base:   b2f44a8e429a8150e77c98595c518e7e0ba65aeb
+  stash@{0} date:   2026-12-13 20:13:53 +0100
+  stash@{0} files (name-only):
+    scripts/Start-NexusPasswordFirstCandidate.ps1
+  cited probe file exists: True (46246 bytes, 12/13/2026 20:14:11)
+
+== Post-run custody (after all validation runs; must equal pre-run) ==
+  scripts/Start-NexusPasswordFirstCandidate.ps1  sha256=6e3ab99f79ac4402dc94e92b3d2a532358050573c269568371ce44f190b0429f
+  scripts/Start-NexusManagementCandidate.ps1  sha256=245eeaa2f1fd935516aa8ac28b208b5b606210f0cf0a055988394bdf6445d6da
+  tests/management_password_first_launch_offline.ps1  sha256=cf9fd2bac8026849b06689efcc811eb66fa49ef15f05af612dc53aed6a27a24b
+  tests/management_password_first_storage_offline.ps1  sha256=8eb67dbd3d608a44a201e14eb65a306f379e3b1e12bfdbfc8b01cbd935bf0750
+  stash list unchanged: 1 entry
+
+== git status --porcelain (post-run) ==
+   M scripts/Start-NexusPasswordFirstCandidate.ps1
+  ?? docs/web-control-centre/evidence/password-first-launcher-committed-custody-20261213/
+  ?? docs/web-control-centre/evidence/password-first-storage-independent-20261213/
+  ?? docs/web-control-centre/evidence/password-first-storage-receipt-20261213/
+  ?? docs/web-control-centre/password-first-launcher-committed-custody-20261213.md
+  ?? docs/web-control-centre/password-first-storage-receipt-20261213.md
+  ?? tests/management_password_first_storage_offline.ps1
+
+Stash clarification: the single stash entry touches ONLY scripts/Start-NexusPasswordFirstCandidate.ps1
+(+206/-22 per stash show --stat). The abandoned rewrite is preserved in the stash and at the cited
+temp probe path; no unowned/hidden source outside these two locations. Stash contents' authorship and
+authorization remain UNKNOWN (producer claim, not independently attributed). No pop/drop/edit performed.

@@ -1,0 +1,71 @@
+﻿Read-only host seam verification + actual preflight (no -ApproveCreation) - 2026-12-13
+image pin (from harness, used for preflight): sha256:58c9d72d4935760008333d16d10eebdf57cacd35e41284b793589ea443f54641
+
+== .NET Framework DriveInfo.IsSystem existence ==
+  DriveInfo has IsSystem property: NO  (PSVersion 5.1.26100.10248)
+
+== Real seam outputs (dot-sourced launcher; read-only OS sources only) ==
+  Roaming (SHGetFolderPathW 0x1A): C:\Users\giaco\AppData\Roaming
+  Local   (SHGetFolderPathW 0x1C): C:\Users\giaco\AppData\Local
+  CustomWslDistroDir (selected field only): D:\Docker\wsl\DockerDesktopWSL
+  Lxss docker-desktop: version=2 BasePath=\\?\D:\Docker\wsl\DockerDesktopWSL\main
+  drive C:\ : IsReady=True DriveType=Fixed IsSystem=True Free=180964573184
+  drive D:\ : IsReady=True DriveType=Fixed IsSystem=False Free=1787206365184
+  drive H:\ : IsReady=True DriveType=Removable IsSystem=False Free=166640451584
+  lowercase-letter containment probe -> code='evidence_drive_mismatch' (expected evidence_drive_mismatch)
+  docker_data.vhdx: size=4437573632 reparse=0
+  legacy LocalAppData Docker\wsl exists: True
+
+== Pre-existing listeners (read-only netstat; NOT touched) ==
+  TCP    127.0.0.1:18765        0.0.0.0:0              LISTENING       6740
+  TCP    127.0.0.1:18766        0.0.0.0:0              LISTENING       6740
+
+== Actual preflight (CheckPrerequisites only; no creation, no browser, no Docker writes) ==
+  evidence path exists before: False
+  --- port 8765 (free) ---
+  {
+      "outcome":  "PREREQUISITES_VERIFIED",
+      "code":  "snapshot_only_review_then_approve",
+      "exit_code":  0,
+      "plan":  {
+                   "outcome":  "PLAN_ONLY",
+                   "code":  "password_first_image_qualified",
+                   "exit_code":  0,
+                   "image":  "sha256:58c9d72d4935760008333d16d10eebdf57cacd35e41284b793589ea443f54641",
+                   "container":  "nexus-preflight-indep-management",
+                   "volume":  "nexus-preflight-indep-state",
+                   "network":  "nexus-preflight-indep-network",
+                   "state_target":  "/var/lib/nexus",
+                   "port":  8765,
+                   "url":  "http://127.0.0.1:8765",
+                   "launch_authorized":  false,
+                   "health_verified":  false,
+                   "persistence_verified":  false
+               },
+      "creation_authorized":  false,
+      "resources_created":  false,
+      "health_verified":  false,
+      "protected_first_access_verified":  false,
+      "recovery":  "This snapshot reserves nothing and grants no launch authority. Review and explicitly approve fresh creation; all checks run again."
+  }
+  native exit: 0
+  --- port 18765 (pre-existing listener, PID 6740) ---
+  {
+      "outcome":  "BLOCKED",
+      "code":  "prerequisite_port_failed",
+      "exit_code":  1,
+      "phase":  "port",
+      "recovery":  "The requested loopback port is unavailable or unverified. Preserve the listener and use explicit port preparation; no automatic port selection is performed.",
+      "creation_authorized":  false,
+      "resources_created":  false,
+      "health_verified":  false
+  }
+  native exit: 1
+  evidence path exists after both runs: False
+  listeners after runs (unchanged expected):
+  TCP    127.0.0.1:18765        0.0.0.0:0              LISTENING       6740
+  TCP    127.0.0.1:18766        0.0.0.0:0              LISTENING       6740
+
+Note: the port phase of -CheckPrerequisites performs a temporary loopback TcpListener bind
+(Start then immediate Stop on 127.0.0.1 only, per core Test-NexusLoopbackPort). No network
+side effects beyond this; no Docker volume/network/container creation (verified read-only: all three absent).

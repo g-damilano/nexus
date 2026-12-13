@@ -1,0 +1,48 @@
+﻿Independent offline mock-test runs (fresh private temp roots) - 2026-12-13
+
+== 25-case storage harness (tests/management_password_first_storage_offline.ps1) ==
+offline_storage_cases_passed: 25
+  pass: p1_valid_fixed_layout_passes
+  pass: p2_any_non_system_fixed_letter_accepted
+  pass: p3_basepath_without_device_prefix_passes
+  pass: n1_system_drive_rejected
+  pass: n2_removable_drive_rejected
+  pass: n3_low_free_space_rejected
+  pass: n4_ambiguous_registry_rejected
+  pass: n5_registry_mismatch_rejected
+  pass: n6_wsl1_entry_rejected
+  pass: n7_missing_vhdx_rejected
+  pass: n8_unc_distro_rejected
+  pass: n9_ads_distro_rejected
+  pass: n10_envvar_distro_rejected
+  pass: n11_legacy_c_vhd_rejected
+  pass: n12_evidence_off_drive_rejected
+  pass: n13_legacy_only_no_distro_rejected
+  pass: n14_missing_settings_rejected
+  pass: n15_broken_settings_rejected
+  pass: n16_distro_field_missing_rejected
+  pass: n17_settings_secrets_not_printed
+  pass: n18_evidence_parent_missing_rejected
+  pass: n19_data_chain_reparse_rejected
+  pass: n20_evidence_parent_reparse_rejected
+  pass: n21_drive_unavailable_rejected
+  pass: n22_evidence_wildcard_rejected
+native exit: 0
+
+== 67-case unchanged launch harness (tests/management_password_first_launch_offline.ps1) ==
+offline_cases_passed: 67
+native exit: 0
+
+== 9 independent held-out counterexamples (harness in private temp, not in repo) ==
+harness: C:\Users\giaco\AppData\Local\Temp\opencode\pwf-indep\heldout-counterexamples.ps1
+  holdout pass: h1_distro_field_numeric_rejected -> docker_settings_distro_field_invalid
+  holdout pass: h2_settings_json_array_rejected -> docker_settings_distro_field_missing
+  holdout pass: h3_basepath_unc_rejected -> docker_storage_registry_basepath_unsafe
+  holdout pass: h4_evidence_parent_is_file_rejected -> evidence_parent_missing
+  holdout pass: h5_distro_dir_is_file_rejected -> docker_data_root_missing
+  holdout pass: h6_existing_evidence_overlay_passes_core_rejects (split documented)
+  holdout pass: h7_legacy_wsl_dir_without_vhd_passes
+  holdout pass: h8_basepath_trailing_separator_passes
+  holdout pass: h9_lowercase_distro_letter_fails_closed -> docker_storage_registry_mismatch
+heldout_counterexamples_passed: 9
+native exit: 0

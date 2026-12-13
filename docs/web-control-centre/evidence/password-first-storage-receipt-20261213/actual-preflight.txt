@@ -1,0 +1,85 @@
+﻿ACTUAL read-only preflight invocations (no -ApproveCreation; nothing created)
+proposed evidence path: D:\Nexus-preflight-evidence-20261213
+evidence exists before: False
+
+--- port 8765 ---
+{
+    "outcome":  "PREREQUISITES_VERIFIED",
+    "code":  "snapshot_only_review_then_approve",
+    "exit_code":  0,
+    "plan":  {
+                 "outcome":  "PLAN_ONLY",
+                 "code":  "password_first_image_qualified",
+                 "exit_code":  0,
+                 "image":  "sha256:58c9d72d4935760008333d16d10eebdf57cacd35e41284b793589ea443f54641",
+                 "container":  "nexus-preflight-check-management",
+                 "volume":  "nexus-preflight-check-state",
+                 "network":  "nexus-preflight-check-network",
+                 "state_target":  "/var/lib/nexus",
+                 "port":  8765,
+                 "url":  "http://127.0.0.1:8765",
+                 "launch_authorized":  false,
+                 "health_verified":  false,
+                 "persistence_verified":  false
+             },
+    "creation_authorized":  false,
+    "resources_created":  false,
+    "health_verified":  false,
+    "protected_first_access_verified":  false,
+    "recovery":  "This snapshot reserves nothing and grants no launch authority. Review and explicitly approve fresh creation; all checks run again."
+}
+native_exit=0
+evidence_exists_after=False
+
+--- port 18765 ---
+{
+    "outcome":  "BLOCKED",
+    "code":  "prerequisite_port_failed",
+    "exit_code":  1,
+    "phase":  "port",
+    "recovery":  "The requested loopback port is unavailable or unverified. Preserve the listener and use explicit port preparation; no automatic port selection is performed.",
+    "creation_authorized":  false,
+    "resources_created":  false,
+    "health_verified":  false
+}
+native_exit=1
+evidence_exists_after=False
+
+--- port 28765 ---
+{
+    "outcome":  "PREREQUISITES_VERIFIED",
+    "code":  "snapshot_only_review_then_approve",
+    "exit_code":  0,
+    "plan":  {
+                 "outcome":  "PLAN_ONLY",
+                 "code":  "password_first_image_qualified",
+                 "exit_code":  0,
+                 "image":  "sha256:58c9d72d4935760008333d16d10eebdf57cacd35e41284b793589ea443f54641",
+                 "container":  "nexus-preflight-check-management",
+                 "volume":  "nexus-preflight-check-state",
+                 "network":  "nexus-preflight-check-network",
+                 "state_target":  "/var/lib/nexus",
+                 "port":  28765,
+                 "url":  "http://127.0.0.1:28765",
+                 "launch_authorized":  false,
+                 "health_verified":  false,
+                 "persistence_verified":  false
+             },
+    "creation_authorized":  false,
+    "resources_created":  false,
+    "health_verified":  false,
+    "protected_first_access_verified":  false,
+    "recovery":  "This snapshot reserves nothing and grants no launch authority. Review and explicitly approve fresh creation; all checks run again."
+}
+native_exit=0
+evidence_exists_after=False
+
+--- observed host storage layout (read-only) ---
+known_roaming_appdata=C:\Users\giaco\AppData\Roaming
+settings_CustomWslDistroDir=D:\Docker\wsl\DockerDesktopWSL
+lxss_docker_desktop_entries=1
+lxss_BasePath=\\?\D:\Docker\wsl\DockerDesktopWSL\main Version=2 State=1
+system_location=C:\
+drive_D type=Fixed is_system=False free_bytes=1787206356992
+vhdx_bytes=4437573632 reparse=False
+evidence_exists_after_all_runs=False

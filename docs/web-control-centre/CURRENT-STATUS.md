@@ -4749,3 +4749,35 @@ README-only discovery links, not application merges.
 - [Graphical initialization desktop-context gate](graphical-creation-initialize-origin-v1.md)
 - [Method authority and unchanged limitations](method-authority-recovery.md)
 - [Full chronological development index](INDEX.md)
+
+## 2026-12-13: password-first storage overlay integration-readiness checkpoint (docs-only fold)
+
+- [Checkpoint record](password-first-storage-checkpoint-20261213.md) at HEAD
+  `b2f44a8e` reconciles the uncommitted password-first storage overlay
+  working set: exactly 1 modified source (`scripts/Start-NexusPasswordFirstCandidate.ps1`,
+  additive 227/0) + 1 new source (`tests/management_password_first_storage_offline.ps1`)
+  + 6 known doc/evidence lane paths (producer receipt, independent validation,
+  prior committed-launcher-custody carry-forward). No unknown paths; STOP rule
+  not triggered. Post-fold total: 11 entries / 20 files.
+- Hashes re-measured pre- and post-write, all byte-identical to the independent
+  review's custody values (launcher `6e3ab99f…`, storage harness `8eb67dbd…`,
+  core `245eeaa2…`, 67-harness `cf9fd2ba…`); `git diff --exit-code` 0 over
+  core, 67-harness, compose, template, `src/`, `nexus/` and `docker/` —
+  runtime clean. Evidence reused by unchanged-hash custody only (25/25 storage,
+  67/67 launch, 9/9 independent; port 8765 PREREQUISITES_VERIFIED, 18765 BLOCKED
+  with pre-existing PID 6740 preserved; TEMPBIND loopback truth; no resources
+  created). No tests, app, mock, browser, container or network runs in this fold.
+- Register re-verified unchanged: 34 PASS_SCOPED / 2 HOLD / 5 NOT_RUN (41
+  requirements); H12 static-asset floor unfixed; no status inflation. Image
+  acquisition remains one-script clean-host H on HOLD with no supported-installer
+  claim; existing manual setup completion UNKNOWN.
+- Stash metadata-only (read-only): one stash `b65b6e51…` on base `b2f44a8e`,
+  single file +206/-22; abandoned-rewrite probe preserved; not popped/dropped/
+  edited; authorship UNKNOWN. Prior committed-launcher-custody record carried
+  forward with exact paths; its sealed `a878c9cd5f1f…` vs measured
+  `a878c9cd3f1f…` transcription slip preserved as-found.
+- Privacy/whitespace: 0 credential-pattern hits and 0 trailing-whitespace lines
+  across the 15-path allowlist and all fold-owned files; exceptions stated
+  explicitly in the record. Verdict carried forward: SOURCE-QUALIFIED ONLY —
+  docs-only fold confers no new source credit. No staging/commit/push; future
+  mechanical commit permission NOT inferred; deployment/live authority absent.

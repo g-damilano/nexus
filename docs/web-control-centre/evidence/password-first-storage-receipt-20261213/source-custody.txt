@@ -1,0 +1,9 @@
+﻿HEAD: b2f44a8e429a8150e77c98595c518e7e0ba65aeb
+branch: feature/web-control-centre-v01
+Start-NexusPasswordFirstCandidate.ps1 sha256=6e3ab99f79ac4402dc94e92b3d2a532358050573c269568371ce44f190b0429f
+Start-NexusManagementCandidate.ps1 sha256=245eeaa2f1fd935516aa8ac28b208b5b606210f0cf0a055988394bdf6445d6da
+management_password_first_launch_offline.ps1 sha256=cf9fd2bac8026849b06689efcc811eb66fa49ef15f05af612dc53aed6a27a24b
+management_password_first_storage_offline.ps1 sha256=8eb67dbd3d608a44a201e14eb65a306f379e3b1e12bfdbfc8b01cbd935bf0750
+core git diff --exit-code: 0
+67-harness git diff --exit-code: 0
+launcher diff numstat (insertions/deletions/path): 227	0	scripts/Start-NexusPasswordFirstCandidate.ps1

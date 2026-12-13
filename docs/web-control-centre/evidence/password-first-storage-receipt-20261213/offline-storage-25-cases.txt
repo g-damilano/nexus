@@ -1,0 +1,26 @@
+﻿offline_storage_cases_passed: 25
+  pass: p1_valid_fixed_layout_passes
+  pass: p2_any_non_system_fixed_letter_accepted
+  pass: p3_basepath_without_device_prefix_passes
+  pass: n1_system_drive_rejected
+  pass: n2_removable_drive_rejected
+  pass: n3_low_free_space_rejected
+  pass: n4_ambiguous_registry_rejected
+  pass: n5_registry_mismatch_rejected
+  pass: n6_wsl1_entry_rejected
+  pass: n7_missing_vhdx_rejected
+  pass: n8_unc_distro_rejected
+  pass: n9_ads_distro_rejected
+  pass: n10_envvar_distro_rejected
+  pass: n11_legacy_c_vhd_rejected
+  pass: n12_evidence_off_drive_rejected
+  pass: n13_legacy_only_no_distro_rejected
+  pass: n14_missing_settings_rejected
+  pass: n15_broken_settings_rejected
+  pass: n16_distro_field_missing_rejected
+  pass: n17_settings_secrets_not_printed
+  pass: n18_evidence_parent_missing_rejected
+  pass: n19_data_chain_reparse_rejected
+  pass: n20_evidence_parent_reparse_rejected
+  pass: n21_drive_unavailable_rejected
+  pass: n22_evidence_wildcard_rejected
