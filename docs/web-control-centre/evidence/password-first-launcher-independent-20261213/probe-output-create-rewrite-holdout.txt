@@ -1,0 +1,9 @@
+﻿exit=0
+holdout_probe2_passed: 6
+C1_head_preserved :: head arguments byte-identical to input
+C1_tail_inserted :: tail=sha256:58c9d72d4935760008333d16d10eebdf57cacd35e41284b793589ea443f54641 --container-gateway --container-first-setup --port 18772
+C1_single_call :: calls=1
+C2_noncreate_passthrough :: all non-create call arrays byte-identical
+C3_malformed_tails_refused :: all malformed tails refused before downstream
+C4_inert_head :: label recorded as: note=$(whoami) `id` "quoted"
+

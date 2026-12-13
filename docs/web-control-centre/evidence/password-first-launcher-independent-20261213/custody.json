@@ -1,0 +1,57 @@
+﻿{
+    "computed_at":  "2026-12-13T18:23:48Z",
+    "method":  "SHA-256 over raw file bytes, computed independently in this session",
+    "files":  {
+                  "scripts/Start-NexusPasswordFirstCandidate.ps1":  {
+                                                                        "path":  "H:\\nexus-wcc-v01\\scripts\\Start-NexusPasswordFirstCandidate.ps1",
+                                                                        "sha256":  "a44d2ff3d0075ca9e073ecef28b2edf611848ee57fdc0b2c7446a36795e73c1a"
+                                                                    },
+                  "tests/management_password_first_launch_offline.ps1":  {
+                                                                             "path":  "H:\\nexus-wcc-v01\\tests\\management_password_first_launch_offline.ps1",
+                                                                             "sha256":  "cf9fd2bac8026849b06689efcc811eb66fa49ef15f05af612dc53aed6a27a24b"
+                                                                         },
+                  "scripts/Start-NexusManagementCandidate.ps1":  {
+                                                                     "path":  "H:\\nexus-wcc-v01\\scripts\\Start-NexusManagementCandidate.ps1",
+                                                                     "sha256":  "245eeaa2f1fd935516aa8ac28b208b5b606210f0cf0a055988394bdf6445d6da"
+                                                                 },
+                  "scripts/Start-NexusComposeCandidate.ps1":  {
+                                                                  "path":  "H:\\nexus-wcc-v01\\scripts\\Start-NexusComposeCandidate.ps1",
+                                                                  "sha256":  "1a2942b7175725e4c21a5504c28f955c4effcf4a26b8f90331121fbd1be0f699"
+                                                              },
+                  "tests/management_launch_candidate_offline.ps1":  {
+                                                                        "path":  "H:\\nexus-wcc-v01\\tests\\management_launch_candidate_offline.ps1",
+                                                                        "sha256":  "45c731df79ad34f90cae4cf3effbd13fff835f29afbc297b00ff5d9b632ef64a"
+                                                                    },
+                  "docs/web-control-centre/password-first-launcher-receipt-20261213.md":  {
+                                                                                              "path":  "H:\\nexus-wcc-v01\\docs\\web-control-centre\\password-first-launcher-receipt-20261213.md",
+                                                                                              "sha256":  "8c705c8301c5a22279351243bc234dc6e6af0357f6a906822114d1ed4ca68b73"
+                                                                                          },
+                  "producer/source-hashes.txt":  {
+                                                     "path":  "H:\\nexus-wcc-v01\\docs\\web-control-centre\\evidence\\password-first-launcher-20261213\\source-hashes.txt",
+                                                     "sha256":  "d23d0e602d8c8ac2b26bf9c586de6dfc34417b64facba3c09b722adfa3d86bfc"
+                                                 },
+                  "producer/pin-provenance.json":  {
+                                                       "path":  "H:\\nexus-wcc-v01\\docs\\web-control-centre\\evidence\\password-first-launcher-20261213\\pin-provenance.json",
+                                                       "sha256":  "eb8a733d46f3fc8fd378f09c8e37b11afa2f38e37a9d4b1ad15c399e14a33c2c"
+                                                   },
+                  "producer/offline-summary.json":  {
+                                                        "path":  "H:\\nexus-wcc-v01\\docs\\web-control-centre\\evidence\\password-first-launcher-20261213\\offline-summary.json",
+                                                        "sha256":  "b55219f45f211e9c4d6df4e2fa7bc234cbf96c8995b4ca885ddcb2cd79e2b643"
+                                                    },
+                  "independent-harness-run1/offline-summary.json":  {
+                                                                        "path":  "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\pwf-independent-harness-run1\\offline-summary.json",
+                                                                        "sha256":  "657301934b92c0b5bc1ae928d6913eefab3774be2a56d115d543eb4d3484d661"
+                                                                    },
+                  "proof.json":  {
+                                     "path":  "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\nexus-a97-native-20261213\\proof.json",
+                                     "sha256":  "e19964bd6e6a940849c0c60cab5a44f539292af5799ddafa5b1fac4060442561"
+                                 }
+              },
+    "producer_source_hash_crosscheck":  {
+                                            "matched":  5,
+                                            "total":  5,
+                                            "mismatches":  [
+
+                                                           ]
+                                        }
+}

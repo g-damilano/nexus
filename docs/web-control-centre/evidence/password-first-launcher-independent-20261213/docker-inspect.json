@@ -1,0 +1,14 @@
+﻿{
+    "method":  "docker image inspect (read-only); docker inspect --format (read-only); no container start/stop/other actions",
+    "queried_pin":  "sha256:58c9d72d4935760008333d16d10eebdf57cacd35e41284b793589ea443f54641",
+    "image_id":  "sha256:58c9d72d4935760008333d16d10eebdf57cacd35e41284b793589ea443f54641",
+    "repo_digests":  [
+                         "nexus-audit@sha256:58c9d72d4935760008333d16d10eebdf57cacd35e41284b793589ea443f54641"
+                     ],
+    "architecture":  "amd64",
+    "os":  "linux",
+    "audit_container":  "nexus-audit-password-first-20261213",
+    "audit_container_image":  "sha256:58c9d72d4935760008333d16d10eebdf57cacd35e41284b793589ea443f54641",
+    "id_matches_pin":  true,
+    "audit_image_matches_pin":  true
+}

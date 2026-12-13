@@ -1,0 +1,33 @@
+﻿# Direct CLI smoke (2026-12-13) - no Docker calls, nothing created
+
+## Tag rejection:
+{
+    "outcome":  "BLOCKED",
+    "code":  "image_not_qualified",
+    "exit_code":  1,
+    "recovery":  "Choose the explicit fresh named state, canonical target and the exact password-first digest; nothing was created."
+}
+exit: 1
+
+## Consent gate (exact pin, no -ApproveCreation):
+{
+    "outcome":  "CONSENT_REQUIRED",
+    "code":  "review_then_approve_fresh_creation",
+    "plan":  {
+                 "outcome":  "PLAN_ONLY",
+                 "code":  "password_first_image_qualified",
+                 "exit_code":  0,
+                 "image":  "sha256:58c9d72d4935760008333d16d10eebdf57cacd35e41284b793589ea443f54641",
+                 "container":  "nexus-demo-management",
+                 "volume":  "nexus-demo-state",
+                 "network":  "nexus-demo-network",
+                 "state_target":  "/var/lib/nexus",
+                 "port":  18799,
+                 "url":  "http://127.0.0.1:18799",
+                 "launch_authorized":  false,
+                 "health_verified":  false,
+                 "persistence_verified":  false
+             },
+    "exit_code":  2
+}
+exit: 2

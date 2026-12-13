@@ -1,0 +1,71 @@
+# Prospective path allowlist — password-first launcher checkpoint (2026-12-13)
+# Exact set of 44 paths for the checkpoint fold at HEAD
+# a97f0b5f553b26d0ce49383c5e82cdf2397e7cfb. 40 pre-existing entries
+# (1 modified + 39 untracked, enumerated via `git status --porcelain=v1 -uall`)
+# plus 4 NEW files written by this checkpoint record.
+# Nothing else is added, staged or committed by this record.
+
+## Lane A — status fold (1 path; MODIFIED, append-only)
+M  docs/web-control-centre/CURRENT-STATUS.md
+   (pre-existing uncommitted folds for the native-replay and launcher lanes
+   preserved byte-for-byte; one NEW checkpoint fold appended before the
+   "## Evidence" section; no other line touched)
+
+## Lane B — native installed replay record (6 paths; pre-existing untracked)
+?? docs/web-control-centre/current-native-installed-replay-20261213.md
+?? docs/web-control-centre/evidence/current-native-installed-replay-20261213/README.md
+?? docs/web-control-centre/evidence/current-native-installed-replay-20261213/candidate-verification.json
+?? docs/web-control-centre/evidence/current-native-installed-replay-20261213/container-security.json
+?? docs/web-control-centre/evidence/current-native-installed-replay-20261213/replay-output.json
+?? docs/web-control-centre/evidence/current-native-installed-replay-20261213/wheel-verification.json
+
+## Lane C — password-first committed-replay 485 record (8 paths; pre-existing untracked)
+?? docs/web-control-centre/password-first-committed-replay-20261213.md
+?? docs/web-control-centre/evidence/password-first-committed-replay-20261213/commit-pathset-verification.txt
+?? docs/web-control-centre/evidence/password-first-committed-replay-20261213/custody-hashes-post-run.txt
+?? docs/web-control-centre/evidence/password-first-committed-replay-20261213/custody-hashes-pre-run.txt
+?? docs/web-control-centre/evidence/password-first-committed-replay-20261213/git-show-check-capture.txt
+?? docs/web-control-centre/evidence/password-first-committed-replay-20261213/register-parse.txt
+?? docs/web-control-centre/evidence/password-first-committed-replay-20261213/union-collect-pin.txt
+?? docs/web-control-centre/evidence/password-first-committed-replay-20261213/union-run-output.txt
+
+## Lane D — password-first launcher producer record (6 paths; pre-existing untracked)
+?? docs/web-control-centre/password-first-launcher-receipt-20261213.md
+?? docs/web-control-centre/evidence/password-first-launcher-20261213/direct-cli-smoke.txt
+?? docs/web-control-centre/evidence/password-first-launcher-20261213/git-state.txt
+?? docs/web-control-centre/evidence/password-first-launcher-20261213/offline-summary.json
+?? docs/web-control-centre/evidence/password-first-launcher-20261213/pin-provenance.json
+?? docs/web-control-centre/evidence/password-first-launcher-20261213/source-hashes.txt
+
+## Lane E — password-first launcher independent review (17 paths; pre-existing untracked)
+?? docs/web-control-centre/password-first-launcher-independent-20261213.md
+?? docs/web-control-centre/evidence/password-first-launcher-independent-20261213/README.md
+?? docs/web-control-centre/evidence/password-first-launcher-independent-20261213/case-name-diff.ps1
+?? docs/web-control-centre/evidence/password-first-launcher-independent-20261213/collect-evidence.ps1
+?? docs/web-control-centre/evidence/password-first-launcher-independent-20261213/create-rewrite-holdout.ps1
+?? docs/web-control-centre/evidence/password-first-launcher-independent-20261213/custody.json
+?? docs/web-control-centre/evidence/password-first-launcher-independent-20261213/docker-inspect.json
+?? docs/web-control-centre/evidence/password-first-launcher-independent-20261213/docker-leak-check.json
+?? docs/web-control-centre/evidence/password-first-launcher-independent-20261213/git-state.json
+?? docs/web-control-centre/evidence/password-first-launcher-independent-20261213/harness-run1-offline-summary.json
+?? docs/web-control-centre/evidence/password-first-launcher-independent-20261213/image-blob-comparison.txt
+?? docs/web-control-centre/evidence/password-first-launcher-independent-20261213/main-block-clobber-holdout.ps1
+?? docs/web-control-centre/evidence/password-first-launcher-independent-20261213/probe-output-case-name-diff.txt
+?? docs/web-control-centre/evidence/password-first-launcher-independent-20261213/probe-output-create-rewrite-holdout.txt
+?? docs/web-control-centre/evidence/password-first-launcher-independent-20261213/probe-output-main-block-clobber-holdout.txt
+?? docs/web-control-centre/evidence/password-first-launcher-independent-20261213/probe-output-validator-parity2.txt
+?? docs/web-control-centre/evidence/password-first-launcher-independent-20261213/validator-parity2.ps1
+
+## Lane F — source additions, launcher lane only (2 paths; pre-existing untracked)
+?? scripts/Start-NexusPasswordFirstCandidate.ps1
+?? tests/management_password_first_launch_offline.ps1
+   (expected source changes only; no runtime/bootstrap/server/static file is
+   modified or added — foreign-lane STOP rule not triggered)
+
+## Lane G — NEW files written by this checkpoint record (4 paths)
+?? docs/web-control-centre/password-first-launcher-checkpoint-20261213.md
+?? docs/web-control-centre/evidence/password-first-launcher-checkpoint-20261213/prospective-path-allowlist.txt
+?? docs/web-control-centre/evidence/password-first-launcher-checkpoint-20261213/blob-hash-map.txt
+?? docs/web-control-centre/evidence/password-first-launcher-checkpoint-20261213/privacy-hygiene-exceptions.md
+
+TOTAL: 44 paths (40 pre-existing + 4 new). No staging, commit or push performed.

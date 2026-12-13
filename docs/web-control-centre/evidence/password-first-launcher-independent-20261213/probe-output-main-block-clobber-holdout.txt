@@ -1,0 +1,24 @@
+﻿exit=0
+holdout_probes_passed: 21
+PASS A1_clobber_is_real :: shared-scope Port after dot-source = 8765 (core default; requested 18772 was clobbered)
+PASS A2_requested_port :: RequestedPort=18772
+PASS A3_requested_image :: RequestedImageId matched pin
+PASS A4_requested_instance :: RequestedInstanceName=nexus-unit
+PASS A5_requested_volume :: RequestedStateVolume=nexus-unit-state
+PASS A6_requested_target :: RequestedStateTarget=/var/lib/nexus
+PASS A7_requested_approve :: RequestedApproveCreation=True
+PASS A8_requested_nobrowser :: RequestedNoBrowser=True
+PASS A9_requested_checkprereq :: RequestedCheckPrerequisites=False
+PASS A10_requested_subnet :: RequestedNetworkSubnet=10.20.30.16/28
+PASS A11_pin_literal :: overlay pin literal matches
+PASS B1_consent_exit :: exit=2 outcome=CONSENT_REQUIRED
+PASS B1_consent_plan :: plan=image:sha256:58c9d72d4935760008333d16d10eebdf57cacd35e41284b793589ea443f54641 port:18772 url:http://127.0.0.1:18772 container:nexus-unit-management subnet:10.20.30.16/28
+PASS B1_no_token_fields :: consent result carries no token fields
+PASS B2_port_rejected :: exit=1 code=port_rejected
+PASS B3_target_rejected :: exit=1 code=state_destination_mismatch
+PASS B4_legacy_rejected :: exit=1 code=image_not_qualified
+PASS B5_tag_rejected :: exit=1 code=image_not_qualified
+PASS B6_instance_rejected :: exit=1 code=instance_name_rejected
+PASS B7_preflight_conflict :: exit=1 code=preflight_creation_conflict
+PASS B8_empty_rejected :: exit=1 code=image_not_qualified
+

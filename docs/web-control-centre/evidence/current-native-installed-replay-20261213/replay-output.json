@@ -1,0 +1,31 @@
+{
+  "outcome": "PASS_NATIVE_DEB_PAYLOAD_AND_INSTALLED_CURRENT_MANAGEMENT",
+  "phase": "complete",
+  "real_systemd_install": false,
+  "host_changes": false,
+  "vpn_actions": 0,
+  "dpkg_deb_parse_extract": true,
+  "maintainer_shell_syntax": true,
+  "preinst_refused_operations": [
+    "install",
+    "upgrade"
+  ],
+  "synthetic_override_block_refusals": [
+    "nexus-management.service",
+    "nexus-management.service.d",
+    "nexus-.service.d",
+    "service.d"
+  ],
+  "unrelated_override_block_not_rejected": true,
+  "installed_package_exact_files": 108,
+  "actual_health": 200,
+  "protected_configuration": 401,
+  "actual_listener_owner_verified": true,
+  "uid": 10001,
+  "management_port": 8766,
+  "wheel_sha256": "26261d782f1891b870c86f9f22b8f9defdd166103b7c6849ea7986d08c50e65e",
+  "wheel_source_commit": "a97f0b5f553b26d0ce49383c5e82cdf2397e7cfb",
+  "package_sha256": "1e81c4b60ed697ab54144af43875df18e9bbffeb2bf45087c8c4221c97f1437c",
+  "scope": "Actual .deb extraction, offline current-source wheel installation and the installed management application on the manifest port; proof-derived member population; no apt/systemd host installation.",
+  "owned_management_child_stopped": true
+}

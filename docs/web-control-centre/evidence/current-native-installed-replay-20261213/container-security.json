@@ -1,0 +1,41 @@
+{
+  "container_name": "nexus-a97-native-replay-2r-20261213",
+  "image": "sha256:58c9d72d4935… (Debian 12 bookworm base; digest prefix retained, full value private)",
+  "note": "Sanitized docker inspect security summary; host bind sources and container ID redacted. Raw inspect stays in the private workspace.",
+  "security": {
+    "network_mode": "none",
+    "published_ports": {},
+    "readonly_rootfs": true,
+    "tmpfs": {
+      "/work": "rw,uid=10001,gid=10001,mode=0755"
+    },
+    "user": "10001:10001",
+    "cap_drop": ["ALL"],
+    "cap_add": [],
+    "security_opt": ["no-new-privileges"],
+    "privileged": false,
+    "memory_bytes": 1073741824,
+    "nano_cpus": 2000000000,
+    "pids_limit": 512
+  },
+  "mounts": {
+    "binds_all_readonly": true,
+    "bind_redacted": [
+      "<private-workspace>/candidate -> /proof/artifact (ro)",
+      "<private-workspace>/proof.json -> /proof/expected.json (ro)",
+      "<private-workspace>/replay -> /replay (ro)"
+    ],
+    "anonymous_volume": "/var/lib/nexus (state dir, NEXUS_STATE_DIR set)"
+  },
+  "env_relevant": {
+    "TMPDIR": "/work",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit": {
+    "status": "exited",
+    "exit_code": 0,
+    "oom_killed": false
+  },
+  "runtime_correction": "First attempt held at package stage (read-only rootfs, no writable TMPDIR; dpkg-deb --info rc=2). Fixed by runtime env TMPDIR=/work only — no source/test/guard edit. Second attempt passed with native exit 0.",
+  "cleanup": "Replay containers and their three orphaned empty anonymous volumes were removed after the run; pre-existing resources untouched."
+}

@@ -1,0 +1,9 @@
+Register re-parse (read-only) — 2026-12-13
+
+UX-ACCEPTANCE-REGISTER-v1.json parses to 41 requirements:
+  PASS_SCOPED: 34
+  HOLD:         2
+  NOT_RUN:      5
+Unchanged from the integration receipt §4 and CURRENT-STATUS fold. No promotions,
+no register edits. Exclusions remain: register 34/2/5, H9 (browser/installed-app),
+H12 (7 AMBIGUOUS static-asset HOLD failures).

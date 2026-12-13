@@ -1,0 +1,56 @@
+# Blob hash map - password-first launcher checkpoint (2026-12-13)
+# Generated programmatically (git hash-object, blob SHA-1 + byte size).
+# Covers the 42 prospective files that existed at map-writing time:
+# the 40 pre-existing entries (CURRENT-STATUS.md measured AFTER the
+# checkpoint fold append) plus the allowlist and privacy/hygiene files.
+#
+# Excluded by construction (documented, not silently omitted):
+#   - this map file (a file cannot embed its own final hash; recorded
+#     in the checkpoint record and in the coordinator handoff)
+#   - docs/web-control-centre/password-first-launcher-checkpoint-20261213.md
+#     (written after this map; hash recorded in the coordinator handoff)
+#
+# Format: <blob-sha1>  <bytes>  <path>
+8641c1cddef65cd65f9fbe5b6dbd93ee9a212c13  7861  docs/web-control-centre/current-native-installed-replay-20261213.md
+d8c2301f5f097d03845b76a7b429df3429f6190b  329674  docs/web-control-centre/CURRENT-STATUS.md
+3c3ae1afe56f03bd46b4c152fb01a2d830863e20  1751  docs/web-control-centre/evidence/current-native-installed-replay-20261213/candidate-verification.json
+78e810ece178833bb0ed9c6da43018147acca3e7  1600  docs/web-control-centre/evidence/current-native-installed-replay-20261213/container-security.json
+e40122977b71006c7ebb46ebe02e996dd334c512  1361  docs/web-control-centre/evidence/current-native-installed-replay-20261213/README.md
+34daa2b933adbe3de34ccc5becf061d7364a79f1  1192  docs/web-control-centre/evidence/current-native-installed-replay-20261213/replay-output.json
+2cc499a4381b92e7b52c23da9adcaedcc30fea71  1299  docs/web-control-centre/evidence/current-native-installed-replay-20261213/wheel-verification.json
+8b3e4e0d8ce0d44d6602f09e6043ac14d7b39efb  1550  docs/web-control-centre/evidence/password-first-committed-replay-20261213/commit-pathset-verification.txt
+a3a084e099240116cb523511361117c9e4ff4f4d  2395  docs/web-control-centre/evidence/password-first-committed-replay-20261213/custody-hashes-post-run.txt
+948443e75aa8ee73e31b80bbeb2d6e7d0f46f243  3688  docs/web-control-centre/evidence/password-first-committed-replay-20261213/custody-hashes-pre-run.txt
+64214cadbb4bcad024bae59f114452eae68b9387  4841  docs/web-control-centre/evidence/password-first-committed-replay-20261213/git-show-check-capture.txt
+3a39e7410d534c01136a47b3dc07da1730b6110e  369  docs/web-control-centre/evidence/password-first-committed-replay-20261213/register-parse.txt
+0c597ae4ba18256ad4620a2af93e0cbf24197a6c  69  docs/web-control-centre/evidence/password-first-committed-replay-20261213/union-collect-pin.txt
+d10f279d76cf4c0408d34a8226855fdc765596e6  2620  docs/web-control-centre/evidence/password-first-committed-replay-20261213/union-run-output.txt
+dda6efb068c904a6e3e4dfa608b482cdd1efb818  1219  docs/web-control-centre/evidence/password-first-launcher-20261213/direct-cli-smoke.txt
+636b2d3c9f9455165606737724d86b8eb38fd1d2  1277  docs/web-control-centre/evidence/password-first-launcher-20261213/git-state.txt
+210a5ec4ab537861c31500f1ca5d03b346ca7b37  31654  docs/web-control-centre/evidence/password-first-launcher-20261213/offline-summary.json
+1d9bb97cb86b744b5175d9db33397f414355a980  1713  docs/web-control-centre/evidence/password-first-launcher-20261213/pin-provenance.json
+eca3152922f5eccc368ba2e704fd03ef1f660f23  792  docs/web-control-centre/evidence/password-first-launcher-20261213/source-hashes.txt
+d27557080f82471f73df3caf73e0c8ef81f156b9  4666  docs/web-control-centre/evidence/password-first-launcher-checkpoint-20261213/privacy-hygiene-exceptions.md
+a878c9cd3f1f8f86010636b558073449cf85489f  5568  docs/web-control-centre/evidence/password-first-launcher-checkpoint-20261213/prospective-path-allowlist.txt
+1f1243801629764a5842c629482ae1b329f89eab  1714  docs/web-control-centre/evidence/password-first-launcher-independent-20261213/case-name-diff.ps1
+dcf8b77485b1fa7dd2a0accf8b105db44823d5e3  7261  docs/web-control-centre/evidence/password-first-launcher-independent-20261213/collect-evidence.ps1
+61d224f2b0c59b3bef797ee7b1d0c5840685b189  5967  docs/web-control-centre/evidence/password-first-launcher-independent-20261213/create-rewrite-holdout.ps1
+a64dca7327b8928811275f169790a5a95eb52e2e  5328  docs/web-control-centre/evidence/password-first-launcher-independent-20261213/custody.json
+259f7d3741ca3ed60664238c44f29b039c53fa7a  777  docs/web-control-centre/evidence/password-first-launcher-independent-20261213/docker-inspect.json
+97deb6eb85e2b389e16fa8f305cdbaa0c7a21b1c  233  docs/web-control-centre/evidence/password-first-launcher-independent-20261213/docker-leak-check.json
+ab64a2c793ecbb26a77e4d05262b5434d9f65b69  1182  docs/web-control-centre/evidence/password-first-launcher-independent-20261213/git-state.json
+cd781ca1bfc0f2ddc6d6f90b42ac231c77a3fc9d  31646  docs/web-control-centre/evidence/password-first-launcher-independent-20261213/harness-run1-offline-summary.json
+0baae1c6ddb5206f321e2d54dca900a6736f5a40  381  docs/web-control-centre/evidence/password-first-launcher-independent-20261213/image-blob-comparison.txt
+5112611d5d7d0ad34e653750c0bead90b39316aa  7342  docs/web-control-centre/evidence/password-first-launcher-independent-20261213/main-block-clobber-holdout.ps1
+ea003dbc50e96d16c0f12c818cf7a90e847a16f4  422  docs/web-control-centre/evidence/password-first-launcher-independent-20261213/probe-output-case-name-diff.txt
+97069c85ef5586c5ba5c6aec3aa8032e4d9b506d  496  docs/web-control-centre/evidence/password-first-launcher-independent-20261213/probe-output-create-rewrite-holdout.txt
+1c47c1763b815e10376d5bc2e4a1b3dce353dc39  1516  docs/web-control-centre/evidence/password-first-launcher-independent-20261213/probe-output-main-block-clobber-holdout.txt
+7676e2a7346e106b318c93a68968d42790f68c00  106  docs/web-control-centre/evidence/password-first-launcher-independent-20261213/probe-output-validator-parity2.txt
+7499a960f49e3a877f2a8923168909b77698e5ed  4334  docs/web-control-centre/evidence/password-first-launcher-independent-20261213/README.md
+fe51ebb480827d587cc3ab98a9c3f19eace29054  1645  docs/web-control-centre/evidence/password-first-launcher-independent-20261213/validator-parity2.ps1
+39a0a0bd04faa6b02aebd2331f64d24779a114ec  8394  docs/web-control-centre/password-first-committed-replay-20261213.md
+bde708dc3025840d96705b6faddaf78f862c6cbb  10848  docs/web-control-centre/password-first-launcher-independent-20261213.md
+bb8cd63d0422d2c13ca7b95bf0720c48373ff350  8493  docs/web-control-centre/password-first-launcher-receipt-20261213.md
+932bef5ed00595364313b5d72aa1051cf97b0809  11926  scripts/Start-NexusPasswordFirstCandidate.ps1
+f4970ba70d232e494fdc508d62da63b019ed6a6c  22724  tests/management_password_first_launch_offline.ps1
+# Total mapped: 42. Prospective allowlist total: 44 paths.

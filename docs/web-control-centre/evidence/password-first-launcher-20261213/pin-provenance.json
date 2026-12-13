@@ -1,0 +1,24 @@
+{
+  "record": "password-first launcher pin provenance",
+  "date": "2026-12-13",
+  "image_digest": "sha256:58c9d72d4935760008333d16d10eebdf57cacd35e41284b793589ea443f54641",
+  "digest_verification": "docker image inspect (read-only): Id and RepoDigests match; platform linux/amd64; observed on the pre-existing audit container's .Image",
+  "source_commit": "a97f0b5f553b26d0ce49383c5e82cdf2397e7cfb",
+  "wheel_sha256": "26261d782f1891b870c86f9f22b8f9defdd166103b7c6849ea7986d08c50e65e",
+  "proof_json_sha256": "e19964bd6e6a940849c0c60cab5a44f539292af5799ddafa5b1fac4060442561",
+  "proof_json_path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\nexus-a97-native-20261213\\proof.json",
+  "package_file_map_entries": 108,
+  "installed_file_match": "108/108 after CRLF normalization (container files carry CRLF; proof/worktree blobs are LF); 12 raw mismatches are pure line-ending artifacts",
+  "chain": "source commit a97f0b5f -> wheel 26261d78 (108 package members byte-exact vs raw blobs) -> candidate .deb -> committed replay PASS in container on image 58c9d72d -> installed files 108/108 vs proof map",
+  "legacy_pins_rejected_by_new_launcher": [
+    "sha256:0337463db09b2ebe8088a108b5e6a25b5b79e3d89d211f7ff455f4e53ddb699f",
+    "sha256:ef1bf3777a6f9dbd8532eca081881c494ec74ac02a0d94263d53dda34e450cf1",
+    "sha256:9c24a361aa53601788b0ddf3439ca8e1ab72e0411c893652f5a0f8ceff5cfc14"
+  ],
+  "notes": [
+    "Pin lives ONLY in scripts/Start-NexusPasswordFirstCandidate.ps1; core launcher unmodified.",
+    "Tags and any other digest are rejected with image_not_qualified before any Docker call.",
+    "No first-setup completion claim: status UNKNOWN in this increment.",
+    "No qualified-browser claim."
+  ]
+}

@@ -1,0 +1,27 @@
+# Git state at password-first launcher increment (2026-12-13)
+
+HEAD: a97f0b5f553b26d0ce49383c5e82cdf2397e7cfb
+Branch: feature/web-control-centre-v01
+
+## Porcelain BEFORE this increment (prior-session work preserved):
+ M docs/web-control-centre/CURRENT-STATUS.md
+?? docs/web-control-centre/current-native-installed-replay-20261213.md
+?? docs/web-control-centre/evidence/current-native-installed-replay-20261213/
+?? docs/web-control-centre/evidence/password-first-committed-replay-20261213/
+
+## Porcelain AFTER this increment:
+ M docs/web-control-centre/CURRENT-STATUS.md
+?? docs/web-control-centre/current-native-installed-replay-20261213.md
+?? docs/web-control-centre/evidence/current-native-installed-replay-20261213/
+?? docs/web-control-centre/evidence/password-first-committed-replay-20261213/
+?? docs/web-control-centre/password-first-launcher-receipt-20261213.md
+?? docs/web-control-centre/evidence/password-first-launcher-20261213/
+?? scripts/Start-NexusPasswordFirstCandidate.ps1
+?? tests/management_password_first_launch_offline.ps1
+
+## Unmodified proof (git diff --stat vs HEAD, empty):
+scripts/Start-NexusManagementCandidate.ps1
+scripts/Start-NexusComposeCandidate.ps1
+tests/management_launch_candidate_offline.ps1
+
+No staging, no commit, no push, no merge performed.

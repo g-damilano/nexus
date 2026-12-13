@@ -4606,6 +4606,138 @@ README-only discovery links, not application merges.
 - No staging/commit/push/network/live actions; no shell tests run by this fold;
   no status inflation.
 
+## 2026-12-13: a97f0b5f native candidate + Docker bookworm installed replay documented
+
+- [Current native installed replay record](current-native-installed-replay-20261213.md)
+  persists sanitized evidence for the source-commit `a97f0b5f`
+  (`a97f0b5f553b26d0ce49383c5e82cdf2397e7cfb`, "feat(management): replace
+  installation codes with password-first setup") native candidate artifact and
+  its installed replay. Documentation/evidence fold only: no new tests, no
+  source edits, no commits, no pushes, no deployments, no container or network
+  operations while producing it.
+- Artifact manifest: wheel `nexus_router-0.1.0-py3-none-any.whl`
+  (366,155 B, SHA-256 `26261d78…e65e`, 108 package members + 5 dist-info,
+  all 108 byte-exact vs a97f0b5f raw blobs, RECORD clean, 5 console scripts);
+  candidate `.deb` `nexus-server_0.1.0+candidate.4276708745ce_all.deb`
+  (363,816 B, SHA-256 `1e81c4b6…437c`, binds wheel SHA + source commit +
+  builder bytes + **port 8766**; 37 structural checks all PASS, including
+  helper `PORT = 8766`, no bootstrap-token print, password-first guidance);
+  proof `proof.json` SHA-256 `e19964bd…2561` (108-entry population). Raw-blob
+  extraction: 114 files (pyproject + README + 109 src/nexus + 3 tests).
+- Installed replay: committed replay script ran in a Docker **Debian 12
+  bookworm** container (image `58c9d72d4935`, uid 10001):
+  **PASS_NATIVE_DEB_PAYLOAD_AND_INSTALLED_CURRENT_MANAGEMENT**, native exit 0,
+  installed package files **108 == proof population**, actual installed app
+  health **200** and config endpoint **401** on port 8766, **no bootstrap
+  file**, owned listener verified, owned child stopped, no systemd install, no
+  host changes, 0 VPN actions. Container isolation verified from inspect:
+  network none, read-only rootfs, cap-drop ALL, no-new-privileges, non-root
+  10001:10001, all binds `:ro`, tmpfs `/work` scratch, memory/CPU/pids limits.
+- First attempt held at package stage (read-only rootfs with no writable
+  TMPDIR; `dpkg-deb --info` rc=2) — corrected **runtime-only** with
+  `TMPDIR=/work`; no source/test/guard change; second attempt passed. The held
+  first attempt is recorded, not concealed.
+- Explicit scope limits: this is a **Docker bookworm payload install only** —
+  NOT a native Debian 13 systemd install/upgrade/server-deploy/installer
+  acceptance for any H01/H02-class gate; "committed installed replay" means
+  the replay **script** is committed at a97f0b5f, while the receipt/evidence
+  are **not** committed (private workspace preserved). The proof is
+  self-reported custody, not attestation; publisher unauthenticated; upgrades
+  unqualified. Live target **192.168.1.16 unchanged and not probed** — its
+  down state is an earlier read-only fact, not a fresh observation. Manual
+  audit of whether the first running user completed password-first setup on
+  18766 remains **UNKNOWN**. Exact source authors remain unknown; no
+  native-method conformance claimed. Artifacts stay private; no raw logs,
+  keys or credentials copied into the repo.
+- Sanitized evidence: [evidence dir](evidence/current-native-installed-replay-20261213/)
+  (replay-output, wheel verification, candidate 37-check summary, container
+  security summary). Register unchanged at 34 scoped / 2 HOLD / 5 NOT_RUN;
+  H9/H12/Q01/G17, viewer STOP, publication and live gates remain held; the
+  last full-suite result (7 failed / 4466 passed) still predates these commits.
+  No push, merge, deploy, live operation or terminal declaration; no status
+  inflation. Old folds and evidence untouched.
+
+## 2026-12-13: password-first launcher overlay (additive, offline-qualified)
+
+- [Password-first launcher receipt](password-first-launcher-receipt-20261213.md)
+  records NEW `scripts/Start-NexusPasswordFirstCandidate.ps1`: an additive
+  overlay that dot-sources the core `Start-NexusManagementCandidate.ps1`
+  unmodified and pins exactly one digest
+  `sha256:58c9d72d4935760008333d16d10eebdf57cacd35e41284b793589ea443f54641`
+  (source commit `a97f0b5f`, wheel `26261d78…`, proof.json `e19964bd…`,
+  108/108 installed-file match after CRLF normalization). The three legacy
+  pins, any tag and any other digest are rejected with
+  `image_not_qualified` before any Docker call; the core is byte-identical to
+  HEAD (`git diff --stat` empty).
+- Container command is strictly `--container-gateway --container-first-setup
+  --port <PORT>` (inserted by the create-argument overlay only after verifying
+  the exact core tail), published on 127.0.0.1 only; all core stopped-binding
+  invariants preserved with identical error codes. Public output is
+  health-only: `token_file`/`token_handling` stripped before any printing; no
+  password-created or token claim.
+- NEW `tests/management_password_first_launch_offline.ps1`: 67/67 offline
+  cases passed, native exit 0 (fully mocked Docker CLI; no network/browser).
+  Covers plan pin rejection, consent zero-side-effects, positive flagged-cmd +
+  no-token output, 28 validator falsifications (incl. legacy-cmd container,
+  0.0.0.0 exposure, docker.sock bind/device, extra port/network, duplicate
+  env), refuse-before-start, no-adoption, uncertain-create-no-retry,
+  prerequisite failures, evidence-resume refusal, browser-after-health.
+  Deviation: host has no `G:` drive, so the harness accepts any absolute
+  fresh root (committed template unedited).
+- Direct CLI smoke: tag → `image_not_qualified` exit 1; exact pin without
+  `-ApproveCreation` → `CONSENT_REQUIRED` plan-only exit 2; nothing created.
+- Holds unchanged: no live launch, first-setup completion **UNKNOWN**, no
+  qualified-browser/H9/ND04 claim, no commit/staging/push/merge, no deploy.
+  Sanitized evidence: [evidence dir](evidence/password-first-launcher-20261213/).
+  Register unchanged at 34 scoped / 2 HOLD / 5 NOT_RUN; no status inflation.
+
+## 2026-12-13: password-first checkpoint readiness at a97f0b5f (docs/evidence fold only)
+
+- [Checkpoint record](password-first-launcher-checkpoint-20261213.md)
+  reconciles the complete uncommitted working set at HEAD
+  `a97f0b5f553b26d0ce49383c5e82cdf2397e7cfb`: 40 pre-existing entries
+  (1 modified `CURRENT-STATUS.md` + 39 untracked files across the native
+  replay, committed-replay-485, launcher, and launcher-independent lanes)
+  plus this fold's own NEW record and evidence dir (44 prospective paths
+  total). No tracked runtime, bootstrap, server or static file is modified:
+  `git diff` over the core launchers, the committed offline template,
+  `src/` and tracked `tests/` is empty; the only source additions are the
+  two NEW launcher-lane files. Foreign-lane STOP rule not triggered.
+- Lane results reused by unchanged-hash custody (no test re-runs in this
+  fold): committed-candidate focused replay **485 passed / 2 pre-existing
+  warnings, exit 0**; native candidate Docker **bookworm** payload replay
+  **37/37 structural checks** and **108/108 installed files == proof
+  population** (payload-install scope only — not systemd/H01/H02, not a
+  server deployment); password-first launcher **67/67** offline cases
+  (producer) + **27/27** held-out probes (independent, 21+6), source/offline
+  only: fully mocked Docker CLI, zero `nexus-unit*` daemon footprint
+  recorded.
+- Provenance-figure correction (old records preserved, not rewritten): the
+  launcher receipt/pin-provenance statement "12 raw mismatches are pure
+  line-ending artifacts" is not reproducible from any tested pair; the
+  independent reviewer's measured table gives raw matches 1 (installed vs
+  proof map), 108 (git blob vs proof map), 1 (git blob vs installed), with 0
+  hard mismatches in all three pairs. The substantive identity claim is
+  independently confirmed: 108/108 after legitimate CRLF normalization.
+- Image pin `sha256:58c9d72d…641` is a **reviewed local artifact** (read-only
+  `docker image inspect` + three-way identity comparison), not published and
+  not attested; it is not a full Docker acceptance.
+- Standing unknowns and holds unchanged: whether the first running user
+  completed password-first setup on the audit container (port 18766) remains
+  **UNKNOWN** — a user manual activity; register stays 34 PASS_SCOPED /
+  2 HOLD / 5 NOT_RUN; the H12 7 AMBIGUOUS static-asset floor is unfixed (both
+  containing files absent from a97f0b5f); the server is not updated; no
+  deployment, push or merge authority; exact source authors remain unknown;
+  no native-method conformance claim.
+- Hygiene: every prospective file scanned — zero trailing whitespace in all
+  docs and both NEW source files; trailing whitespace exists only in 2
+  verbatim capture files (21 + 5 lines), fidelity intentionally preserved;
+  mixed LF/CRLF line endings recorded as-is. No whitespace-clean-everywhere
+  claim is made.
+- No staging, commit or push; the prior one-time commit authorization is not
+  inferred — any future commit requires fresh explicit permission. This fold
+  confers no source qualification.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

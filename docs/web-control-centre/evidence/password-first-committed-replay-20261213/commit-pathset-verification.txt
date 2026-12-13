@@ -1,0 +1,25 @@
+Committed-pathset verification — 2026-12-13, independent committed replay review
+Read-only measurement (git show/diff-tree/log/status); nothing staged or committed.
+
+Commit under review: a97f0b5f553b26d0ce49383c5e82cdf2397e7cfb
+  subject: "feat(management): replace installation codes with password-first setup"
+  parent:  945d80bc0ffd80de34d186d5368508f900b0f433  (verified via git rev-parse HEAD~1)
+  committer/author field: Giacomo Damilano <104920835+g-damilano@users.noreply.github.com>
+  NOTE: the committer identity records who made the commit, NOT who authored the
+  implementation. Original source author remains UNKNOWN (carried forward from
+  password-first-independent-20261213.md and the integration receipt §6). No
+  author invented; no method-compliance claim made.
+
+Path set:
+  git diff-tree --no-commit-id --name-only -r a97f0b5f  -> 119 paths
+  prospective-allowlist-20261213.txt                    -> 119 paths
+  Compare-Object(commit, allowlist)                     -> EMPTY (set-identical)
+  VERDICT: committed path set == 119-path prospective allowlist, exactly.
+
+Privately preserved runtime logs (excluded from the commit, recorded):
+  nexus_debug.log, nexus_info.log — tracked files; last touched by commit
+  267b0d1b (NOT a97f0b5f); absent from the commit path set; git status clean.
+  Preserved privately per user direction; not product changes; not swept in.
+
+Working tree: git status --porcelain -> 0 entries before and after this review
+  (the only additions by this review are the new receipt and its evidence dir).

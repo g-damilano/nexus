@@ -1,0 +1,35 @@
+{
+  "wheel_path": "<private-workspace>/dist/nexus_router-0.1.0-py3-none-any.whl",
+  "wheel_sha256": "26261d782f1891b870c86f9f22b8f9defdd166103b7c6849ea7986d08c50e65e",
+  "wheel_bytes": 366155,
+  "source_commit": "a97f0b5f553b26d0ce49383c5e82cdf2397e7cfb",
+  "member_total": 113,
+  "package_members": 108,
+  "dist_info_members": 5,
+  "directory_entries": 0,
+  "byte_mismatch_count": 0,
+  "tracked_source_not_in_wheel": [
+    "src/nexus/providers/.gitattributes"
+  ],
+  "record_problems": [],
+  "metadata": {
+    "name": "nexus-router",
+    "version": "0.1.0",
+    "metadata_version": "2.4",
+    "wheel_version": "1.0",
+    "root_is_purelib": "true",
+    "tag": "py3-none-any",
+    "generator": "setuptools (83.0.0)"
+  },
+  "console_scripts": {
+    "nexus-config": "nexus.utilities.config_tools:main",
+    "nexus-diagnostics": "nexus.testing_cli:main",
+    "nexus-management": "nexus.management.bootstrap:main",
+    "nexus-runtime": "nexus.runtime_service:main",
+    "nexus-secrets": "nexus.utilities.secret_tools:main"
+  },
+  "is_retained_93_95_pin": false,
+  "proof_sha256": "e19964bd6e6a940849c0c60cab5a44f539292af5799ddafa5b1fac4060442561",
+  "structural_ok": true,
+  "note": "Sanitized copy: host paths redacted; all 108 package members byte-exact against a97f0b5f raw blobs (zero mismatches)."
+}
