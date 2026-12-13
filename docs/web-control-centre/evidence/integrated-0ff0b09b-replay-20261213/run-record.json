@@ -1,0 +1,75 @@
+{
+  "receipt": "docs/web-control-centre/integrated-0ff0b09b-replay-20261213.md",
+  "date": "2026-12-13",
+  "head": "0ff0b09bfcd2a4ec542b22e24e47a794e1be89fc",
+  "branch": "feature/web-control-centre-v01",
+  "isolation": {
+    "mode": "fresh exact-commit detached worktree (git worktree add --detach)",
+    "path": "C:/Users/giaco/AppData/Local/Temp/opencode/nexus-integrated-0ff0b09b-20261213",
+    "primary_untouched": true,
+    "existing_worktrees_reused": false,
+    "note": "primary checkout carries 9 untracked native-replace paths from concurrent work; isolated worktree contains only the committed 0ff0b09b tree, so uncommitted test files cannot enter collection"
+  },
+  "interpreter": {
+    "path": "C:/Users/giaco/AppData/Local/Programs/Python/Python312/python.exe",
+    "version": "Python 3.12.10",
+    "packages": {
+      "pytest": "9.2.0",
+      "pytest-asyncio": "1.5.0",
+      "loguru": "0.8.0",
+      "aiohttp": "3.14.5",
+      "cryptography": "51.0.1"
+    },
+    "selection_basis": "same interpreter as the exact baseline full-suite receipt (password-first-management-tests-fullsuite-receipt-20261213.md, committed at a97f0b5f)",
+    "alternative_observed": "J:/GitHub/nexus/.venv/Scripts/python.exe exists (Python 3.12.10, cryptography 51.0.0); not used; recorded, not assumed"
+  },
+  "harness": {
+    "wrapper": "scripts/safe_pytest.py",
+    "sha256": "4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad",
+    "identical_primary_and_worktree": true,
+    "plugin": {
+      "module": "zt_real_loguru",
+      "path": "H:/nexus-fullsuite-wt/zt_real_loguru.py",
+      "sha256": "c56915f7e8765fe99f28c3dafcc5607464f39e7070696e6806aed7c45a279934",
+      "matches_post_sar_pin": true
+    }
+  },
+  "environment": {
+    "PYTHONIOENCODING": "utf-8",
+    "PYTHONPATH": "H:/nexus-fullsuite-wt;<worktree>",
+    "TEMP_TMP": "C:/Users/giaco/AppData/Local/Temp/opencode",
+    "LOGR_FACTS": "DEVIATION: full run received a placeholder path (provision_logr_facts() output was set only in the collect-preflight shell: nexus-logr-facts-izbudgo5/logr-facts.json). The frozen preformat node passed and the failed set was unaffected; recorded honestly, no second full run performed.",
+    "NEXUS_VARS": "stripped by safe_pytest.py itself; NEXUS_REGIONS_DIR/VPN_LIBRARY_PATH/NEXUS_DNS_STATE pointed at the harness isolated tempdir"
+  },
+  "guard_preflight": {
+    "command": "python -B -P scripts/safe_pytest.py --check-guard",
+    "native_exit": 0,
+    "output": "Guard self-check: asyncio internal socketpair allowed; application bind/connect/DNS/process blocked before execution"
+  },
+  "collect_preflight": {
+    "command": "python -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin -p zt_real_loguru tests --collect-only",
+    "collected": "4735/4739 tests collected (4 deselected) in 6.77s",
+    "guard_blocked_events": [],
+    "wall_seconds_observed": 7.38,
+    "private_capture_sha256": "54e637f04ace79121b75741eec47b2302916109ae3595d08f1ca6fce3a2481da"
+  },
+  "full_run": {
+    "command": "python -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin -p zt_real_loguru tests",
+    "cwd": "<worktree>",
+    "run_count": 1,
+    "native_exit": 1,
+    "summary": "7 failed, 4720 passed, 8 skipped, 4 deselected, 8 warnings in 276.46s (0:04:36)",
+    "collected_population": 4739,
+    "guard_blocked_events": [],
+    "packaged_imports_line": "Packaged imports: <repo>/src/nexus; offline guard active",
+    "cleanup_note": "Note: isolated tempdir cleanup incomplete (PermissionError); exit code reflects the pytest result",
+    "private_capture_sha256": "fedff9fa5097d54656eeab1ad9990bc29f20e5b30f0a305eb3d70cd3a8b3a8ef",
+    "wall_seconds": "pytest internal 276.46s; shell stopwatch failed (typo) so no independent wall measurement; native exit captured as 1"
+  },
+  "canonical_exclusions": [
+    "tests/test_observability.py::test_metrics_server_serves_collector_output",
+    "tests/test_runtime.py::test_runtime_proxies_upstream_response",
+    "tests/test_connection_executor.py::test_spawn_openvpn_filters_redirect_gateway_by_default",
+    "tests/test_connection_executor.py::test_spawn_openvpn_honours_redirect_gateway_flag"
+  ]
+}

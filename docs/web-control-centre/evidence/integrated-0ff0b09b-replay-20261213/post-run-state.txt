@@ -1,0 +1,32 @@
+Post-run state (2026-12-13, after the single full run):
+
+Isolated worktree C:/Users/giaco/AppData/Local/Temp/opencode/nexus-integrated-0ff0b09b-20261213:
+  HEAD: 0ff0b09bfcd2a4ec542b22e24e47a794e1be89fc
+  git status --porcelain: EMPTY (no tracked-log or generated-file side effects landed in the worktree)
+  Private test-generated artifacts remained in the harness isolated tempdirs and
+  C:/Users/giaco/AppData/Local/Temp/opencode only; none copied to the repository.
+
+Primary checkout H:/nexus-wcc-v01:
+  HEAD: 0ff0b09bfcd2a4ec542b22e24e47a794e1be89fc (unchanged)
+  Tracked files: clean (no modifications by this replay)
+  Untracked: the same 9 pre-existing native-replace paths from the concurrent worker,
+  untouched by this replay:
+    docs/web-control-centre/evidence/native-replace-independent-20261213/
+    docs/web-control-centre/evidence/native-replace-independent-correction-20261213/
+    docs/web-control-centre/evidence/native-replace-transaction-20261213/
+    docs/web-control-centre/evidence/native-replace-transaction-correction-20261213/
+    docs/web-control-centre/native-replace-independent-20261213.md
+    docs/web-control-centre/native-replace-independent-correction-20261213.md
+    docs/web-control-centre/native-replace-transaction-receipt-20261213.md
+    scripts/management_native_replace_transaction.py
+    tests/test_management_native_replace_transaction.py
+  scripts/safe_pytest.py SHA-256: 4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad
+  (identical to the worktree copy; harness unchanged)
+
+Private artifacts (paths only, contents never published):
+  C:/Users/giaco/AppData/Local/Temp/opencode/nexus-integrated-0ff0b09b-fullrun.txt
+    SHA-256 fedff9fa5097d54656eeab1ad9990bc29f20e5b30f0a305eb3d70cd3a8b3a8ef
+  C:/Users/giaco/AppData/Local/Temp/opencode/nexus-integrated-0ff0b09b-collect.txt
+    SHA-256 54e637f04ace79121b75741eec47b2302916109ae3595d08f1ca6fce3a2481da
+  C:/Users/giaco/AppData/Local/Temp/opencode/nexus-offline-y_n739qr/ (collect-run isolated tempdir; cleanup incomplete per harness note)
+  C:/Users/giaco/AppData/Local/Temp/opencode/nexus-offline-pbve3cfc/ (full-run isolated tempdir; cleanup incomplete per harness note)

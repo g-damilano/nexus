@@ -1,0 +1,45 @@
+{
+  "correction": "LOGR_FACTS placeholder deviation (receipt section 3) — targeted qualification, versioned append 2026-12-13",
+  "consumer_identification": {
+    "runtime_consumer": "tests/test_independent_preformat.py::test_foreign_exception_no_additional_format_callbacks",
+    "contract": "the test itself writes synthetic facts JSON to os.environ['LOGR_FACTS'] at line 53 (Path(...).write_text), then asserts attached == baseline at line 54; no skip/xfail markers exist in the file (full source read)",
+    "other_consumers": "none: grep over tests/ finds only this runtime consumer and tests/test_management_replay_preformat_provision.py, which tests the provisioner FUNCTIONS in-process (env-dict composition, fresh-path uniqueness) and does not consume the suite's LOGR_FACTS; grep over src/nexus finds zero LOGR_FACTS references"
+  },
+  "full_run_evidence": {
+    "placeholder_path": "C:/Users/giaco/AppData/Local/Temp/opencode/nexus-logr-facts-izbudgo-placeholder",
+    "exists": true,
+    "last_write_time": "2026-12-13 22:38:48 (inside the full-run window)",
+    "sha256": "497d4f8d96a4c8d1352743d07d0930c0bf23fea9cbd113fc41653b88e768cbab",
+    "in_failed_set": false,
+    "interpretation": "the node's own fixture wrote the placeholder path successfully during the full run; the pass was genuine assertions, not skip/fallback/noop"
+  },
+  "targeted_rerun": {
+    "scope": "ONE node only, no full-suite rerun (4739 not repeated)",
+    "command": "python -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin -p zt_real_loguru tests/test_independent_preformat.py::test_foreign_exception_no_additional_format_callbacks",
+    "same_shell_provisioning": true,
+    "provisioned_facts_path": "C:/Users/giaco/AppData/Local/Temp/opencode/nexus-logr-facts-nw6hanaz/logr-facts.json",
+    "provisioner": "scripts.management_replay_preformat_provision.provision_logr_facts() (existing qualified provisioner only; no new metadata)",
+    "plugin_pin": "zt_real_loguru, H:/nexus-fullsuite-wt/zt_real_loguru.py, sha256 c56915f7e8765fe99f28c3dafcc5607464f39e7070696e6806aed7c45a279934",
+    "guard_preflight_and_imports": "harness printed 'Packaged imports: <repo>/src/nexus; offline guard active'",
+    "native_exit": 0,
+    "nodeid": "tests/test_independent_preformat.py::test_foreign_exception_no_additional_format_callbacks",
+    "counts": "1 passed in 0.11s",
+    "guard_blocked_events": [],
+    "facts_file_written_by_test": true,
+    "facts_file_sha256": "497d4f8d96a4c8d1352743d07d0930c0bf23fea9cbd113fc41653b88e768cbab",
+    "facts_hash_identical_to_placeholder_run": true
+  },
+  "why_failed_set_comparison_unaffected": [
+    "the 7 failed nodes are static-asset pin-drift tests (test_management_a02_projection.py, test_management_batch_composition.py); neither reads LOGR_FACTS",
+    "the placeholder path write succeeded during the full run (file exists, written in-window), so no path-binding error could have altered any node outcome",
+    "the only runtime consumer passed with genuine assertions under both the placeholder and the correctly provisioned path, producing byte-identical facts payloads (same SHA-256)"
+  ],
+  "equivalence_unqualified": [
+    "this is a 1-node targeted qualification at one commit; it is NOT a full-suite equivalence claim and does not qualify the whole 4739 population",
+    "the full-campaign invocation still DEVIATED: that single full run's environment carried the placeholder LOGR_FACTS path instead of provision_logr_facts() output; the focused correction does not retroactively canonicalize that run",
+    "the deviation's practical impact is bounded: fresh-unique filename in a shared approved temp dir (no overwrite race), contract-wise the provisioner step was bypassed for that invocation",
+    "quiet-mode runs do not enumerate the 8 skipped nodes; source-level absence of skip markers on the consumer is the basis for the genuine-pass conclusion",
+    "facts file contents remain private; only path binding and SHA-256 are recorded"
+  ],
+  "original_result_preserved": "full-run RED stands unchanged: 7 failed / 4720 passed / 8 skipped / 4 deselected, native exit 1, guard []; H12/Q01/G17 remain HOLD"
+}

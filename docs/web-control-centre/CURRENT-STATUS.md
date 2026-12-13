@@ -4781,3 +4781,26 @@ README-only discovery links, not application merges.
   explicitly in the record. Verdict carried forward: SOURCE-QUALIFIED ONLY —
   docs-only fold confers no new source credit. No staging/commit/push; future
   mechanical commit permission NOT inferred; deployment/live authority absent.
+
+## 2026-12-13: Integrated full-suite replay at exact commit 0ff0b09b folded (docs-only)
+
+- [Receipt](integrated-0ff0b09b-replay-20261213.md) + 6-file evidence dir
+  verified without rerun: exact-commit detached worktree, guard PASS, one full
+  run — **7 failed / 4720 passed / 8 skipped / 4 deselected**, native exit 1,
+  guard `[]`; the 7-node AMBIGUOUS-H12 floor retained exactly as sealed in
+  `failed-nodeids.txt`; zero new/disappeared failures; no full-green claim.
+- Baseline: committed 7F/4715P receipt (collected 4734, raw-capture hash
+  re-verified); +5 delta (passed side only) attribution **UNKNOWN** — old
+  baseline ran on a lost dirty tree; nearest exact receipt, not a clean-commit
+  baseline. LOGR_FACTS placeholder deviation **preserved, not canonicalized**:
+  targeted sole-consumer 1P rerun byte-equal (`497d4f8d…8cbab` both runs),
+  qualifying that node only — no whole-campaign equivalence, no rerun.
+- Native-replace lanes (other worker) remain **BLOCKED** pending the
+  real-consumer contract — not closed, untouched, excluded. Reviewed
+  local-commit authority exists; **no commit in this packet**, no staging/
+  push/merge. Future SCOPED docs commit: this status + receipt + 6 evidence
+  files (8 paths); all 21 native-replace untracked files excluded. Owned-path
+  hygiene verified: 0 trailing whitespace, 0 new credential hits (2
+  pre-existing declared synthetic fixtures).
+- Full replay is not installed/human/H12 closure; Q01/G17 remain HOLD; no
+  acceptance or terminal claim.

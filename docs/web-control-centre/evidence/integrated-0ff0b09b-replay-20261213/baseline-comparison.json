@@ -1,0 +1,43 @@
+{
+  "comparison_baseline": {
+    "receipt": "docs/web-control-centre/password-first-management-tests-fullsuite-receipt-20261213.md",
+    "committed_at": "a97f0b5f553b26d0ce49383c5e82cdf2397e7cfb",
+    "tracked_at_head": true,
+    "raw_capture": {
+      "path_private": "C:/Users/giaco/AppData/Local/Temp/opencode/fullsuite-password-first-after-20261213.txt",
+      "sha256": "bd4cd53aff0aee24e7831950cbb450fb244e8e496dc13127b970e9edd2b41ef8",
+      "receipt_hash_match": true,
+      "verified_this_session": true
+    },
+    "counts": "7 failed, 4715 passed, 8 skipped, 4 deselected, 8 warnings in 233.82s",
+    "collected_population": 4734,
+    "measurement_caveat": "measured on an UNCOMMITTED tree (48 modified + 18 untracked at recording, HEAD 945d80bc); the tree state was not preserved, so it is the nearest exact receipt, not a clean-commit baseline"
+  },
+  "historical_comparator": {
+    "receipt": "docs/web-control-centre/integration-campaign-post-sar-logq-20261211.md (commit 274ae19a, dispatch 0eade752)",
+    "counts": "7 failed, 4466 passed, 8 skipped, 4 deselected in 120.36s",
+    "collected_population": 4485,
+    "status": "historical; superseded by the 7F/4715P receipt; the 7 failed node ids are the same family"
+  },
+  "resolution_of_coordinator_reference": "The '7F4715P 8skip 4deselected' figure resolves to the committed receipt above; its raw capture was re-verified by SHA-256 this session. The '7F4466P' figure is the earlier 274ae19a record. password-first-source-custody-20261213.md recorded the '7F4715P producer floor' as unresolved at that time (producer attribution); the receipt file itself exists and is committed.",
+  "current_run": {
+    "counts": "7 failed, 4720 passed, 8 skipped, 4 deselected, 8 warnings in 276.46s",
+    "collected_population": 4739
+  },
+  "failed_set_comparison": {
+    "method": "exact normalized node-id set equality (checkout prefix stripped), baseline list extracted from the private raw capture, current list from the current private capture",
+    "baseline_count": 7,
+    "current_count": 7,
+    "new_failures": [],
+    "disappeared_failures": [],
+    "sets_identical": true
+  },
+  "population_delta": {
+    "collected": "+5 (4734 -> 4739)",
+    "passed": "+5 (4715 -> 4720)",
+    "failed_skipped_deselected": "unchanged (7/8/4)",
+    "attribution": "UNKNOWN per-test: the delta lies between the lost uncommitted replay tree and committed a97f0b5f. Verifiable facts: a97f0b5f..HEAD touches no tests/*.py (only 3 new .ps1 installer scripts and docs), so HEAD collection equals a97f0b5f collection; harness and canonical exclusions unchanged. Not a harness/oracle change; no arbitrary deselection was applied.",
+    "scoped_probe": "the three newly committed test files (test_inventory_review_ui_contract.py, test_linux_server_package_current.py, test_password_first_setup.py) collect 81 tests at HEAD; they were plausibly present in the replay tree as untracked files, so they do not by themselves explain +5"
+  },
+  "verdict": "One full-suite replay at committed HEAD 0ff0b09b: RED with the exact retained 7-node AMBIGUOUS-H12 pin-drift family; zero new failures; zero disappeared failures. H12/Q01/G17 remain HOLD. No acceptance claimed."
+}
