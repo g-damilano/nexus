@@ -1,0 +1,16 @@
+﻿PASS  R0 immutable-identity-stored
+PASS  R1 invalid-export-no-download-no-call ÔÇö downloads=0 extraCalls=0
+PASS  R2 export-sends-bound-body-export-true ÔÇö {"from_utc":null,"to_utc":null,"severity":"error","limit":64,"export":true}
+PASS  R3 download-is-displayed-result ÔÇö downloads=1
+PASS  R4 busy-no-download-typed-status ÔÇö downloads=0 status=A query is already running or the session is unavailable; nothing was exported.
+PASS  R5 edit-invalidates-freshness
+PASS  R5b invalidated-export-blocked
+PASS  R5c rerun-restores-export
+PASS  R6 parse400-no-download-clear-evidence
+PASS  R7 signout-no-download-evidence-cleared
+PASS  R7b no-new-login-carry
+PASS  R8 duplicate-export-single-post-single-download ÔÇö posts=1 downloads=1 status=Exported as nexus-runtime-retry-log-query.json: the downloaded file is the actual response to the export request (export:true) for the displayed query, and the displayed evidence now shows that export response. Error records only, from a bounded snapshot; not health evidence and not a durable audit. pending=false fresh=true session=set
+PASS  R9 superseded-export-not-downloaded ÔÇö downloads=0 fresh=15
+PASS  R10 no-result-persistence
+PASS  R11 product-text-corrected ÔÇö stale=false truthful=true unsupported-listed=true
+SUMMARY checks=15 failures=0 harnessError=false

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "date": "2026-12-13",
+  "scope": "independent retest of frozen corrected inventory consumer candidate (uncommitted working tree at HEAD e4a4843e)",
+  "label": "working-tree validation only; not committed replay; not product acceptance; source-qualified scope only",
+  "head": "e4a4843e93d16652d09dbe288951b9ab9ddf3e05 (verified pre and post, unchanged)",
+  "interpreter": "CPython 3.12.10",
+  "harness": "scripts/safe_pytest.py unmodified; -B -P; native exit codes recorded",
+  "qualified_preload": "H:\\nexus-fullsuite-wt\\zt_real_loguru.py SHA256 C56915F7E8765FE99F28C3DAFCC5607464F39E7070696E6806AED7C45A279934 verified; PYTHONPATH=H:\\nexus-fullsuite-wt;H:\\nexus-wcc-v01; PYTHONIOENCODING=utf-8",
+  "custody_verified_pre_and_post": {
+    "inventory_review.py+mirror": "321E11D8067AD916560883B7F830B2F195A54C64D9959073A73DBAC4B4C12DCF (byte-equal; matches coordinator frozen value)",
+    "server.py+mirror": "A94F0AA904AC5F7F3F88FF3EE855A0EA6E5E8023E4C79CA0D821A12A3CDCC5FB (byte-equal; matches coordinator frozen value)",
+    "tests/test_inventory_report_http.py": "96E38039B0D6B100D09BB5E85B3649EE8CC169A0C19EA986870FE1F91FCC1241 (matches coordinator frozen value)",
+    "core inventory_report.py+mirror": "ADD4C0D85753FDDCF7FD66CD124DE1C720852D5909AEBA942657433374F4B9B9 UNCHANGED -> prior core qualification stands; core heldouts not repeated per directive",
+    "tests/test_inventory_report.py": "414ACE03DD8C8BA59DCC9F873D0664F42B57B08FF9B37D9AE581916887A014E5 UNCHANGED"
+  },
+  "repair_seams_reviewed_in_source": [
+    "C1: server.py:867-877 final authority() wrapped; HTTPUnauthorized -> withdraw_if_exact(token, result['baseline_id']) then re-raise 401; withdrawal corrects state, never delivery proof",
+    "cancellation guard: server.py:848-849 and :911-912 caller.cancelling() -> CancelledError",
+    "C2: inventory_review.py:295-315 _recheck_bound resolves actual current slot+session via require_session; identity mismatch -> fixed 409 inventory_baseline_conflict with current id; changes() rebinds at :460/:467/:474 plus baseline identity recheck :475-478; withdraw_if_exact :328-341 exact-publication identity preserved"
+  ],
+  "commands": [
+    {"phase": "population-pin", "cmd": "python -B -P scripts/safe_pytest.py tests/test_inventory_report.py tests/test_inventory_report_http.py tests/test_management_accounts_integration.py tests/test_profile_inventory.py tests/test_vpn_utils.py --collect-only -q", "result": "42+34+1+86+12=175", "exit": 0},
+    {"phase": "focused-regression-175-includes-consumer-34", "cmd": "python -B -P scripts/safe_pytest.py tests/test_inventory_report.py tests/test_inventory_report_http.py tests/test_management_accounts_integration.py tests/test_profile_inventory.py tests/test_vpn_utils.py -q", "result": "175 pass (dots 72+72+31)", "exit": 0, "guard": []},
+    {"phase": "acr-qualified-78", "cmd": "python -B -P scripts/safe_pytest.py -q --tb=short -o addopts= -p pytest_asyncio.plugin -p zt_real_loguru -p scripts.egress_diagnostic_test_cleanup tests/test_account_change_review.py (PYTHONPATH/PYTHONIOENCODING per qualified method)", "result": "78 passed in 9.43s", "exit": 0, "guard": []},
+    {"phase": "sealed-6case-repro-unchanged", "cmd": "python -B -P scripts/safe_pytest.py <temp>\\test_inventory_consumer_holdout.py -q", "result": "6 pass (was 3 pass / 3 fail on 2026-12-12)", "exit": 0, "guard": []},
+    {"phase": "cancellation-feasibility", "cmd": "python -B -P scripts/safe_pytest.py <temp>\\test_inventory_fix_cancellation.py -q -s", "result": "pass; OBSERVATION cancellation_at_final_boundary: baseline_stored=True", "exit": 0, "guard": []}
+  ],
+  "prior_defect_gaps_status": {
+    "C1_shape1_csrf_rotation_mid_flight": "CLOSED - final 401 and baseline withdrawn (previous state restored)",
+    "C1_shape2_transport_closing_mid_flight": "CLOSED - final 401 and baseline withdrawn",
+    "C2_slot_supersession_different_baseline_id": "CLOSED - fixed 409 inventory_baseline_conflict with current id; no stale diff"
+  },
+  "observation_O1": {
+    "topic": "cancellation at the final publication boundary",
+    "observed": "caller.cancelling() guard (server.py:848-849) raises CancelledError, but the withdrawal block :867-877 catches only HTTPUnauthorized -> published baseline REMAINS stored after a cancelled request with no delivered response",
+    "classification": "coordinator-judgment observation, NOT claimed as a defect; cancellation is not authority loss; CAS recovery (retried create -> 409 revealing current id; client never received the id) is the contract-designed path; :890-891 re-raise and finally slot release correct",
+    "authoring_note": "first-failure capture preserved: direct task cancellation surfaced at the pytest-asyncio runner; fixture restructured to a child task, code under test unchanged"
+  },
+  "impact_truthfulness": "mixed explicit/legacy -> per-entry 'unknown', affected_services_total=0; known explicit pair is a lower bound subsumed by unknown; total=0 must never be read as 'no saved service references the endpoint'",
+  "harness_note": "isolated tempdir cleanup incomplete (PermissionError) emitted by harness; exit codes reflect pytest results",
+  "foreign_lanes_preserved_untouched": [
+    "docs/web-control-centre/CURRENT-STATUS.md (other lane)",
+    "account-change-review independent files (other lane)",
+    "static-log lane: nexus/management/static/app.js + index.html modified, tests/test_runtime_log_ui_contract.py untracked",
+    "docs/web-control-centre/evidence/inventory-report-consumer-correction-20261213/ (producer correction evidence)",
+    "all 2026-12-12 evidence dirs immutable, including inventory-report-consumer-independent-20261212"
+  ],
+  "raw_captures_in_approved_temp": [
+    "inv-fix-collect.txt", "inv-fix-regression.txt", "inv-fix-acr.txt",
+    "inv-fix-holdout-run.txt", "inv-fix-cancellation-run.txt (first authoring failure, preserved)",
+    "inv-fix-cancellation-run2.txt", "inv-cons-holdout/*.py", "inv-cons-server-diff2.txt"
+  ],
+  "verdict": "SOURCE-QUALIFIED for the tested scope: all requested populations green (175P exit 0, ACR 78P qualified exit 0, sealed 6-case repro 6/6 exit 0, guard [] everywhere); C1x2 and C2 closed; observation O1 recorded for coordinator judgment. No installed/UI journey, no product acceptance, no H/Q gate closure; mirror retirement not qualified; commit authority remains open."
+}

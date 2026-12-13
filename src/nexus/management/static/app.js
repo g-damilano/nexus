@@ -31,6 +31,13 @@ let historyReturnToRepair = false;
 let draft = null;
 let busy = false;
 let importRefreshPending = false;
+let runtimeLogGeneration = 0;
+let runtimeLogPending = false;
+let runtimeLogFresh = null;
+// Per-request owner token: only the request that owns the pending slot may
+// clear it and re-enable the buttons, so a late response from an older request
+// never clobbers a newer request or the signed-out state.
+let runtimeLogRequestOwner = null;
 let mode = "control";
 let controlView = "overview";
 let libraryOrigin = "overview";
@@ -120,6 +127,20 @@ function signedOut(reason = "expired") {
       : "Signed out. Local drafts and temporary inputs were cleared. Nothing will be replayed. Restart management to issue a new local one-time token.")
     : "Local authorization ended. Local service drafts and temporary inputs were cleared. Drafts are not retained across sign-in because operator and instance continuity cannot be proved. No operation will be replayed. Sign in again to start a new draft.";
   clearDraft();
+  runtimeLogGeneration += 1;
+  runtimeLogPending = false;
+  runtimeLogFresh = null;
+  runtimeLogRequestOwner = null;
+  $("runtime-log-status").textContent = "";
+  $("runtime-log-status").hidden = true;
+  $("runtime-log-status").classList.remove("nx-note-error");
+  $("runtime-log-evidence").replaceChildren();
+  $("runtime-log-evidence").hidden = true;
+  $("runtime-log-from").value = "";
+  $("runtime-log-to").value = "";
+  $("runtime-log-limit").value = "64";
+  $("runtime-log-run").disabled = false;
+  $("runtime-log-export").disabled = true;
   libraryTask = "overview";
   libraryReturnFocus = null;
   accountContext = null;
@@ -1246,6 +1267,218 @@ function renderAdvanced() {
     $("advanced-services").append(details);
   }
 }
+const RUNTIME_LOG_STAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z$/;
+const RUNTIME_LOG_EXPORT_FILENAME = "nexus-runtime-retry-log-query.json";
+function runtimeLogQueryBody(exportRequested) {
+  const from = $("runtime-log-from").value.trim();
+  const to = $("runtime-log-to").value.trim();
+  for (const [value, label] of [[from, "From"], [to, "To"]]) {
+    if (value && (!RUNTIME_LOG_STAMP.test(value) || Number(value.slice(0, 4)) < 1970 || Number(value.slice(0, 4)) > 9998)) {
+      throw new Error(`${label} must be strict UTC YYYY-MM-DDTHH:MM:SS.ffffffZ with year 1970–9998, or empty for an unbounded side.`);
+    }
+  }
+  if (from && to && from > to) throw new Error("From must not be after To. No query was sent.");
+  const limit = Number($("runtime-log-limit").value);
+  if (!Number.isInteger(limit) || limit < 1 || limit > 64) throw new Error("Limit must be a whole number from 1 to 64. No query was sent.");
+  // Frozen fresh copy per call: the stored identity can never be mutated by a
+  // caller, and export re-sends via Object.assign (its own copy).
+  return Object.freeze({from_utc: from || null, to_utc: to || null, severity: "error", limit: limit, export: exportRequested});
+}
+// Safe shape check for a successful query/export envelope before it is
+// rendered, stored or downloaded. A 200 with a malformed body is an error,
+// never fresh or partial evidence.
+function runtimeLogResultShapeOk(result) {
+  return Boolean(result) && typeof result === "object" && !Array.isArray(result)
+    && typeof result.contract === "string"
+    && Array.isArray(result.rows)
+    && Boolean(result.source_snapshot) && typeof result.source_snapshot === "object";
+}
+function runtimeLogStatus(text, error = false) {
+  $("runtime-log-status").textContent = text;
+  $("runtime-log-status").hidden = !text;
+  $("runtime-log-status").classList.toggle("nx-note-error", error);
+}
+function runtimeLogError(error) {
+  if (error.status === 400) return "Invalid runtime log query. Check the strict UTC stamps, limit and window; the source returned nothing.";
+  if (error.status === 503) return "Runtime log source unavailable. No evidence was retrieved; anything previously displayed is stale and not a health claim.";
+  return "Query could not be completed. No evidence was retrieved; anything previously displayed is stale and not a health claim.";
+}
+function runtimeLogField(label, value) {
+  const row = element("p", undefined, "nx-mono");
+  row.append(document.createTextNode(`${label}: `), element("span", value === null || value === undefined ? "none" : String(value)));
+  return row;
+}
+function renderRuntimeLog(result) {
+  const evidence = $("runtime-log-evidence");
+  evidence.replaceChildren();
+  const snapshot = result.source_snapshot;
+  const summary = element("div", undefined, "nx-tight");
+  summary.append(element("h3", "Query evidence"));
+  summary.append(element("p", "Bounded retrieval of at most 64 executor failure records. This is not the complete window or history, and empty matches are not proof of health or absence of failures.", "nx-muted"));
+  for (const [label, value] of [
+    ["Source state", snapshot.state], ["Coverage", snapshot.coverage],
+    ["Retention", snapshot.retention], ["Attach generation", snapshot.attach_generation],
+    ["Capacity", snapshot.capacity], ["Snapshot limit", snapshot.snapshot_limit],
+    ["Snapshot truncated", snapshot.truncated], ["Oldest sequence", snapshot.oldest_sequence],
+    ["Latest sequence", snapshot.latest_sequence], ["Evicted", snapshot.evicted],
+    ["Discarded on attach", snapshot.discarded_on_attach], ["Rejected", snapshot.rejected],
+    ["Ignored", snapshot.ignored], ["Observer failures", snapshot.observer_failures],
+    ["Retrieved", result.retrieved_count], ["Matched", result.matched_count],
+    ["Returned", result.returned_count], ["Query truncated", result.query_truncated],
+  ]) summary.append(runtimeLogField(label, value));
+  evidence.append(summary);
+  for (const row of result.rows) {
+    const item = element("div", undefined, "nx-tight nx-selected");
+    for (const [label, field] of [
+      ["Timestamp", "timestamp"], ["Attempt", "attempt"], ["Dry run", "dry_run"],
+      ["Execution context", "execution_context"], ["Severity", "severity"],
+      ["Kind", "kind"], ["Message", "message"], ["Source", "source"],
+      ["Scope", "scope"], ["Sequence", "sequence"], ["Attach generation", "attach_generation"],
+    ]) item.append(runtimeLogField(label, row[field]));
+    evidence.append(item);
+  }
+  evidence.hidden = false;
+}
+// Cancellation-of-relevance policy: ANY control edit invalidates generation
+// and freshness, even while a request is pending. The network request may
+// still finish, but its result is then stale: it is never rendered, stored,
+// downloaded or used to re-enable export, and there is no blind auto retry.
+// The pending UI stays until the request's own completion cleans it up via
+// its owner token (so a sign-out or a newer request is never clobbered).
+for (const id of ["runtime-log-from", "runtime-log-to", "runtime-log-limit"]) {
+  $(id).addEventListener("input", () => {
+    runtimeLogGeneration += 1;
+    runtimeLogFresh = null;
+    $("runtime-log-export").disabled = true;
+    runtimeLogStatus("Controls changed since the last successful query; export is unavailable until you run the query again. Any request already in flight will be ignored when it finishes; nothing stale is displayed, enabled or carried into new evidence.");
+  });
+}
+async function runRuntimeLogQuery() {
+  if (runtimeLogPending || !session || busy) return {outcome: "no-result", reason: "busy"};
+  let body;
+  try { body = runtimeLogQueryBody(false); }
+  catch (error) {
+    runtimeLogFresh = null;
+    $("runtime-log-export").disabled = true;
+    runtimeLogStatus(`${error.message} Export is blocked until a query succeeds with the current controls.`, true);
+    return {outcome: "invalid", reason: error.message};
+  }
+  runtimeLogPending = true;
+  const owner = {};
+  runtimeLogRequestOwner = owner;
+  const generation = ++runtimeLogGeneration;
+  $("runtime-log-run").disabled = true;
+  $("runtime-log-export").disabled = true;
+  runtimeLogStatus("Running query…");
+  try {
+    const result = await api("/api/runtime-logs/query", "POST", body);
+    // Relevance guards: a generation bump (control edit or sign-out), session
+    // loss, or a newer owning request makes this response stale — ignored,
+    // never rendered, stored or re-enabled.
+    if (generation !== runtimeLogGeneration || !session || runtimeLogRequestOwner !== owner) {
+      return {outcome: "no-result", reason: "stale"};
+    }
+    if (!runtimeLogResultShapeOk(result)) {
+      runtimeLogFresh = null;
+      $("runtime-log-evidence").replaceChildren();
+      $("runtime-log-evidence").hidden = true;
+      runtimeLogStatus("The source returned a malformed result; nothing was retrieved, no evidence is displayed and no export is available.", true);
+      return {outcome: "error", reason: "malformed-result"};
+    }
+    renderRuntimeLog(result);
+    // Immutable identity of the successful query: exact body, generation and
+    // displayed result. Export may only re-send this exact body with
+    // export:true; it never reads the currently edited controls.
+    runtimeLogFresh = {generation, body, result};
+    runtimeLogStatus("Query completed. Rows are error records only, from a bounded retrieved snapshot; empty matches are not proof of health or absence of failures.");
+    return {outcome: "success", result};
+  } catch (error) {
+    if (generation !== runtimeLogGeneration || !session || runtimeLogRequestOwner !== owner) return {outcome: "no-result", reason: "stale"};
+    runtimeLogFresh = null;
+    $("runtime-log-evidence").replaceChildren();
+    $("runtime-log-evidence").hidden = true;
+    runtimeLogStatus(`${runtimeLogError(error)} Nothing was retrieved; no evidence is displayed and no export is available.`, true);
+    return {outcome: "error", reason: error.message};
+  } finally {
+    // Only this request's own completion cleans the pending slot; a newer
+    // request or a sign-out already owns/cleared it and must not be clobbered.
+    if (runtimeLogRequestOwner === owner) {
+      runtimeLogRequestOwner = null;
+      runtimeLogPending = false;
+      $("runtime-log-run").disabled = false;
+      $("runtime-log-export").disabled = runtimeLogFresh === null;
+    }
+  }
+}
+$("runtime-log-run").addEventListener("click", () => { runRuntimeLogQuery(); });
+$("runtime-log-export").addEventListener("click", async () => {
+  // Typed no-result guard first: busy/pending/sign-out never downloads.
+  if (runtimeLogPending || busy || !session) {
+    runtimeLogStatus("A query is already running or the session is unavailable; nothing was exported.");
+    return {outcome: "no-result", reason: "busy"};
+  }
+  // Local invalid input blocks the download outright: no re-send, no reuse
+  // of any stored result. (Freshness invalidation on control edits happens
+  // in the input listeners; a blocked click here changes nothing.)
+  try { runtimeLogQueryBody(false); }
+  catch (error) {
+    runtimeLogStatus(`${error.message} Export is blocked until a query succeeds with the current controls.`, true);
+    return {outcome: "invalid", reason: error.message};
+  }
+  if (!runtimeLogFresh || runtimeLogFresh.generation !== runtimeLogGeneration) {
+    runtimeLogStatus("Run query first: export is only available for the exact query currently displayed.");
+    return {outcome: "no-result", reason: "not-fresh"};
+  }
+  const owner = {};
+  runtimeLogRequestOwner = owner;
+  runtimeLogPending = true;
+  const generation = runtimeLogGeneration;
+  $("runtime-log-run").disabled = true;
+  $("runtime-log-export").disabled = true;
+  runtimeLogStatus("Exporting the displayed query…");
+  try {
+    const exportResult = await api("/api/runtime-logs/query", "POST", Object.assign({}, runtimeLogFresh.body, {export: true}));
+    // Relevance guard BEFORE any delivery (standing decision): a generation
+    // bump (a real control edit or sign-out), session loss, or a newer owning
+    // request makes this response stale — nothing is downloaded, rendered or
+    // stored, and the operator's newer status is never overwritten.
+    if (generation !== runtimeLogGeneration || !session || runtimeLogRequestOwner !== owner) return {outcome: "no-result", reason: "stale"};
+    // Safe shape check: a malformed 200 is an error, never a download.
+    if (!runtimeLogResultShapeOk(exportResult)) {
+      runtimeLogFresh = null;
+      $("runtime-log-evidence").replaceChildren();
+      $("runtime-log-evidence").hidden = true;
+      runtimeLogStatus("The export response was malformed; nothing was downloaded, no evidence is displayed and no export is available.", true);
+      return {outcome: "error", reason: "malformed-result"};
+    }
+    // Generation is intact here (the guard above returned otherwise), so the
+    // downloaded file is the ACTUAL export response for the displayed query:
+    // update the displayed snapshot and the fresh identity's result to it.
+    downloadJson(exportResult, RUNTIME_LOG_EXPORT_FILENAME);
+    runtimeLogFresh.result = exportResult;
+    renderRuntimeLog(exportResult);
+    runtimeLogStatus(`Exported as ${RUNTIME_LOG_EXPORT_FILENAME}: the downloaded file is the actual response to the export request (export:true) for the displayed query, and the displayed evidence now shows that export response. Error records only, from a bounded snapshot; not health evidence and not a durable audit.`);
+    return {outcome: "success"};
+  } catch (error) {
+    // Generation relevance too: a late failure must never overwrite the newer
+    // control-change status or clear a newer request's state.
+    if (generation !== runtimeLogGeneration || !session || runtimeLogRequestOwner !== owner) return {outcome: "no-result", reason: "stale"};
+    runtimeLogFresh = null;
+    $("runtime-log-evidence").replaceChildren();
+    $("runtime-log-evidence").hidden = true;
+    runtimeLogStatus(`${runtimeLogError(error)} Nothing was exported; no evidence is displayed and no export is available until you run the query again.`, true);
+    return {outcome: "error", reason: error.message};
+  } finally {
+    // Only this request's own completion cleans the pending slot; preserve
+    // signed-out state and any newer request's state.
+    if (runtimeLogRequestOwner === owner) {
+      runtimeLogRequestOwner = null;
+      runtimeLogPending = false;
+      $("runtime-log-run").disabled = false;
+      $("runtime-log-export").disabled = runtimeLogFresh === null;
+    }
+  }
+});
 function availabilityState(service) {
   const seconds = service?.fresh_for_seconds;
   const age = performance.now() - statusReceivedAt;

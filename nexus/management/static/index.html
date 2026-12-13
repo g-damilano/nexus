@@ -212,8 +212,23 @@
         <p class="nx-muted">Saved intent, runtime lifecycle and service availability are separate evidence.</p>
         <p class="nx-muted">Explicit local display preference, not an additional privilege level. Recorded applied revisions are saved claims, not runtime observations.</p>
         <div id="advanced-services" class="nx-tight"></div>
-        <p class="nx-muted">Logs unavailable in this installation</p>
-        <p class="nx-muted">Live log filters, pause/resume and redacted log export are not delivered. Applied records are process-local history, not continuous health evidence.</p>
+        <section id="runtime-log" class="nx-stack" aria-labelledby="runtime-log-title">
+          <h3 id="runtime-log-title">Runtime retry log — bounded query</h3>
+          <p class="nx-muted">Bounded query of the process-local executor retry snapshot only. Severity is fixed to error; coverage is connection executor attempt failures only. This is not health evidence, not the complete window or history, and not a durable audit. Nothing is fetched automatically: a query runs only when you act.</p>
+          <div class="nx-field"><label for="runtime-log-from">From (UTC, optional)</label><input id="runtime-log-from" class="nx-input" type="text" autocomplete="off" spellcheck="false" maxlength="27" placeholder="YYYY-MM-DDTHH:MM:SS.ffffffZ" aria-describedby="runtime-log-time-help"></div>
+          <div class="nx-field"><label for="runtime-log-to">To (UTC, optional)</label><input id="runtime-log-to" class="nx-input" type="text" autocomplete="off" spellcheck="false" maxlength="27" placeholder="YYYY-MM-DDTHH:MM:SS.ffffffZ" aria-describedby="runtime-log-time-help"></div>
+          <p id="runtime-log-time-help" class="nx-muted">Strict microsecond UTC format with year 1970–9998, for example 2026-12-12T00:00:00.000000Z. Leave a field empty for an unbounded side; the bound applies only within the retrieved snapshot of at most 64 records. From must not be after To.</p>
+          <div class="nx-field"><label for="runtime-log-limit">Limit (1–64)</label><input id="runtime-log-limit" class="nx-input" type="number" min="1" max="64" step="1" value="64" required aria-describedby="runtime-log-limit-help"></div>
+          <p id="runtime-log-limit-help" class="nx-muted">Maximum returned records for this query, newest first within the retrieved snapshot.</p>
+          <div class="nx-row">
+            <button id="runtime-log-run" class="nx-btn nx-btn-primary" type="button">Run query</button>
+            <button id="runtime-log-export" class="nx-btn" type="button" disabled>Export current query</button>
+          </div>
+          <p id="runtime-log-status" class="nx-note" role="status" aria-live="polite" hidden></p>
+          <div id="runtime-log-evidence" class="nx-tight" hidden></div>
+        </section>
+        <p class="nx-muted">Beyond this bounded query, a redacted JSON export of the displayed result is provided. Live streaming, service and severity filters, text search, pause and resume are not delivered: logs are unavailable in this installation beyond this bounded query.</p>
+        <p class="nx-muted">Applied records are process-local history, not continuous health evidence.</p>
       </section>
     </div>
   </main>

@@ -27,6 +27,7 @@ from .profile_library import (
 )
 from .service_control import ControlError, ManagedServiceControl
 from .qualification_fence import ATTESTATION_HEADER, check_operation
+from .inventory_review import InventoryReviewOrchestrator, SessionAuthorityLost
 from .status_projection import project_public_status
 from .diagnostics import ServiceDiagnostics
 from .diagnostic_history import DiagnosticHistoryStore
@@ -185,6 +186,13 @@ class Management:
         except Exception:
             self.diagnostics.storage_state = "unavailable"
         self.sessions: dict[str, tuple[float, str]] = {}
+        # Bounded review-session orchestration (v3.1 §2.3): digest-keyed slots,
+        # CAS expected-id protocol, saved impact; process-local only. The
+        # canonical login expiry is the only session clock: the digest-keyed
+        # authority callback lets every recheck see external admin
+        # revoke/expiry without any raw-token retention.
+        self.inventory_review = InventoryReviewOrchestrator(
+            config_store=self.store, authority=self.session_expiry_by_digest)
         admin = AdminAuthentication(state.directory)
         self.admin = admin if admin.configured else None
         if self.admin is not None:
@@ -254,6 +262,28 @@ class Management:
         session = self.sessions.get(digest)
         if session and session[0] > time.time():
             return session
+        self.sessions.pop(digest, None)
+        return None
+
+    def session_expiry_by_digest(self, digest: str) -> float | None:
+        """Canonical login expiry (epoch seconds) for a session DIGEST.
+
+        None when the canonical store says revoked/expired/unknown —
+        including external admin revokes, because the admin store is re-read
+        from its persisted file. Digest-only: raw tokens are never consulted
+        or retained here. This is the inventory review authority callback.
+        """
+        if self.admin is not None:
+            try:
+                row = self.admin.load()["sessions"].get(digest)
+            except Exception:
+                return None  # canonical store unreadable: fail closed
+            if row and row["expires"] > time.time():
+                return row["expires"]
+            return None
+        session = self.sessions.get(digest)
+        if session and session[0] > time.time():
+            return session[0]
         self.sessions.pop(digest, None)
         return None
 
@@ -576,6 +606,9 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
         csrf = secrets.token_urlsafe(32)
         # One operator session for this minimal local management flow.
         manager.sessions.clear()
+        # v3.1 §2.3 purge hook: bootstrap session reset invalidates every
+        # review slot (bootstrap-cleared); live owners are never evicted.
+        manager.inventory_review.purge_all()
         if hasattr(manager, "history_recovery"):
             manager.history_recovery.cancel()
         manager.sessions[hashlib.sha256(raw.encode()).hexdigest()] = (time.time() + SESSION_SECONDS, csrf)
@@ -637,6 +670,9 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
             manager.admin = store
             store._commit_password(record, create_only=True)
             manager.sessions.clear()
+            # v3.1 §2.3 purge hook: admin initialisation invalidates all review
+            # slots; live owners are never evicted.
+            manager.inventory_review.purge_all()
             manager.provider_setup.cancel_owner("", others=True)
             if hasattr(manager, "history_recovery"):
                 manager.history_recovery.cancel()
@@ -664,6 +700,9 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
         raw = request.headers.get(SESSION_HEADER, "")
         manager.provider_setup.cancel_owner(hashlib.sha256(raw.encode()).hexdigest())
         manager.accounts.cancel_reviews(hashlib.sha256(raw.encode()).hexdigest())
+        # v3.1 §2.3 purge hook: logout revokes this session's review slot;
+        # the orchestrator revokes by digest and purges invalid slots.
+        manager.inventory_review.revoke(raw)
         if manager.admin is not None:
             manager.admin.revoke(raw)
         else:
@@ -680,6 +719,8 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
             hashlib.sha256(request.headers.get(SESSION_HEADER, "").encode()).hexdigest(), others=True)
         manager.accounts.cancel_reviews(
             hashlib.sha256(request.headers.get(SESSION_HEADER, "").encode()).hexdigest(), others=True)
+        # v3.1 §2.3 purge hook: revoke-others revokes every other review slot.
+        manager.inventory_review.revoke_others(request.headers.get(SESSION_HEADER, ""))
         return web.json_response({"revoked": revoked})
 
     async def provider_setup(request):
@@ -784,6 +825,118 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
 
     async def inventory(request):
         return web.json_response({"endpoints": manager.inventory(), "live_verification": "not_run"})
+
+    async def inventory_baseline(request):
+        """v3.1 §2.1/§2.2: capture with the settled expected-id CAS protocol."""
+        caller = asyncio.current_task()
+        try:
+            body = await _json(request, strict_constants=True)
+        except (web.HTTPBadRequest, web.HTTPUnsupportedMediaType):
+            raise ControlError(400, "invalid_inventory_baseline_fields") from None
+        if set(body) != {"expected_baseline_id"}:
+            raise ControlError(400, "invalid_inventory_baseline_fields")
+        expected = body["expected_baseline_id"]
+        if expected is not None and not (
+            isinstance(expected, str) and len(expected) <= 64
+            and expected.isascii() and expected
+        ):
+            raise ControlError(400, "inventory_baseline_id_invalid")
+
+        def authority():
+            # Session/CSRF recheck after the body await (a yield point).
+            # Returns the canonical session tuple (expiry epoch, csrf).
+            if caller is not None and caller.cancelling():
+                raise asyncio.CancelledError
+            fresh = manager.session(request)
+            transport = request.transport
+            if (caller is None or fresh is None
+                    or not hmac.compare_digest(request.headers.get("X-Nexus-CSRF", ""), fresh[1])
+                    or transport is None or transport.is_closing() is not False):
+                raise web.HTTPUnauthorized(text="Local login required.")
+            return fresh
+
+        fresh = authority()
+        token = request.headers[SESSION_HEADER]
+        owner = hashlib.sha256(token.encode()).hexdigest()
+        try:
+            # The review slot inherits the ACTUAL canonical login expiry —
+            # no independent TTL clock (D1).
+            manager.inventory_review.ensure_slot(token, owner, expires_at=fresh[0])
+            result = await manager.inventory_review.capture(
+                token, expected, manager.state.profiles_path)
+            try:
+                authority()
+            except web.HTTPUnauthorized:
+                # Final authority failure (CSRF rotation / transport close)
+                # AFTER publication: withdraw ONLY this publication using the
+                # exact token+publication identity; a newer replacement is
+                # preserved. The handler's own 401 propagates unchanged —
+                # withdrawal corrects stored state; it is never delivery proof.
+                manager.inventory_review.withdraw_if_exact(
+                    token, result["baseline_id"])
+                raise
+            try:
+                return web.json_response(result)
+            except (TypeError, ValueError):
+                # Final serialize failure: roll back ONLY the just-published
+                # baseline; a newer baseline published meanwhile is preserved.
+                manager.inventory_review.withdraw_if_exact(
+                    token, result["baseline_id"])
+                raise
+        except SessionAuthorityLost:
+            # Canonical authority lost mid-flight: canonical 401, never a
+            # consumer reason code and never 409 baseline state (D1/D3).
+            raise web.HTTPUnauthorized(text="Local login required.") from None
+        except asyncio.CancelledError:
+            raise
+        finally:
+            manager.inventory_review.release_slot(token, owner)
+
+    async def inventory_changes(request):
+        """v3.1 §2.1/§2.4/§6: immutable comparison/recheck before response."""
+        caller = asyncio.current_task()
+        try:
+            body = await _json(request, strict_constants=True)
+        except (web.HTTPBadRequest, web.HTTPUnsupportedMediaType):
+            raise ControlError(400, "invalid_inventory_changes_fields") from None
+        if set(body) != {"baseline_id"}:
+            raise ControlError(400, "invalid_inventory_changes_fields")
+        baseline_id = body["baseline_id"]
+        if not (isinstance(baseline_id, str) and len(baseline_id) <= 64
+                and baseline_id.isascii() and baseline_id):
+            raise ControlError(400, "inventory_baseline_id_invalid")
+
+        def authority():
+            # Returns the canonical session tuple (expiry epoch, csrf).
+            if caller is not None and caller.cancelling():
+                raise asyncio.CancelledError
+            fresh = manager.session(request)
+            transport = request.transport
+            if (caller is None or fresh is None
+                    or not hmac.compare_digest(request.headers.get("X-Nexus-CSRF", ""), fresh[1])
+                    or transport is None or transport.is_closing() is not False):
+                raise web.HTTPUnauthorized(text="Local login required.")
+            return fresh
+
+        fresh = authority()
+        token = request.headers[SESSION_HEADER]
+        owner = hashlib.sha256(token.encode()).hexdigest()
+        try:
+            # The review slot inherits the ACTUAL canonical login expiry —
+            # no independent TTL clock (D1).
+            manager.inventory_review.ensure_slot(token, owner, expires_at=fresh[0])
+            result = await manager.inventory_review.changes(
+                token, baseline_id, manager.state.profiles_path)
+            authority()
+            return web.json_response(result)
+        except SessionAuthorityLost:
+            # Canonical authority lost mid-flight: canonical 401, never a
+            # consumer reason code and never 409 baseline state (D1).
+            raise web.HTTPUnauthorized(text="Local login required.") from None
+        except asyncio.CancelledError:
+            raise
+        finally:
+            manager.inventory_review.release_slot(token, owner)
 
     async def upload_profile(request):
         # This route is reached only after authentication, origin and CSRF checks.
@@ -1266,6 +1419,8 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
     app.router.add_post("/api/logout", logout)
     app.router.add_post("/api/sessions/revoke-others", revoke_other_sessions)
     app.router.add_get("/api/inventory", inventory)
+    app.router.add_post("/api/inventory/baseline", inventory_baseline)
+    app.router.add_post("/api/inventory/changes", inventory_changes)
     app.router.add_post("/api/profiles", upload_profile)
     app.router.add_post("/api/profiles/batch", upload_profile_batch)
     app.router.add_get("/api/configuration", configuration)

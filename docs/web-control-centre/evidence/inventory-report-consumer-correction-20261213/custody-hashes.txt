@@ -1,0 +1,44 @@
+# Custody hashes — inventory consumer C1/C2 correction (2026-12-13)
+
+SHA256 via Get-FileHash (Windows). Mirror pairs verified byte-identical
+(ir-match=True, server-match=True).
+
+## Post-correction (this batch)
+
+| File | SHA256 | Role |
+|---|---|---|
+| src/nexus/management/inventory_review.py | 321E11D8067AD916560883B7F830B2F195A54C64D9959073A73DBAC4B4C12DCF | EDITED — C2: `_recheck_bound` slot+session identity binding in `changes()` |
+| nexus/management/inventory_review.py | 321E11D8067AD916560883B7F830B2F195A54C64D9959073A73DBAC4B4C12DCF | root mirror (identical) |
+| src/nexus/management/server.py | A94F0AA904AC5F7F3F88FF3EE855A0EA6E5E8023E4C79CA0D821A12A3CDCC5FB | EDITED — C1: withdraw exact publication on final-authority failure |
+| nexus/management/server.py | A94F0AA904AC5F7F3F88FF3EE855A0EA6E5E8023E4C79CA0D821A12A3CDCC5FB | root mirror (identical) |
+| tests/test_inventory_report_http.py | 96E38039B0D6B100D09BB5E85B3649EE8CC169A0C19EA986870FE1F91FCC1241 | EDITED — +5 regression-lock tests (29 → 34) |
+
+## Superseded (D1–D4 remediation, 2026-12-12 — recorded for custody)
+
+- src/nexus/management/inventory_review.py: 26F0AAA1B6F7911DE7B698B572F0FA312875C3BA076E354E490C365CE2F614D0
+- src/nexus/management/server.py: BFAEF56EDE6B89F2C68085BEA9B6110CA89C6CD01CAB4763883377CE5AAD4546
+- tests/test_inventory_report_http.py: CE826C514070B543600B24B09442F24D7D4FEF47B18543D506AFEAEFED8CC5C2
+
+## Independent reviewer artifacts — IMMUTABLE (sealed by the reviewer, not touched here)
+
+- docs/web-control-centre/inventory-report-consumer-independent-20261212.md — reviewer report (untouched)
+- docs/web-control-centre/evidence/inventory-report-consumer-independent-20261212/holdout-repro.py: 130C0CDECDA6461952E70D2A2685FD1955B86F1B0394895E9A91FEDA4AE9A69B
+- docs/web-control-centre/evidence/inventory-report-consumer-independent-20261212/results.json: 779DDE0D6A09CDD344B77C19804A2AC0A32B08332CFAD797AA2D43F5C967784C
+
+Computed read-only for this correction's custody; the reviewer's files were
+not written, moved or modified by this batch.
+
+## Untouched (verified)
+
+- src/nexus/management/inventory_report.py (frozen core): ADD4C0D85753FDDCF7FD66CD124DE1C720852D5909AEBA942657433374F4B9B9 — unchanged
+- scripts/safe_pytest.py: git blob dbce382ad769fb62eca143facdd841704f7a0452 — UNMODIFIED (matches reviewer record)
+- docs/web-control-centre/inventory-change-report-contract-20261212.md (contract v3.1) — read-only
+- All prior sealed evidence directories — untouched
+- CURRENT-STATUS.md — intervening work preserved, not touched by this batch
+
+## Capture note
+
+Run outputs captured with PowerShell `*>` / `> file 2>&1`; PowerShell wraps
+stderr as NativeCommandError records (known, documented precedent in the
+sealed evidence). Exit codes are taken from `$LASTEXITCODE` after the run,
+never from the pipeline. Offline guard blocked events: [] in every run.

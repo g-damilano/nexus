@@ -1,0 +1,74 @@
+LOG-Q generation-guard retest — commands, exits, qualified scope (2026-12-13)
+
+1) Sealed final probe, UNCHANGED (A548B240…5717), release-gate check:
+   node probe.js src\...\app.js  -> PASS P1-pre (generation 1->2 listener bump
+     PROVED), PASS P2 (downloads=0 DIRECT count assertion), SUMMARY checks=2
+     defects=0 harnessError=false, EXIT_SRC=0. P3 not executed (probe's own
+     downloaded>0 condition; unchanged). Mirror identical, EXIT_MIRROR=0.
+   Pending cleanup: observed via extension E3/E4 state checks (pending=false,
+     owner=null, run re-enabled, export disabled while fresh null) — the probe
+     itself does not assert cleanup; the extension does.
+
+2) Extension (new, approved temp, ONE file, 4 bounded scenarios), both mirrors
+   identical, EXIT 0/0:
+   E1 (G2 window): deferred QUERY + REAL registered input event -> late SUCCESS
+     ignored: downloads=0, fresh=null, evidence children=0 hidden=true, no
+     "Query completed", pending cleanup. PASS.
+   E2: late 503 during QUERY pending after real input -> status NOT overwritten
+     (catch-path generation relevance, app.js:1396), downloads=0, cleanup. PASS.
+   E3: late 503 during EXPORT pending after real input -> status kept
+     (app.js:1465), downloads=0, pending/owner cleaned, run re-enabled,
+     export disabled. PASS.
+   E4 (mandatory critical, A->B, controls UNCHANGED): query A (retrieved 3,
+     marker QUERY_A) then export -> B (retrieved 5, marker EXPORT_B):
+     downloads=1, downloaded==B (distinct marker), export body = stored limit
+     + export:true, fresh.result updated to B, honest "Exported as …" status.
+     PASS. (Note: sealed S6b alone does NOT discriminate download-A-without-
+     fresh-update; E4's distinct markers do. A->B proof = E4.)
+
+3) Sealed 31-check harness, UNCHANGED (A407F4A2…E9E9), run ONCE on this
+   candidate (byte impact vs prior green not safely determinable without a
+   run): SUMMARY checks=31 defects=0 quality=1 harnessError=false, EXIT 0/0.
+   S13 remains the single deferred QUALITY note (Q1, unchanged).
+
+4) Changed test oracle check (not a 44-repeat): the contract test changed this
+   round, so tests/test_runtime_log_ui_contract.py run once via safe_pytest:
+   16 dots [100%], guard blocked events [], EXIT 0. The 44-test population
+   itself was NOT re-run (producer ran it native, custody 620CBA5F…49,
+   byte-identical to prior packet record). Seven historical frozen-hash
+   failures: untouched, not re-run.
+
+5) Contract pin inspection (source-owned test, presence->absence):
+   - guard pin updated to generation-inclusive line (:105); ordering pin
+     api < guard < shape < download < update (:116).
+   - NEW absence pins: "still delivered as the file" (:123), "but the query
+     controls changed after that request was sent" (:124) — replacing the
+     removed stale presence pin; stronger than the old pin.
+   - guard_line appears exactly twice in export region (:132) — success +
+     catch paths.
+   - Retained: C1 absence pins (:119-120), D4 sentence (:50), busy typed
+     no-result (:134), input-listener invalidation pins (:137-139), owner/
+     fresh-null counts (:144/:146), two API sites (:152), no setInterval
+     (:153). NO weakening; the only removed pin is replaced by a stronger
+     absence pin.
+
+6) Old focused harness F3b marking: producer's focused-after run (custody
+   09A94208…7144) records 9 checks / 1 DEFECT = F3b, which unconditionally
+   demands the diverged-controls response D be downloaded. That expectation
+   CONTRADICTS the coordinator's standing no-download decision and is marked
+   INAPPLICABLE TO CURRENT ORACLE — NOT a product red. Failure history
+   preserved; harness unmodified; NOT claimed all-green. Current governing
+   checks for this window: sealed probe P2 (downloads=0) + extension E3.
+
+7) Harness transparency (this lane): the extension's FIRST run failed E3/E4
+   (freshE3=false, E4 consumed a leftover 503 gate). Diagnosed via a wrapped
+   runtimeLogError capture: ReferenceError "defaultQueryResult is not
+   defined" — the vm context was missing the exposure (harness-side omission,
+   same class as the prior round's fetchQueue/results omissions). Fixed
+   harness-side ONLY; product source never modified to satisfy the harness.
+   Final evidence run (extension SHA-256 05AA9D33…D1BFC) is post-fix and
+   green on both mirrors. First-run E1/E2 passes were partially vacuous
+   (responses never constructed) and are superseded by the fixed run.
+
+Qualified scope: source-only. Installed-app replay, D02, H9 viewer STOP,
+accessibility, H12 remain OPEN. No stage/commit/push.

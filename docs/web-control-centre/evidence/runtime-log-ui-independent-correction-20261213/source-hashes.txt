@@ -1,0 +1,33 @@
+LOG-Q runtime-log UI correction retest — source custody (2026-12-13)
+
+Repository HEAD (pre and post, unchanged by this lane):
+  e4a4843e93d16652d09dbe288951b9ab9ddf3e05
+
+Corrected candidate static files (working tree, uncommitted; pre == post):
+  src/nexus/management/static/app.js      git blob c45857200cae6ef2cf14e854f1fe778a5bb5daac
+  src/nexus/management/static/index.html  git blob dff85ee6afcf0eaaee09bc79f91ab328a4924078
+
+SHA-256 (pre and post identical; mirrors byte-equal, all three assets):
+  app.js       B195F3FDE1C99CB2399695A9B1BD0DE707B328030297D9DD7DADBC07DC140309  (src + mirror)
+  index.html   34F6C226FD1902F890DE3AFF350636BF6CEF3A519F6E51DDAF5134B877F1CE32  (src + mirror)
+  style.css    B65DA081044E2A9147C2C9E40D9F39139F77E556753356F80AF9977851D08929  (unchanged, src + mirror)
+
+Test files touched by the producer (not by this lane):
+  tests/test_runtime_log_ui_contract.py        git blob 501a00a6024003e2b78aed551dd3e52bf527a51b (16 tests)
+  tests/test_management_status_workspace.py    git blob 95e306ae97de75655a2fa6c226652aca26c907f2 (12 tests; narrow semantic correction only)
+  Frozen-hash composition tests (a02_projection, batch_composition) UNCHANGED — H12 pins untouched.
+
+Sealed reviewer harness (immutable, hash verified before replay):
+  docs/web-control-centre/evidence/runtime-log-ui-independent-20261213/js-independent-harness.js
+  SHA-256 A407F4A2FB44A28D44A85E1ECF85F145C5A5D6CF21116D5A6F991010BB26E9E9  (matches pinned value)
+
+Backend: read ONLY via committed blob `git show HEAD:src/nexus/management/server.py`
+  blob 5e986a07fac97c3904743356b938b3e91053cb75. Handler `runtime_log_query` re-verified:
+  single `_log_query_result` envelope for both export:false and export:true; export adds only
+  the Content-Disposition header (`nexus-runtime-retry-log-query.json`). No server-side
+  "export intent" recording exists in the committed backend.
+  The live working-tree server.py (moving, other lane) was never read.
+
+Environment: Node v24.22.3 (normal permissions, no guard bypass, no browser, no sockets);
+Python 3.12.10 (C:\Users\giaco\AppData\Local\Programs\Python\Python312\python.exe);
+harness scripts/safe_pytest.py (packaged-import assertion + offline guard, blocked events []).

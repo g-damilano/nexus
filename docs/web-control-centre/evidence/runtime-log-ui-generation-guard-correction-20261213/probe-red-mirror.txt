@@ -1,0 +1,5 @@
+﻿
+PASS    P1-pre preconditions ÔÇö freshAfterQuery=true; pendingDuringExport=true; exportBodyLimit=64; generation 1->2 (listener bump PROVED); freshCleared=true; exportDisabled=true
+DEFECT  P2-no-outdated-download-after-real-input-during-export ÔÇö downloads=1; downloaded marker=EXPORT_B retrieved=5 filename=nexus-runtime-retry-log-query.json; status='Exported as nexus-runtime-retry-log-query.json from the actual export response, but the query controls changed after that request was sent. The displayed evidence is stale; run the query again with the current controls before exporting.'
+DEFECT  P3-label-honesty ÔÇö delivered file is the outdated-controls export response but status claims: 'Exported as nexus-runtime-retry-log-query.json from the actual export response, but the query controls changed after that request was sent. The displayed evidence is stale; run the query again with the current controls before exporting.'
+SUMMARY checks=3 defects=2 harnessError=false

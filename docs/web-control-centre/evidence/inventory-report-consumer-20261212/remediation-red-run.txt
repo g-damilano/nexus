@@ -1,0 +1,58 @@
+# Red-phase observations — D1–D4 remediation tests vs pre-fix source (2026-12-12)
+
+Run: `python -B -P scripts/safe_pytest.py -q tests/test_inventory_report_http.py`
+against the PRE-remediation source (hashes in custody-hashes.txt).
+Result: 13 failed / 16 passed, exit 1, offline guard blocked events [].
+Line numbers below refer to the test file at red time (before the two later
+fixture corrections noted in the receipt).
+
+`--tb=line` observations (verbatim console excerpts):
+
+    tests/test_inventory_report_http.py:704: AssertionError: assert
+    _Slot(session=ReviewSession(session_id='Wmv0EDjggXbZhd3hu8oVZfc-RbKYnklN7myCvffir-U',
+    digest='aed82828297a7def8db867e5...FHU4brfg3a8YAqPXiqI4tK-_06GNEh2l8f0'),
+    lock=<asyncio.locks.Lock object at 0x000002C3EBA381A0 [unlocked]>,
+    owners=set()) is None
+      -> D1: mid-flight canonical login expiry did not purge the review slot
+         (no digest-keyed authority recheck existed).
+
+    tests/test_inventory_report_http.py:730: AssertionError: assert
+    _Slot(session=ReviewSession(session_id='Hm9ise8M-1Zmh6aGRkisQXqsZbVeYLH6p7isFgJu1-E',
+    digest='bca4a738d7e2a612bba10774...p_oOpIib2YaiEoXWEg7skERQ-CkU-kEKr0'),
+    lock=<asyncio.locks.Lock object at 0x000002C3EBA6A510 [unlocked]>,
+    owners=set()) is None
+      -> D1: external revoke during scan did not lazily purge the slot.
+
+    tests/test_inventory_report_http.py:759: assert 200 == 401
+      -> D1: expiry during the config read delivered a report instead of the
+         canonical 401.
+
+    tests/test_inventory_report_http.py:801: assert 200 == 409
+      -> D2: concurrent baseline replace during report_changes delivered a diff
+         instead of the fixed conflict (no baseline identity recheck).
+
+    tests/test_inventory_report_http.py:841: AssertionError: assert ['svc-east'] == 'unknown'
+      -> D3: legacy row silently skipped into an exact result instead of the
+         explicit unknown state.
+
+    tests/test_inventory_report_http.py:899: AssertionError: assert [] == 'unknown'
+      -> D3: unreadable config produced an empty exact result instead of the
+         explicit unknown state.
+
+    tests/test_inventory_report_http.py:922: KeyError: 'previous_status'
+      -> D3: per-row previous_status (baseline row lookup) absent.
+
+Additional red failures (full-traceback run): the three tests rewritten to expect
+`inventory_baseline_required` (previously `inventory_baseline_missing`), the
+rewritten `test_session_authority_failures_are_canonical_401_not_inventory_codes`
+(authority callback / canonical expires_at / SessionAuthorityLost), the updated
+`test_saved_impact_exact_ids_and_legacy_unknown` (legacy → "unknown"), and
+`test_response_size_cap_unit_fallback` (new 6-arg `_response_payload` signature +
+actual-encoded-bound assertion).
+
+Post-red fixture corrections (not oracle weakening): `test_revoke_others_purges_other_slots`
+registers its synthetic tokens in the canonical session store (the authority is
+digest-keyed, so slots must bind to real canonical expiries);
+`test_login_expiry_during_changes_config_is_canonical_401` deletes a profile so the
+config read (and its expiry hook) actually executes. Both make the fixtures match the
+new authority design; every assertion still demands the canonical behaviour.

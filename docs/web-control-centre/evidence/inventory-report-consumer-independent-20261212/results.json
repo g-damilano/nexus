@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "date": "2026-12-12",
+  "scope": "independent validation of frozen inventory consumer D1-D4 candidate (uncommitted working tree at HEAD e4a4843e)",
+  "label": "working-tree validation only; not committed replay; not product acceptance",
+  "head": "e4a4843e93d16652d09dbe288951b9ab9ddf3e05 (verified pre and post, unchanged)",
+  "interpreter": "CPython 3.12.10 (system python)",
+  "harness": "scripts/safe_pytest.py blob dbce382ad769fb62eca143facdd841704f7a0452 UNMODIFIED; -B -P",
+  "qualified_preload": "H:\\nexus-fullsuite-wt\\zt_real_loguru.py SHA256 C56915F7E8765FE99F28C3DAFCC5607464F39E7070696E6806AED7C45A279934 verified; PYTHONPATH=H:\\nexus-fullsuite-wt;H:\\nexus-wcc-v01; PYTHONIOENCODING=utf-8",
+  "custody_verified": {
+    "src/nexus/management/inventory_review.py+mirror": "26F0AAA1B6F7911DE7B698B572F0FA312875C3BA076E354E490C365CE2F614D0 (byte-equal; matches producer receipt)",
+    "src/nexus/management/server.py+mirror": "BFAEF56EDE6B89F2C68085BEA9B6110CA89C6CD01CAB4763883377CE5AAD4546 (byte-equal; matches producer receipt)",
+    "tests/test_inventory_report_http.py": "CE826C514070B543600B24B09442F24D7D4FEF47B18543D506AFEAEFED8CC5C2",
+    "inventory_report.py+mirror (core)": "ADD4C0D85753FDDCF7FD66CD124DE1C720852D5909AEBA942657433374F4B9B9 (UNCHANGED from prior core-independent receipt -> prior 140P+15 qualification stands; heldouts not repeated)",
+    "tests/test_inventory_report.py": "414ACE03DD8C8BA59DCC9F873D0664F42B57B08FF9B37D9AE581916887A014E5",
+    "verified_pre_and_post_run": true
+  },
+  "foreign_lanes_preserved": [
+    "docs/web-control-centre/CURRENT-STATUS.md (modified, other lane)",
+    "account-change-review independent files (other lane)",
+    "nexus/management/static/app.js + index.html modified and tests/test_runtime_log_ui_contract.py untracked DURING this review (foreign static-log lane work; untouched by this review)"
+  ],
+  "runs": [
+    {"phase": "population-pin", "command": "--collect-only -q (5 files)", "outcome": "42+29+1+86+12=170", "exit": 0},
+    {"phase": "focused-regression-170", "population": "test_inventory_report(42)+test_inventory_report_http(29)+test_management_accounts_integration(1)+test_profile_inventory(86)+test_vpn_utils(12)", "outcome": "170 pass / 0 fail / 0 skip (progress dots 72+72+26)", "exit": 0, "guard_blocked_events": []},
+    {"phase": "acr-qualified-78", "command": "-q --tb=short -o addopts= -p pytest_asyncio.plugin -p zt_real_loguru -p scripts.egress_diagnostic_test_cleanup tests/test_account_change_review.py", "outcome": "78 passed in 9.56s", "exit": 0, "guard_blocked_events": []},
+    {"phase": "held-out-critical", "population": "6 tests, temp dir only (holdout-repro.py), repo tests untouched", "outcome": "3 pass, 3 fail (failures are defect gaps C1-C2, NOT authoring defects; first failures preserved verbatim)", "exit": 1, "guard_blocked_events": []}
+  ],
+  "heldout_results": {
+    "pass": [
+      "withdraw_if_exact rolls back ONLY the exact recorded publication; newer publication preserved (final-serialize callback genuinely rolls back only captured plan)",
+      "mixed explicit/legacy impact -> per-entry 'unknown', total=0, never empty-exact []; known explicit lower bound subsumed by unknown (judgment note for coordinator: total=0 must not be read as 'no references')",
+      "digest-only live callback: external revoke -> SessionAuthorityLost + lazy purge; no raw-token retention"
+    ],
+    "defect_gaps": [
+      {
+        "id": "C1",
+        "summary": "D1: final handler authority() at server.py:867 runs AFTER capture published; CSRF rotation or transport-closing mid-flight yields correct 401 but the baseline REMAINS stored in the slot (withdraw only fires on serialize failure inside capture). Two repro shapes: csrf-rotation and transport-loss.",
+        "oracle": "final-authority failure must store NO baseline",
+        "observed": "401 + stored baseline (published tuple and session.baseline set)",
+        "locators": ["src/nexus/management/server.py:853-855,865-867,868-875", "src/nexus/management/inventory_review.py:377-390"],
+        "repro": "holdout-repro.py::test_holdout_csrf_rotation_at_final_authority_stores_no_baseline, ::test_holdout_transport_loss_at_final_authority_stores_no_baseline"
+      },
+      {
+        "id": "C2",
+        "summary": "D2: changes() holds the ORIGINAL session object (inventory_review.py:408); require_session rechecks at :425/:432/:436 discard results; final identity recheck :439-440 reads the stale object. Non-adversarial supersession seam (concurrent revoke-others purge server.py:723 + same-token re-ensure server.py:917, canonical live) with a DIFFERENT baseline id delivers 200 stale diff instead of fixed 409 conflict.",
+        "oracle": "superseded slot identity -> fixed 409 conflict, never a diff",
+        "observed": "200 with stale diff (baseline_id of the purged publication)",
+        "locators": ["src/nexus/management/inventory_review.py:408,425,432,436,439-440"],
+        "repro": "holdout-repro.py::test_holdout_slot_supersession_mid_flight_detected"
+      }
+    ],
+    "analysis_notes": [
+      "cancellation at the post-publish boundary is NOT reachable without adversarial shapes: no await between capture() return and authority() at server.py:867; asyncio.Lock release is synchronous",
+      "same-currentid supersession seam: object identity is the only detector and the stale reference defeats it, but store state is then observably identical -> no contract-visible violation; recorded, not claimed as a defect"
+    ]
+  },
+  "compatibility_qualified_via_frozen_suites": [
+    "old GET /api/inventory byte-shape (test_old_inventory_get_shape_unchanged, in 170)",
+    "ACR/provider logout-hook semantics (test_logout_preserves_acr_provider_semantics, in 170; ACR 78P qualified run)",
+    "canonical expiry only, no independent TTL (producer expiry tests in 170 + digest-callback holdout)",
+    "64 KiB actual-encoding cap + 64-row truthful impact (producer cap tests in 170; measurement code confirmed inventory_review.py:555-564)",
+    "privacy/schema field allowlists (producer conflict/shape tests in 170)"
+  ],
+  "historical_exits": "producer red-phase exits are recorded claims; not reproduced, not invented",
+  "raw_captures_in_approved_temp": [
+    "inv-cons-collect.txt", "inv-cons-regression.txt", "inv-cons-acr.txt",
+    "inv-cons-holdout-run.txt (first failures preserved verbatim)",
+    "inv-cons-holdout/test_inventory_consumer_holdout.py"
+  ],
+  "verdict": "focused populations reproduce green exactly (170P exit 0 guard []; ACR 78P qualified exit 0 guard []); held-out critical cases expose defect gaps C1 (two shapes) and C2 with exact runnable repros and source locators returned to coordinator; affected cases stopped, no fixture weakening, no final green claimed for the consumer beyond frozen populations. Remaining: installed/UI journey, historical integration, commit authority."
+}

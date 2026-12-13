@@ -1,0 +1,30 @@
+Union collection (collect-only) — 2026-12-13, HEAD e4a4843e93d16652d09dbe288951b9ab9ddf3e05
+
+Command (qualified method; run from repo root):
+  python -B -P scripts/safe_pytest.py -q --tb=short -o addopts= -p pytest_asyncio.plugin -p zt_real_loguru -p scripts.egress_diagnostic_test_cleanup --collect-only <10 union files>
+Environment: PYTHONPATH=H:\nexus-fullsuite-wt;H:\nexus-wcc-v01  PYTHONIOENCODING=utf-8  TEMP=C:\Users\giaco\AppData\Local\Temp\opencode
+Interpreter: C:\Users\giaco\AppData\Local\Programs\Python\Python312\python.exe (3.12.10)
+
+Collect exit: 0
+Collected: 392 tests in 1.11s
+Offline guard blocked events: []
+
+Per-file breakdown (node-id lines, 392 total):
+  78  tests/test_account_change_review.py
+  42  tests/test_inventory_report.py
+  34  tests/test_inventory_report_http.py
+   1  tests/test_management_accounts_integration.py
+  12  tests/test_management_status_workspace.py
+  16  tests/test_management_visual_contract.py
+  86  tests/test_profile_inventory.py
+  95  tests/test_runtime_log_query.py
+  16  tests/test_runtime_log_ui_contract.py
+  12  tests/test_vpn_utils.py
+
+Population cross-check against lane receipts (no drift):
+  inventory 5-file union = 42+34+86+12+1 = 175 (consumer receipt 20261213)
+  ACR independent replay = 78 (ACR receipt)
+  LOG-Q contract = 16 (generation-guard receipt)
+  LOG-Q query = 95 (runtime-log-query-validation-20261211.md; re-collected at current HEAD)
+  status workspace = 12, visual contract = 16 (observed at current HEAD)
+  Sum = 392. Collection node-id count equals collected count exactly.

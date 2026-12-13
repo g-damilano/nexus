@@ -1,0 +1,134 @@
+Prospective-commit path allowlist - inventory+logUI integration slice, 2026-12-13
+HEAD e4a4843e93d16652d09dbe288951b9ab9ddf3e05 (verified pre and post; no staging, no commit).
+Scope decision: the prospective commit captures the ENTIRE current working-tree state of this
+feature branch - 8 modified tracked files + 105 untracked lane files (4 inventory modules both
+mirrors, 3 test files, 15 lane receipt/contract .md, 83 lane evidence files across 15 lane
+evidence dirs) + the 8 NEW artifacts of this slice (this receipt's evidence dir + receipt).
+Rationale: every untracked file is a lane-generated artifact of the same inventory+logUI
+campaign on this shared working tree; lane receipts define lane-relative write ownership, not
+commit exclusion. Nothing outside this set is included; git status enumerates exactly these
+paths (113 under -uall) and the staged set is empty.
+Format: one repo-relative path per line, sorted. Blob hashes: blob-hash-manifest.txt.
+--- existing (113) ---
+docs/web-control-centre/account-change-review-independent-replay-20261212.md
+docs/web-control-centre/CURRENT-STATUS.md
+docs/web-control-centre/evidence/account-change-review-independent-20261212/README.md
+docs/web-control-centre/evidence/account-change-review-independent-20261212/replay-summary.json
+docs/web-control-centre/evidence/inventory-report-consumer-20261212/acr-qualified-collect.txt
+docs/web-control-centre/evidence/inventory-report-consumer-20261212/acr-qualified-run.txt
+docs/web-control-centre/evidence/inventory-report-consumer-20261212/consumer-baseline-run.txt
+docs/web-control-centre/evidence/inventory-report-consumer-20261212/consumer-collect-counts.txt
+docs/web-control-centre/evidence/inventory-report-consumer-20261212/consumer-http-run.txt
+docs/web-control-centre/evidence/inventory-report-consumer-20261212/custody-hashes.txt
+docs/web-control-centre/evidence/inventory-report-consumer-20261212/remediation-red-run.txt
+docs/web-control-centre/evidence/inventory-report-consumer-correction-20261213/acr-green-run.txt
+docs/web-control-centre/evidence/inventory-report-consumer-correction-20261213/baseline-green-run.txt
+docs/web-control-centre/evidence/inventory-report-consumer-correction-20261213/consumer-green-run.txt
+docs/web-control-centre/evidence/inventory-report-consumer-correction-20261213/custody-hashes.txt
+docs/web-control-centre/evidence/inventory-report-consumer-correction-20261213/holdout-repro-green.txt
+docs/web-control-centre/evidence/inventory-report-consumer-correction-20261213/regression-red-run.txt
+docs/web-control-centre/evidence/inventory-report-consumer-correction-20261213/reviewer-red-reproduction.txt
+docs/web-control-centre/evidence/inventory-report-consumer-independent-20261212/holdout-repro.py
+docs/web-control-centre/evidence/inventory-report-consumer-independent-20261212/results.json
+docs/web-control-centre/evidence/inventory-report-consumer-independent-correction-20261213/holdout-cancellation-feasibility.py
+docs/web-control-centre/evidence/inventory-report-consumer-independent-correction-20261213/holdout-repro-sealed-unchanged.py
+docs/web-control-centre/evidence/inventory-report-consumer-independent-correction-20261213/results.json
+docs/web-control-centre/evidence/inventory-report-core-20261212/README.md
+docs/web-control-centre/evidence/inventory-report-core-20261212/README-v2.md
+docs/web-control-centre/evidence/inventory-report-core-20261212/remediation-results-v2.json
+docs/web-control-centre/evidence/inventory-report-core-20261212/results.json
+docs/web-control-centre/evidence/inventory-report-core-independent-20261212/results.json
+docs/web-control-centre/evidence/runtime-log-ui-20261212/js-logic-harness.js
+docs/web-control-centre/evidence/runtime-log-ui-20261212/scope-diff.txt
+docs/web-control-centre/evidence/runtime-log-ui-20261212/source-hashes.txt
+docs/web-control-centre/evidence/runtime-log-ui-20261212/test-population.txt
+docs/web-control-centre/evidence/runtime-log-ui-c1c2-correction-20261213/focused-green-mirror.txt
+docs/web-control-centre/evidence/runtime-log-ui-c1c2-correction-20261213/focused-green-src.txt
+docs/web-control-centre/evidence/runtime-log-ui-c1c2-correction-20261213/focused-red-src.txt
+docs/web-control-centre/evidence/runtime-log-ui-c1c2-correction-20261213/producer-harness-green-mirror.txt
+docs/web-control-centre/evidence/runtime-log-ui-c1c2-correction-20261213/producer-harness-green-src.txt
+docs/web-control-centre/evidence/runtime-log-ui-c1c2-correction-20261213/python-population.txt
+docs/web-control-centre/evidence/runtime-log-ui-c1c2-correction-20261213/sealed-green-mirror.txt
+docs/web-control-centre/evidence/runtime-log-ui-c1c2-correction-20261213/sealed-green-src.txt
+docs/web-control-centre/evidence/runtime-log-ui-correction-20261213/correction-harness-mirror.txt
+docs/web-control-centre/evidence/runtime-log-ui-correction-20261213/correction-harness-src.txt
+docs/web-control-centre/evidence/runtime-log-ui-correction-20261213/js-correction-harness.js
+docs/web-control-centre/evidence/runtime-log-ui-correction-20261213/python-population.txt
+docs/web-control-centre/evidence/runtime-log-ui-correction-20261213/sealed-harness-green-mirror.txt
+docs/web-control-centre/evidence/runtime-log-ui-correction-20261213/sealed-harness-green-src.txt
+docs/web-control-centre/evidence/runtime-log-ui-generation-guard-correction-20261213/focused-after-mirror.txt
+docs/web-control-centre/evidence/runtime-log-ui-generation-guard-correction-20261213/focused-after-src.txt
+docs/web-control-centre/evidence/runtime-log-ui-generation-guard-correction-20261213/generation-guard-regression.js
+docs/web-control-centre/evidence/runtime-log-ui-generation-guard-correction-20261213/probe-green-mirror.txt
+docs/web-control-centre/evidence/runtime-log-ui-generation-guard-correction-20261213/probe-green-src.txt
+docs/web-control-centre/evidence/runtime-log-ui-generation-guard-correction-20261213/probe-red-mirror.txt
+docs/web-control-centre/evidence/runtime-log-ui-generation-guard-correction-20261213/probe-red-src.txt
+docs/web-control-centre/evidence/runtime-log-ui-generation-guard-correction-20261213/producer-green-mirror.txt
+docs/web-control-centre/evidence/runtime-log-ui-generation-guard-correction-20261213/producer-green-src.txt
+docs/web-control-centre/evidence/runtime-log-ui-generation-guard-correction-20261213/python-population.txt
+docs/web-control-centre/evidence/runtime-log-ui-generation-guard-correction-20261213/regression-green-mirror.txt
+docs/web-control-centre/evidence/runtime-log-ui-generation-guard-correction-20261213/regression-green-src.txt
+docs/web-control-centre/evidence/runtime-log-ui-generation-guard-correction-20261213/sealed-green-mirror.txt
+docs/web-control-centre/evidence/runtime-log-ui-generation-guard-correction-20261213/sealed-green-src.txt
+docs/web-control-centre/evidence/runtime-log-ui-independent-20261213/harness-output-mirror.txt
+docs/web-control-centre/evidence/runtime-log-ui-independent-20261213/harness-output-src.txt
+docs/web-control-centre/evidence/runtime-log-ui-independent-20261213/js-independent-harness.js
+docs/web-control-centre/evidence/runtime-log-ui-independent-20261213/source-hashes.txt
+docs/web-control-centre/evidence/runtime-log-ui-independent-20261213/test-population.txt
+docs/web-control-centre/evidence/runtime-log-ui-independent-correction-20261213/focused-harness.js
+docs/web-control-centre/evidence/runtime-log-ui-independent-correction-20261213/focused-output-mirror.txt
+docs/web-control-centre/evidence/runtime-log-ui-independent-correction-20261213/focused-output-src.txt
+docs/web-control-centre/evidence/runtime-log-ui-independent-correction-20261213/sealed-replay-output-mirror.txt
+docs/web-control-centre/evidence/runtime-log-ui-independent-correction-20261213/sealed-replay-output-src.txt
+docs/web-control-centre/evidence/runtime-log-ui-independent-correction-20261213/source-hashes.txt
+docs/web-control-centre/evidence/runtime-log-ui-independent-correction-20261213/static-suite-output.txt
+docs/web-control-centre/evidence/runtime-log-ui-independent-correction-20261213/test-population.txt
+docs/web-control-centre/evidence/runtime-log-ui-independent-final-20261213/commands-and-exits.txt
+docs/web-control-centre/evidence/runtime-log-ui-independent-final-20261213/probe.js
+docs/web-control-centre/evidence/runtime-log-ui-independent-final-20261213/probe-output-mirror.txt
+docs/web-control-centre/evidence/runtime-log-ui-independent-final-20261213/probe-output-src.txt
+docs/web-control-centre/evidence/runtime-log-ui-independent-final-20261213/source-hashes.txt
+docs/web-control-centre/evidence/runtime-log-ui-independent-generation-guard-20261213/commands-and-exits.txt
+docs/web-control-centre/evidence/runtime-log-ui-independent-generation-guard-20261213/extension.js
+docs/web-control-centre/evidence/runtime-log-ui-independent-generation-guard-20261213/extension-output-mirror.txt
+docs/web-control-centre/evidence/runtime-log-ui-independent-generation-guard-20261213/extension-output-src.txt
+docs/web-control-centre/evidence/runtime-log-ui-independent-generation-guard-20261213/sealed-replay-output-mirror.txt
+docs/web-control-centre/evidence/runtime-log-ui-independent-generation-guard-20261213/sealed-replay-output-src.txt
+docs/web-control-centre/evidence/runtime-log-ui-independent-generation-guard-20261213/source-hashes.txt
+docs/web-control-centre/inventory-change-report-contract-20261212.md
+docs/web-control-centre/inventory-report-consumer-independent-20261212.md
+docs/web-control-centre/inventory-report-consumer-independent-correction-20261213.md
+docs/web-control-centre/inventory-report-consumer-receipt-20261212.md
+docs/web-control-centre/inventory-report-core-independent-20261212.md
+docs/web-control-centre/inventory-report-core-receipt-20261212.md
+docs/web-control-centre/runtime-log-ui-c1c2-correction-receipt-20261213.md
+docs/web-control-centre/runtime-log-ui-correction-receipt-20261213.md
+docs/web-control-centre/runtime-log-ui-generation-guard-correction-receipt-20261213.md
+docs/web-control-centre/runtime-log-ui-independent-20261213.md
+docs/web-control-centre/runtime-log-ui-independent-correction-20261213.md
+docs/web-control-centre/runtime-log-ui-independent-final-20261213.md
+docs/web-control-centre/runtime-log-ui-independent-generation-guard-20261213.md
+docs/web-control-centre/runtime-log-ui-receipt-20261212.md
+nexus/management/inventory_report.py
+nexus/management/inventory_review.py
+nexus/management/server.py
+nexus/management/static/app.js
+nexus/management/static/index.html
+src/nexus/management/inventory_report.py
+src/nexus/management/inventory_review.py
+src/nexus/management/server.py
+src/nexus/management/static/app.js
+src/nexus/management/static/index.html
+tests/test_inventory_report.py
+tests/test_inventory_report_http.py
+tests/test_management_status_workspace.py
+tests/test_runtime_log_ui_contract.py
+--- new this slice (8) ---
+docs/web-control-centre/inventory-log-integration-receipt-20261213.md
+docs/web-control-centre/evidence/inventory-log-integration-20261213/blob-hash-manifest.txt
+docs/web-control-centre/evidence/inventory-log-integration-20261213/custody-manifest.txt
+docs/web-control-centre/evidence/inventory-log-integration-20261213/diffstat.txt
+docs/web-control-centre/evidence/inventory-log-integration-20261213/guard-verification.txt
+docs/web-control-centre/evidence/inventory-log-integration-20261213/path-allowlist.txt
+docs/web-control-centre/evidence/inventory-log-integration-20261213/union-collect-counts.txt
+docs/web-control-centre/evidence/inventory-log-integration-20261213/union-run.txt

@@ -1,0 +1,29 @@
+LOG-Q runtime-log UI FINAL delta review — source custody (2026-12-13)
+
+Repository HEAD (pre and post, unchanged by this lane):
+  e4a4843e93d16652d09dbe288951b9ab9ddf3e05
+
+Candidate under review (working tree, uncommitted; pre == post, untouched):
+  src/nexus/management/static/app.js
+    SHA-256 637D4D1D129BCE1A65501DDF4C4805119C1C48757AEAB4DE2D1F489A9019CF96
+    git blob 8cf6ebe925e00d6f8d1f3cdee28e646e06bb8f39
+    mirror nexus/management/static/app.js byte-equal (same SHA-256)
+  src/nexus/management/static/index.html
+    SHA-256 34F6C226FD1902F890DE3AFF350636BF6CEF3A519F6E51DDAF5134B877F1CE32
+    git blob dff85ee6afcf0eaaee09bc79f91ab328a4924078
+    mirror nexus/management/static/index.html byte-equal (same SHA-256)
+
+Probe (new, minimal, single-scenario; offline stub DOM, no browser, no sockets):
+  C:\Users\giaco\AppData\Local\Temp\opencode\runtime-log-ui-final-probe-20261213.js
+  SHA-256 A548B2406B0F3B5FAB6B33094FFBF4D0AFC684E3DEE6640E7060F404D3485717
+  Copy: evidence/runtime-log-ui-independent-final-20261213/probe.js
+
+Environment: Node v24.22.3 (normal permissions, no guard bypass).
+Guard events: N/A this round — per coordinator stop-order the sealed-31,
+focused-10 and 44-test static suite were NOT re-run against this candidate;
+no pytest invocation, no network, no live action. Probe makes zero real
+network calls (fetch stub only; all responses synthesized in-process).
+
+Original reviewer artifacts (sealed phase-1 harness, phase-2 report/evidence),
+source, tests and CURRENT-STATUS: immutable, untouched by this lane.
+Writes limited to: this report + evidence/runtime-log-ui-independent-final-20261213/.

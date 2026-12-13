@@ -1,0 +1,25 @@
+# Custody hashes — inventory consumer batch, post D1–D4 remediation (2026-12-12)
+
+SHA256, computed with Get-FileHash (Windows). Mirror pairs verified byte-identical
+(Get-FileHash comparison: ir-match=True, server-match=True).
+
+| File | SHA256 (post-fix) | Role |
+|---|---|---|
+| src/nexus/management/inventory_review.py | 26F0AAA1B6F7911DE7B698B572F0FA312875C3BA076E354E490C365CE2F614D0 | EDITED consumer orchestrator (D1–D3) |
+| nexus/management/inventory_review.py | 26F0AAA1B6F7911DE7B698B572F0FA312875C3BA076E354E490C365CE2F614D0 | root mirror (identical) |
+| src/nexus/management/server.py | BFAEF56EDE6B89F2C68085BEA9B6110CA89C6CD01CAB4763883377CE5AAD4546 | EDITED (+145/-0 vs base; D1 wiring) |
+| nexus/management/server.py | BFAEF56EDE6B89F2C68085BEA9B6110CA89C6CD01CAB4763883377CE5AAD4546 | root mirror (identical) |
+| tests/test_inventory_report_http.py | CE826C514070B543600B24B09442F24D7D4FEF47B18543D506AFEAEFED8CC5C2 | EDITED consumer HTTP tests (29) |
+
+Pre-remediation hashes (superseded, recorded for custody):
+- src/nexus/management/inventory_review.py: C9FE58AFA02741A30365412B110C5D6589FA87BFADDFF9F4FB0121EEF8757708
+- src/nexus/management/server.py: 84AF3B8776E83E365BC469BA1A41B89EA7FC98580F037AF20218CADC47E84461
+- tests/test_inventory_report_http.py: 0E23FF98CE1F8C01AA786387EC83ABE71B3270B117274AF36013CF58F553E84E
+
+Untouched (verified by git status): src/nexus/management/inventory_report.py
+(reviewed core), tests/test_inventory_report.py, configuration.py, accounts.py,
+admin_auth.py, service_control.py, registry, prior evidence, contract document.
+scripts/safe_pytest.py unchanged (blob per prior receipts).
+
+All test content is synthetic in-process fixtures: no real credentials, no
+live VPN, no listening sockets, no network (offline guard blocked events []).

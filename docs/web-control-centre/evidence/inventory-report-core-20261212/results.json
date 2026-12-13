@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-12",
+  "scope": "inventory-report CORE (no HTTP wiring)",
+  "head_before": "e4a4843e93d16652d09dbe288951b9ab9ddf3e05",
+  "branch": "feature/web-control-centre-v01",
+  "interpreter": "CPython 3.12.10 (C:\\Users\\giaco\\AppData\\Local\\Programs\\Python\\Python312\\python.exe)",
+  "harness": "scripts/safe_pytest.py (canonical, unmodified), invoked with -B -P",
+  "pytest": "9.2.0",
+  "pytest_asyncio": "1.5.0",
+  "guard_preflight": {
+    "command": "python -B -P scripts/safe_pytest.py --check-guard",
+    "exit": 0,
+    "result": "asyncio internal socketpair allowed; application bind/connect/DNS/process blocked before execution"
+  },
+  "runs": [
+    {
+      "phase": "fresh-baseline",
+      "population": ["tests/test_profile_inventory.py (86)", "tests/test_vpn_utils.py (12)"],
+      "passed": 98,
+      "failed": 0,
+      "skipped": 0,
+      "guard_blocked_events": []
+    },
+    {
+      "phase": "candidate-first",
+      "population": ["tests/test_inventory_report.py (38)"],
+      "passed": 29,
+      "failed": 9,
+      "skipped": 0,
+      "guard_blocked_events": [],
+      "failure_causes": "test expectation defects (unchanged rows in changes list, fixture newline translation, blocked-row reasons field) and one module diff-semantics decision; fixed without touching production scanner sources"
+    },
+    {
+      "phase": "candidate-second",
+      "population": ["tests/test_inventory_report.py (38)"],
+      "passed": 37,
+      "failed": 1,
+      "skipped": 0,
+      "guard_blocked_events": [],
+      "failure_causes": "wrong unchanged-count expectation in test_capture_static_valid_and_unchanged_diff; corrected in test only"
+    },
+    {
+      "phase": "candidate-final",
+      "population": ["tests/test_inventory_report.py (38)"],
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "guard_blocked_events": []
+    },
+    {
+      "phase": "focused-regression",
+      "population": ["tests/test_inventory_report.py (38)", "tests/test_profile_inventory.py (86)", "tests/test_vpn_utils.py (12)"],
+      "passed": 136,
+      "failed": 0,
+      "skipped": 0,
+      "guard_blocked_events": []
+    }
+  ],
+  "artifacts": {
+    "src/nexus/management/inventory_report.py": {
+      "sha256": "6909E7F71CA4F7F8EAB8FE62A8E260597ABAB11BC3F1515BBFB7AE19863D8B23",
+      "git_blob": "11ee135dab7784f85c6801475f932794a91c7044"
+    },
+    "nexus/management/inventory_report.py": {
+      "sha256": "6909E7F71CA4F7F8EAB8FE62A8E260597ABAB11BC3F1515BBFB7AE19863D8B23",
+      "git_blob": "11ee135dab7784f85c6801475f932794a91c7044",
+      "mirror_byte_equal": true
+    },
+    "tests/test_inventory_report.py": {
+      "sha256": "6233BBFD47FC81CE7750B248D57CDAD75122256FB1B14402AF78E06D6C7CAD5F",
+      "git_blob": "4f5406eba4c8ddf7d6dc66d669110851b066ee36"
+    }
+  },
+  "prohibited_seams_untouched": [
+    "src/nexus/management/server.py",
+    "src/nexus/management/accounts.py",
+    "src/nexus/management/configuration.py",
+    "src/nexus/utilities/profile_inventory.py",
+    "src/nexus/utilities/vpn_registry.py",
+    "tests/test_profile_inventory.py",
+    "tests/test_vpn_utils.py",
+    "docs/web-control-centre/inventory-change-report-contract-20261212.md"
+  ]
+}

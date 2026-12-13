@@ -1,0 +1,39 @@
+LOG-Q runtime-log UI correction retest — test population and commands (2026-12-13)
+
+Interpreter: C:\Users\giaco\AppData\Local\Programs\Python\Python312\python.exe (3.12.10).
+Harness: scripts/safe_pytest.py (packaged-source import assertion, offline guard).
+No moving-backend imports executed in any file run.
+
+1) python scripts\safe_pytest.py tests\test_runtime_log_ui_contract.py tests\test_management_status_workspace.py tests\test_management_visual_contract.py -q --tb=short
+   Result: 44 passed (16 + 12 + 16, actual counted). Guard blocked events: []. Exit 0.
+   Per-file collect counts verified separately (16 / 12 / 16).
+
+2) Frozen-hash composition failures (a02_projection x2, batch_composition x5): PRESERVED
+   SEPARATE, NOT RE-RUN. The frozen-hash test files are unchanged by this correction
+   (git status shows no modification to them); their pins target previous static bytes and
+   their recorded failures remain valid. The broad nine-file population was not re-run.
+   No oracle weakening: the only test change is the narrow semantic correction inside
+   test_logs_unavailable_is_plain_truth_not_unimplemented_fake_control (stale blanket
+   sentence replaced by delivered-capability assertions; "/api/logs" not-in and
+   "setInterval" not-in protections retained).
+
+3) Sealed reviewer harness replay (UNCHANGED, hash-verified A407F4A2...):
+   node <sealed-harness> src\nexus\management\static\app.js   -> 31 checks, 0 defects,
+     1 QUALITY (S13 calendar, deferred Q1), exit 0.  Output: sealed-replay-output-src.txt
+   node <sealed-harness> nexus\management\static\app.js       -> identical, exit 0.
+     Output: sealed-replay-output-mirror.txt
+   Prior defects D1/D2/D3 assertions now PASS; D4 resolved by product-text correction
+   (sealed harness does not pin the stale sentence; the contract test and the narrow
+   status_workspace correction do).
+
+4) Focused correction harness (NEW, independent; offline stub DOM, no browser/sockets):
+   node focused-harness.js src\nexus\management\static\app.js  -> 10 checks, 8 DEFECT,
+     2 PASS, exit 1.  Output: focused-output-src.txt
+   node focused-harness.js nexus\management\static\app.js      -> identical, exit 1.
+     Output: focused-output-mirror.txt
+   Harness iterations were harness-side only (template-literal quote escaping; gate
+   .then factory wrapping; results exposure; two weak assertions TIGHTENED before the
+   final evidence run). Product source was never modified to satisfy the harness.
+
+5) Static source checks: zero innerHTML/insertAdjacentHTML/outerHTML/document.write in the
+   corrected app.js (rendering remains textContent/createTextNode only).

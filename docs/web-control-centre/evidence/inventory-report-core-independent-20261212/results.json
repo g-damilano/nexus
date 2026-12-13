@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "date": "2026-12-12",
+  "scope": "independent focused core review + replay of inventory-report CORE (untracked candidate at HEAD e4a4843e)",
+  "label": "uncommitted validation only; not exact-commit replay; not product acceptance",
+  "head": "e4a4843e93d16652d09dbe288951b9ab9ddf3e05 (verified pre and post, unchanged)",
+  "harness": "scripts/safe_pytest.py UNMODIFIED; CPython 3.12.10 system interpreter; -B -P; guard preflight exit 0",
+  "custody_verified": {
+    "src/nexus/management/inventory_report.py": {
+      "sha256": "ADD4C0D85753FDDCF7FD66CD124DE1C720852D5909AEBA942657433374F4B9B9",
+      "git_blob": "b35345e26c911167075919ba6ac8959b2581b469"
+    },
+    "nexus/management/inventory_report.py": {
+      "sha256": "ADD4C0D85753FDDCF7FD66CD124DE1C720852D5909AEBA942657433374F4B9B9",
+      "git_blob": "b35345e26c911167075919ba6ac8959b2581b469",
+      "mirror_byte_equal": true
+    },
+    "tests/test_inventory_report.py": {
+      "sha256": "414ACE03DD8C8BA59DCC9F873D0664F42B57B08FF9B37D9AE581916887A014E5",
+      "git_blob": "6c329782e8140c3c416343e94a941150a7818b97"
+    },
+    "verified_pre_and_post_run": true
+  },
+  "runs": [
+    {
+      "phase": "guard-preflight",
+      "command": "--check-guard",
+      "outcome": "asyncio internal socketpair allowed; application bind/connect/DNS/process blocked",
+      "exit": 0
+    },
+    {
+      "phase": "population-pin",
+      "command": "--collect-only",
+      "outcome": "tests/test_inventory_report.py: 42; tests/test_profile_inventory.py: 86; tests/test_vpn_utils.py: 12",
+      "exit": 0
+    },
+    {
+      "phase": "focused-regression",
+      "population": ["tests/test_inventory_report.py (42)", "tests/test_profile_inventory.py (86)", "tests/test_vpn_utils.py (12)"],
+      "outcome": "140 PASS / 0 fail / 0 skip",
+      "exit": 0,
+      "guard_blocked_events": [],
+      "packaged_imports": "<repo>/src/nexus"
+    },
+    {
+      "phase": "held-out-discriminating",
+      "population": "15 new tests in approved OpenCode temp dir (outside repo; repo source and existing tests unchanged)",
+      "outcome": "15 PASS / 0 fail",
+      "exit": 0,
+      "guard_blocked_events": [],
+      "first_attempt_note": "2 failures were held-out authoring defects (relative source path vs harness isolated cwd; missing content rewrite in toggle test); fixed in temp file only, recorded not hidden",
+      "coverage": [
+        "parser-reason partition: DETERMINATE(26) + REJECT(5) == committed parser vocabulary (29 _Blocked + 2 inspect conversions), no overlap, nothing unclassified",
+        "unsupported_directive determinate via real parse",
+        "glob parity vs registry and native glob incl dot-prefixed, bracket-containing, directory-named .ovpn",
+        "entries/endpoint caps exact-vs-overflow with ignored entries counted; overflow yields no partial rows",
+        "empty root complete vs missing root fixed inventory_scan_incomplete; no empty diff ever",
+        "diff rejects incomplete scan; baseline preserved",
+        "policy gate: tampered constant, mode mismatch, limit boundary; credential toggle is a diff not a policy mismatch",
+        "reason-only precedence changed_reasons; same-hash status+dependency combined changed_status with all fields listed",
+        "root vanish at link-check seam and inner-region vanish -> fixed entry_vanished, no raw exception",
+        "no VPNRegistry( construction in module; adapter surface regions_dir only",
+        "zero side effects bytes+mtime; row content id-only"
+      ]
+    }
+  ],
+  "historical_exits": "first-build red-phase exits were a producer-acknowledged capture gap (never measured); not reproduced here, not invented. Remediation red-1/green-0/regression-0 remain producer-recorded claims; this review independently observed only green phases, all exit 0 with guard [].",
+  "native_race_qualification": "producer caveat re-verified: on nt the trailing lstat in _is_link/_is_link_path is unreachable (Path.is_junction/is_symlink swallow OSError), so the raw-exception seam is POSIX-shaped only. Held-out suite forces the link-check seam synthetically (Path.is_junction raising FileNotFoundError) and confirms fixed entry_vanished with no raw escape; this is portable synthetic discrimination, not native race reproduction. Both recorded separately.",
+  "findings": {
+    "material_defects": [],
+    "documentation_nits": [
+      "producer receipt/README-v2 say the pin freezes '25 determinate parser reasons'; actual frozen sets contain 26 (miscount only; coverage claim independently proven)",
+      "_classify else-arm would map a region-only diff to changed_reasons; unreachable because endpoint_id embeds the literal region (recorded, not fixed)"
+    ],
+    "observations": [
+      "harness best-effort tempdir cleanup reported PermissionError on second holdout run; by design (safe_pytest.py:57-64) exit code reflects pytest result only; no repo state affected"
+    ]
+  },
+  "verdict": "no material defect in the core subset; 140-test focused regression reproduces green (exit 0, guard []); 15 held-out discriminating tests pass independently; core limitations unchanged (core-only slice, synthetic parity only, purge-hook/adapter-coupling obligations future). Not product acceptance.",
+  "untouched": [
+    "scripts/safe_pytest.py", "docs/web-control-centre/inventory-change-report-contract-20261212.md",
+    "producer receipt and evidence/inventory-report-core-20261212/", "tests/test_profile_inventory.py",
+    "tests/test_vpn_utils.py", "server.py/accounts.py/configuration.py/profile_inventory.py/vpn_registry.py",
+    "docs/web-control-centre/CURRENT-STATUS.md (foreign modification preserved)",
+    "account-change-review independent files (foreign, preserved)"
+  ],
+  "raw_captures_in_approved_temp": [
+    "inv-indep-collect.txt", "inv-indep-regression.txt",
+    "inv-indep-holdout-run.txt (first attempt, authoring defects)", "inv-indep-holdout-run2.txt",
+    "inv-indep-holdout/test_inventory_report_holdout.py"
+  ]
+}

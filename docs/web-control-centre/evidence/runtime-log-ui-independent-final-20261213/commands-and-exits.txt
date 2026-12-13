@@ -1,0 +1,65 @@
+LOG-Q runtime-log UI FINAL delta review — commands, exits, results (2026-12-13)
+
+Interpreter/runtime: Node v24.22.3. No pytest this round (coordinator stop-order:
+"no broad rerun"; sealed-31, focused-10 and the 44-test minimal static suite were
+NOT re-run against candidate 637D4D1D — their eligible denominators are
+N/A for this candidate and are not claimed).
+
+1) Pre-replay hashes (before probe): captured in source-hashes.txt.
+   app.js 637D4D1D...CF96 (src+mirror equal), index.html 34F6C226...F1CE32
+   (src+mirror equal), HEAD e4a4843e..., blob 8cf6ebe9...
+
+2) Minimal probe, ONE scenario, real input event (the app's own registered
+   'input' listener invoked on runtime-log-limit — not merely a programmatic
+   value change; the coordinator required the actual input event):
+
+   node probe.js src\nexus\management\static\app.js
+     P1-pre preconditions        PASS   (fresh kept; export pending; export body
+                                         limit=64; generation 1->2 PROVED bumped by
+                                         the input listener; fresh cleared; export
+                                         disabled by the listener)
+     P2-no-outdated-download     DEFECT (downloads=1; downloaded marker=EXPORT_B,
+                                         retrieved=5, filename=nexus-runtime-
+                                         retry-log-query.json — the response to the
+                                         old-controls (limit 64) export request,
+                                         delivered although controls now show 32)
+     P3-label-honesty            DEFECT (stale-labelled file delivered; per the
+                                         coordinator's standing decision a stale
+                                         labelled file is NOT equivalent to no
+                                         download — the disclosure wording exists
+                                         but does not cure the prohibited delivery)
+     SUMMARY checks=3 defects=2 harnessError=false
+     EXIT_SRC=1
+
+   node probe.js nexus\management\static\app.js
+     Identical output; EXIT_MIRROR=1.
+
+3) Post-replay hashes: identical to pre (candidate untouched by this lane).
+
+4) Source-line confirmation (read-only, src mirror; identical blob in nexus/):
+   - app.js:1440      await api(... POST {...runtimeLogFresh.body, export:true})
+   - app.js:1441-1444 comment redefining the policy: "A control edit during the
+                      export only cancels relevance of the DISPLAYED state — the
+                      actual response ... is still delivered as the file"
+                      (unauthorized redefinition of the prior fixed decision)
+   - app.js:1445      guard checks ONLY !session || runtimeLogRequestOwner !== owner
+                      — NO generation check before the download
+   - app.js:1447      shape check (malformed 200 -> no download) — sound
+   - app.js:1456      downloadJson(exportResult, ...) EXECUTES BEFORE the
+                      generation test
+   - app.js:1457      generation === runtimeLogGeneration check happens AFTER the
+                      download; its else-branch (:1463-1467) only labels, it does
+                      not prevent delivery
+   - app.js:1348-1354 input listener: increments runtimeLogGeneration and clears
+                      runtimeLogFresh even while a request is pending, and its own
+                      status text (:1353) promises "nothing stale is displayed,
+                      enabled or carried into new evidence" — contradicted by the
+                      :1456 delivery.
+
+5) Late failure note: none. Probe ran clean on both mirrors (harnessError=false);
+   the two DEFECT verdicts are product verdicts, not harness errors. The earlier
+   probe-file syntax slip (paren balance in the deferred-fetch line) was fixed
+   before any evidence run; no evidence file was produced by a broken probe.
+
+Memory comparison: pre == post for all four static files and HEAD (see
+source-hashes.txt); no writes to source, tests, status or prior evidence.

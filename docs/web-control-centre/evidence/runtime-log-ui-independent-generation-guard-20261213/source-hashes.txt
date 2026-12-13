@@ -1,0 +1,45 @@
+LOG-Q generation-guard retest — source custody (2026-12-13)
+
+HEAD (pre and post, unchanged by this lane):
+  e4a4843e93d16652d09dbe288951b9ab9ddf3e05
+
+Candidate under review (working tree, uncommitted; PRE == POST, untouched):
+  src/nexus/management/static/app.js
+    SHA-256 FBBDC616913174248C054023F2E694D7A501FA45B4DCBD19C039D481431859A2
+    git blob 888801458701fb4e7d3be71a2a3ad87ffbe83300
+    mirror nexus/management/static/app.js byte-equal (same SHA-256)
+  src/nexus/management/static/index.html
+    SHA-256 34F6C226FD1902F890DE3AFF350636BF6CEF3A519F6E51DDAF5134B877F1CE32
+    git blob dff85ee6afcf0eaaee09bc79f91ab328a4924078 (unchanged from prior round)
+    mirror byte-equal.
+
+Reviewer harnesses (pins verified before replay, unmodified):
+  sealed final probe  docs/.../runtime-log-ui-independent-final-20261213/probe.js
+    SHA-256 A548B2406B0F3B5FAB6B33094FFBF4D0AFC684E3DEE6640E7060F404D3485717
+  sealed 31 harness   docs/.../runtime-log-ui-independent-20261213/js-independent-harness.js
+    SHA-256 A407F4A2FB44A28D44A85E1ECF85F145C5A5D6CF21116D5A6F991010BB26E9E9
+
+New extension (this lane, approved temp):
+  runtime-log-ui-generation-guard-extension-20261213.js
+  final SHA-256 05AA9D33E4ED51A707848858554E770741497AE58426E64CCE0005DFC69D1BFC
+  copy: evidence/runtime-log-ui-independent-generation-guard-20261213/extension.js
+
+Changed contract oracle (untracked, source-owned; pin matches receipt line 29
+exactly — custody verified, and run once independently this round, 16/16 green,
+guard [], exit 0):
+  tests/test_runtime_log_ui_contract.py
+    SHA-256 C1C3E16811B161DC0AECE4943E363E7CBEBDD3DBFE9C5785C713D1665D351B21
+
+Producer evidence custody (hashes recomputed, MATCH receipt §7 exactly;
+custody verification only — NOT an independent execution claim by this lane):
+  probe-green-src.txt      2A0FBB38A37CB5EEF2A96275249183034E4C04A0567B96D02A9034A7C821FC18
+  focused-after-src.txt    09A94208D02CB8BF8B0410E2FB1DC82142AE9674DE1EC4CFFA04B12B855F7144
+  producer-green-src.txt   0978485CED05AA1839163694CFD678C53DBCD6A362F4A1CE9D0946E66DD08F62
+  regression-green-src.txt CDA70B766CC933B712F0BB0E22CA527F19BC938F015686B68BAEFB46494AB125
+  python-population.txt    620CBA5F75B5DA689A7762CE21357F415D09BA7A937B0C66775B180CFB9A4649
+  sealed-green-src.txt     2126DC3BF9D16F735D2C6CAA1F82624313BCCA3A60C73D77F3BCC01DB96EB025
+
+Environment: Node v24.22.3; Python 3.12.10 (scripts/safe_pytest.py, offline
+guard blocked events []); normal permissions, no guard bypass, no browser,
+no sockets, no live action. Original reviewer artifacts, source, tests and
+old records immutable; writes limited to this report + the new evidence dir.

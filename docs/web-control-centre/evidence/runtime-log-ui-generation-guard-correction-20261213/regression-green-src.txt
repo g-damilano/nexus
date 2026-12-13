@@ -1,0 +1,6 @@
+﻿PASS    G1 download-count-zero-after-real-input-during-deferred-export ÔÇö downloads=0; generation 1->2; status='Controls changed since the last successful query; export is unavailable until you run the query again. Any request already in flight will be ignored when it finishes; nothing stale is displayed, enabled or carried into new evidence.'
+PASS    G1b no-stale-enable-or-display-after-diverged-export ÔÇö fresh=null; exportDisabled=true; runDisabled=false; pending=false; owner=null
+PASS    G2 download-count-zero-and-stale-query-ignored-after-real-input-during-deferred-query ÔÇö downloads=0; fresh=null; evidenceUnchanged=true; status='Controls changed since the last successful query; export is unavailable until you run the query again. Any request already in flight will be ignored when it finishes; nothing stale is displayed, enabled or carried into new evidence.'
+PASS    G3 late-export-error-does-not-overwrite-control-change-status ÔÇö downloads=0; status='Controls changed since the last successful query; export is unavailable until you run the query again. Any request already in flight will be ignored when it finishes; nothing stale is displayed, enabled or carried into new evidence.'
+PASS    G4 unchanged-controls-export-downloads-actual-response ÔÇö downloads=1; marker=EXPORT_D; freshRetrieved=6
+SUMMARY checks=5 defects=0 harnessError=false

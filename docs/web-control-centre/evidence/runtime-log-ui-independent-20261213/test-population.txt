@@ -1,0 +1,32 @@
+LOG-Q runtime-log UI independent validation — test population (2026-12-13)
+
+Interpreter: C:\Users\giaco\AppData\Local\Programs\Python\Python312\python.exe
+(3.12.10, pytest 9.2.0). Harness: scripts/safe_pytest.py (packaged-source import
+assertion, offline guard, isolated cwd). No moving-backend imports executed.
+
+1) python scripts\safe_pytest.py tests\test_runtime_log_ui_contract.py -q
+   Result: 15 passed. Guard blocked events: []. Exit 0.
+
+2) python scripts\safe_pytest.py tests\test_management_status_workspace.py
+   tests\test_management_visual_contract.py -q --tb=short
+   (smallest affected static consumers of the changed assets)
+   Result: 28 passed (12 + 16). Guard blocked events: []. Exit 0.
+
+3) Seven known frozen-hash composition failures PRESERVED SEPARATE, NOT RE-RUN:
+   tests/test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[app.js]
+   tests/test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[index.html]
+   tests/test_management_batch_composition.py::test_exact_both_parent_projections[parent-app.js]
+   tests/test_management_batch_composition.py::test_exact_both_parent_projections[parent-index.html]
+   tests/test_management_batch_composition.py::test_exact_both_parent_projections[batch-app.js]
+   tests/test_management_batch_composition.py::test_exact_both_parent_projections[batch-index.html]
+   tests/test_management_batch_composition.py::test_all_94_composed_package_members_and_mirrors_are_closed
+   Reason: candidate bytes are hash-identical to the producer receipt's recorded
+   bytes; the oracle meaning (pinning previous static bytes) is unchanged; the
+   broad nine-file population was not re-run.
+
+4) Independent JS harness (offline stub DOM, no browser, no sockets):
+   node js-independent-harness.js src\nexus\management\static\app.js
+   Result: 31 checks, 4 DEFECT (D1 export-after-invalid-validation download,
+   D2 export-not-bound-to-last-successful-query x2 assertions, D3 busy-export
+   stale download), 1 QUALITY (client stamp regex calendar gap), exit 1.
+   Mirror run: identical summary, exit 1. Full outputs preserved alongside.

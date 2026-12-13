@@ -1,0 +1,40 @@
+Frozen-source custody verification — 2026-12-13, HEAD e4a4843e93d16652d09dbe288951b9ab9ddf3e05
+Scan run pre-collection (scan2) and post-run (scan4) compared with scan3 (post-collection): all three IDENTICAL. HEAD unchanged pre and post.
+
+=== SHA-256 custody (13 frozen values, ALL MATCH) ===
+ADD4C0D85753FDDCF7FD66CD124DE1C720852D5909AEBA942657433374F4B9B9  src/nexus/management/inventory_report.py  [MATCH]
+ADD4C0D85753FDDCF7FD66CD124DE1C720852D5909AEBA942657433374F4B9B9  nexus/management/inventory_report.py  [MATCH]
+321E11D8067AD916560883B7F830B2F195A54C64D9959073A73DBAC4B4C12DCF  src/nexus/management/inventory_review.py  [MATCH]
+321E11D8067AD916560883B7F830B2F195A54C64D9959073A73DBAC4B4C12DCF  nexus/management/inventory_review.py  [MATCH]
+A94F0AA904AC5F7F3F88FF3EE855A0EA6E5E8023E4C79CA0D821A12A3CDCC5FB  src/nexus/management/server.py  [MATCH]
+A94F0AA904AC5F7F3F88FF3EE855A0EA6E5E8023E4C79CA0D821A12A3CDCC5FB  nexus/management/server.py  [MATCH]
+FBBDC616913174248C054023F2E694D7A501FA45B4DCBD19C039D481431859A2  src/nexus/management/static/app.js  [MATCH]
+FBBDC616913174248C054023F2E694D7A501FA45B4DCBD19C039D481431859A2  nexus/management/static/app.js  [MATCH]
+34F6C226FD1902F890DE3AFF350636BF6CEF3A519F6E51DDAF5134B877F1CE32  src/nexus/management/static/index.html  [MATCH]
+34F6C226FD1902F890DE3AFF350636BF6CEF3A519F6E51DDAF5134B877F1CE32  nexus/management/static/index.html  [MATCH]
+414ACE03DD8C8BA59DCC9F873D0664F42B57B08FF9B37D9AE581916887A014E5  tests/test_inventory_report.py  [MATCH]
+96E38039B0D6B100D09BB5E85B3649EE8CC169A0C19EA986870FE1F91FCC1241  tests/test_inventory_report_http.py  [MATCH]
+C1C3E16811B161DC0AECE4943E363E7CBEBDD3DBFE9C5785C713D1665D351B21  tests/test_runtime_log_ui_contract.py  [MATCH]
+C56915F7E8765FE99F28C3DAFCC5607464F39E7070696E6806AED7C45A279934  zt_real_loguru.py preload plugin (qualified worktree, outside repo)  [MATCH]
+Note: all 13 distinct frozen SHA-256 values recovered from lane receipts; abbreviated task values match full values.
+
+=== Mirror equality ===
+107/107 tracked src/nexus <-> nexus pairs equal (raw content, git blob, mode). 0 missing, 0 orphans.
+New inventory module mirrors (inventory_report.py, inventory_review.py, server.py, static app.js, static index.html) byte-equal both sides (SHA-256 equal).
+
+=== Working-tree git blob hashes (relevant frozen paths) ===
+ec48abb2043e42efb730cc908a05354a26df057e  docs/web-control-centre/CURRENT-STATUS.md
+51b60df56654883154d58fb50f63466cf787b001  nexus/management/server.py  (src mirror identical)
+888801458701fb4e7d3be71a2a3ad87ffbe83300  nexus/management/static/app.js  (src mirror identical)
+dff85ee6afcf0eaaee09bc79f91ab328a4924078  nexus/management/static/index.html  (src mirror identical)
+95e306ae97de75655a2fa6c226652aca26c907f2  tests/test_management_status_workspace.py
+b35345e26c911167075919ba6ac8959b2581b469  src|nexus/management/inventory_report.py
+757e131ade9933ad91c6853de09b9779bd146451  src|nexus/management/inventory_review.py
+6c329782e8140c3c416343e94a941150a7818b97  tests/test_inventory_report.py
+1829e3f4a6a7258f545793ebda6dd3e1a417d185  tests/test_inventory_report_http.py
+a14248bcf6adf547899da16b6de8241a5f57982a  tests/test_runtime_log_ui_contract.py
+dbce382ad769fb62eca143facdd841704f7a0452  scripts/safe_pytest.py (harness, unchanged since ACR independent replay verification)
+
+=== Whitespace / conflict-marker scan (105 untracked lane files) ===
+Conflict markers: 0 files. Trailing whitespace in .py/.js/.html/.css: 0 lines.
+git diff --check (tracked): exit 0.

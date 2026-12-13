@@ -1,0 +1,25 @@
+LOG-Q runtime-log UI independent validation — source custody (2026-12-13)
+
+Repository HEAD (pre and post, unchanged by this lane):
+  e4a4843e93d16652d09dbe288951b9ab9ddf3e05
+
+Candidate static files (working tree, uncommitted; pre == post):
+  src/nexus/management/static/app.js      git blob 1afa87bd7bc83ff3ccad44b63939e9d02cdf3320
+  src/nexus/management/static/index.html  git blob caaff71595e7ac8867c2cf7e1388e92cc8d282b6
+
+SHA-256 (pre and post identical; mirrors byte-equal):
+  app.js      F67088427C4DE612BE736CB84A5C1AEE52DEE9B0DFBD696BA6F2DB09D0E868AA (src + nexus mirror)
+  index.html  B2D282A66DF3D2AC0D64FABD1B7CFC809988208FB9B025A97ED51A0DBE4125BB (src + nexus mirror)
+
+These hashes match the producer receipt evidence/runtime-log-ui-20261212 exactly;
+the seven frozen-hash composition failures were therefore not re-run (same bytes,
+same recorded failures).
+
+Backend: read ONLY via committed blob `git show HEAD:src/nexus/management/server.py`
+  blob 5e986a07fac97c3904743356b938b3e91053cb75
+The live working-tree server.py (moving, other lane) was never read; no test
+importing it was executed.
+
+Environment: Node v24.22.3 (normal permissions, no guard bypass, no browser);
+Python 3.12.10 at C:\Users\giaco\AppData\Local\Programs\Python\Python312\python.exe;
+harness scripts/safe_pytest.py (packaged-import assertion + offline guard).

@@ -70,7 +70,16 @@ def test_recovery_uses_existing_controls_and_explicit_focused_native_tasks():
 
 def test_logs_unavailable_is_plain_truth_not_unimplemented_fake_control():
     html = (ROOT / "src/nexus/management/static/index.html").read_text(encoding="utf-8")
-    assert "Logs unavailable in this installation" in html
-    assert "Live log filters, pause/resume and redacted log export are not delivered." in html
+    # Narrow semantic correction (2026-12-13): the bounded runtime-log UI now
+    # delivers a redacted query export, so the old blanket "redacted log export
+    # are not delivered" sentence is stale product text. Require the delivered
+    # bounded query/export truth and the explicitly undelivered capabilities.
+    assert "Runtime retry log — bounded query" in html
+    assert "Export current query" in html
+    assert "redacted JSON export" in html  # delivered bounded export, stated truthfully
+    for undelivered in ("streaming", "pause and resume", "are not delivered"):
+        assert undelivered in html
+    assert "redacted log export are not delivered" not in html  # stale claim removed
+    assert 'api("/api/runtime-logs/query"' in APP
     assert "/api/logs" not in APP + html
     assert "setInterval" not in APP  # No active diagnostic polling/probing added.

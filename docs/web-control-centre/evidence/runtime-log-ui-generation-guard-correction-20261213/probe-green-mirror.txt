@@ -1,0 +1,4 @@
+﻿
+PASS    P1-pre preconditions ÔÇö freshAfterQuery=true; pendingDuringExport=true; exportBodyLimit=64; generation 1->2 (listener bump PROVED); freshCleared=true; exportDisabled=true
+PASS    P2-no-outdated-download-after-real-input-during-export ÔÇö downloads=0; status='Controls changed since the last successful query; export is unavailable until you run the query again. Any request already in flight will be ignored when it finishes; nothing stale is displayed, enabled or carried into new evidence.'
+SUMMARY checks=2 defects=0 harnessError=false

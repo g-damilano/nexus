@@ -1,0 +1,32 @@
+﻿PASS  S1 no-auto-query-on-load ÔÇö query fetches at load: 0
+PASS  S2a one-five-key-POST ÔÇö {"from_utc":null,"to_utc":null,"severity":"error","limit":64,"export":false}
+PASS  S2b export-enabled-after-success
+PASS  S2c honest-empty-status ÔÇö Query completed. Rows are error records only, from a bounded retrieved snapshot; empty matches are not proof of health or absence of failures.
+PASS  S3 duplicate-prevention ÔÇö total query fetches: 2 (expected 2)
+PASS  S4a error-clears-fresh ÔÇö fresh=null
+PASS  S4b error-states-stale ÔÇö Query could not be completed. No evidence was retrieved; anything previously displayed is stale and not a health claim. Nothing was retrieved; no evidence is displayed and no export is available.
+PASS  S4c error-disables-export
+PASS  S4d pending-cleared
+PASS  S5-pre fresh-exists
+PASS  S5a DEFECT-A no-download-after-invalid-validation ÔÇö downloads after invalid export click: 0
+PASS  S5b no-new-server-call-for-invalid-export ÔÇö extra server calls: 0
+PASS  S5c no-false-exported-status ÔÇö Limit must be a whole number from 1 to 64. No query was sent. Export is blocked until a query succeeds with the current controls.
+PASS  S6a export-bound-to-last-successful-query ÔÇö export ran with limit=64 while last successful query used limit=64
+PASS  S6b download-is-the-displayed-result ÔÇö downloaded body differs from the previously displayed successful result
+PASS  S7a late-response-after-signout-not-rendered ÔÇö evidence children=0 hidden=true
+PASS  S7b fresh-cleared-export-disabled
+PASS  S7c inputs-reset
+PASS  S8 late-response-after-new-login-not-rendered ÔÇö evidence children=0 fresh=false
+PASS  S9 superseded-response-discarded ÔÇö fresh retrieved=22 (expected 22); err=; pending=false; gen=11; session=set; queueLeft=0; status=Query completed. Rows are error records only, from a bounded retrieved snapshot; empty matches are not proof of health or absence of failures.
+PASS  S10a invalid-schema-not-fresh ÔÇö fresh=null
+PASS  S10b invalid-schema-no-partial-evidence ÔÇö evidence children=0 hidden=true status=Query could not be completed. No evidence was retrieved; anything previously displayed is stale and not a health claim. Nothing was retrieved; no evidence is displayed and no export is available.
+PASS  S10c invalid-schema-no-completed-claim ÔÇö Query could not be completed. No evidence was retrieved; anything previously displayed is stale and not a health claim. Nothing was retrieved; no evidence is displayed and no export is available.
+PASS  S11 busy-export-no-silent-stale-download ÔÇö downloads while busy: 0
+PASS  S12 no-result-persistence ÔÇö []
+QUALITY  S13 client-regex-accepts-2026-02-30 ÔÇö client accepted=true; committed backend parses with datetime.fromisoformat and rejects (source-verified, not executed)
+PASS  S14 limit-1.5-refused
+PASS  S14 limit-65-refused
+PASS  S14 limit-0-refused
+PASS  S14 limit--3-refused
+PASS  S14 limit-abc-refused
+SUMMARY checks=31 defects=0 quality=1 harnessError=false

@@ -1,0 +1,11 @@
+﻿PASS  F1-pre stored-result-is-A ÔÇö stored retrieved=3
+PASS  F1a export-post-is-stored-body-plus-export-true ÔÇö export call body: {"from_utc":null,"to_utc":null,"severity":"error","limit":64,"export":true}
+DEFECT  F1b DOWNLOAD-IS-ACTUAL-EXPORT-RESPONSE-B ÔÇö downloads=1; downloaded retrieved=3 (required: 5 = response B; candidate architecture: download the actual export response)
+DEFECT  F1c download-is-not-stored-A ÔÇö downloaded==A means the POST response was discarded and prior data re-delivered as the export
+DEFECT  F1d status-accuracy ÔÇö status='Exported as nexus-runtime-retry-log-query.json using the exact displayed query with export:true. Error records only, from a bounded snapshot; not health evidence and not a durable audit.'
+DEFECT  F2a input-event-during-pending-invalidates-or-marks ÔÇö silent-loss check: fresh=kept(generation 1); status='Running queryÔÇª'; exportDisabled=true (listener at the input binding returns during pending: no invalidation, no marking)
+DEFECT  F2b old-controls-response-must-not-wrongly-re-enable-current-export ÔÇö reEnabled=true; storedBodyLimit=64; controlsLimit=32; status='Query completed. Rows are error records only, from a bounded retrieved snapshot; empty matches are not proof of health or absence of failures.'
+DEFECT  F2c export-after-divergent-input-carries-stale-controls-query ÔÇö export POST limit=64 while controls show 32; download retrieved=8; status='Exported as nexus-runtime-retry-log-query.json using the exact displayed query with export:true. Error records only, from a bounded snapshot; not health evidence and not a durable audit.'
+DEFECT  F3a input-event-during-export-pending-no-silent-invalidation ÔÇö storedBodyLimit=64; controlsLimit=16; reEnabled=true; status='Exported as nexus-runtime-retry-log-query.json using the exact displayed query with export:true. Error records only, from a bounded snapshot; not health evidence and not a durable audit.'
+DEFECT  F3b export-download-is-actual-export-response-D ÔÇö last download retrieved=10 (required: 12 = response D)
+SUMMARY checks=10 defects=8 harnessError=false

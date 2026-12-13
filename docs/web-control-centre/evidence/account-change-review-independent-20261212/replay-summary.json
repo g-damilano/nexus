@@ -1,0 +1,111 @@
+{
+  "lane": "account-change-review independent exact-commit replay",
+  "date": "2026-12-12",
+  "verdict": "DONE",
+  "commit": "e4a4843e93d16652d09dbe288951b9ab9ddf3e05",
+  "parent": "fa80de9c6c07455510522e7990ae2e69f05b8439",
+  "branch": "feature/web-control-centre-v01",
+  "git_enumeration": {
+    "changed_files": 24,
+    "note": "git diff --name-only fa80de9c..e4a4843e is authoritative: 24 files (1 receipt + 18 evidence docs + 4 mirror sources + 1 new test). All fall within the producer-owned path set. The suspected 25th file does not exist; Git enumeration matches the producer's stated 24.",
+    "unowned_files_in_commit": 0
+  },
+  "manifest_custody": {
+    "manifest": "docs/web-control-centre/evidence/account-change-review-20261211/hashes-acr09-corrected-before.json",
+    "manifest_sha256": "29CF5B596336EECDB3DB9AD9EF0C5E8A0EEADB10FC8F8D4804CB0EFD3F33CC49",
+    "rows": 19,
+    "pre_run_mismatches": 0,
+    "post_run_mismatches": 0,
+    "check": "each row verified against working-tree SHA256 and committed blob (git ls-tree HEAD for repo paths; git hash-object for the external plugin path)",
+    "mirror_equality": {
+      "src/nexus/management/accounts.py": "3be46aab0004ddd0c7fff791f1e1c117756b3c97",
+      "nexus/management/accounts.py": "3be46aab0004ddd0c7fff791f1e1c117756b3c97",
+      "src/nexus/management/server.py": "5e986a07fac97c3904743356b938b3e91053cb75",
+      "nexus/management/server.py": "5e986a07fac97c3904743356b938b3e91053cb75"
+    },
+    "core_identities_confirmed": {
+      "src/nexus/management/accounts.py": "70C09247431087F327645DCD0FFE7FF9CB705FDD9A084EBB2009AF1BD1FBDA26",
+      "src/nexus/management/server.py": "D8188CC9FCB0A7E815D7275A97E9B018E42AA1458C4B73D2A77EA7FE7FF3ECE5",
+      "tests/test_account_change_review.py": "59C6D36339DBCA27D0BDCFB38FB157BC916F5100671CD9483E543E0971CB6E51"
+    }
+  },
+  "invocation": {
+    "recovered_from": "docs/web-control-centre/evidence/account-change-review-20261211/safe-execution-summary.json command_prefix",
+    "interpreter": "J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe (Python 3.12.10)",
+    "argv": [
+      "-B", "-P", "scripts/safe_pytest.py", "-q", "--tb=short", "-o", "addopts=",
+      "-p", "pytest_asyncio.plugin", "-p", "zt_real_loguru", "-p", "scripts.egress_diagnostic_test_cleanup",
+      "tests/test_management_accounts.py",
+      "tests/test_management_accounts_review.py",
+      "tests/test_management_accounts_http.py",
+      "tests/test_management_accounts_integration.py",
+      "tests/test_provider_setup.py::test_changed_inputs_expire_sample_proof",
+      "tests/test_management_server.py::test_mutations_need_origin_and_csrf_and_no_query_tokens",
+      "tests/test_account_change_review.py"
+    ],
+    "environment": {
+      "PYTHONPATH": "H:\\nexus-fullsuite-wt;H:\\nexus-wcc-v01",
+      "PYTHONIOENCODING": "utf-8",
+      "TEMP": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode"
+    },
+    "qualified_preload": {
+      "path": "H:\\nexus-fullsuite-wt\\zt_real_loguru.py",
+      "sha256": "C56915F7E8765FE99F28C3DAFCC5607464F39E7070696E6806AED7C45A279934",
+      "verified_pre_run": true
+    },
+    "harness": "scripts/safe_pytest.py blob dbce382ad769fb62eca143facdd841704f7a0452 (unchanged, manifest row verified)"
+  },
+  "population": {
+    "baseline_affected": "166 collected (4 full files + 2 pinned node ids), matching safe-execution-summary.json baseline_population exactly",
+    "acr_cases": 78,
+    "total_collected": 244,
+    "note": "collect-only with the exact command prefix reproduced 166 then 244; no population drift between producer run and this replay (commit did not modify any of the six baseline test files)."
+  },
+  "result": {
+    "passed": 244,
+    "failed": 0,
+    "warnings": 1,
+    "warning_identity": "aiohttp NotAppKeyWarning in existing integration case (retained by producer; unchanged)",
+    "duration_s": 11.32,
+    "native_exit": 0,
+    "offline_guard_events": [],
+    "first_failed_result": "none; zero failures, zero oracle mutations",
+    "regression_acr08": "test_final_config_read_wall_expiry_prevents_save_and_consumes_plan selected and passed",
+    "regression_acr09": "test_admin_load_crossing_review_age_during_final_authorization_prevents_save selected and passed",
+    "raw_capture": {
+      "path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\account-change-review-independent-replay-e4a4843e.txt",
+      "sha256": "2B1682831E3ABEB8E895ED69DDAA2D3C83A3B25BBF8C6BE44AA574EDF86B5706",
+      "note": "raw capture remains in the approved OpenCode temp directory only; not copied into Git"
+    }
+  },
+  "oracle_coverage": {
+    "mapping_basis": "reviewer inference from the frozen ACR-I01..I12 oracle text (account-change-review-validation-20261211.md) against the 78 enumerated ACR node ids; the validation doc froze oracles but did not enumerate test names",
+    "all_oracles_reached": true,
+    "mapping": {
+      "ACR-I01": ["test_actual_review_exact_impact_confirm_canonical_save_and_bindings", "test_double_confirmation_cancel_and_owned_logout"],
+      "ACR-I02": ["test_actual_review_exact_impact_confirm_canonical_save_and_bindings", "test_zero_saved_matches_unbound_selection_and_same_plaintext_reencrypt", "test_privacy_no_runtime_effects_mirrors_and_unbound_selection"],
+      "ACR-I03": ["test_same_owner_replace_failed_preview_foreign_busy_and_wrong_token", "test_preview_strict_no_secret_admission_preserves_existing_plan[changes0-9]"],
+      "ACR-I04": ["test_matching_confirmation_takes_before_ack_and_secret_validation[change0-7]", "test_confirm_shape_failure_does_not_consume[changes0-5]", "test_double_confirmation_cancel_and_owned_logout", "test_taken_plan_scope_or_original_revision_drift_cannot_replay (D1 scope row frozen by clarification a0ab3725)"],
+      "ACR-I05": ["test_exact_expiry_and_matching_invalid_clock_consumed[59.999-True/60-False/-1-False/nan-False/inf-False/None-False/True-False]", "test_invalid_creation_clock_never_installs_plan[None/True/nan/inf/100]", "test_authority_rechecked_after_await_and_costly_validation[expiry_final]", "test_admin_load_crossing_review_age_during_final_authorization_prevents_save (ACR09)"],
+      "ACR-I06": ["test_taken_plan_scope_or_original_revision_drift_cannot_replay[config/ciphertext/key/key_path/config_path/root/instance]", "test_stable_owned_scope_read_diagnosis[False/True]"],
+      "ACR-I07": ["test_complete_static_inventory_is_bound_and_timestamps_excluded[selected_missing/selected_blocked/selected_hash/unselected_add/unselected_remove/unselected_hash/alias/timestamp_only]"],
+      "ACR-I08": ["test_authority_rechecked_after_await_and_costly_validation[body/lock/first_inventory/final_inventory/scope_final]", "test_preview_delivery_cleanup_captured_plan_only[serialize/auth/newer]", "test_final_config_read_wall_expiry_prevents_save_and_consumes_plan (ACR08)"],
+      "ACR-I09": ["test_actual_review_exact_impact_confirm_canonical_save_and_bindings", "test_zero_saved_matches_unbound_selection_and_same_plaintext_reencrypt", "test_privacy_no_runtime_effects_mirrors_and_unbound_selection"],
+      "ACR-I10": ["test_invoked_save_uncertainty_consumes_no_retry_and_records_actual_commit[before_save_work/replace/readback/after_save/serialize/auth/cancel]"],
+      "ACR-I11": ["test_preview_strict_no_secret_admission_preserves_existing_plan[changes0-9]", "test_confirm_shape_failure_does_not_consume[changes0-5]", "test_json_media_encoding_and_post_security_before_review", "test_privacy_no_runtime_effects_mirrors_and_unbound_selection", "test_cancel_no_profile_config_read_even_expired_and_no_undo", "test_double_confirmation_cancel_and_owned_logout"],
+      "ACR-I12": ["test_privacy_no_runtime_effects_mirrors_and_unbound_selection", "baseline 166 population (existing GET/PUT/save/load semantics unchanged)", "test_stable_owned_scope_read_diagnosis"]
+    }
+  },
+  "limitations": [
+    "oracle-to-test mapping is reviewer inference, not a producer-frozen table",
+    "red-phase reproductions (ACR08 503/1-save, ACR09 200/1-save) were not re-executed; reproducing them would require source mutation, which this lane forbids. Coverage is via the committed discriminating regression tests within the frozen population",
+    "producer historical counts (242/243) not independently verified; only the 244 exact-commit replay was verified",
+    "single-reviewer replay; not multi-agent independent review",
+    "untracked inventory-report files from a separate lane were present in the working tree during replay (git status); they are outside the frozen population and the harness, guard remained clean",
+    "collect-only runs report an isolated tempdir cleanup PermissionError note; identical note exists in producer captures; does not affect run exit codes"
+  ],
+  "not_done": [
+    "no source/test/evidence mutation; no staging/commit/push/merge; no live/network/real-credential action",
+    "no acceptance promotion; no held-gate change; no whole-integration claim"
+  ]
+}

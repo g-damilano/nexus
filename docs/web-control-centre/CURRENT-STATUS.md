@@ -4486,6 +4486,92 @@ README-only discovery links, not application merges.
   affected baseline/candidate then exact committed independent validation required;
   no unchanged full-suite replay. No push/live operation or terminal declaration.
 
+## 2026-12-12: ACR independent exact-commit replay verified; current frontier
+
+- Coordinator verified the independent replay receipt
+  [account-change-review-independent-replay-20261212.md](account-change-review-independent-replay-20261212.md)
+  and its evidence summary
+  (`evidence/account-change-review-independent-20261212/replay-summary.json`)
+  against actual receipts: commit `e4a4843e93d16652d09dbe288951b9ab9ddf3e05`
+  (parent `fa80de9c`), Git enumeration exactly 24 files, independent
+  **244 passed / 11.32s / native exit 0 / offline guard []**, 19-input manifest
+  with zero pre/post mismatches, ACR08 and ACR09 discriminating regressions
+  selected and passed. The ACR-I01–I12 oracle→test mapping is reviewer
+  inference only; no broad acceptance is inferred from this replay.
+- Commit authority: the candidate was committed under the user's explicit
+  one-time General mechanical-commit exception. No further commit authority is
+  inferred from it.
+- Uncommitted state: the independent replay receipt remains uncommitted; the
+  inventory-report draft and separate-lane new core files are also
+  uncommitted. The core producer's 136 passed is not accepted. BUILD
+  corrections pending: unsupported_directive allowlist, native Windows suffix
+  parity, root lstat race, failed-run native-exit ambiguity, source ownership
+  on original BUILD.
+- Register unchanged at 34 scoped / 2 HOLD / 5 NOT_RUN. The latest full
+  integration result (7 failed / 4466 passed) predates ACR; no current
+  full-suite claim exists. Viewer STOP, live, push and native scopes remain
+  held.
+- Next steps: finish the pending core corrections, independent focused
+  validation, then the protected HTTP consumer after core proof. No status
+  inflation; no terminal or efficiency claim. This fold records the frontier
+  only; integration decisions remain with the coordinator.
+
+## 2026-12-12: postrm lane retracted — NO_CHANGE
+
+- The earlier source-defect claim on `scripts/server-install-v1/postrm` is
+  **explicitly retracted**. The coordinator independently fetched the official
+  source (manpages.debian.org trixie deb-postrm(5):
+  https://manpages.debian.org/trixie/dpkg-dev/deb-postrm.5.en.html) confirming
+  that both `disappear` and `abort-install` are valid postrm arguments; the
+  Explore lane's typo/disappeared claim was wrong. The existing script is
+  correct: line 4 `remove|purge|abort-install)` and line 7
+  `abort-upgrade|failed-upgrade|disappear|upgrade) ;;`. No source edit was made
+  (General correctly refused the wrong one-token fix before any change); no
+  installer implementation is delivered from this lane.
+- The scoped baseline 36 passed / native exit 0 / guard [] remains
+  worker-reported only, not H02 acceptance. Attribution error sits at
+  discovery/integrator, not at product; the product script and its evidence are
+  unchanged.
+- Lane closed **NO_CHANGE**; no speculative checker/test increment is created
+  merely to fill agents. Old evidence/history preserved untouched.
+- Actually active builders remain: inventory consumer corrections and log UI.
+  H02 stays NOT_RUN; all other gates held. No staging/commit/push/network/live
+  actions; no status inflation.
+
+## 2026-12-13: inventory consumer source-qualified; log UI in progress
+
+- Inventory backend is **SOURCE-QUALIFIED, still uncommitted** at working-tree
+  `e4a4843e`: coordinator reviewed the actual independent receipt
+  [inventory-report-consumer-independent-correction-20261213.md](inventory-report-consumer-independent-correction-20261213.md).
+  Independent results: **175 passed** focused consumer population plus **ACR 78
+  passed** and the sealed 6-case repro **6/6** (native exit 0, guard `[]`); the
+  prior 3 fails (C1 ×2, C2) are preserved on record and now closed. Core
+  `inventory_report.py` unchanged — prior core qualification (140 passed + 15)
+  is reused, not re-run. New behavior is qualified exactly as
+  protected capture/immutable report and saved-impact unknown states; **no UI
+  consumer installed qualification**.
+- Coordinator judgment on observation O1 (cancellation at the final publication
+  boundary): not an authority loss; the in-memory baseline may remain stored
+  after an undelivered cancellation, so explicit CAS conflict/recovery is
+  required and no blind retry/delivery claim follows. Retained as a limitation
+  for the integrated user journey, not as a new standalone negative-test
+  increment.
+- Impact truthfulness limit preserved: mixed legacy/config gives
+  impact-unknown with `total=0`, which is **not proof of zero saved
+  references** and must not be presented as exact to a future UI consumer.
+  Known constraints stand. The consumer additions `inventory_baseline_required`,
+  `previous_status`, per-class counts and unknown are ratified by the
+  coordinator; no external contract-owner hold. Mirror retirement is not a
+  prerequisite for this increment (mirror equality preserved).
+- Log UI: source built; independent review in progress. No UI delivery or
+  acceptance yet.
+- Register unchanged at 34 scoped / 2 HOLD / 5 NOT_RUN; the 7 failed / 4466
+  passed integration result remains historical; H9/H12 and other gates hold.
+- All artifacts remain uncommitted beyond the ACR candidate; the commit
+  exception was one explicit mechanical commit, and no new commit authority is
+  inferred. No staging/commit/push/network/live actions; no status inflation,
+  terminal or efficiency claim. Old folds and evidence untouched.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

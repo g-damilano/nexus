@@ -1,0 +1,22 @@
+Tracked diffstat at checkpoint — 2026-12-13, HEAD e4a4843e93d16652d09dbe288951b9ab9ddf3e05
+git diff --stat (working tree vs HEAD; no staging performed, staged set empty):
+
+ docs/web-control-centre/CURRENT-STATUS.md |  86 +++++++++++
+ nexus/management/server.py                | 155 ++++++++++++++++++++
+ nexus/management/static/app.js            | 233 ++++++++++++++++++++++++++++++
+ nexus/management/static/index.html        |  19 ++-
+ src/nexus/management/server.py            | 155 ++++++++++++++++++++
+ src/nexus/management/static/app.js        | 233 ++++++++++++++++++++++++++++++
+ src/nexus/management/static/index.html    |  19 ++-
+ tests/test_management_status_workspace.py |  13 +-
+ 8 files changed, 907 insertions(+), 6 deletions(-)
+
+All 8 modified tracked files are lane-owned (LOG-Q UI lane: static app.js/index.html,
+server.py both mirrors; status fold: CURRENT-STATUS.md, test_management_status_workspace.py).
+Mirror pairs carry identical change sizes (server.py 155/155, app.js 233/233, index.html 19/19).
+
+Untracked population (105 files, git status --porcelain -uall): 4 inventory module
+files (both mirrors), 3 test files, 15 lane receipt/contract .md, 83 lane evidence
+files across 15 lane evidence directories. Full path+blob manifest: blob-hash-manifest.txt.
+
+Whitespace: git diff --check exit 0; untracked-file scan 0 conflict markers, 0 trailing-whitespace lines.

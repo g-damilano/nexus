@@ -1,0 +1,72 @@
+{
+  "version": 2,
+  "date": "2026-12-12",
+  "scope": "integrator remediation of inventory-report CORE (same owned files)",
+  "head": "e4a4843e93d16652d09dbe288951b9ab9ddf3e05 (unchanged)",
+  "harness": "scripts/safe_pytest.py UNMODIFIED; lines 177/179 return pytest.main result verbatim (1 if guard blocked); SystemExit propagates",
+  "exit_code_capture": "explicit $LASTEXITCODE echo after cmd /c redirect (historical red-phase '0' was a capture gap, qualified in receipt)",
+  "runs": [
+    {
+      "phase": "remediation-red",
+      "population": ["tests/test_inventory_report.py (42)"],
+      "outcome": "38 PASS / 4 FAIL",
+      "harness_exit": 1,
+      "guard_blocked_events": [],
+      "failures": [
+        "test_unsupported_directive_keeps_determinate_blocked_row (defect 1: unknown_row_reason invalidated whole scan)",
+        "test_known_parser_reasons_are_determinate_and_reject_set_unweakened (defect 1 pin)",
+        "test_walk_parity_native_glob_case_suffixes (defect 2: walk missed UPPER.OVPN/Mixed.OvpN that native glob and VPNRegistry matched)",
+        "test_root_race_between_lstat_and_link_check_is_fixed_code (defect 4 probe: trailing lstat unreachable on nt; see caveat)"
+      ]
+    },
+    {
+      "phase": "remediation-green-file",
+      "population": ["tests/test_inventory_report.py (42)"],
+      "outcome": "42 PASS / 0 fail / 0 skip",
+      "harness_exit": 0,
+      "guard_blocked_events": []
+    },
+    {
+      "phase": "remediation-focused-regression",
+      "population": ["tests/test_inventory_report.py (42)", "tests/test_profile_inventory.py (86)", "tests/test_vpn_utils.py (12)"],
+      "outcome": "140 PASS / 0 fail / 0 skip",
+      "harness_exit": 0,
+      "guard_blocked_events": []
+    }
+  ],
+  "defect_4_native_caveat": {
+    "probe": "on Windows nt, Path.is_symlink()/Path.is_junction() swallow OSError internally and hasattr(path,'is_junction') is always True, so the trailing os.lstat in _is_link_path/_is_link is unreachable natively; raw-exception exposure is POSIX-shaped only",
+    "test_design": "deterministic vanish injected at the natively reachable seam immediately after the real first lstat (scandir FileNotFoundError); asserts incomplete + fixed entry_vanished + fixed ControlError, never a raw exception",
+    "honesty": "pin green pre- and post-fix on this host; helper hardening applied for POSIX; seam not reproducible natively — flagged, not redesigned"
+  },
+  "artifacts": {
+    "src/nexus/management/inventory_report.py": {
+      "sha256": "ADD4C0D85753FDDCF7FD66CD124DE1C720852D5909AEBA942657433374F4B9B9",
+      "git_blob": "b35345e26c911167075919ba6ac8959b2581b469"
+    },
+    "nexus/management/inventory_report.py": {
+      "sha256": "ADD4C0D85753FDDCF7FD66CD124DE1C720852D5909AEBA942657433374F4B9B9",
+      "git_blob": "b35345e26c911167075919ba6ac8959b2581b469",
+      "mirror_byte_equal": true
+    },
+    "tests/test_inventory_report.py": {
+      "sha256": "414ACE03DD8C8BA59DCC9F873D0664F42B57B08FF9B37D9AE581916887A014E5",
+      "git_blob": "6c329782e8140c3c416343e94a941150a7818b97",
+      "test_count": 42
+    }
+  },
+  "raw_captures_in_approved_temp": [
+    "inv-report-red.txt",
+    "inv-report-red-case.txt",
+    "inv-report-green1.txt",
+    "inv-report-green2.txt",
+    "inv-report-regression2.txt",
+    "inv-report-collect3.txt",
+    "race-probe.py"
+  ],
+  "foreign_work_preserved_untouched": [
+    "docs/web-control-centre/CURRENT-STATUS.md (modified by others)",
+    "docs/web-control-centre/account-change-review-independent-replay-20261212.md",
+    "docs/web-control-centre/evidence/account-change-review-independent-20261212/"
+  ]
+}

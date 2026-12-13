@@ -1,0 +1,18 @@
+LOG-Q bounded runtime-log UI — source hashes (2026-12-12/13 slice)
+Repository HEAD: e4a4843e93d16652d09dbe288951b9ab9ddf3e05
+No commit was made in this slice (per lane instruction). Working-tree state below.
+
+Git blob IDs (HEAD -> working tree, normalized by git):
+  src/nexus/management/static/app.js      HEAD 18d99398096c3eceaa341682afb8be4c6249c63c -> new 1afa87bd7bc83ff3ccad44b63939e9d02cdf3320
+  src/nexus/management/static/index.html  HEAD 18811bb9964c255ef088fc9e8a1630b872c29c45 -> new caaff71595e7ac8867c2cf7e1388e92cc8d282b6
+  src/nexus/management/static/style.css   HEAD 1f37d42cbe3d83dc374502494615662a5eee5b84 -> UNCHANGED (no style edit was needed)
+
+Working-tree SHA256 (byte-identical between src/nexus/management/static and nexus/management/static):
+  app.js      f67088427c4de612be736cb84a5c1aee52dee9b0dfbd696ba6f2db09d0e868aa (both mirrors)
+  index.html  b2d282a66df3d2ac0d64fabd1b7cfc809988208fb9b025a97ed51a0dbe4125bb (both mirrors)
+  style.css   b65da081044e2a9147c2c9e40d9f39139f77e556753356f80af9977851d0892d (both mirrors, untouched)
+
+Mirror equality was verified byte-for-byte (Get-FileHash pairs matched) before the
+test population run. The backend handler was read only via
+`git show HEAD:src/nexus/management/server.py`; the live working-tree server.py
+(owned by another lane) was never read or modified.
