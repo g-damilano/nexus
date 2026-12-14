@@ -1,0 +1,45 @@
+{
+  "review": "topology-collector-independent delta 3 (socket-floor correction)",
+  "date": "2026-12-14",
+  "verdict": "PASS_SCOPED_SOURCE_ONLY",
+  "head": "c1f832ac3b0cfde1144fe31ae86d32f4dacf8320",
+  "hashes_sha256": {
+    "scripts/management_topology_collector.py": "EDDD0D42FED982261058DAD0FBFA6FAF37C5CF8402A71EAF11F04880E4CC8157",
+    "tests/test_management_topology_collector.py": "403A56AD9A92A82F15734C9CDD995EFFF7F261AA86C0EEF449A6852DCF6CCCB1",
+    "scripts/management_topology_preflight.py": "4B63F53513CFD207FA33C108686BE3FE13AF159016B3A111686500ACD2E04435",
+    "tests/test_management_topology_preflight.py": "8A1CDF8EBAC81E0EB95EA0923B1459757BAD900F5490901700BBE1461118CAD9"
+  },
+  "delta_scope": "one code line (socket data-row floor len(fields) < 4 -> < 12, collector line 329) + 4-line comment; one new test test_socket_row_below_12_field_floor_is_unknown (tests lines 394-410); >= semantics kept, no strict tail, UDP tail optional; no other production changes",
+  "replay": {
+    "command": "python scripts\\safe_pytest.py tests\\test_management_topology_collector.py tests\\test_management_topology_preflight.py -q -o addopts=",
+    "python": "3.12.10 (C:\\Users\\giaco\\AppData\\Local\\Programs\\Python\\Python312\\python.exe)",
+    "result": "142 passed in 0.40s",
+    "node_split": {"collector": 65, "evaluator_frozen": 77, "total": 142},
+    "guard_blocked_events": [],
+    "native_exit": 0
+  },
+  "probe": {
+    "script": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\topology-collector-delta3-probe-20261214.py",
+    "scope": "fake proc trees in approved temp dir only; independent literals from frozen v6.6 emitters",
+    "results": {
+      "S1_truncated_4field_listen_row": "UNKNOWN source_malformed (E4 counterexample degrades correctly)",
+      "S2_full_kernel_row": "OK port 80, process None",
+      "S4_empty_socket_file": "UNKNOWN source_malformed",
+      "P1_literal_v4_default_row": "OK {'routes': [{'interface': 'eth0'}]}",
+      "P2_literal_v6_default_row": "OK default route observed",
+      "P3_malformed_v4_row": "UNKNOWN source_malformed (whole-domain degradation)"
+    }
+  },
+  "prior_history_preserved": {
+    "delta1_reject": "095B393A0E4CC9382BBBDC842D0CECD918F9B11DA66B4F8942A65E7151140A4D / B790D6E9...",
+    "delta2_reject": "2AB9C395B3F2169FBA3B9D6EF1349DAFAE0A0E14EA3F2956A5B90DE72C3EAD3F / 420A239365A05AF3F10943B80272276CDF815E5BF36C6032A39A41A83EAB41EA (E4 socket floor)",
+    "red_reconstruction": "e559cb7ec286be4511399e83b8956503fa2dd609ecebf9cae60fb39b96d1096b - behaviour-faithful reconstruction, NOT original regression custody; authentic original-failure custody is this review's D3-D6 probes on real 095B bytes"
+  },
+  "holds": [
+    "no real /proc, subprocess beyond canonical pytest, socket, network, live, build, browser, Docker, SSH",
+    "no commits, stash, stage, push, register/STATUS edits, parked-artifact touches",
+    "no actual-Linux-6.6-host, other-kernel, H01/H12/ND-08, clean-host, readiness/launch/migration/routing, DNS/firewall/Pi-hole, or interop claims",
+    "G00 native-method authority and G17 integrated replay holds stand; PASS_SCOPED unreachable",
+    "test counts are not progress or qualification; this closes the bounded unit slice only, not the whole goal"
+  ]
+}

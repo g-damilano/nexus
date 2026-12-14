@@ -1,0 +1,31 @@
+Format-correction file hashes (SHA-256) - 2026-12-14
+=====================================================
+
+Computed with Get-FileHash -Algorithm SHA256 after the final GREEN run and
+the single shared campaign (141 passed; guard []; exit 0). Verbatim machine
+output, no transcription.
+
+Changed in this format-correction increment:
+  2AB9C395B3F2169FBA3B9D6EF1349DAFAE0A0E14EA3F2956A5B90DE72C3EAD3F  scripts\management_topology_collector.py
+  420A239365A05AF3F10943B80272276CDF815E5BF36C6032A39A41A83EAB41EA  tests\test_management_topology_collector.py
+
+Byte-unchanged (match the frozen hashes recorded earlier):
+  4B63F53513CFD207FA33C108686BE3FE13AF159016B3A111686500ACD2E04435  scripts\management_topology_preflight.py
+  8A1CDF8EBAC81E0EB95EA0923B1459757BAD900F5490901700BBE1461118CAD9  tests\test_management_topology_preflight.py
+
+Prior states (preserved history, from correction-file-hashes-20261214.txt):
+  095B393A0E4CC9382BBBDC842D0CECD918F9B11DA66B4F8942A65E7151140A4D  collector (REJECTED format state)
+  B790D6E9A88B62242136A2AD4EECCFBA861C83F5CBE0C0796424851E031CAE6F  tests   (REJECTED format state)
+
+RED reconstruction (provenance in format-red-20261214.log):
+  e559cb7ec286be4511399e83b8956503fa2dd609ecebf9cae60fb39b96d1096b  reconstructed pre-fix parser
+  (behaviour-faithful; byte identity unrecoverable - see the RED log)
+
+Frozen public v6.6 sources (cached before any edit; freeze copies in this
+directory are byte-identical to the cached retrieval - SHA-256 verified
+equal on both sides; canonical references torvalds/linux v6.6):
+  11A6EA0ABAB20164BD9948F627EAF1C72BBA98BE1EFE24A2B9FAD443445E918B  freeze-fib-trie-c-20261214.txt  (net/ipv4/fib_trie.c lines 2967-3027, fib_route_seq_show)
+  C249811650381B93AC1A7E9B4AF609C31C6D010934B51C3C1B8444177F5B2574  freeze-ip6-fib-c-20261214.txt   (net/ipv6/ip6_fib.c lines 2528-2559, ipv6_route_native_seq_show)
+
+Repository state: HEAD c1f832ac3b0cfde1144fe31ae86d32f4dacf8320 unchanged;
+all slice artifacts untracked; nothing staged, committed, merged or pushed.

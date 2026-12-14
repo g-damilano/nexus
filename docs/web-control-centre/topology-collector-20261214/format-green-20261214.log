@@ -1,0 +1,49 @@
+Format-correction GREEN log - topology collector (2026-12-14)
+=============================================================
+
+Purpose: prove the same 7 literal-format tests PASS against the fixed
+parser (frozen public v6.6 emitters: fib_route_seq_show %s\t%08X\t%08X
+\t%04X\t%d\t%u\t%d\t%08X\t%d\t%u\t%u with seq_setwidth(127)/seq_pad
+padding; ipv6_route_native_seq_show %pi6/%02x/%08x lowercase).
+
+Intermediate runs (recorded for honesty; the literal-fixture process did
+its job - it caught two defects in the NEW fixtures, not in the parser):
+
+- GREEN run 1 (fixed parser, first-draft literal fixtures): 2 failed /
+  5 passed (exit 1). Root cause: LITERAL_V6_ROW and the uppercase-IPv6
+  fixture gateway was 30 hex digits (fe80 + 26 zeros) instead of the
+  32 that %pi6 emits. Fixture defect; parser untouched. Fixed to
+  fe80/FE80 + 28 zeros (32 digits) in all three v6 fixtures.
+- GREEN run 2 (gw widths corrected): 1 failed / 6 passed (exit 1). Root
+  cause: the dual-default test passed the bare {"routes": [...]} entry to
+  evaluate_topology instead of the observation wrapper; the frozen
+  evaluator's _default_route reads observed["default_route"], so it
+  returned UNKNOWN. Test defect; evaluator byte-unchanged (4B63F535... /
+  8A1CDF8E...). Fixed to the file's existing convention
+  evaluate_topology({"default_route": result["value"]}, ...).
+- GREEN run 3 (final): 7 passed, exit 0 - verbatim below.
+
+No parser change was made after the GREEN run 1/2 diagnoses; both fixes
+were in the literal test file only.
+
+--- verbatim run output below (no transcription) ---
+
+python.exe : C:\Users\giaco\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:306: 
+PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:54
++ ... s-wcc-v01'; & 'C:\Users\giaco\AppData\Local\Programs\Python\Python312 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\giaco\...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio 
+will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope 
+explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", 
+"module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+.......                                                                  [100%]
+
+--- console footer (PowerShell, outside the Tee pipeline) ---
+
+EXIT: 0  ($LASTEXITCODE after the pytest pipeline; 7 passed above)

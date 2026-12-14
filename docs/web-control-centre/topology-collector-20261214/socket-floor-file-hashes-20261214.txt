@@ -1,0 +1,12 @@
+=== socket-floor correction file hashes — 2026-12-14 ===
+SHA-256, latest accepted candidate (post floor-fix).
+Evaluator pair byte-unchanged since the frozen baseline.
+Pre-fix collector hash 2AB9C395B3F2169FBA3B9D6EF1349DAFAE0A0E14EA3F2956A5B90DE72C3EAD3F
+and pre-fix test hash 420A239365A05AF3F10943B80272276CDF815E5BF36C6032A39A41A83EAB41EA
+are superseded by the values below; the original RED reconstruction
+limits (behaviour-faithful, not byte-identity) are unchanged.
+
+EDDD0D42FED982261058DAD0FBFA6FAF37C5CF8402A71EAF11F04880E4CC8157  scripts/management_topology_collector.py
+403A56AD9A92A82F15734C9CDD995EFFF7F261AA86C0EEF449A6852DCF6CCCB1  tests/test_management_topology_collector.py
+4B63F53513CFD207FA33C108686BE3FE13AF159016B3A111686500ACD2E04435  scripts/management_topology_preflight.py
+8A1CDF8EBAC81E0EB95EA0923B1459757BAD900F5490901700BBE1461118CAD9  tests/test_management_topology_preflight.py

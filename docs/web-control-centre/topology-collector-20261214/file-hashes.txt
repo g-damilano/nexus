@@ -1,0 +1,15 @@
+﻿File hashes for the read-only Linux coexistence preflight collector slice (SHA-256, generated 2026-12-14, verbatim from filesystem)
+
+New in this slice (untracked, uncommitted):
+  ED62EB8BAD45ACE7ADC315AD9FC9050F0A726E4CB060EF33274DD4795F64E308  scripts\management_topology_collector.py
+  49A8936EADBAC7CFB16B85AC819243994A2DA38C5C2C01710B1288B5C51B3F9D  tests\test_management_topology_collector.py
+
+Byte-unchanged canonical evaluator and its test population (git diff --stat HEAD produced no output for either path):
+  4B63F53513CFD207FA33C108686BE3FE13AF159016B3A111686500ACD2E04435  scripts\management_topology_preflight.py
+  8A1CDF8EBAC81E0EB95EA0923B1459757BAD900F5490901700BBE1461118CAD9  tests\test_management_topology_preflight.py
+
+Repository state at slice time:
+  branch: feature/web-control-centre-v01
+  HEAD:   c1f832ac3b0cfde1144fe31ae86d32f4dacf8320 (parent cb701560)
+  staged/committed/merged/pushed in this slice: none
+  pre-existing untracked artifacts (native-replace-*, option-b probe-debug.js) preserved untouched

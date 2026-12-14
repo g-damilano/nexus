@@ -1,0 +1,181 @@
+Format-correction RED log - topology collector (2026-12-14)
+=============================================================
+
+Purpose: prove the literal-format tests FAIL against the pre-fix parser
+(the F1-F5 delivery state whose fixture oracle encoded the wrong kernel
+format and was REJECTED by the independent review).
+
+Pre-fix target hash (recorded in correction-file-hashes-20261214.txt):
+  095B393A0E4CC9382BBBDC842D0CECD918F9B11DA66B4F8942A65E7151140A4D
+  scripts/management_topology_collector.py
+
+Reconstruction provenance (honest limitation):
+- The slice files are untracked (not in HEAD c1f832ac); the stash has no
+  untracked-files commit; the git object store holds only 2 unreachable
+  blobs (neither is the collector); 10253 OpenCode snapshot files and the
+  tool-output cache contain no pre-fix copy. The pre-fix bytes are
+  therefore unrecoverable from any available source.
+- The pre-fix parser was reconstructed by reverse-applying the five
+  recorded format-correction edit pairs (regex block, _hex/_decimal,
+  _ipv4_default_routes, _ipv6_default_routes, module docstring) to the
+  fixed file. Reconstructed SHA-256:
+  e559cb7ec286be4511399e83b8956503fa2dd609ecebf9cae60fb39b96d1096b
+  MISMATCH vs the recorded 095B393A... - the pre-fix docstring wording
+  is not recoverable, so byte identity cannot be claimed.
+- Behavioural fidelity markers verified on the reconstruction: exactly 5
+  diff hunks vs the fixed file, confined to the recorded edit regions;
+  no _decimal helper, no _HEX4TO8, no lowercase IPv6 regexes; v4 data
+  rows tab-split (row.split("\t")); socket parsing untouched. The RED
+  claim is therefore "functionally faithful reconstruction", not
+  byte-identity.
+
+Test selection: the 7 literal-format tests only (-k literal_kernel_format),
+run against the reconstructed pre-fix parser with the CURRENT literal test
+file. The literal fixtures encode the frozen public v6.6 emitter formats
+directly (not derived from the _route_row/_ipv6_route_row helpers), so the
+RED is independent of the corrected helper fixtures.
+
+Result: 4 failed, 3 passed (exit 1).
+- FAILED (discriminating tests - the pre-fix parser rejects real kernel
+  output or mis-splits padded rows):
+  v4 row with padding (seq_pad to width 127) rejected;
+  v6 lowercase row rejected (uppercase-only regexes);
+  dual-default ambiguous case degraded to UNKNOWN before the evaluator
+  could see two default rows;
+  v4 flags width floor: 4-digit "0003" rejected by the exactly-8-hex rule.
+- PASSED (non-discriminating reject tests): sign/0x/leading-zero
+  decorations, 32-bit overflow, uppercase IPv6 - the wrong grammar already
+  rejected these inputs, so they cannot discriminate; expected.
+
+This is the fixture-oracle correction's evidence: the earlier 134-passed
+campaign validated a fabricated grammar (8-hex decimals, uppercase IPv6)
+and is recorded as NOT qualified against real formats.
+
+--- verbatim run output below (no transcription) ---
+
+python.exe : C:\Users\giaco\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:306: 
+PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:77
++ ... mat-check'; & 'C:\Users\giaco\AppData\Local\Programs\Python\Python312 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\giaco\...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio 
+will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope 
+explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", 
+"module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+FFF...F                                                                  [100%]
+================================== FAILURES ===================================
+_________ test_literal_kernel_format_v4_row_with_padding_is_accepted __________
+
+tmp_path = WindowsPath('C:/Users/giaco/AppData/Local/Temp/pytest-of-giaco/pytest-667/test_literal_kernel_format_v4_0')
+
+    def test_literal_kernel_format_v4_row_with_padding_is_accepted(tmp_path):
+        # A row exactly as fib_route_seq_show emits it: decimal 100 metric,
+        # %04X flags "0003", decimal counters, padded to width 127.
+        reader = make_proc(
+            tmp_path,
+            **{
+                "net/route": (ROUTE_HEADER + "\n" + LITERAL_V4_ROW_PADDED + "\n").encode(),
+                "net/ipv6_route": b"",
+            },
+        )
+        result = collect_default_route(reader)
+>       assert result["status"] == "OK"
+E       AssertionError: assert 'UNKNOWN' == 'OK'
+E         
+E         - OK
+E         + UNKNOWN
+
+tests\test_management_topology_collector.py:1098: AssertionError
+___________ test_literal_kernel_format_v6_lowercase_row_is_accepted ___________
+
+tmp_path = WindowsPath('C:/Users/giaco/AppData/Local/Temp/pytest-of-giaco/pytest-667/test_literal_kernel_format_v6_0')
+
+    def test_literal_kernel_format_v6_lowercase_row_is_accepted(tmp_path):
+        # A row exactly as ipv6_route_native_seq_show emits it: lowercase fe80
+        # gateway and lowercase-hex counters a/b/c.
+        reader = make_proc(
+            tmp_path,
+            **{
+                "net/route": (ROUTE_HEADER + "\n").encode(),
+                "net/ipv6_route": (LITERAL_V6_ROW + "\n").encode(),
+            },
+        )
+        result = collect_default_route(reader)
+>       assert result["status"] == "OK"
+E       AssertionError: assert 'UNKNOWN' == 'OK'
+E         
+E         - OK
+E         + UNKNOWN
+
+tests\test_management_topology_collector.py:1113: AssertionError
+____________ test_literal_kernel_format_dual_default_is_ambiguous _____________
+
+tmp_path = WindowsPath('C:/Users/giaco/AppData/Local/Temp/pytest-of-giaco/pytest-667/test_literal_kernel_format_dua0')
+
+    def test_literal_kernel_format_dual_default_is_ambiguous(tmp_path):
+        # Both families carrying a kernel-format default row: the frozen
+        # evaluator must report the conservative ambiguous-default conflict.
+        reader = make_proc(
+            tmp_path,
+            **{
+                "net/route": (ROUTE_HEADER + "\n" + LITERAL_V4_ROW_PADDED + "\n").encode(),
+                "net/ipv6_route": (LITERAL_V6_ROW + "\n").encode(),
+            },
+        )
+        result = collect_default_route(reader)
+>       assert result["status"] == "OK"
+E       AssertionError: assert 'UNKNOWN' == 'OK'
+E         
+E         - OK
+E         + UNKNOWN
+
+tests\test_management_topology_collector.py:1128: AssertionError
+_________ test_literal_kernel_format_v4_flags_width_floor_is_enforced _________
+
+tmp_path = WindowsPath('C:/Users/giaco/AppData/Local/Temp/pytest-of-giaco/pytest-667/test_literal_kernel_format_v4_1')
+
+    def test_literal_kernel_format_v4_flags_width_floor_is_enforced(tmp_path):
+        # %04X emits at least 4 digits: a 3-digit flags field is not kernel
+        # output, and 8 digits remains valid up to the 32-bit width.
+        short_flags = "eth0\t00000000\t00000000\t003\t0\t0\t100\t00000000\t1500\t15000\t30"
+        wide_flags = "eth0\t00000000\t00000000\t00000003\t0\t0\t100\t00000000\t1500\t15000\t30"
+        reader = make_proc(
+            tmp_path,
+            **{
+                "net/route": (ROUTE_HEADER + "\n" + short_flags + "\n").encode(),
+                "net/ipv6_route": b"",
+            },
+        )
+        result = collect_default_route(reader)
+        assert result["status"] == "UNKNOWN"  # 3-digit flags: below the %04X floor
+        reader = make_proc(
+            tmp_path,
+            **{
+                "net/route": (ROUTE_HEADER + "\n" + wide_flags + "\n").encode(),
+                "net/ipv6_route": b"",
+            },
+        )
+        result = collect_default_route(reader)
+>       assert result["status"] == "OK"  # 8-digit flags: within %04X..32-bit width
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 'UNKNOWN' == 'OK'
+E         
+E         - OK
+E         + UNKNOWN
+
+tests\test_management_topology_collector.py:1220: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_management_topology_collector.py::test_literal_kernel_format_v4_row_with_padding_is_accepted
+FAILED tests/test_management_topology_collector.py::test_literal_kernel_format_v6_lowercase_row_is_accepted
+FAILED tests/test_management_topology_collector.py::test_literal_kernel_format_dual_default_is_ambiguous
+FAILED tests/test_management_topology_collector.py::test_literal_kernel_format_v4_flags_width_floor_is_enforced
+4 failed, 3 passed, 57 deselected in 0.42s
+
+--- console footer (PowerShell, outside the Tee pipeline) ---
+
+EXIT: 1  ($LASTEXITCODE after the pytest pipeline; 4 failed, 3 passed above)

@@ -1,0 +1,33 @@
+=== socket data-row floor correction campaign — 2026-12-14 ===
+Scope: independent delta-2 REJECT E4 (reviewer S1): socket data-row
+floor raised from 4 to the 12-token common kernel field prefix
+(sl..inode); UDP-only tail stays optional (>= semantics retained).
+Interpreter: Python 3.12.10. Canonical guard: scripts/safe_pytest.py.
+Command: python scripts\safe_pytest.py tests\test_management_topology_collector.py tests\test_management_topology_preflight.py -q -o addopts=
+Population: 142 = 65 collector (64 prior + 1 new S1 test) + 77 frozen
+evaluator (byte-unchanged pair); derived from this actual run.
+Console footer: native exit code was captured outside the Tee pipeline.
+
+python : C:\Users\giaco\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:306: 
+PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:19
++ ...  --version; python scripts\safe_pytest.py tests\test_management_topol ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\giaco\...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio 
+will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope 
+explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", 
+"module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+........................................................................ [ 50%]
+......................................................................   [100%]
+142 passed in 0.49s
+Offline guard blocked events: []
+
+=== console footer (written after pipeline) ===
+native exit: 0
+pytest stderr deprecation-warning rendering as NativeCommandError is a known PowerShell harness artifact, not a failure.

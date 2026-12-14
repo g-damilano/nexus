@@ -1,0 +1,50 @@
+Format-correction campaign log - topology collector (2026-12-14)
+================================================================
+
+Single shared focused campaign after the format correction (one run, both
+files; no full suite; evaluator pair byte-unchanged):
+
+  Interpreter: C:\Users\giaco\AppData\Local\Programs\Python\Python312\python.exe
+  (Python 3.12.10)
+  Command:     python scripts\safe_pytest.py tests\test_management_topology_collector.py
+               tests\test_management_topology_preflight.py -q -o addopts=
+
+Population: 141 passed = 64 collector cases (57 corrected + 7 new
+literal-format cases) + 77 frozen evaluator cases. Derived from the actual
+run below (not asserted beforehand).
+
+Offline guard blocked events: [] (trust line in the verbatim output).
+Native exit code: 0.
+PowerShell renders pytest's stderr warnings as NativeCommandError; this is
+a harness rendering artifact, not a test failure - the exit code and guard
+line are authoritative.
+
+Scope holds: nothing staged, committed, pushed or merged; HEAD remains
+c1f832ac3b0cfde1144fe31ae86d32f4dacf8320; no live deployment, no host
+inspection, no release publication.
+
+--- verbatim run output below (no transcription) ---
+
+python.exe : C:\Users\giaco\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:306: 
+PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:34
++ ... s-wcc-v01'; & 'C:\Users\giaco\AppData\Local\Programs\Python\Python312 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\giaco\...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio 
+will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope 
+explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", 
+"module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+........................................................................ [ 51%]
+.....................................................................    [100%]
+141 passed in 0.54s
+Offline guard blocked events: []
+
+--- console footer (PowerShell, outside the Tee pipeline) ---
+
+EXIT: 0  ($LASTEXITCODE after the safe_pytest pipeline)

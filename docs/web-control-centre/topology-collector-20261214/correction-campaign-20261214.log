@@ -1,0 +1,77 @@
+Correction campaign log — topology collector F1-F5 fix increment (2026-12-14)
+==============================================================================
+
+Scope: bounded correction increment for the independent-review findings
+(F1/F2 MEDIUM, F3/F4/F5 LOW) from docs/web-control-centre/topology-collector-
+independent-20261214.md. Collector and its tests changed; evaluator and its
+77-case population byte-unchanged (hashes verified below). No staging,
+commits, pushes, merges, live deployment or host inspection.
+
+HEAD: c1f832ac3b0cfde1144fe31ae86d32f4dacf8320 (unchanged; parent cb701560)
+Branch: feature branch working tree only; nothing staged or committed.
+
+Interpreter: C:\Users\giaco\AppData\Local\Programs\Python\Python312\python.exe
+(Python 3.12.10, pytest 9.x + pytest-asyncio via scripts/safe_pytest.py;
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1, -p pytest_asyncio.plugin appended by the
+canonical offline guard.)
+
+Canonical command (single shared campaign, both files in one run):
+  python scripts\safe_pytest.py tests\test_management_topology_collector.py tests\test_management_topology_preflight.py -q -o addopts=
+
+Intermediate RED runs (fix iteration, recorded for honesty; not history
+rewrites — the initial-slice 110-passed campaign above is preserved):
+
+- Fix run 1: 12 failed / 122 passed. Root causes (all in the fix itself,
+  diagnosed earliest-cause first):
+  1. net/route header carries kernel padding ("Gateway ", "Mask\t\t");
+     exact tab-split label comparison failed. Fix: split the header row on
+     whitespace (labels compared at exact positions; data rows stay
+     tab-split since interface names cannot contain whitespace).
+  2. Row-budget probe assertion was meaningless (len(filler)*2 < 16);
+     replaced with the real constraint len(filler)*(MAX_ROWS+1) <=
+     MAX_SOCKET_BYTES so the row budget is exercised independently of the
+     byte budget.
+  3. "--collect" with no profile/invocation grouped with the usage/no-
+     inspection zero-exit paths. Under the settled F5 contract an incomplete
+     collect request is BLOCKED (exit 2) with a fixed rejection report; the
+     test now asserts exit 2 and that no reader is ever constructed.
+- Fix run 2: 7 failed / 127 passed. Root cause: route fixtures used 4-hex
+  flags ("0003"); the kernel prints Flags as %08X and the parser correctly
+  enforces 8-hex width. Fixtures corrected to kernel-exact 8-hex flags
+  ("00000003", "00000002"); parser untouched.
+
+GREEN final campaign (exact output as captured):
+
+  Packaged imports: <repo>/src/nexus; offline guard active
+  ........................................................................ [ 53%]
+  ..............................................................           [100%]
+  134 passed in 0.76s
+  Offline guard blocked events: []
+  LASTEXITCODE=0
+
+Counts: 134 passed = 57 corrected collector cases + 77 unchanged evaluator
+cases (evaluator population collected verbatim; no deselections, no skips,
+no xfail). Guard: [] (no blocked events). Native exit: 0.
+
+Collector-only collect-only check: 57 tests collected.
+
+Byte-unchanged verification (SHA-256, recomputed after the campaign):
+  4B63F53513CFD207FA33C108686BE3FE13AF159016B3A111686500ACD2E04435
+    scripts\management_topology_preflight.py        (frozen evaluator)
+  8A1CDF8EBAC81E0EB95EA0923B1459757BAD900F5490901700BBE1461118CAD9
+    tests\test_management_topology_preflight.py     (frozen 77-case population)
+Both match the pre-correction hashes recorded in file-hashes.txt exactly.
+
+Changed-file hashes (new, post-fix; canonical record in
+correction-file-hashes-20261214.txt):
+  095B393A0E4CC9382BBBDC842D0CECD918F9B11DA66B4F8942A65E7151140A4D
+    scripts\management_topology_collector.py (corrected)
+  B790D6E9A88B62242136A2AD4EECCFBA861C83F5CBE0C0796424851E031CAE6F
+    tests\test_management_topology_collector.py (corrected)
+
+git state: HEAD c1f832ac3b0cfde1144fe31ae86d32f4dacf8320 unchanged; all slice
+artifacts untracked; nothing staged, committed, merged or pushed.
+
+Note on PowerShell artifact: piping pytest stderr through PowerShell
+renders the deprecation warning as NativeCommandError; the trustworthy
+signals are the guard line "[]" and $LASTEXITCODE=0, both recorded above.

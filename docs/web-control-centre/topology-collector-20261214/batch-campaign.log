@@ -1,0 +1,44 @@
+Batch campaign — read-only Linux coexistence preflight collector slice
+Date: 2026-12-14
+Branch: feature/web-control-centre-v01
+HEAD: c1f832ac3b0cfde1144fe31ae86d32f4dacf8320 (parent cb701560)
+Interpreter: Python 3.12.10 (C:\Users\giaco\AppData\Local\Programs\Python\Python312\python.exe)
+Guard: scripts/safe_pytest.py (offline guard; packaged imports <repo>/src/nexus)
+
+Command (one batch campaign, new collector tests + unchanged evaluator population):
+
+  python.exe scripts\safe_pytest.py tests\test_management_topology_collector.py
+      tests\test_management_topology_preflight.py -q --tb=line -o addopts=
+
+Result (final authoritative run):
+
+  Packaged imports: <repo>/src/nexus; offline guard active
+  ........................................................................ [ 65%]
+  ......................................                                   [100%]
+  110 passed in 0.32s
+  Offline guard blocked events: []
+  native-exit=0
+
+Split: 33 collector tests (tests/test_management_topology_collector.py)
+     + 77 evaluator cases (tests/test_management_topology_preflight.py,
+       byte-unchanged; 24 test functions, several parametrized).
+
+Pre-campaign baseline (evaluator population alone, before this slice):
+  77 passed, guard [].
+
+RED iteration (first batch run of this slice, recorded for the named defects):
+  3 failures, all in the new collector test run; all 77 evaluator tests passed:
+  1. Collector defect — UDP file detection: `relative.startswith("udp")` is
+     False for "net/udp"/"net/udp6", so UDP rows were filtered through the TCP
+     LISTEN-state check and UDP occupancy was silently dropped. Fixed with
+     `relative.rpartition("/")[2].startswith("udp")`.
+  2. Test-fixture defect — byte-budget miscalculation in the row-limit case:
+     16-byte rows x 4097 = 65,552 > 65,536 byte budget, so source_too_large
+     fired before the row budget. Fixture row shortened to 14 bytes
+     (57,358 <= 65,536) with an explicit budget assertion in the test.
+  No evaluator failures in any run; no guard-blocked events in any run.
+
+All fixture data in this campaign comes from owned fake-proc trees under
+pytest tmp_path or synthetic stub readers. No real /proc was read, no
+subprocess, socket or network access was attempted (guard: []), and no host
+data exists in any artifact of this slice.
