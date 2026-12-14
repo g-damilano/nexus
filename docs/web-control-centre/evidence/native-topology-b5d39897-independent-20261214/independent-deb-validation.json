@@ -1,0 +1,519 @@
+{
+  "receipt": "docs/web-control-centre/native-topology-b5d39897-independent-20261214.md",
+  "validated_artifact": "private workspace out/nexus-server_0.1.0+candidate.af4fad28e95b_all.deb",
+  "method": "independent stdlib ar/tar/zip/json parsing + binary git cat-file raw blob reads at b5; no producer JSON trusted as evidence; nothing packaged executed",
+  "source_commit": "b5d398971590239ef8235853237830151c1cb3bb",
+  "head_verified": "b5d398971590239ef8235853237830151c1cb3bb",
+  "deb": {
+    "bytes": 399736,
+    "sha256": "140fd1bc1da88649cd329bb87059e84614b7a482b2c6d014bdc69928bbb06c41"
+  },
+  "wheel": {
+    "bytes": 402209,
+    "sha256": "fbbcdf0d9c0dc2d03b8e167e9bb588bddf8bfa7eec708ed677881f2f79d525b7",
+    "package_members": 112,
+    "dist_info_members": 5,
+    "total_members": 117
+  },
+  "proof": {
+    "sha256": "473dfff34e79f1b15b75f11ec3a8f35e0bc6d01e31a285e4f5e4e70783ad5c64",
+    "fields": [
+      "entries",
+      "package_sha256",
+      "source_commit",
+      "wheel_sha256"
+    ]
+  },
+  "version_derived": "0.1.0+candidate.af4fad28e95b",
+  "checks_total": 92,
+  "checks_passed": 92,
+  "checks_failed": [],
+  "scope": "Artifact inspection only: NOT installed-Linux/H01/ND08/H9/H12/G00-G17/READY/live qualification; no source/test/STATUS/register changes; no stage/commit/push/build; producer artifacts, records, HEAD, stash and parked files untouched.",
+  "checks": [
+    {
+      "check": "head_is_committed_b5",
+      "ok": true,
+      "head": "b5d398971590239ef8235853237830151c1cb3bb"
+    },
+    {
+      "check": "tracked_src_nexus_113",
+      "ok": true,
+      "count": 113
+    },
+    {
+      "check": "tracked_mirror_113",
+      "ok": true,
+      "count": 113
+    },
+    {
+      "check": "mirror_blob_oids_equal_src",
+      "ok": true
+    },
+    {
+      "check": "unpackaged_gitattributes_only",
+      "ok": true,
+      "paths": [
+        "src/nexus/providers/.gitattributes"
+      ]
+    },
+    {
+      "check": "wheel_bytes_size",
+      "ok": true,
+      "size": 402209
+    },
+    {
+      "check": "wheel_sha256",
+      "ok": true,
+      "sha256": "fbbcdf0d9c0dc2d03b8e167e9bb588bddf8bfa7eec708ed677881f2f79d525b7"
+    },
+    {
+      "check": "deb_bytes_size",
+      "ok": true,
+      "size": 399736
+    },
+    {
+      "check": "deb_sha256",
+      "ok": true,
+      "sha256": "140fd1bc1da88649cd329bb87059e84614b7a482b2c6d014bdc69928bbb06c41"
+    },
+    {
+      "check": "proof_sha256",
+      "ok": true,
+      "sha256": "473dfff34e79f1b15b75f11ec3a8f35e0bc6d01e31a285e4f5e4e70783ad5c64"
+    },
+    {
+      "check": "builder_worktree_equals_committed_blob",
+      "ok": true
+    },
+    {
+      "check": "builder_purpose_constant",
+      "ok": true
+    },
+    {
+      "check": "builder_proof_scope_constant",
+      "ok": true
+    },
+    {
+      "check": "builder_marker_constants_present",
+      "ok": true
+    },
+    {
+      "check": "frozen_v1_assets_worktree_equals_committed",
+      "ok": true
+    },
+    {
+      "check": "wheel_no_duplicate_members",
+      "ok": true
+    },
+    {
+      "check": "wheel_no_directory_entries",
+      "ok": true
+    },
+    {
+      "check": "wheel_single_distribution",
+      "ok": true,
+      "distribution": [
+        "nexus_router-0.1.0.dist-info"
+      ]
+    },
+    {
+      "check": "wheel_member_accounting",
+      "ok": true,
+      "package": 112,
+      "dist_info": 5,
+      "total": 117
+    },
+    {
+      "check": "wheel_no_stray_members",
+      "ok": true
+    },
+    {
+      "check": "record_set_equals_members",
+      "ok": true
+    },
+    {
+      "check": "record_self_entry_empty",
+      "ok": true
+    },
+    {
+      "check": "record_sha256_size_all_members",
+      "ok": true,
+      "bad": []
+    },
+    {
+      "check": "wheel_single_entry_points",
+      "ok": true
+    },
+    {
+      "check": "entry_map_six",
+      "ok": true,
+      "count": 6
+    },
+    {
+      "check": "entry_map_required_targets",
+      "ok": true
+    },
+    {
+      "check": "wheel_metadata_name_version",
+      "ok": true,
+      "meta_name": [
+        "nexus-router"
+      ],
+      "meta_version": [
+        "0.1.0"
+      ]
+    },
+    {
+      "check": "all_112_members_byte_equal_committed_b5_blobs",
+      "ok": true,
+      "checked": 112,
+      "mismatches": []
+    },
+    {
+      "check": "no_cr_bytes_in_packaged_members",
+      "ok": true,
+      "count": 0
+    },
+    {
+      "check": "packaged_member_oids_equal_mirror_oids",
+      "ok": true
+    },
+    {
+      "check": "committed_pyproject_no_cr",
+      "ok": true
+    },
+    {
+      "check": "pyproject_scripts_equal_wheel_entry_points",
+      "ok": true
+    },
+    {
+      "check": "pyproject_metadata_object",
+      "ok": true
+    },
+    {
+      "check": "proof_exactly_four_fields",
+      "ok": true,
+      "fields": [
+        "entries",
+        "package_sha256",
+        "source_commit",
+        "wheel_sha256"
+      ]
+    },
+    {
+      "check": "proof_wheel_sha_equals_actual",
+      "ok": true
+    },
+    {
+      "check": "proof_source_commit_full_b5",
+      "ok": true
+    },
+    {
+      "check": "proof_package_map_equals_actual_wheel_map",
+      "ok": true,
+      "count": 112
+    },
+    {
+      "check": "proof_entries_equal_actual_entry_map",
+      "ok": true
+    },
+    {
+      "check": "ar_exactly_three_members",
+      "ok": true,
+      "names": [
+        "control.tar.gz",
+        "data.tar.gz",
+        "debian-binary"
+      ]
+    },
+    {
+      "check": "ar_debian_binary_2_0",
+      "ok": true
+    },
+    {
+      "check": "ar_header_fields_zeroed",
+      "ok": true
+    },
+    {
+      "check": "control_exactly_six_members",
+      "ok": true,
+      "names": [
+        "./control",
+        "./md5sums",
+        "./postinst",
+        "./postrm",
+        "./preinst",
+        "./prerm"
+      ]
+    },
+    {
+      "check": "control_modes",
+      "ok": true,
+      "modes": {
+        "./control": "0o644",
+        "./md5sums": "0o644",
+        "./postinst": "0o755",
+        "./postrm": "0o755",
+        "./preinst": "0o755",
+        "./prerm": "0o755"
+      }
+    },
+    {
+      "check": "maintainer_scripts_only_declared_substitutions",
+      "ok": true,
+      "per_script": {
+        "preinst": true,
+        "postinst": true,
+        "prerm": true,
+        "postrm": true
+      }
+    },
+    {
+      "check": "script_marker_counts_recorded",
+      "ok": true,
+      "marker_counts_release_wheel": {
+        "preinst": [
+          0,
+          0
+        ],
+        "postinst": [
+          1,
+          1
+        ],
+        "prerm": [
+          0,
+          0
+        ],
+        "postrm": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "check": "preinst_refuses_unqualified_transitions",
+      "ok": true
+    },
+    {
+      "check": "preinst_refuses_adoption_reset_upgrade",
+      "ok": true
+    },
+    {
+      "check": "preinst_refuses_existing_state_and_account",
+      "ok": true
+    },
+    {
+      "check": "postinst_configure_only",
+      "ok": true
+    },
+    {
+      "check": "prerm_refuses_unqualified_transitions",
+      "ok": true
+    },
+    {
+      "check": "postrm_deletes_no_data_keys_accounts",
+      "ok": true
+    },
+    {
+      "check": "postinst_no_token_print",
+      "ok": true
+    },
+    {
+      "check": "data_exactly_five_file_members",
+      "ok": true,
+      "names": [
+        "./opt/nexus/releases/fbbcdf0d9c0dc2d03b8e167e9bb588bddf8bfa7eec708ed677881f2f79d525b7/installation.json",
+        "./opt/nexus/releases/fbbcdf0d9c0dc2d03b8e167e9bb588bddf8bfa7eec708ed677881f2f79d525b7/nexus_router-0.1.0-py3-none-any.whl",
+        "./usr/bin/nexus-server-status",
+        "./usr/lib/systemd/system/nexus-management.service",
+        "./usr/lib/sysusers.d/nexus.conf"
+      ]
+    },
+    {
+      "check": "md5sums_match_all_five_data_members",
+      "ok": true,
+      "lines": 5
+    },
+    {
+      "check": "data_parent_directory_records_exact",
+      "ok": true,
+      "dirs": [
+        "./opt",
+        "./opt/nexus",
+        "./opt/nexus/releases",
+        "./opt/nexus/releases/fbbcdf0d9c0dc2d03b8e167e9bb588bddf8bfa7eec708ed677881f2f79d525b7",
+        "./usr",
+        "./usr/bin",
+        "./usr/lib",
+        "./usr/lib/systemd",
+        "./usr/lib/systemd/system",
+        "./usr/lib/sysusers.d"
+      ]
+    },
+    {
+      "check": "data_dir_records_mode_0755",
+      "ok": true
+    },
+    {
+      "check": "data_no_unexpected_file_paths",
+      "ok": true,
+      "actual": [
+        "./opt/nexus/releases/fbbcdf0d9c0dc2d03b8e167e9bb588bddf8bfa7eec708ed677881f2f79d525b7/installation.json",
+        "./opt/nexus/releases/fbbcdf0d9c0dc2d03b8e167e9bb588bddf8bfa7eec708ed677881f2f79d525b7/nexus_router-0.1.0-py3-none-any.whl",
+        "./usr/bin/nexus-server-status",
+        "./usr/lib/systemd/system/nexus-management.service",
+        "./usr/lib/sysusers.d/nexus.conf"
+      ]
+    },
+    {
+      "check": "data_file_modes",
+      "ok": true
+    },
+    {
+      "check": "embedded_wheel_byte_identical",
+      "ok": true
+    },
+    {
+      "check": "unit_state_boundary_exactly_once",
+      "ok": true
+    },
+    {
+      "check": "unit_rederived_byte_identical",
+      "ok": true
+    },
+    {
+      "check": "unit_port_8766_once",
+      "ok": true,
+      "port_count": 1
+    },
+    {
+      "check": "unit_install_section_appended",
+      "ok": true
+    },
+    {
+      "check": "unit_state_dir_boundary_once",
+      "ok": true
+    },
+    {
+      "check": "sysusers_byte_identical_to_wheel_asset",
+      "ok": true
+    },
+    {
+      "check": "helper_marker_boundaries_in_frozen_blob",
+      "ok": true
+    },
+    {
+      "check": "helper_rederived_byte_identical",
+      "ok": true
+    },
+    {
+      "check": "helper_port_8766_rendered_once",
+      "ok": true
+    },
+    {
+      "check": "helper_password_first_guidance_exactly_once",
+      "ok": true
+    },
+    {
+      "check": "helper_no_token_print_no_bootstrap_token",
+      "ok": true
+    },
+    {
+      "check": "manifest_builder_files_equal_committed_blobs",
+      "ok": true
+    },
+    {
+      "check": "manifest_builder_files_equal_worktree",
+      "ok": true,
+      "worktree_equals_blob": true
+    },
+    {
+      "check": "manifest_builder_files_equal_package_json_manifest",
+      "ok": true
+    },
+    {
+      "check": "version_suffix_independently_rederived",
+      "ok": true,
+      "derived": "af4fad28e95b"
+    },
+    {
+      "check": "deb_filename_matches_version",
+      "ok": true,
+      "filename": "nexus-server_0.1.0+candidate.af4fad28e95b_all.deb"
+    },
+    {
+      "check": "manifest_purpose",
+      "ok": true
+    },
+    {
+      "check": "manifest_builder_base_commit",
+      "ok": true
+    },
+    {
+      "check": "manifest_wheel_source_commit",
+      "ok": true
+    },
+    {
+      "check": "manifest_wheel_sha256",
+      "ok": true
+    },
+    {
+      "check": "manifest_wheel_filename",
+      "ok": true
+    },
+    {
+      "check": "manifest_package_count_112",
+      "ok": true
+    },
+    {
+      "check": "manifest_proof_sha256_actual",
+      "ok": true
+    },
+    {
+      "check": "manifest_proof_scope_exact",
+      "ok": true
+    },
+    {
+      "check": "manifest_version",
+      "ok": true
+    },
+    {
+      "check": "manifest_management_port",
+      "ok": true
+    },
+    {
+      "check": "manifest_management_url",
+      "ok": true
+    },
+    {
+      "check": "manifest_vpn_started_false",
+      "ok": true
+    },
+    {
+      "check": "manifest_upgrades_qualified_false",
+      "ok": true
+    },
+    {
+      "check": "manifest_publisher_authenticated_false",
+      "ok": true
+    },
+    {
+      "check": "manifest_files_map_sha_mode_equal_actual_data",
+      "ok": true,
+      "entries": [
+        "opt/nexus/releases/fbbcdf0d9c0dc2d03b8e167e9bb588bddf8bfa7eec708ed677881f2f79d525b7/nexus_router-0.1.0-py3-none-any.whl",
+        "usr/bin/nexus-server-status",
+        "usr/lib/systemd/system/nexus-management.service",
+        "usr/lib/sysusers.d/nexus.conf"
+      ]
+    },
+    {
+      "check": "package_json_identity_matches_actual_deb",
+      "ok": true
+    },
+    {
+      "check": "package_json_manifest_matches_deb_manifest",
+      "ok": true
+    }
+  ]
+}

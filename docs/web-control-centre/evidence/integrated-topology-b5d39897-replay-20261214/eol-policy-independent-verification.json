@@ -1,0 +1,190 @@
+{
+    "verdict":  "PASS_SCOPED_SOURCE_POLICY_ONLY",
+    "generated_utc":  "2026-12-14T13:52:53Z",
+    "scope":  "Independent outcome-review of the NEW byte-pin source-policy repair at HEAD b5d39897: actual-git verification of .gitattributes policy, check-attr/eol ledger, raw byte vs frozen pin, blob OID identity, mirror counts, worktree M-classification, and a bounded 4-node canonical narrow replay. No full-suite rerun; no refreeze/waiver/oracle change; no source/test/register edits by this review.",
+    "inputs_reviewed":  {
+                            "evidence_files":  [
+                                                   "narrow-test-run.txt",
+                                                   "source-policy-checkattr-and-byte-evidence.txt",
+                                                   "run-record.json",
+                                                   "failed-nodeids.txt",
+                                                   "baseline-comparison.json",
+                                                   "guard-and-summary.txt",
+                                                   "post-run-state.txt"
+                                               ],
+                            "note":  "Producer chat narrative (before/after .gitattributes text) was NOT trusted; every claim below was re-measured from actual git/disk bytes.",
+                            "receipt":  "docs/web-control-centre/integrated-topology-b5d39897-replay-20261214.md"
+                        },
+    "head":  {
+                 "primary_head":  "b5d398971590239ef8235853237830151c1cb3bb",
+                 "worktree_head":  "b5d398971590239ef8235853237830151c1cb3bb",
+                 "branch":  "feature/web-control-centre-v01",
+                 "stash_sha":  "b65b6e51b1017b8def735b2ce14e880f2581a358",
+                 "reflog_count":  271,
+                 "worktree_mode":  "detached at exact commit (pre-existing owned worktree, reused; no new checkout/materialization)"
+             },
+    "gitattributes":  {
+                          "head_blob_oid":  "9f5d532e96c486662f67a11c416fef48aad91e95",
+                          "head_blob_bytes":  160,
+                          "head_blob_sha256":  "2b5a6b5a64126a4b0e48c333dd9e6d6a23493c85476c1376ce1e6273c7e4d1ce",
+                          "primary_disk_sha256":  "f875edf8be06310218ef46adfa5c1b9491d32bdf87603522d2fcab1dc68ac2dd",
+                          "worktree_disk_sha256":  "f875edf8be06310218ef46adfa5c1b9491d32bdf87603522d2fcab1dc68ac2dd",
+                          "primary_disk_bytes":  536,
+                          "worktree_disk_bytes":  536,
+                          "primary_equals_worktree_bytes":  true,
+                          "head_blob_is_prefix_of_worktree_disk":  false,
+                          "content_prefix_after_eol_normalization":  true,
+                          "original_5_lines_preserved_in_content":  true,
+                          "shell_rule_preserved":  "*.sh text eol=lf",
+                          "added_rules":  [
+                                              "/src/nexus/management/topology_preflight.py text eol=lf",
+                                              "/nexus/management/topology_preflight.py text eol=lf"
+                                          ],
+                          "broad_python_eol_rule_present":  false,
+                          "index_staged":  {
+                                               "primary":  "",
+                                               "worktree":  ""
+                                           },
+                          "note":  "HEAD .gitattributes blob is LF (160 B); on-disk candidate is CRLF (536 B, both checkouts byte-identical). Byte-prefix on disk is FALSE only because the final LF of the HEAD blob renders as CRLF on disk; after clean/EOL normalization the HEAD blob content is an exact prefix and the change is append-only (comment block + exactly two root-anchored rules). *.sh text eol=lf preserved; no global Python/EOL rule added. .gitattributes itself is not byte-pin subject to any frozen-pin oracle."
+                      },
+    "checkattr":  {
+                      "worktree":  {
+                                       "src_collector":  {
+                                                             "text":  "auto",
+                                                             "eol":  "unspecified"
+                                                         },
+                                       "mirror_preflight":  {
+                                                                "text":  "set",
+                                                                "eol":  "lf"
+                                                            },
+                                       "src_preflight":  {
+                                                             "text":  "set",
+                                                             "eol":  "lf"
+                                                         },
+                                       "mirror_collector":  {
+                                                                "text":  "auto",
+                                                                "eol":  "unspecified"
+                                                            }
+                                   },
+                      "primary":  {
+                                      "src_collector":  {
+                                                            "text":  "auto",
+                                                            "eol":  "unspecified"
+                                                        },
+                                      "mirror_preflight":  {
+                                                               "text":  "set",
+                                                               "eol":  "lf"
+                                                           },
+                                      "src_preflight":  {
+                                                            "text":  "set",
+                                                            "eol":  "lf"
+                                                        }
+                                  },
+                      "ls_files_eol_worktree":  [
+                                                    "i/lf    w/lf    attr/text eol=lf       nexus/management/topology_preflight.py",
+                                                    "i/lf    w/lf    attr/text eol=lf       src/nexus/management/topology_preflight.py",
+                                                    "i/lf    w/crlf  attr/text=auto         src/nexus/management/topology_collector.py"
+                                                ],
+                      "ls_files_eol_primary":  [
+                                                   "i/lf    w/lf    attr/text eol=lf       nexus/management/topology_preflight.py",
+                                                   "i/lf    w/lf    attr/text eol=lf       src/nexus/management/topology_preflight.py",
+                                                   "i/lf    w/lf    attr/text=auto         src/nexus/management/topology_collector.py"
+                                               ],
+                      "unpinned_collector_control":  "worktree collector still w/crlf (29238 B, 641 CRLF pairs, sha256 ff6606801a1298850bc5664804d1f635f52b9e3a06d1c15f2151db5a2b1b889e); attr text=auto/eol unspecified  --  unpinned baseline control unchanged. Primary collector is LF on disk (28597 B) but clean-filters to the same HEAD blob f6187e3230276d20fd65ec40218d9d7e1da8abd3; collector is not pin-subject and untouched by the policy."
+                  },
+    "frozen_pin":  {
+                       "pin_from_test_file":  "4B63F53513CFD207FA33C108686BE3FE13AF159016B3A111686500ACD2E04435",
+                       "pin_source":  "tests/test_topology_installed_command.py line 26 EVALUATOR_PIN_SHA256 (asserted at line 100 via raw sha256().upper())",
+                       "worktree_src_disk":  {
+                                                 "crlf":  0,
+                                                 "sha256":  "4b63f53513cfd207fa33c108686be3fe13af159016b3a111686500acd2e04435",
+                                                 "bytes":  17766
+                                             },
+                       "worktree_mirror_disk":  {
+                                                    "crlf":  0,
+                                                    "sha256":  "4b63f53513cfd207fa33c108686be3fe13af159016b3a111686500acd2e04435",
+                                                    "bytes":  17766
+                                                },
+                       "primary_src_disk":  {
+                                                "crlf":  0,
+                                                "sha256":  "4b63f53513cfd207fa33c108686be3fe13af159016b3a111686500acd2e04435",
+                                                "bytes":  17766
+                                            },
+                       "primary_mirror_disk":  {
+                                                   "crlf":  0,
+                                                   "sha256":  "4b63f53513cfd207fa33c108686be3fe13af159016b3a111686500acd2e04435",
+                                                   "bytes":  17766
+                                               },
+                       "all_match_pin":  true
+                   },
+    "blob_identity":  {
+                          "head_blob_oid_src":  "d222271499feb84f7ca225eed410a7a890816416",
+                          "head_blob_oid_mirror":  "d222271499feb84f7ca225eed410a7a890816416",
+                          "worktree_index_oid_src":  "d222271499feb84f7ca225eed410a7a890816416",
+                          "worktree_index_oid_mirror":  "d222271499feb84f7ca225eed410a7a890816416",
+                          "worktree_hashobject_src":  "d222271499feb84f7ca225eed410a7a890816416",
+                          "worktree_hashobject_mirror":  "d222271499feb84f7ca225eed410a7a890816416",
+                          "primary_hashobject_src":  "d222271499feb84f7ca225eed410a7a890816416",
+                          "primary_hashobject_mirror":  "d222271499feb84f7ca225eed410a7a890816416",
+                          "note":  "HEAD blob OID == index OID == clean-filtered worktree/primary hash-object for BOTH mirrors (d222271499feb84f7ca225eed410a7a890816416); raw on-disk bytes sha256 == frozen pin == cat-file blob bytes. Source/test blobs equal committed b5 blobs; tests/ clean in worktree (status -- tests/ empty)."
+                      },
+    "mirrors":  {
+                    "src_nexus_files":  113,
+                    "nexus_mirror_files":  113,
+                    "note":  "113/113 at b5 (was 111 at baseline; +2 topology modules with mirrors). Closure-node 113-vs-94 mismatch unchanged by this repair."
+                },
+    "worktree_status_classification":  {
+                                           "porcelain_v1":  [
+                                                                " M .gitattributes",
+                                                                " M nexus/management/topology_preflight.py",
+                                                                " M src/nexus/management/topology_preflight.py"
+                                                            ],
+                                           "porcelain_v2":  [
+                                                                "1 .M N... 100644 100644 100644 9f5d532e96c486662f67a11c416fef48aad91e95 9f5d532e96c486662f67a11c416fef48aad91e95 .gitattributes",
+                                                                "1 .M N... 100644 100644 100644 d222271499feb84f7ca225eed410a7a890816416 d222271499feb84f7ca225eed410a7a890816416 nexus/management/topology_preflight.py",
+                                                                "1 .M N... 100644 100644 100644 d222271499feb84f7ca225eed410a7a890816416 d222271499feb84f7ca225eed410a7a890816416 src/nexus/management/topology_preflight.py"
+                                                            ],
+                                           "diff_name_only":  [
+                                                                  ".gitattributes"
+                                                              ],
+                                           "classification":  "Actual content change: .gitattributes ONLY (append-only policy edit; diff --raw shows 9f5d532e -\u003e 00000000). The two preflight M flags are stat/eol-attribute bookkeeping, NOT content drift: porcelain v2 index OID == worktree OID (d2222714... both), git diff --name-only excludes them, hash-object (clean filter) == index OID, and on-disk bytes == frozen pin == blob bytes. Confirms producer record lines 58-65 independently."
+                                       },
+    "narrow_replay":  {
+                          "worktree":  "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\nexus-b5d39897-replay-20261214",
+                          "interpreter":  "C:\\Users\\giaco\\AppData\\Local\\Programs\\Python\\Python312\\python.exe (3.12.10)",
+                          "stack":  "pytest 9.2.0, pytest-asyncio 1.5.0, loguru 0.8.0 (site-packages), aiohttp 3.14.5, cryptography 51.0.1",
+                          "environment":  "PYTHONIOENCODING=utf-8; PYTHONPATH=H:\\nexus-fullsuite-wt;\u003cworktree\u003e; PYTHONDONTWRITEBYTECODE=1; -B -P; approved OpenCode TEMP/TMP; core.autocrlf=true (existing, unchanged; no gitconfig edits)",
+                          "preflight":  {
+                                            "logr_facts":  "provisioned fresh in the SAME shell via scripts.management_replay_preformat_provision.provision_logr_facts() -\u003e C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\nexus-logr-facts-nqskg3rz\\logr-facts.json (path did not pre-exist; not reused). Facts file NOT written after run (none of the 4 nodes emit loguru events); exit unaffected. No facts-hash comparison claimed.",
+                                            "guard_self_check":  "exit 0; \"Guard self-check: asyncio internal socketpair allowed; application bind/connect/DNS/process blocked before execution\"; capture sha256 86288ebf9b11dde0dca596fd3f22b4b66d08ebe34c23aba0160bc0cc06319630 (121 B)",
+                                            "plugin_import_check":  "exit 0; zt_real_loguru from H:\\nexus-fullsuite-wt (on-disk sha256 c56915f7e8765fe99f28c3dafcc5607464f39e7070696e6806aed7c45a279934 == recorded pin); loguru from site-packages; capture sha256 d9b034a7bafb0110a61f05c75efa0a0497f4a12c2dcc657937f82f55fabf8cea (137 B)"
+                                        },
+                          "guard_sha256":  {
+                                               "primary":  "4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad",
+                                               "worktree":  "4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad"
+                                           },
+                          "invocation":  "python -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin -p zt_real_loguru \u003c4 explicit node IDs\u003e (cwd=worktree)",
+                          "node_ids":  [
+                                           "tests/test_topology_installed_command.py::test_packaged_evaluator_keeps_the_frozen_byte_pin",
+                                           "tests/test_topology_installed_command.py::test_mirror_copies_of_both_modules_are_byte_equal",
+                                           "tests/test_management_topology_preflight.py::test_module_imports_are_pinned_to_the_approved_stdlib_set",
+                                           "tests/test_management_topology_preflight.py::test_module_has_no_dynamic_import_or_code_execution_vectors"
+                                       ],
+                          "node_id_recovery":  "names re-grepped from actual b5 test files: test_topology_installed_command.py lines 98/103; test_management_topology_preflight.py lines 426/455  --  matches narrow-test-run.txt lines 33-36.",
+                          "result":  "4 passed in 0.13s; native exit 0; \"Packaged imports: \u003crepo\u003e/src/nexus; offline guard active\"; \"Offline guard blocked events: []\"; deselected=0; 1 pre-existing pytest-asyncio PytestDeprecationWarning (not new); wall 0.65s; capture sha256 4dad26ade31679fc0ffa784dfc84b8f18c730f6d1a05ec1e407d40231cf6126c (1324 B)",
+                          "post_run":  "worktree HEAD b5d39897 unchanged; porcelain identical to pre-run (3 entries); pyc/__pycache__ = 0; no writes outside approved temp + this review"
+                      },
+    "independent_findings":  [
+                                 "The NEW byte-pin failure cause is confirmed and the repair is correct at source-policy level: both mirrors check out LF under existing autocrlf=true via exactly two root-anchored rules; raw bytes hash to the frozen pin in both the owned worktree and the primary checkout.",
+                                 "No broad Python/EOL rule, no collector pin, no gitconfig change, no oracle/pin/test edit; original 5 .gitattributes lines (incl. *.sh text eol=lf) preserved in content.",
+                                 "Worktree M flags on the two preflight paths are stat/eol bookkeeping only (index OID == worktree OID == HEAD blob; diff excludes them); the only content change is the append-only .gitattributes edit.",
+                                 "The bounded 4-node canonical replay passes (4 passed, exit 0, guard []) against the LF-materialized source; this is NOT a full-suite rerun and does not convert the immutable 11F/4979P/8skip/4deselect result to green.",
+                                 "Metadata erratum for integration: narrow-test-run.txt line 56 cites \"source-policy-check-and-byte-evidence.txt\"; the actual evidence file is \"source-policy-checkattr-and-byte-evidence.txt\". Recorded here for the record owner to fix; no test or record edited by this review."
+                             ],
+    "limits":  [
+                   "Producer 4-pass/0.14s narrow result was not re-run by me beyond my own independent 4-node execution; my run is the only execution in this review.",
+                   "Full-suite re-qualification remains outstanding; H12/known-10 family stays RED; no READY/G17/H01/H9 acceptance, no deployment/live claim.",
+                   "Native Deb 92 independent checks and package artifacts are unchanged by this review; no build/install/native operations performed.",
+                   "No network, browser, Docker, SSH, process spawns beyond the guarded pytest runs, stash, commit, or push."
+               ]
+}

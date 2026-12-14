@@ -1,0 +1,58 @@
+{
+  "receipt": "docs/web-control-centre/native-topology-b5d39897-artifacts-20261214.md",
+  "date": "2026-12-14",
+  "builder": {
+    "script": "scripts/package_linux_server_current.py (unmodified; committed b5 blob == worktree bytes)",
+    "cli": "python scripts/package_linux_server_current.py --output <private out dir> --wheel <qualified rawgit wheel> --artifact <private proof.json> --source-commit b5d398971590239ef8235853237830151c1cb3bb --port 8766",
+    "interpreter": "Python 3.12.10 (C:\\Users\\giaco\\AppData\\Local\\Programs\\Python\\Python312\\python.exe; pure stdlib helpers only)",
+    "exit_code": 0,
+    "no_dependency_fetch_build_or_normalization": true,
+    "no_gitconfig_change": true
+  },
+  "candidate": {
+    "filename": "nexus-server_0.1.0+candidate.af4fad28e95b_all.deb",
+    "bytes": 399736,
+    "sha256": "140fd1bc1da88649cd329bb87059e84614b7a482b2c6d014bdc69928bbb06c41",
+    "version": "0.1.0+candidate.af4fad28e95b",
+    "version_derivation": "sha256(purpose + wheel_sha256 + wheel_source_commit + builder_files + management_port)[:12]; re-derived independently and matched; differs from the historical cb701 five-entry candidate suffix c1780ec9b47d",
+    "install_command_documented_by_builder": "sudo apt install ./nexus-server_0.1.0+candidate.af4fad28e95b_all.deb"
+  },
+  "manifest": {
+    "purpose": "nexus-current-source-first-install-candidate-v2",
+    "builder_base_commit": "b5d398971590239ef8235853237830151c1cb3bb",
+    "wheel_source_commit": "b5d398971590239ef8235853237830151c1cb3bb",
+    "wheel_sha256": "fbbcdf0d9c0dc2d03b8e167e9bb588bddf8bfa7eec708ed677881f2f79d525b7",
+    "package_count": 112,
+    "proof_sha256": "473dfff34e79f1b15b75f11ec3a8f35e0bc6d01e31a285e4f5e4e70783ad5c64",
+    "proof_scope": "self-reported current-source wheel build custody; not a cryptographic attestation, signature or installation qualification",
+    "management_port": 8766,
+    "management_url": "http://127.0.0.1:8766/",
+    "vpn_started": false,
+    "upgrades_qualified": false,
+    "publisher_authenticated": false
+  },
+  "structural_verification": {
+    "checks_total": 60,
+    "checks_passed": 60,
+    "failures": 0,
+    "highlights": [
+      "ar members exactly debian-binary(2.0)/control.tar.gz/data.tar.gz with standard 0x60\\n header terminators",
+      "control: preinst/postinst/prerm/postrm mode 0755, byte-equal to frozen v1 b5 blobs with only the declared @RELEASE@/@WHEEL@ substitutions; md5sums and control 0644",
+      "first-install-only guards unchanged: preinst refuses upgrades ('upgrades are not yet qualified'), refuses adoption/reset/upgrade and existing state/account; postinst configure-only; prerm refuses unqualified transitions; postrm deletes no data/keys/accounts",
+      "data: embedded wheel byte-identical to the built wheel (0644); RECORD sha256/size integrity clean for all members; explicit parent-directory records present (dpkg unpack requirement)",
+      "systemd unit: '--state-dir /var/lib/nexus-management --port 8766' boundary exactly once, [Install] WantedBy=multi-user.target appended, mode 0644; independently re-rendered from the wheel asset and matched",
+      "status helper: PORT = 8766 rendered exactly once, frozen token print replaced by the password-first first-use guidance exactly once, no bootstrap-token text remains, mode 0755",
+      "installation.json manifest: all fields verified incl. both commits = b5, package_count 112, proof sha/scope exact strings, builder_files six hashes == worktree == committed b5 blobs, files map (4 entries) sha256/mode == actual data members",
+      "md5sums match all five data members"
+    ]
+  },
+  "isolation": {
+    "package_scripts_or_dpkg_or_apt_or_systemctl_executed": false,
+    "app_server_started": false,
+    "linux_collector_or_vpn_or_network_or_ssh_or_docker_used": false,
+    "old_artifacts_untouched": true,
+    "source_tests_status_register_records_unmodified": true,
+    "no_staged_commits_no_push_no_stash": true,
+    "parked_untracked_population": "22 pre-existing untracked files from other sessions, untouched"
+  }
+}

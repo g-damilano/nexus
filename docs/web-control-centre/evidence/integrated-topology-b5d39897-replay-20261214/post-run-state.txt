@@ -1,0 +1,27 @@
+POST-RUN STATE (sanitized; raw captures retained privately under approved OpenCode temp)
+
+PRIMARY (H:\nexus-wcc-v01) before vs after: unchanged
+HEAD: b5d398971590239ef8235853237830151c1cb3bb
+porcelain (-uall) count: 30 = 22 pre-run worker paths + 3 native-topology-b5d39897-artifacts worker additions during the run + 5 files written by this receipt (evidence/integrated-topology-b5d39897-replay-20261214/); tracked files unchanged; worker additions are legitimate, not drift
+stash sha: b65b6e51b1017b8def735b2ce14e880f2581a358
+reflog count: 271
+safe_pytest sha: 4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad
+static app.js sha: 05c4206ad9132c8b9cbab38b315b688dd3e71dc80a790a1740fb3150edd50358
+static index.html sha: e08008fc7e5375b2ac14ef97769ae26b533548b5e38c379e3ba7187341c320c4
+static style.css sha: 8e65383587117cbe902b6283a10cda3de2b423b08eef4d17e8fa56697140f345
+
+WORKTREE (C:\Users\giaco\AppData\Local\Temp\opencode\nexus-b5d39897-replay-20261214)
+HEAD: b5d398971590239ef8235853237830151c1cb3bb (detached, exact commit)
+tracked status after run: ''
+pyc/__pycache__ entries: 0
+mirrors: src=113 nexus=113 mismatches=0
+
+PRIVATE ARTIFACTS (paths+hashes only):
+  guard_check: C:\Users\giaco\AppData\Local\Temp\opencode\nexus-b5d39897-replay-20261214-guard-check.txt sha256=76390cbd9dc229ad77a4cf3b390cfb184c5b0124d920f37754bf1d8978e12082 bytes=118
+  import_check: C:\Users\giaco\AppData\Local\Temp\opencode\nexus-b5d39897-replay-20261214-import-check.txt sha256=b8c38af915c6b06b64f09509750be1b0f343d52a84a054d784fa3b77121fb5d5 bytes=184
+  collect: C:\Users\giaco\AppData\Local\Temp\opencode\nexus-b5d39897-replay-20261214-collect.txt sha256=d69804ea850c8bf9e9f5d5bf2799df13548402f7a8035d0bb43f19f78ae02ceb bytes=523023
+  full_run: C:\Users\giaco\AppData\Local\Temp\opencode\nexus-b5d39897-replay-20261214-fullrun.txt sha256=9be33b4d476f7425a35b6fafbedfa1a0e830ea32fbf6dec1e073ea2e02b5f9f2 bytes=24357
+  post_state: C:\Users\giaco\AppData\Local\Temp\opencode\nexus-b5d39897-replay-20261214-post-state.txt sha256=ce0d7e57ade60bc6e98d014667da40c4a975d829661c5e3fec9b2113c3d30c30 bytes=1901
+  pre_state: C:\Users\giaco\AppData\Local\Temp\opencode\nexus-b5d39897-pre-state.txt sha256=d918e89294d4a99663007e3754d0603645044e1a202d09945419f75ac7cb6afb bytes=4691
+  logr_facts: C:\Users\giaco\AppData\Local\Temp\opencode\nexus-logr-facts-th964cia\logr-facts.json sha256=497d4f8d96a4c8d1352743d07d0930c0bf23fea9cbd113fc41653b88e768cbab bytes=329
+  pre_state: C:\Users\giaco\AppData\Local\Temp\opencode\nexus-b5d39897-pre-state.txt sha256=d918e89294d4a99663007e3754d0603645044e1a202d09945419f75ac7cb6afb

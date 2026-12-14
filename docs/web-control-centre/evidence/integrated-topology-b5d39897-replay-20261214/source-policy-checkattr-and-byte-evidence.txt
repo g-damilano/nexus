@@ -1,0 +1,73 @@
+Source-policy repair — check-attr, EOL ledger and byte evidence (bounded fixture checkout)
+Date: 2026-12-14 (UTC timestamps inline). Scope: lead-authorized source-policy repair for the
+NEW failure family from the completed b5d39897 full replay (11F/4979P/8skip/4deselected).
+The full-run records/counts/failed set remain immutable; this record documents only the
+source-policy fix and its bounded verification in the owned detached worktree.
+
+Worktree: C:\Users\giaco\AppData\Local\Temp\opencode\nexus-b5d39897-replay-20261214
+HEAD: b5d398971590239ef8235853237830151c1cb3bb (detached, unchanged throughout)
+Existing config (unchanged, no gitconfig edits): core.autocrlf=true
+
+CHANGE APPLIED (worktree only, append-only to .gitattributes; 165 B -> 536 B):
+  comment block + EXACTLY TWO root-anchored rules:
+    /src/nexus/management/topology_preflight.py text eol=lf
+    /nexus/management/topology_preflight.py text eol=lf
+  No global Python/EOL change; collector/mirror/defaults/runtime untouched; both mirrors
+  pinned deliberately.
+
+PRE-REPAIR STATE (measured before candidate applied):
+  check-attr: both paths text: auto / eol: unspecified (under * text=auto)
+  index blob OIDs (ls-files -s): both paths 100644 d222271499feb84f7ca225eed410a7a890816416
+  worktree disk (both preflight paths): CRLF 18169 B (403 CRLF pairs), sha256
+  6173B305F2F090D9414621ADE88727421306B168BA48DD48F01AF68B378DCE7C -- the checkout smudge
+  that failed the frozen byte-pin node (recorded in run-record.json
+  new_failure_earliest_cause).
+
+POST-CANDIDATE check-attr (normal existing autocrlf=true, no config change):
+  src/nexus/management/topology_preflight.py: text: set / eol: lf
+  nexus/management/topology_preflight.py:     text: set / eol: lf
+
+MATERIALIZATION (bounded fixture checkout, owned worktree only):
+  1. First in-place `git checkout-index -f -- <2 explicit paths>` was skipped by git as
+     up-to-date (CRLF working copy clean-converts to the same index blob; stale-mtime skip).
+  2. Probe: fresh `git checkout-index --prefix=<temp>/ -- <src path>` wrote LF 17766 B,
+     sha256 4B63F535... == frozen pin, proving eol=lf is honored on a fresh write.
+  3. Deleted ONLY the two owned worktree files (fully restorable from the unchanged index),
+     then `git checkout-index -f -- src/nexus/management/topology_preflight.py
+     nexus/management/topology_preflight.py`. No other tracked file touched.
+
+POST-REPAIR BYTE / EOL EVIDENCE (2026-12-14T13:45:43Z, pre-bytes capture
+sha256=1470edab9fba3f76f450cdf2b92d3bc9a6f9a769a5bc5bfe6875d503ce5d6623, 1547 B):
+  ls-files --eol ledger:
+    i/lf  w/lf   attr/text eol=lf    src/nexus/management/topology_preflight.py
+    i/lf  w/lf   attr/text eol=lf    nexus/management/topology_preflight.py
+    i/lf  w/crlf attr/text=auto      src/nexus/management/topology_collector.py  (control: unpinned, unchanged)
+  index blob OIDs unchanged: both paths 100644 d222271499feb84f7ca225eed410a7a890816416
+  worktree disk src/nexus/management/topology_preflight.py: LF 17766 B, crlf=0,
+    sha256 4B63F53513CFD207FA33C108686BE3FE13AF159016B3A111686500ACD2E04435 == FROZEN PIN
+  worktree disk nexus/management/topology_preflight.py:     LF 17766 B, crlf=0,
+    sha256 4B63F53513CFD207FA33C108686BE3FE13AF159016B3A111686500ACD2E04435 == FROZEN PIN
+  control src/nexus/management/topology_collector.py: CRLF 29238 B (unchanged, attr text=auto)
+
+BLOB IDENTITY (blob-identity capture sha256
+9a284cc7d75caae2c9284130abd18519ca3b60fc2d64b7039c60a5c30d7b8821, 428 B):
+  For BOTH paths: `git cat-file blob d2222714...` bytes == on-disk bytes == frozen pin
+  (identical=True). Source files are byte-identical to the b5 blobs; test files were never
+  touched (worktree test tree unchanged since the full run).
+
+WORKTREE STATUS (post-repair, measured twice — pre-test and post-run, identical):
+   M .gitattributes                                  <- the only content change (append-only)
+   M nexus/management/topology_preflight.py          <- conversion bookkeeping only
+   M src/nexus/management/topology_preflight.py      <- conversion bookkeeping only
+  The two preflight `M` flags carry index OID == worktree OID (porcelain v2: both
+  d222271499feb84f7ca225eed410a7a890816416) and `git diff --name-only` lists only
+  .gitattributes; the flags reflect the attribute change under the old CRLF checkout, not
+  content drift. `git hash-object` (clean filter) of both files returns d2222714... == index.
+  pyc/__pycache__ in worktree: 0. HEAD unchanged: b5d398971590239ef8235853237830151c1cb3bb.
+
+PRIMARY CHECKOUT (read-only measurements for this record):
+  src/nexus/management/topology_preflight.py: LF 17766 B sha256 4B63F535... == pin (already LF)
+  nexus/management/topology_preflight.py:     LF 17766 B sha256 4B63F535... == pin (already LF)
+  Both qualified files were already LF in the primary; neither was rewritten.
+  Primary .gitattributes: append-only edit applied separately (same two root-anchored rules +
+  comment), tracked-modified and unstaged; index remains empty; HEAD/stash/reflog untouched.

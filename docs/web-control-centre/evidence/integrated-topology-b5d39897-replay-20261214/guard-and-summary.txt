@@ -1,0 +1,16 @@
+Guard self-check output (verbatim, private capture nexus-b5d39897-replay-20261214-guard-check.txt):
+Guard self-check: asyncio internal socketpair allowed; application bind/connect/DNS/process blocked before execution
+
+Import check output (verbatim):
+plugin H:\nexus-fullsuite-wt\zt_real_loguru.py
+loguru 0.8.0 C:\Users\giaco\AppData\Local\Programs\Python\Python312\Lib\site-packages\loguru\__init__.py
+OK real-loguru plugin import
+
+Harness summary lines (verbatim from private full-run capture):
+Packaged imports: <repo>/src/nexus; offline guard active
+11 failed, 4979 passed, 8 skipped, 4 deselected, 8 warnings in 306.25s (0:05:06)
+Offline guard blocked events: []
+Note: isolated tempdir cleanup incomplete (PermissionError); exit code reflects the pytest result
+
+plugin zt_real_loguru sha256 (computed directly at save time): c56915f7e8765fe99f28c3dafcc5607464f39e7070696e6806aed7c45a279934
+guard safe_pytest sha256 (worktree@b5d39897): 4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad

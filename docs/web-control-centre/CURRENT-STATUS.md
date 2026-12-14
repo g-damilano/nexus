@@ -5065,3 +5065,10 @@ README-only discovery links, not application merges.
 - Campaign 211 = 65+77+13+40+16, guard [], independent source; Windows clean venv help/no-args/module 0; non-Linux collect exit 2 BLOCKED. No actual Linux inspection/wiring; H01/ND-08/H9/H12/G00/G17/READY unchanged.
 - Inventory: 111 committed source + 2 new src modules = prospective 113; root mirror 113; wheel 112 package members (excludes src/nexus/providers/.gitattributes). Old cb native Debs remain historical (no new entry); latest full at cb701560: 10 failed / 4899 passed / 8 skipped / 4 deselected (guard []) — pre-observer/packaging — not new-HEAD full green.
 - Reviewer JSON narrative correction: delta-verification old-wheel hash quote replaced with identity-bound note; machine records unchanged. Next: one combined full replay after coordinator-authorized local commit; no full suite here.
+
+## 2026-12-14: byte-pin checkout-policy fix folded with b5d39897 replay receipts (status append only)
+- Immutable full replay at b5d39897 stands: 11F/4979P/8skip/4deselected (collected 5002, exit 1, guard []); known-10 RED family fully reproduced, +1 new byte-pin failure node; closure 113-vs-94 unchanged.
+- Population +81 = 65 collector + 16 installed-command nodes; 80 pass / 1 fail; skip/deselected unchanged; no H12 refreeze, waiver, oracle change, or READY claim.
+- Source-policy repair: .gitattributes + exactly two root-anchored text eol=lf rules; both pinned mirrors check out LF and match frozen pin 4B63F535...4435; collector/defaults/runtime untouched.
+- Narrow 4-node repair qualification passed (exit 0, guard []); independent verification PASS_SCOPED_SOURCE_POLICY_ONLY; not full green - full-suite re-qualification remains separate scope.
+- Fold: replay receipt + 8 evidence files, native .deb artifact/independent-validation receipts + 3 evidence files, erratum fix (narrow-test-run.txt line-56 filename), this append; 22 parked worker files remain untracked.

@@ -1,0 +1,129 @@
+{
+  "baseline_receipt": "integrated-provider-cb701560-replay-20261214",
+  "baseline_counts": "10F/4899P/8skip/4deselect, collected 4921, guard []",
+  "current_counts": "11F/4979P/8skip/4deselect, collected 5002, guard []",
+  "failed_set_equality_with_known_10": false,
+  "known_10_present": [
+    "tests/test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[app.js]",
+    "tests/test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[index.html]",
+    "tests/test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[style.css]",
+    "tests/test_management_batch_composition.py::test_all_94_composed_package_members_and_mirrors_are_closed",
+    "tests/test_management_batch_composition.py::test_exact_both_parent_projections[batch-app.js]",
+    "tests/test_management_batch_composition.py::test_exact_both_parent_projections[batch-index.html]",
+    "tests/test_management_batch_composition.py::test_exact_both_parent_projections[batch-style.css]",
+    "tests/test_management_batch_composition.py::test_exact_both_parent_projections[parent-app.js]",
+    "tests/test_management_batch_composition.py::test_exact_both_parent_projections[parent-index.html]",
+    "tests/test_management_batch_composition.py::test_exact_both_parent_projections[parent-style.css]"
+  ],
+  "new_failures": [
+    "tests/test_topology_installed_command.py::test_packaged_evaluator_keeps_the_frozen_byte_pin"
+  ],
+  "disappeared_failures": [],
+  "family_counts": {
+    "a02_projection": 3,
+    "parent_batch_projection": 6,
+    "closure_94": 1,
+    "new_byte_pin": 1
+  },
+  "new_failure_earliest_cause": {
+    "node": "tests/test_topology_installed_command.py::test_packaged_evaluator_keeps_the_frozen_byte_pin",
+    "committed_blob_sha256_lf": "4B63F53513CFD207FA33C108686BE3FE13AF159016B3A111686500ACD2E04435",
+    "committed_blob_bytes": 17766,
+    "committed_blob_crlf": 0,
+    "worktree_disk_sha256": "6173B305F2F090D9414621ADE88727421306B168BA48DD48F01AF68B378DCE7C",
+    "worktree_disk_bytes": 18169,
+    "worktree_disk_crlf": 403,
+    "primary_disk_sha256": "4B63F53513CFD207FA33C108686BE3FE13AF159016B3A111686500ACD2E04435",
+    "primary_disk_bytes": 17766,
+    "test_frozen_pin": "4B63F53513CFD207FA33C108686BE3FE13AF159016B3A111686500ACD2E04435",
+    "repo_config_core_autocrlf": "true",
+    "gitattributes": "# Auto detect text files and perform LF normalization\n* text=auto\n\n# Shell scripts must retain Unix line endings so Docker entrypoints execute\n*.sh text eol=lf",
+    "git_status_reports_clean": true,
+    "earliest_cause": "Fresh detached worktree checkout smudged text to CRLF (core.autocrlf=true + .gitattributes '* text=auto'), so the on-disk packaged module bytes (CRLF, 18169 B) differ from the committed LF blob (17766 B) that the test's frozen byte pin matches. The test reads raw bytes without newline normalization. The committed content itself matches the pin (blob sha == pin). The primary checkout retains LF bytes on disk and matches the pin. Checkout-environment-induced, first observable with this test added at b5d39897. Not waived, not re-frozen, oracle not weakened; the new failure stands in the failed set."
+  },
+  "closure_node": {
+    "node": "tests/test_management_batch_composition.py::test_all_94_composed_package_members_and_mirrors_are_closed",
+    "same_node_as_baseline": true,
+    "actual_src_nexus_files": 113,
+    "sealed_expected": 94,
+    "note": "inventory now 113 (actual, measured); baseline measured 111; failure remains inventory-closure mismatch, not a new regression"
+  },
+  "static_pin_nodes": "the 9 static projection pins fail with the same signatures as baseline (verified against the retained cb701560 full-run capture: identical CRLF byte sequences and identical hash pairs)",
+  "population_delta": {
+    "collected": {
+      "baseline": 4921,
+      "current": 5002,
+      "delta": 81
+    },
+    "selected": {
+      "baseline": 4917,
+      "current": 4998,
+      "delta": 81
+    },
+    "passed": {
+      "baseline": 4899,
+      "current": 4979,
+      "delta": 80
+    },
+    "failed": {
+      "baseline": 10,
+      "current": 11,
+      "delta": 1
+    },
+    "skipped": {
+      "baseline": 8,
+      "current": 8,
+      "delta": 0
+    },
+    "deselected": {
+      "baseline": 4,
+      "current": 4,
+      "delta": 0
+    },
+    "attribution_by_file": {
+      "tests/test_linux_server_package_current.py": {
+        "old": 40,
+        "new": 40,
+        "delta": 0
+      },
+      "tests/test_management_entry_boundary.py": {
+        "old": 13,
+        "new": 13,
+        "delta": 0
+      },
+      "tests/test_management_topology_collector.py": {
+        "old": 0,
+        "new": 65,
+        "delta": 65
+      },
+      "tests/test_management_topology_preflight.py": {
+        "old": 77,
+        "new": 77,
+        "delta": 0
+      },
+      "tests/test_topology_installed_command.py": {
+        "old": 0,
+        "new": 16,
+        "delta": 16
+      }
+    },
+    "attribution_note": "delta 81 = +65 (new tests/test_management_topology_collector.py) + +16 (new tests/test_topology_installed_command.py); no other file's collected count changed",
+    "count_neutral_renames": {
+      "tests/test_linux_server_package_current.py": "test_entry_targets_must_be_exactly_five_and_bound -> test_entry_targets_must_be_exactly_six_and_bound (six-entry current-v2 map)",
+      "tests/test_management_entry_boundary.py": "test_registered_console_boundary_is_bootstrap_and_other_commands_unchanged -> test_registered_console_boundary_is_bootstrap_topology_and_other_commands_unchanged",
+      "tests/test_management_integration.py": "test_proof_context_and_freshness_remain_checked param ids embed run-time epoch (checked_at-/expires_at-); ids differ between runs, file not in the commit diff, count unchanged, both pass"
+    },
+    "new_node_pass_fail_split": {
+      "passed": 80,
+      "failed": 1,
+      "skipped": 0,
+      "note": "all 81 new nodes accounted: 80 pass (65 collector + 15 installed-command), 1 fails (byte-pin node); skipped and deselected populations unchanged"
+    },
+    "test_management_topology_preflight_modified": "modified in the commit diff but collected count unchanged 77 -> 77"
+  },
+  "gates": {
+    "H12": "unchanged family still RED (known 10 all present); no automatic green exemption beyond the exact known set",
+    "campaign": "RED: 11F; one NEW failure family (byte-pin) recorded with earliest cause; not waived, not re-frozen, oracle not weakened",
+    "no_acceptance": "no G17/H01/H9/H12/READY/real-Linux acceptance claimed"
+  }
+}

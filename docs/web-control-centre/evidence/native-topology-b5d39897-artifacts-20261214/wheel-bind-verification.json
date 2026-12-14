@@ -1,0 +1,70 @@
+{
+  "receipt": "docs/web-control-centre/native-topology-b5d39897-artifacts-20261214.md",
+  "date": "2026-12-14",
+  "source_commit": "b5d398971590239ef8235853237830151c1cb3bb",
+  "branch": "feature/web-control-centre-v01",
+  "head_verified_before_and_after": true,
+  "wheel": {
+    "filename": "nexus_router-0.1.0-py3-none-any.whl",
+    "bytes": 402209,
+    "sha256": "fbbcdf0d9c0dc2d03b8e167e9bb588bddf8bfa7eec708ed677881f2f79d525b7",
+    "reused_from_qualified_rawgit_workspace": true,
+    "rebuilt_here": false,
+    "member_total": 117,
+    "package_members": 112,
+    "dist_info_members": 5,
+    "directory_entries": 0,
+    "stray_members": 0,
+    "metadata": {"name": "nexus-router", "version": "0.1.0"}
+  },
+  "provenance_distinction": {
+    "build_context": "wheel built by the RAW-Git worker from parent 27876285 raw blobs plus three admitted overlays (pyproject.toml, src/nexus/management/topology_collector.py, src/nexus/management/topology_preflight.py)",
+    "overlay_pyproject_at_build_time": "raw CRLF bytes",
+    "committed_pyproject_at_b5": "LF bytes; declares the same metadata object and the same six-entry [project.scripts] map",
+    "wheel_metadata_has_cr": true,
+    "whole_build_context_byte_equality_claimed": false,
+    "note": "No whole-original-build-context byte equality, signature, publisher or origin claim is made. The committed-source binding below is the operative proof."
+  },
+  "binding_verification": {
+    "method": "binary git cat-file raw blobs of b5d39897 (no git archive, no checkout, no smudge filters, no line-ending normalization)",
+    "tracked_src_nexus_files": 113,
+    "tracked_nexus_mirror_files": 113,
+    "mirror_blob_equal_to_src": true,
+    "packaged_expectation": "tracked 113 minus src/nexus/providers/.gitattributes = 112",
+    "tracked_not_packaged": ["src/nexus/providers/.gitattributes"],
+    "package_members_byte_equal_to_committed_b5_blobs": 112,
+    "member_mismatches": 0,
+    "members_with_cr_bytes": 0,
+    "problems": []
+  },
+  "entries": {
+    "count": 6,
+    "committed_pyproject_scripts_equal_wheel_entry_points": true,
+    "committed_pyproject_has_cr": false,
+    "map": {
+      "nexus-config": "nexus.utilities.config_tools:main",
+      "nexus-diagnostics": "nexus.testing_cli:main",
+      "nexus-management": "nexus.management.bootstrap:main",
+      "nexus-runtime": "nexus.runtime_service:main",
+      "nexus-secrets": "nexus.utilities.secret_tools:main",
+      "nexus-topology-preflight": "nexus.management.topology_collector:main"
+    }
+  },
+  "proof": {
+    "filename": "proof.json (private workspace)",
+    "sha256": "473dfff34e79f1b15b75f11ec3a8f35e0bc6d01e31a285e4f5e4e70783ad5c64",
+    "fields": ["wheel_sha256", "source_commit (full b5)", "package_sha256 (112, from actual wheel bytes verified byte-equal to committed Git blobs)", "entries (actual six from wheel entry_points.txt)"],
+    "scope": "self-reported current-source wheel build custody; not a cryptographic attestation, signature or installation qualification"
+  },
+  "builder_and_asset_custody": {
+    "builder_files_byte_equal_to_committed_b5": [
+      "scripts/package_linux_server_current.py",
+      "scripts/server-install-v1/preinst",
+      "scripts/server-install-v1/postinst",
+      "scripts/server-install-v1/prerm",
+      "scripts/server-install-v1/postrm",
+      "scripts/server-install-v1/nexus-server-status"
+    ],
+    "auxiliary_note": "scripts/management_compose_bundle.py (imported for the 93/95 pin constants only, not manifest-hashed) is CRLF-smudged in the worktree under repo core.autocrlf=true; Git-clean and CRLF-normalized equal to the committed blob. No Gitconfig was changed."
+  }
+}

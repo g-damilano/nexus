@@ -1,0 +1,171 @@
+{
+  "receipt": "integrated-topology-b5d39897-replay-20261214",
+  "date": "2026-12-14",
+  "generated_utc": "2026-12-14T13:36:36.612073+00:00",
+  "scope": "one fresh exact-HEAD full guarded offline integration replay at b5d39897 (bundle since cb701560: passive topology collector + packaged installed command / current-v2 six-entry integration). Focused211P and raw-wheel/installed checks not repeated.",
+  "identity": {
+    "head": "b5d398971590239ef8235853237830151c1cb3bb",
+    "branch": "feature/web-control-centre-v01",
+    "baseline_full_replay_head": "cb7015604b92015ad428d77c6ed3958aa77a9ccf",
+    "commits_since_baseline": [
+      "b5d39897 feat(deployment): install topology preflight expert command",
+      "27876285 feat(deployment): add passive Linux topology preflight collector",
+      "c1f832ac docs(validation): record backend replay and native artifact custody"
+    ]
+  },
+  "isolation": {
+    "worktree": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\nexus-b5d39897-replay-20261214",
+    "mode": "fresh git worktree add --detach at exact commit",
+    "primary_untracked_paths_uall_post": 30,
+    "primary_untracked_paths_uall_pre_run": 22,
+    "untracked_reconciliation": "30 = 22 pre-run worker records (native-replace*/option-b, listed in private pre-state capture) + 3 native-topology-b5d39897-artifacts worker additions observed after the run + 5 files written by this receipt (evidence/integrated-topology-b5d39897-replay-20261214/); zero tracked files modified, zero deletions",
+    "primary_stash_sha": "b65b6e51b1017b8def735b2ce14e880f2581a358",
+    "primary_reflog_count": 271,
+    "native_replace_test_absent_from_worktree": true,
+    "worktree_tracked_clean_after_run": true,
+    "pyc_or_pycache_in_worktree": 0
+  },
+  "interpreter": {
+    "path": "C:\\Users\\giaco\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "version": "3.12.10",
+    "stack": "pytest 9.2.0, pytest-asyncio 1.5.0, loguru 0.8.0 (site-packages), aiohttp 3.14.5, cryptography 51.0.1"
+  },
+  "plugin_pin": {
+    "path": "H:\\nexus-fullsuite-wt\\zt_real_loguru.py",
+    "sha256": "c56915f7e8765fe99f28c3dafcc5607464f39e7070696e6806aed7c45a279934",
+    "note": "computed directly from current on-disk bytes before the run; historical execution hash not independently proven (same custody limit as baseline receipt)"
+  },
+  "harness": {
+    "wrapper": "scripts/safe_pytest.py",
+    "sha256": "4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad",
+    "guard_self_check": "PASS (exit 0)"
+  },
+  "environment": {
+    "PYTHONIOENCODING": "utf-8",
+    "PYTHONPATH": "H:\\nexus-fullsuite-wt;<worktree>",
+    "PYTHONDONTWRITEBYTECODE": "1 (plus -B)",
+    "TEMP": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode",
+    "LOGR_FACTS": "provisioned fresh via scripts.management_replay_preformat_provision.provision_logr_facts() in the SAME shell/process as the full run"
+  },
+  "commands": {
+    "guard_self_check": "python -B -P scripts/safe_pytest.py --check-guard",
+    "import_check": "python -B -c 'import zt_real_loguru, loguru; assert site-packages'",
+    "collect_only": "python -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin -p zt_real_loguru --collect-only tests",
+    "full_run": "python -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin -p zt_real_loguru tests"
+  },
+  "results": {
+    "guard_check": {
+      "exit": 0
+    },
+    "import_check": {
+      "exit": 0,
+      "real_loguru": "site-packages, OK"
+    },
+    "collect_only": {
+      "collected_total": 5002,
+      "collected_selected": 4998,
+      "deselected": 4,
+      "exit": 0,
+      "guard": []
+    },
+    "full_run": {
+      "failed": 11,
+      "passed": 4979,
+      "skipped": 8,
+      "deselected": 4,
+      "warnings": 8,
+      "pytest_seconds": 306.25,
+      "wall_seconds": 312.58,
+      "native_exit": 1,
+      "guard_blocked_events": [],
+      "collection_errors": 0,
+      "deselection_basis": "four canonical NETWORK_TESTS exclusions only (guard bytes unchanged); no other skips",
+      "benign_note": "isolated tempdir cleanup PermissionError note, same as prior receipts; exit code reflects pytest result"
+    }
+  },
+  "logr_facts": {
+    "path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\nexus-logr-facts-th964cia\\logr-facts.json",
+    "sha256": "497d4f8d96a4c8d1352743d07d0930c0bf23fea9cbd113fc41653b88e768cbab",
+    "bytes": 329,
+    "matches_baseline_deterministic_payload": true,
+    "baseline_facts_sha256": "497d4f8d96a4c8d1352743d07d0930c0bf23fea9cbd113fc41653b88e768cbab"
+  },
+  "mirrors": {
+    "src_nexus_files": 113,
+    "nexus_mirror_files": 113,
+    "hash_mismatches": 0,
+    "note": "inventory now 113 (was 111 at baseline); closure node measures 113 actual vs 94 sealed"
+  },
+  "pins": {
+    "plugin_zt_real_loguru": {
+      "path": "H:\\nexus-fullsuite-wt\\zt_real_loguru.py",
+      "sha256": "c56915f7e8765fe99f28c3dafcc5607464f39e7070696e6806aed7c45a279934",
+      "note": "computed directly from current on-disk bytes before the run; historical execution hash not independently proven (same custody limit as baseline receipt)"
+    },
+    "guard_safe_pytest": {
+      "path_worktree": "scripts/safe_pytest.py @ b5d39897",
+      "sha256_worktree": "4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad",
+      "sha256_primary": "4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad"
+    },
+    "captures": {
+      "guard_check": {
+        "path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\nexus-b5d39897-replay-20261214-guard-check.txt",
+        "sha256": "76390cbd9dc229ad77a4cf3b390cfb184c5b0124d920f37754bf1d8978e12082",
+        "bytes": 118
+      },
+      "import_check": {
+        "path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\nexus-b5d39897-replay-20261214-import-check.txt",
+        "sha256": "b8c38af915c6b06b64f09509750be1b0f343d52a84a054d784fa3b77121fb5d5",
+        "bytes": 184
+      },
+      "collect": {
+        "path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\nexus-b5d39897-replay-20261214-collect.txt",
+        "sha256": "d69804ea850c8bf9e9f5d5bf2799df13548402f7a8035d0bb43f19f78ae02ceb",
+        "bytes": 523023
+      },
+      "full_run": {
+        "path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\nexus-b5d39897-replay-20261214-fullrun.txt",
+        "sha256": "9be33b4d476f7425a35b6fafbedfa1a0e830ea32fbf6dec1e073ea2e02b5f9f2",
+        "bytes": 24357
+      },
+      "post_state": {
+        "path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\nexus-b5d39897-replay-20261214-post-state.txt",
+        "sha256": "ce0d7e57ade60bc6e98d014667da40c4a975d829661c5e3fec9b2113c3d30c30",
+        "bytes": 1901
+      },
+      "pre_state": {
+        "path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\nexus-b5d39897-pre-state.txt",
+        "sha256": "d918e89294d4a99663007e3754d0603645044e1a202d09945419f75ac7cb6afb",
+        "bytes": 4691
+      }
+    },
+    "logr_facts": {
+      "path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\nexus-logr-facts-th964cia\\logr-facts.json",
+      "sha256": "497d4f8d96a4c8d1352743d07d0930c0bf23fea9cbd113fc41653b88e768cbab",
+      "bytes": 329,
+      "matches_baseline_deterministic_payload": true,
+      "baseline_facts_sha256": "497d4f8d96a4c8d1352743d07d0930c0bf23fea9cbd113fc41653b88e768cbab"
+    }
+  },
+  "new_failure_earliest_cause": {
+    "node": "tests/test_topology_installed_command.py::test_packaged_evaluator_keeps_the_frozen_byte_pin",
+    "committed_blob_sha256_lf": "4B63F53513CFD207FA33C108686BE3FE13AF159016B3A111686500ACD2E04435",
+    "committed_blob_bytes": 17766,
+    "committed_blob_crlf": 0,
+    "worktree_disk_sha256": "6173B305F2F090D9414621ADE88727421306B168BA48DD48F01AF68B378DCE7C",
+    "worktree_disk_bytes": 18169,
+    "worktree_disk_crlf": 403,
+    "primary_disk_sha256": "4B63F53513CFD207FA33C108686BE3FE13AF159016B3A111686500ACD2E04435",
+    "primary_disk_bytes": 17766,
+    "test_frozen_pin": "4B63F53513CFD207FA33C108686BE3FE13AF159016B3A111686500ACD2E04435",
+    "repo_config_core_autocrlf": "true",
+    "gitattributes": "# Auto detect text files and perform LF normalization\n* text=auto\n\n# Shell scripts must retain Unix line endings so Docker entrypoints execute\n*.sh text eol=lf",
+    "git_status_reports_clean": true,
+    "earliest_cause": "Fresh detached worktree checkout smudged text to CRLF (core.autocrlf=true + .gitattributes '* text=auto'), so the on-disk packaged module bytes (CRLF, 18169 B) differ from the committed LF blob (17766 B) that the test's frozen byte pin matches. The test reads raw bytes without newline normalization. The committed content itself matches the pin (blob sha == pin). The primary checkout retains LF bytes on disk and matches the pin. Checkout-environment-induced, first observable with this test added at b5d39897. Not waived, not re-frozen, oracle not weakened; the new failure stands in the failed set."
+  },
+  "writes_scope": [
+    "docs/web-control-centre/integrated-topology-b5d39897-replay-20261214.md",
+    "docs/web-control-centre/evidence/integrated-topology-b5d39897-replay-20261214/"
+  ],
+  "no_changes": "no STATUS/register/source/tests/builder/old-record/stage/commit changes; native-artifact worker writes are disjoint untracked records, not drift"
+}

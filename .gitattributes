@@ -3,3 +3,10 @@
 
 # Shell scripts must retain Unix line endings so Docker entrypoints execute
 *.sh text eol=lf
+
+# Byte-pinned evaluator modules must stay LF on every checkout: the frozen
+# byte-pin oracle reads raw bytes, and core.autocrlf=true would otherwise
+# smudge these files to CRLF on Windows. Both mirrors pinned deliberately;
+# no global Python/EOL change.
+/src/nexus/management/topology_preflight.py text eol=lf
+/nexus/management/topology_preflight.py text eol=lf

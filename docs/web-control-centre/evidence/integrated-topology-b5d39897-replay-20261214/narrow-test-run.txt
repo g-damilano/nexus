@@ -1,0 +1,65 @@
+Narrow qualification run — source-policy repair verification (bounded, canonical stack)
+Date: 2026-12-14T13:45Z. Purpose: verify the source-policy repair fixes the NEW failed node
+without touching the immutable full-run result (11F/4979P/8skip/4deselected, collected 5002,
+exit 1 at b5d39897 — see run-record.json / failed-nodeids.txt / baseline-comparison.json).
+This is a narrow fixture pass, NOT a full-suite rerun; no exemption, waiver, refreeze or
+oracle/assertion/test-pipeline change was applied anywhere.
+
+Worktree: C:\Users\giaco\AppData\Local\Temp\opencode\nexus-b5d39897-replay-20261214
+HEAD: b5d398971590239ef8235853237830151c1cb3bb
+Interpreter: C:\Users\giaco\AppData\Local\Programs\Python\Python312\python.exe (3.12.10)
+Environment: PYTHONIOENCODING=utf-8; PYTHONPATH=H:\nexus-fullsuite-wt;<worktree>;
+  approved OpenCode TEMP/TMP; PYTHONDONTWRITEBYTECODE=1; core.autocrlf=true (existing, unchanged).
+Module resolution: guard scripts/safe_pytest.py sets sys.path[:0]=[SRC,ROOT] (SRC=<worktree>/src),
+  so `nexus.management.topology_preflight` resolves to the packaged source
+  <worktree>/src/nexus/management/topology_preflight.py — the file repaired to LF.
+
+Preflight (same canonical sequence as the full run):
+  guard self-check `python -B -P scripts/safe_pytest.py --check-guard`: exit 0,
+    "Guard self-check: asyncio internal socketpair allowed; application bind/connect/DNS/process
+    blocked before execution" (capture sha256 76390cbd9dc3...082, 118 B — byte-identical to the
+    full-run guard-check capture).
+  plugin/loguru import check: exit 0, zt_real_loguru from H:\nexus-fullsuite-wt, loguru from
+    site-packages (capture sha256 b8c38af915c6...5d5, 184 B — byte-identical to full-run).
+  LOGR_FACTS provisioned fresh in the SAME shell via
+    scripts.management_replay_preformat_provision.provision_logr_facts():
+    path C:\Users\giaco\AppData\Local\Temp\opencode\nexus-logr-facts-mzaye3fa\logr-facts.json
+    (fresh dir; path did not pre-exist; not reused). The facts file was NOT written after the
+    run because none of the 4 selected nodes emit loguru events (the plugin writes facts on
+    first emission); exit code unaffected. No facts-hash comparison is claimed for this narrow
+    run (the full-run facts payload remains the deterministic-payload evidence).
+
+Selected nodes (EXACTLY these 4, explicit node IDs, no directory-wide selection):
+  tests/test_topology_installed_command.py::test_packaged_evaluator_keeps_the_frozen_byte_pin
+  tests/test_topology_installed_command.py::test_mirror_copies_of_both_modules_are_byte_equal
+  tests/test_management_topology_preflight.py::test_module_imports_are_pinned_to_the_approved_stdlib_set
+  tests/test_management_topology_preflight.py::test_module_has_no_dynamic_import_or_code_execution_vectors
+  (AST-purity case names recovered from the b5 test files at lines 426/455 of
+  test_management_topology_preflight.py; the installed-command AST case at line 72 targets the
+  collector, not the evaluator, and was not selected.)
+
+Invocation (canonical, addopts cleared, node IDs in place of `tests`):
+  python -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin -p zt_real_loguru <4 node IDs>
+
+RESULT (narrowrun capture sha256 ad3cfa3fbcc76fe821c3b2014551f1246ce0367b8df859b6fad636905c4d9b00, 905 B):
+  "Packaged imports: <repo>/src/nexus; offline guard active"
+  4 passed in 0.14s
+  Offline guard blocked events: []
+  native exit=0; wall time 0.59s; deselected=0 (explicit node selection; addopts cleared)
+  1 pre-existing pytest-asyncio PytestDeprecationWarning (same as full run; not new)
+  failed nodes: [] — including the previously failing byte-pin node, which now PASSES on the
+  LF-materialized packaged source whose raw bytes hash to the frozen pin 4B63F535...4435.
+
+Post-run custody (post-state capture sha256
+107e32a3d9ecb6b1771ab7417079551a659aff988e87addf6c67b74e98595047, 2028 B):
+  worktree porcelain: ' M .gitattributes / M nexus/... / M src/...' (unchanged from pre-test;
+    see source-policy-checkattr-and-byte-evidence.txt for OID-equality proof)
+  worktree HEAD b5d39897...; pyc/__pycache__ 0
+  primary HEAD b5d39897...; stash b65b6e51b1017b8def735b2ce14e880f2581a358; reflog 271
+  primary porcelain (-uall) count: 33 (pre-run worker/evidence files; no writes by this run)
+
+Gates: H12 unchanged (RED). The known-10 failed family remains held by the immutable full-run
+result; this narrow pass does not alter it and grants no green exemption, no H12 refreeze, no
+acceptance (READY/G17/H01/H9), and no deployment/live claim. The new failure family is
+repaired at source-policy level and verified narrow; full-suite re-qualification remains a
+separate future scope requiring its own guarded full run.
