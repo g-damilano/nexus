@@ -1,0 +1,23 @@
+Post-run state verification (2026-12-14):
+
+Primary checkout H:\nexus-wcc-v01 (parked, untouched):
+  HEAD: 454981460c59b704e1563e039a849065f0b63ba2 (unchanged)
+  tracked files: clean
+  untracked parked native-replace paths: identical 10 entries as before the run
+    (4 evidence dirs, 3 receipts, probe-debug.js, transaction script, transaction test)
+  scripts/safe_pytest.py SHA-256: 4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad (identical)
+
+Isolated worktree nexus-integrated-45498146-20261214:
+  git status --porcelain: EMPTY (finished git-clean; tests left no tracked modifications)
+  untracked native-replace test absent (primary-only work cannot enter collection)
+
+Static member identities (worktree, src vs root mirror byte-equal):
+  app.js     SHA-256 05c4206ad9132c8b9cbab38b315b688dd3e71dc80a790a1740fb3150edd50358
+  index.html SHA-256 e08008fc7e5375b2ac14ef97769ae26b533548b5e38c379e3ba7187341c320c4
+  style.css  SHA-256 8e65383587117cbe902b6283a10cda3de2b423b08eeef4d17e8fa56697140f345
+  (match the 2026-12-14 status-fold custody values 05C4206A / E08008FC / 8E653835)
+
+Private artifacts (temp only, not published):
+  full-run capture  nexus-integrated-45498146-20261214-fullrun.txt          6e58bfd6…baeb8c
+  collect capture   nexus-integrated-45498146-20261214-preflight-collect.txt 23de8df1…7a9a73d
+  facts dir         nexus-logr-facts-v1h2vpvz\logr-facts.json (329 B)        497d4f8d…8cbab

@@ -4940,3 +4940,12 @@ README-only discovery links, not application merges.
   entries) — 20 Option B vs 22 parked native-replace files (16 evidence + 3
   receipts + script + test + probe-debug.js), zero unknown extras; raw
   captures keep trailing-whitespace bytes. No staging/commit.
+
+## 2026-12-14: Integrated Option B full-suite replay fold at committed HEAD 45498146 (docs-only, uncommitted)
+
+- [Replay receipt](integrated-option-b-45498146-replay-20261214.md) + 5 evidence files: fresh exact-HEAD isolated-worktree replay — **10 failed / 4774 passed / 8 skipped / 4 deselected, native exit 1, guard blocked events [], 4796 collected**. Failed set is **exactly equal** (node-id set) to the known 10-node AMBIGUOUS-H12 family — prior 7 sealed-pin nodes + 3 recorded style.css drift nodes; 0 new, 0 disappeared. **Not full-green**; H12 stays HOLD, no refreeze/weakening.
+- Population delta fully attributed: 4739→4796 collected (+57 = three new Option B test files, 21+29+7); passed 4720→4774 (+54); skips/deselections unchanged. `LOGR_FACTS` provisioned in the **same shell** by the qualified provisioner (prior placeholder deviation corrected); facts SHA `497d4f8d…8cbab` byte-matches the 0ff0b09b deterministic payload.
+- Source-only Option B qualification — NOT whole-Option-B, H9/G17 or human acceptance; narrow display
+  scope with no demonstrated further gap and no claim about the whole product surface; real provider
+  onboarding and durable verification NOT delivered; all 22 parked native-replace files untouched.
+- Next: coordinator reviews blob hashes of **exactly 7 paths** (this status + receipt + 5 evidence files), then orders the local commit. No staging/commit/push in this packet; privacy: 0 credential hits and 0 trailing-whitespace lines across all 7 paths.

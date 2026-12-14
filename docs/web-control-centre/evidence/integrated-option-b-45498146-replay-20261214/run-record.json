@@ -1,0 +1,77 @@
+{
+  "receipt": "integrated-option-b-45498146-replay-20261214",
+  "date": "2026-12-14",
+  "verdict": "DONE_RED",
+  "identity": {
+    "head": "454981460c59b704e1563e039a849065f0b63ba2",
+    "branch": "feature/web-control-centre-v01",
+    "commits_under_replay": ["f07d1bfe", "a81bb29b", "45498146"]
+  },
+  "isolation": {
+    "worktree": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\nexus-integrated-45498146-20261214",
+    "mode": "fresh git worktree add --detach at exact commit",
+    "primary_untouched": true,
+    "primary_untracked_paths": 10,
+    "native_replace_test_absent_from_worktree": true
+  },
+  "interpreter": {
+    "path": "C:\\Users\\giaco\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "version": "3.12.10",
+    "pytest": "9.2.0",
+    "pytest_asyncio": "1.5.0",
+    "loguru": "0.8.0",
+    "aiohttp": "3.14.5",
+    "cryptography": "51.0.1"
+  },
+  "plugin_pin": {
+    "module": "zt_real_loguru",
+    "path": "H:\\nexus-fullsuite-wt\\zt_real_loguru.py",
+    "sha256": "c56915f7e8765fe99f28cadafcc5607464f39e7070696e6806aed7c45a279934",
+    "real_loguru_verified": "import resolved to site-packages loguru 0.8.0; tests/__init__.py dummy is a no-op"
+  },
+  "harness": {
+    "wrapper": "scripts/safe_pytest.py",
+    "sha256": "4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad",
+    "guard_self_check": "PASS (exit 0)"
+  },
+  "environment": {
+    "PYTHONIOENCODING": "utf-8",
+    "PYTHONPATH": "H:\\nexus-fullsuite-wt;<worktree>",
+    "TEMP": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode",
+    "LOGR_FACTS": "fresh path from scripts.management_replay_preformat_provision.provision_logr_facts(), provisioned in the SAME shell as the full run (prior placeholder deviation corrected)"
+  },
+  "commands": {
+    "guard_self_check": "python -B -P scripts/safe_pytest.py --check-guard",
+    "collect_only": "python -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin -p zt_real_loguru --collect-only tests",
+    "full_run": "python -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin -p zt_real_loguru tests"
+  },
+  "results": {
+    "collect_only": {"collected_selected": 4792, "total": 4796, "deselected": 4, "guard": [], "exit": 0},
+    "full_run": {
+      "failed": 10,
+      "passed": 4774,
+      "skipped": 8,
+      "deselected": 4,
+      "warnings": 8,
+      "seconds": 279.03,
+      "native_exit": 1,
+      "guard_blocked_events": [],
+      "deselection_basis": "four canonical NETWORK_TESTS exclusions only; no other skips"
+    }
+  },
+  "logr_facts": {
+    "provisioned_same_shell": true,
+    "facts_dir": "nexus-logr-facts-v1h2vpvz",
+    "facts_sha256": "497d4f8d96a4c8d1352743d07d0930c0bf23fea9cbd113fc41653b88e768cbab",
+    "matches_prior_deterministic_payload": true,
+    "consumer_node_in_failed_set": false
+  },
+  "private_captures_not_published": {
+    "full_run": {"path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\nexus-integrated-45498146-20261214-fullrun.txt", "sha256": "6e58bfd6677edc8665b50fe1299dc9611dad19627550f13c2ec21f3d7cbaeb8c"},
+    "collect_only": {"path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\nexus-integrated-45498146-20261214-preflight-collect.txt", "sha256": "23de8df1bcffc795b94bb57cc57bfe2a024b93ca8a9dcc1129209cc6e7a9a73d"}
+  },
+  "writes_scope": [
+    "docs/web-control-centre/integrated-option-b-45498146-replay-20261214.md",
+    "docs/web-control-centre/evidence/integrated-option-b-45498146-replay-20261214/"
+  ]
+}

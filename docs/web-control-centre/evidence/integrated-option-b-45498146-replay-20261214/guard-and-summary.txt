@@ -1,0 +1,26 @@
+Guard self-check (worktree, committed scripts/safe_pytest.py 4a462e01…84ad):
+
+  Guard self-check: asyncio internal socketpair allowed; application bind/connect/DNS/process blocked
+  -> exit 0 (PASS)
+
+Real-loguru plugin identity (PYTHONPATH=H:\nexus-fullsuite-wt;<worktree>):
+
+  plugin-file: H:\nexus-fullsuite-wt\zt_real_loguru.py   (SHA-256 c56915f7…9934, campaign pin)
+  loguru-file: C:\Users\giaco\AppData\Local\Programs\Python\Python312\Lib\site-packages\loguru\__init__.py
+  loguru-version: 0.8.0   -> REAL loguru, not the tests/__init__.py dummy
+
+Collect-only readiness (same plugins):
+
+  4792/4796 tests collected (4 deselected) in 6.93s ; Offline guard blocked events: [] ; exit 0
+
+Full-run verbatim tail lines (single run, native exit 1):
+
+  Packaged imports: <repo>/src/nexus; offline guard active
+  10 failed, 4774 passed, 8 skipped, 4 deselected, 8 warnings in 279.03s (0:04:39)
+  Offline guard blocked events: []
+  Note: isolated tempdir cleanup incomplete (PermissionError); exit code reflects the pytest result
+
+LOGR_FACTS (provisioned in the same shell via scripts.management_replay_preformat_provision.provision_logr_facts()):
+
+  facts file written in-run (329 B), SHA-256 497d4f8d…8cbab — identical to the deterministic payload
+  recorded in section 7 of integrated-0ff0b09b-replay-20261213.md; consumer node absent from failed set.

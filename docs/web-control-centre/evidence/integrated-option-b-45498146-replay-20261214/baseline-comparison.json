@@ -1,0 +1,35 @@
+{
+  "baseline_resolution": {
+    "nearest_exact_full_receipt": "docs/web-control-centre/integrated-0ff0b09b-replay-20261213.md",
+    "baseline_counts": {"failed": 7, "passed": 4720, "skipped": 8, "deselected": 4, "collected_total": 4739},
+    "dirty_tree_caveat": "applies only to the older 7F/4715P comparator (HEAD 945d80bc + 48 modified + 18 untracked); the 0ff0b09b receipt was clean exact-HEAD",
+    "h12_family_baseline": {
+      "source": "docs/web-control-centre/option-b-workspace-independent-retest-20261214.md section 2; CURRENT-STATUS 2026-12-14 folds; evidence h12-cohort-result.txt",
+      "composition": "7 baseline AMBIGUOUS-H12 sealed-pin nodes + 3 explicitly recorded style.css drift nodes (a02[style.css], parent[style.css], batch[style.css])",
+      "count": 10
+    }
+  },
+  "set_comparison": {
+    "method": "actual failed node-id set equality (prefix normalized), not 'zero new vs 7'",
+    "failed_this_run": 10,
+    "equal_to_10_node_baseline": true,
+    "new_failures_vs_baseline": 0,
+    "disappeared_failures_vs_baseline": 0,
+    "baseline_7_subset_of_actual": true
+  },
+  "population_delta": {
+    "collected_total": {"baseline_0ff0b09b": 4739, "this_run": 4796, "delta": 57},
+    "delta_attribution": "git diff 0ff0b09b..45498146 -- tests/ shows exactly 3 added files, no modifications/deletions; contributions 21 (test_management_option_b_workspace.py) + 29 (test_management_option_b_providers.py) + 7 (test_management_option_b_scope.py) = 57; fully attributed",
+    "failed": {"baseline": 7, "this_run": 10, "delta": "+3 = the three recorded style.css drift nodes"},
+    "passed": {"baseline": 4720, "this_run": 4774, "delta": "+54 = 57 new tests minus 3 failing drift nodes"},
+    "skipped": {"baseline": 8, "this_run": 8},
+    "deselected": {"baseline": 4, "this_run": 4},
+    "harness_or_exclusion_change": "none"
+  },
+  "non_claims": [
+    "not whole-Option-B acceptance",
+    "not H9/H12/G17 closure",
+    "not full-green",
+    "VM-diagnostic harness counts (e.g. 58/60) remain separate diagnostics"
+  ]
+}
