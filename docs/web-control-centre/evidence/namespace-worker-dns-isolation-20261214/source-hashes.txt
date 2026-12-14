@@ -1,0 +1,25 @@
+Namespace worker DNS-state isolation — source and evidence identities
+Captured: 2026-12-14, feature branch working tree (uncommitted; no commit authorized for this increment).
+
+HEAD at increment start: e7cfac5edb118a348240513f60cae25d47765c14 (unchanged; no commits made)
+Interpreter: Python 3.12.10 (C:\Users\giaco\AppData\Local\Programs\Python\Python312\python.exe)
+Runner: python -P scripts/safe_pytest.py (packaged SRC imports enforced; offline guard active; blocked events: [] in every run)
+
+Git blob identities:
+- src/nexus/management/namespace_worker.py  pre-fix HEAD blob:  ff736709ed18c2731535ec21b2f72246f48bd0
+- src/nexus/management/namespace_worker.py  post-fix blob:      2d19b5386bb9773bb8a35505412e07d3255db48c
+- nexus/management/namespace_worker.py      post-fix blob:      2d19b5386bb9773bb8a35505412e07d3255db48c (byte-equal mirror confirmed)
+- tests/test_namespace_worker_dns_isolation.py (new):            c1595eb45c9b7f153177631f7936117c9c38f97a
+
+Evidence file blobs:
+- red-pre-fix-output.txt:            944731905bdb783ce8364e730f010da35d4d1971  (6 failed, 1 passed; pre-fix HEAD worker restored via git restore)
+- green-post-fix-output.txt:         ffb26490cf56b1440c9b685fa4a51749967f16a9  (7 passed, native exit 0)
+- dependency-closure-output.txt:     90b170f44ff307cf99a93b77ae80bde3abae9167  (122 passed, native exit 0)
+- minimal-diff.txt:                  8424973233a7d5d95655e28a16650f8d2824c230  (git diff of both worker files vs HEAD)
+
+Note on exit-code capture: a first RED capture was killed mid-run because the
+cancellation oracle awaited an event the pre-fix code never reaches; the oracle
+was made fail-fast (bounded wait_for, explicit AssertionError) and RED was
+recaptured to completion. cmd %ERRORLEVEL% parse-time expansion produced a
+misleading EXIT=0 echo in one intermediate capture; final captures use
+cmd /v:on delayed expansion (!ERRORLEVEL!) and file-summary verification.

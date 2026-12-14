@@ -1,0 +1,22 @@
+﻿HEAD: e7cfac5edb118a348240513f60cae25d47765c14
+branch: feature/web-control-centre-v01
+interpreter: Python 3.12.10 C:\Users\giaco\AppData\Local\Programs\Python\Python312\python.exe
+
+blob identities (git hash-object):
+  src/nexus/management/namespace_worker.py (worktree): 2d19b5386bb9773bb8a35505412e07d3255db48c
+  nexus/management/namespace_worker.py (worktree): 2d19b5386bb9773bb8a35505412e07d3255db48c
+  HEAD blob both worker paths: ff736709ed0d18c2731535ec21b2f72246f48bd0 / ff736709ed0d18c2731535ec21b2f72246f48bd0
+  tests/test_namespace_worker_dns_isolation.py: c1595eb45c9b7f153177631f7936117c9c38f97a
+  src/nexus/executors/connection_executor.py: 3e0a2995748c9bd6964756beff3c15a4f82188bd
+  nexus/executors/connection_executor.py: 3e0a2995748c9bd6964756beff3c15a4f82188bd
+
+diff --numstat:
+  7	2	nexus/management/namespace_worker.py
+  7	2	src/nexus/management/namespace_worker.py
+
+producer evidence blobs:
+  90b170f44ff307cf99a93b77ae80bde3abae9167  dependency-closure-output.txt
+  ffb26490cf56b1440c9b685fa4a51749967f16a9  green-post-fix-output.txt
+  8424973233a7d5d95655e28a16650f8d2824c230  minimal-diff.txt
+  944731905bdb783ce8364e730f010da35d4d1971  red-pre-fix-output.txt
+  246438e1c2906221ad6450704e279bed3a9e96e2  source-hashes.txt

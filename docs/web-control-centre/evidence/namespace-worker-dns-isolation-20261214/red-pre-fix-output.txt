@@ -1,0 +1,149 @@
+C:\Users\giaco\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+FFFFFF.                                                                  [100%]
+================================== FAILURES ===================================
+_ test_worker_binds_dns_state_to_owned_bundle_and_leaves_canonical_untouched[Unclassified] _
+H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py:161: in test_worker_binds_dns_state_to_owned_bundle_and_leaves_canonical_untouched
+    asyncio.run(worker._run(request, replies.append))
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+H:\nexus-wcc-v01\src\nexus\management\namespace_worker.py:247: in _run
+    executor = ConnectionExecutor(credentials_store=store, dry_run=False,
+H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py:156: in __init__
+    super().__init__(**kwargs)
+H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py:91: in __init__
+    assert "state_path" in kwargs, (
+E   AssertionError: worker must pass an explicit private DNS state path
+E   assert 'state_path' in {'credentials_store': <nexus.utilities.credentials_store.CredentialsStore object at 0x000001D0C3D961B0>, 'dry_run': False, 'ignore_redirect_gateway': False}
+_ test_worker_binds_dns_state_to_owned_bundle_and_leaves_canonical_untouched[Reserved] _
+H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py:161: in test_worker_binds_dns_state_to_owned_bundle_and_leaves_canonical_untouched
+    asyncio.run(worker._run(request, replies.append))
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+H:\nexus-wcc-v01\src\nexus\management\namespace_worker.py:247: in _run
+    executor = ConnectionExecutor(credentials_store=store, dry_run=False,
+H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py:156: in __init__
+    super().__init__(**kwargs)
+H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py:91: in __init__
+    assert "state_path" in kwargs, (
+E   AssertionError: worker must pass an explicit private DNS state path
+E   assert 'state_path' in {'credentials_store': <nexus.utilities.credentials_store.CredentialsStore object at 0x000001D0C579EF00>, 'dry_run': False, 'ignore_redirect_gateway': False}
+___________ test_two_sample_profiles_use_distinct_private_dns_state ___________
+H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py:204: in test_two_sample_profiles_use_distinct_private_dns_state
+    asyncio.run(worker._run(request, lambda _: None))
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+H:\nexus-wcc-v01\src\nexus\management\namespace_worker.py:247: in _run
+    executor = ConnectionExecutor(credentials_store=store, dry_run=False,
+H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py:200: in __init__
+    super().__init__(**kwargs)
+H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py:91: in __init__
+    assert "state_path" in kwargs, (
+E   AssertionError: worker must pass an explicit private DNS state path
+E   assert 'state_path' in {'credentials_store': <nexus.utilities.credentials_store.CredentialsStore object at 0x000001D0C579DA00>, 'dry_run': False, 'ignore_redirect_gateway': False}
+____________ test_worker_dns_state_private_when_global_env_absent _____________
+H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py:233: in test_worker_dns_state_private_when_global_env_absent
+    asyncio.run(worker._run(request, lambda _: None))
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+H:\nexus-wcc-v01\src\nexus\management\namespace_worker.py:247: in _run
+    executor = ConnectionExecutor(credentials_store=store, dry_run=False,
+H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py:229: in __init__
+    super().__init__(**kwargs)
+H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py:91: in __init__
+    assert "state_path" in kwargs, (
+E   AssertionError: worker must pass an explicit private DNS state path
+E   assert 'state_path' in {'credentials_store': <nexus.utilities.credentials_store.CredentialsStore object at 0x000001D0C579FDA0>, 'dry_run': False, 'ignore_redirect_gateway': False}
+_________ test_shutdown_exception_keeps_isolation_and_failure_visible _________
+H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py:270: in test_shutdown_exception_keeps_isolation_and_failure_visible
+    asyncio.run(worker._run(request, replies.append))
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+H:\nexus-wcc-v01\src\nexus\management\namespace_worker.py:247: in _run
+    executor = ConnectionExecutor(credentials_store=store, dry_run=False,
+H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py:263: in __init__
+    super().__init__(**kwargs)
+H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py:91: in __init__
+    assert "state_path" in kwargs, (
+E   AssertionError: worker must pass an explicit private DNS state path
+E   assert 'state_path' in {'credentials_store': <nexus.utilities.credentials_store.CredentialsStore object at 0x000001D0C5810CB0>, 'dry_run': False, 'ignore_redirect_gateway': False}
+________ test_cancellation_keeps_isolation_and_existing_cleanup_order _________
+..\..\..\Programs\Python\Python312\Lib\asyncio\tasks.py:520: in wait_for
+    return await fut
+           ^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\locks.py:212: in wait
+    await fut
+E   asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py:308: in exercise
+    await asyncio.wait_for(entered.wait(), timeout=10)
+..\..\..\Programs\Python\Python312\Lib\asyncio\tasks.py:519: in wait_for
+    async with timeouts.timeout(timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\timeouts.py:115: in __aexit__
+    raise TimeoutError from exc_val
+E   TimeoutError
+
+During handling of the above exception, another exception occurred:
+H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py:318: in test_cancellation_keeps_isolation_and_existing_cleanup_order
+    asyncio.run(exercise())
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py:313: in exercise
+    raise AssertionError("worker never reached connect; isolation not exercised")
+E   AssertionError: worker never reached connect; isolation not exercised
+=========================== short test summary info ===========================
+FAILED H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py::test_worker_binds_dns_state_to_owned_bundle_and_leaves_canonical_untouched[Unclassified]
+FAILED H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py::test_worker_binds_dns_state_to_owned_bundle_and_leaves_canonical_untouched[Reserved]
+FAILED H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py::test_two_sample_profiles_use_distinct_private_dns_state
+FAILED H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py::test_worker_dns_state_private_when_global_env_absent
+FAILED H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py::test_shutdown_exception_keeps_isolation_and_failure_visible
+FAILED H:\nexus-wcc-v01\tests\test_namespace_worker_dns_isolation.py::test_cancellation_keeps_isolation_and_existing_cleanup_order
+6 failed, 1 passed in 10.68s
+Offline guard blocked events: []

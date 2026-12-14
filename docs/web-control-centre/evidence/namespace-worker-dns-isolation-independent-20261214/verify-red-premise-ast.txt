@@ -1,0 +1,3 @@
+﻿pre-fix HEAD kwargs: ['credentials_store', 'dry_run', 'ignore_redirect_gateway']
+HEAD finally: ['if executor is not None:\n    await executor.shutdown()', 'bundle.cleanup()']
+OK: HEAD worker call site lacks state_path; finally order shutdown->cleanup confirmed.

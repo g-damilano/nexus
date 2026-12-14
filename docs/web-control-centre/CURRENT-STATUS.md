@@ -5013,3 +5013,11 @@ README-only discovery links, not application merges.
   as producer encoding artifacts — captured by raw hashes, not normalized.
 - No staging/commit/push/network/browser/Docker/SSH; no register promotion; no status inflation.
   Awaiting coordinator review of the exact count, manifest hash, blobs and status-append diff.
+
+## Namespace-worker DNS isolation -- bounded source commit (2026-12-14)
+- **Source gap (closed at source level only):** the worker read shared/global DNS state before
+  constructor load; the executor now binds DNS state to the attempt's private bundle
+  (`dns-state.json` inside the bundle). Canonical defaults and existing finally/cleanup failure
+  behavior are unchanged. Independent verify: **7P** isolation cases + **122P** guard, no skips.
+- **Source-only:** no live-host/root-netns proof, no H9/H12 closure; runner contract stays
+  **NOTREADY**. This increment closes the isolation defect, not the provider-driver/repository objective.

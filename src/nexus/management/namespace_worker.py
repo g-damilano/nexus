@@ -243,9 +243,14 @@ async def _run(request, emit):
         store = CredentialsStore(dry_run=False)
         store.set_credentials(endpoint.endpoint_id, *credentials)
         # Pushed defaults are permitted ONLY inside the verified child netns.
-        # The canonical runtime's host-safe default is unchanged.
+        # The canonical runtime's host-safe default is unchanged. DNS state is
+        # bound to this attempt's private bundle, so an inherited
+        # NEXUS_DNS_STATE or the shared global default is never read or
+        # contaminated; bundle.cleanup() in the finally below removes the
+        # file together with the bundle after executor shutdown.
         executor = ConnectionExecutor(credentials_store=store, dry_run=False,
-                                      ignore_redirect_gateway=False)
+                                      ignore_redirect_gateway=False,
+                                      state_path=Path(bundle.name) / "dns-state.json")
         guard()
         # OpenVPN resolves relative certificate paths from its process cwd.
         # Only the short-lived worker changes cwd; the main runtime never does.
