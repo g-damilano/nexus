@@ -1,0 +1,66 @@
+# Option B workspace independent review — SHA-256 custody evidence (2026-12-14)
+
+Method: Get-FileHash (SHA256) over the 12 reviewed files, post-review.
+Pre-review hashes were captured at review start (session transcript). Every
+reviewed file below has a last-write time BEFORE the first review evidence
+capture (current-run-16files.txt, 2026-12-14 01:55:15), so none were modified
+during the review; the reviewer wrote only NEW files.
+
+## Reviewed producer files (post-review)
+
+5330EBE23B63FDBBE906A019485E34D638A1B335F2C3C82DBF264A048FE25153  src/nexus/management/static/app.js
+5330EBE23B63FDBBE906A019485E34D638A1B335F2C3C82DBF264A048FE25153  nexus/management/static/app.js
+D5B086CCB599D5863CD10019826D9F0483AE0A7FB6160737BE9C7A756944D5D0  src/nexus/management/static/index.html
+D5B086CCB599D5863CD10019826D9F0483AE0A7FB6160737BE9C7A756944D5D0  nexus/management/static/index.html
+8E65383587117CBE902B6283A10CDA3DE2B423B08EEF4D17E8FA56697140F345  src/nexus/management/static/style.css
+8E65383587117CBE902B6283A10CDA3DE2B423B08EEF4D17E8FA56697140F345  nexus/management/static/style.css
+925B9AD9AB0F1D8CA4B48EF1B686A353B027ED187E1F01A14C18B84BF4971853  tests/test_management_option_b_workspace.py
+A7907DB7C6F7D6B5296A27507BB2FD1AEF92E759841457D987994A65FE0FC55F  docs/web-control-centre/option-b-workspace-harness-20261214.js
+3C62D052945D4DA5CE45A421F19C0189BE7F104688747B255CD583A3DCB643EA  docs/web-control-centre/option-b-workspace-receipt-20261214.md
+2AB5C083791279EB7016675BE4F23689BD622AF8DC6781A88DD47181C272FCD7  docs/web-control-centre/option-b-workspace-baseline-run-20261214.txt
+8F27C3DB407893C9F0B19D052946F23823B9A2FBBCA84B6520DCD889A87A90C7  docs/web-control-centre/option-b-workspace-current-run-20261214.txt
+01AA7256B734FBFA57D0846CB253C6CCE21A23B09055604A250B143A05E1B305  docs/web-control-centre/option-b-workspace-harness-result-20261214.txt
+
+## Receipt comparison
+
+- index.html, style.css hashes in the receipt match the measured values exactly.
+- app.js: receipt line 60 records `...DBF264A048FE251153` (65 hex characters —
+  not a valid SHA-256). Measured: `...DBF264A048FE25153` (64 characters).
+  Confirmed receipt typo (extra `1`); the measured value is authoritative.
+
+## Last-write times (all before the first reviewer evidence capture at 01:55:15)
+
+src/nexus/management/static/app.js            2026-12-14 01:49:30
+nexus/management/static/app.js                2026-12-14 01:49:30
+src/nexus/management/static/index.html        2026-12-14 00:57:09
+nexus/management/static/index.html            2026-12-14 00:57:09
+src/nexus/management/static/style.css         2026-12-14 01:16:42
+nexus/management/static/style.css             2026-12-14 01:16:42
+tests/test_management_option_b_workspace.py   2026-12-14 01:48:22
+docs/.../option-b-workspace-harness-20261214.js      2026-12-14 01:45:24
+docs/.../option-b-workspace-receipt-20261214.md      2026-12-14 01:50:34
+docs/.../option-b-workspace-baseline-run-20261214.txt 2026-12-14 01:49:39
+docs/.../option-b-workspace-current-run-20261214.txt  2026-12-14 01:49:43
+docs/.../option-b-workspace-harness-result-20261214.txt 2026-12-14 01:49:39
+
+## Reviewer-created evidence files (new only)
+
+docs/web-control-centre/evidence/option-b-workspace-independent-20261214/
+  current-run-16files.txt        (fresh 16-file population replay: 10F/294P, guard [])
+  baseline-run-15files.txt                    (fresh baseline replay: 7F/279P, guard [])
+  harness-result.txt                          (fresh 63-assertion harness run: 63/63, exit 0)
+  counterexamples-20261214.js                 (independent counterexample harness, 35 cases)
+  counterexamples-result.txt                  (counterexample run capture)
+  pin-slice-check.js / pin-slice-result.txt   (sealed-slice byte-equality vs HEAD, CRLF-normalized)
+  hashes.txt                                  (this file)
+  git-hygiene.txt                             (git status/diff-stat/asset-set capture)
+
+## Git hygiene (verified)
+
+- HEAD 48d6feb68dc4ceebe0893faa6c4be277f9e341d4, branch feature/web-control-centre-v01.
+- Exactly 6 modified tracked files (the 3 asset pairs, src + mirror); index empty
+  (git diff --cached --stat empty); no commits, no staging by the reviewer.
+- Untracked native-work files intact: native-replace-* docs/evidence,
+  scripts/management_native_replace_transaction.py, tests/test_management_native_replace_transaction.py.
+- Asset set remains exactly {index.html, app.js, style.css, tokens.css,
+  components.css, nexus-mark.svg, icons.svg}.

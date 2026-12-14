@@ -1,0 +1,367 @@
+{
+    "record":  "Option B workspace first-slice integration allowlist (prospective commit)",
+    "date":  "2026-12-14",
+    "head":  "48d6feb68dc4ceebe0893faa6c4be277f9e341d4",
+    "branch":  "feature/web-control-centre-v01",
+    "status_at_build":  "docs-only packet; nothing staged, nothing committed, nothing pushed",
+    "scope_verdict":  "F1/F2/F3 closed at source level only; not whole-Option-B acceptance; no provider-workspace BUILD",
+    "holds":  [
+                  "H9 browser/render qualification HOLD",
+                  "H12 sealed-pin HOLD: 10-node family (7 baseline AMBIGUOUS-H12 + 3 style.css drift), no oracle refreeze"
+              ],
+    "carried_test_counts":  {
+                                "regressions":  "61/61 pass",
+                                "producer_harness":  "63/63 pass",
+                                "repair_green":  "30/30 pass",
+                                "repair_prefix_red":  "18/30 pass, 12 failures (pre-repair F1/F2/F3 set)",
+                                "counterexamples":  "29/35 expectations met + 6 FINDING failures as designed",
+                                "structural":  "21 passed, guard []",
+                                "h12_cohort":  "10 failed, same 10 nodes as the post-build / post-repair focused cohort; +3 style.css drift nodes vs the 7-node HEAD baseline (expected RED)",
+                                "scoped_cohort_carried_not_rerun":  "NOT a full-suite run. Scoped 15-file baseline cohort: 7 failed / 279 passed. Scoped 16-file current cohort: 10 failed / 294 passed. Carried from the build slice, not rerun here. This slice produced no full-suite population and makes no full-green claim."
+                            },
+    "custody":  {
+                    "mirror_pairs_equal":  7,
+                    "diff_shape":  "6 asset files, 670 insertions / 226 deletions",
+                    "sealed_slices_byte_equal":  [
+                                                     "servicePresentations 4436",
+                                                     "controlBlocker 1159",
+                                                     "requestControl 2428",
+                                                     "renderEndpoints 4293"
+                                                 ],
+                    "api_function_and_backend_engine_untouched":  true,
+                    "frontend_runtime_changed":  true,
+                    "runtime_scope_note":  "Python backend, API functions and the legacy engine are unchanged (no api/ or engine file appears in the diff). The FRONTEND runtime DID change: src/nexus/management/static and nexus/management/static app.js, index.html and style.css are modified (670 insertions / 226 deletions). The four sealed slices inside app.js are byte-equal, so the change sits outside the sealed functions."
+                },
+    "path_count":  44,
+    "files":  [
+                  {
+                      "path":  "src/nexus/management/static/app.js",
+                      "state":  "modified-tracked",
+                      "bytes":  192495,
+                      "git_blob":  "eef5f7931c38bbea71d76c4401a010a1939b29c1",
+                      "sha256":  "99caf39aba20e7a95c7f8983093b144ae1133fc4da27a63be9d2aa663bed52ef"
+                  },
+                  {
+                      "path":  "src/nexus/management/static/index.html",
+                      "state":  "modified-tracked",
+                      "bytes":  36403,
+                      "git_blob":  "c4e3ef63473d4601b9e5fbcf75f60dd24dbf92a6",
+                      "sha256":  "d5b086ccb599d5863cd10019826d9f0483ae0a7fb6160737be9c7a756944d5d0"
+                  },
+                  {
+                      "path":  "src/nexus/management/static/style.css",
+                      "state":  "modified-tracked",
+                      "bytes":  3420,
+                      "git_blob":  "ad5c0265e082319e2eecc0877b34c7ab061d69ae",
+                      "sha256":  "8e65383587117cbe902b6283a10cda3de2b423b08eef4d17e8fa56697140f345"
+                  },
+                  {
+                      "path":  "nexus/management/static/app.js",
+                      "state":  "modified-tracked",
+                      "bytes":  192495,
+                      "git_blob":  "eef5f7931c38bbea71d76c4401a010a1939b29c1",
+                      "sha256":  "99caf39aba20e7a95c7f8983093b144ae1133fc4da27a63be9d2aa663bed52ef"
+                  },
+                  {
+                      "path":  "nexus/management/static/index.html",
+                      "state":  "modified-tracked",
+                      "bytes":  36403,
+                      "git_blob":  "c4e3ef63473d4601b9e5fbcf75f60dd24dbf92a6",
+                      "sha256":  "d5b086ccb599d5863cd10019826d9f0483ae0a7fb6160737be9c7a756944d5d0"
+                  },
+                  {
+                      "path":  "nexus/management/static/style.css",
+                      "state":  "modified-tracked",
+                      "bytes":  3420,
+                      "git_blob":  "ad5c0265e082319e2eecc0877b34c7ab061d69ae",
+                      "sha256":  "8e65383587117cbe902b6283a10cda3de2b423b08eef4d17e8fa56697140f345"
+                  },
+                  {
+                      "path":  "tests/test_management_option_b_workspace.py",
+                      "state":  "untracked-new",
+                      "bytes":  12340,
+                      "git_blob":  "917eb5b7ebcb5aa115557325edeecfcd3cce1b53",
+                      "sha256":  "6fa1ba3c5d488595f8cf83d393882f488d99c16bc0e27b9ba23c60e47bdb5061"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/option-b-workspace-harness-20261214.js",
+                      "state":  "untracked-new",
+                      "bytes":  25624,
+                      "git_blob":  "5ec9b24963aa669eabbef77c75185adff1862c3c",
+                      "sha256":  "a7907db7c6f7d6b5296a27507bb2fd1aef92e759841457d987994a65fe0fc55f"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/option-b-workspace-harness-result-20261214.txt",
+                      "state":  "untracked-new",
+                      "bytes":  3033,
+                      "git_blob":  "a400a36931c204dbf02bb08254cb75a3a1835b34",
+                      "sha256":  "01aa7256b734fbfa57d0846cb253c6cce21a23b09055604a250b143a05e1b305"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/option-b-workspace-baseline-run-20261214.txt",
+                      "state":  "untracked-new",
+                      "bytes":  13382,
+                      "git_blob":  "282843b5a9d9796e3086a36f93f941a97684a348",
+                      "sha256":  "2ab5c083791279eb7016675be4f23689bd622af8dc6781a88dd47181c272fcd7"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/option-b-workspace-current-run-20261214.txt",
+                      "state":  "untracked-new",
+                      "bytes":  16341,
+                      "git_blob":  "57866e976650bebe5518457ee04c2c10866ec845",
+                      "sha256":  "8f27c3db407893c9f0b19d052946f23823b9a2fbbca84b6520dcd889a87a90c7"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/option-b-workspace-receipt-20261214.md",
+                      "state":  "untracked-new",
+                      "bytes":  11398,
+                      "git_blob":  "9f4e93dd0d66a332afe72af8614f2ce9a87ac95b",
+                      "sha256":  "d8fb9d06e587ea03f47d1c7f5d28ad2cee371b7963d5bba043e5e7fc0bf833ce"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/option-b-workspace-repair-harness-20261214.js",
+                      "state":  "untracked-new",
+                      "bytes":  28298,
+                      "git_blob":  "1e90122f1f697d713cea737357e0bd8d1f9e3a80",
+                      "sha256":  "9c26bd25701930b72ef6b2318a02b281ac08fd001cc386ee68162dacb5d7ef74"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/option-b-workspace-repair-receipt-20261214.md",
+                      "state":  "untracked-new",
+                      "bytes":  7194,
+                      "git_blob":  "15f8fd93a88cc321489aaa10b37a5d809d915b71",
+                      "sha256":  "755ba6cfa6401166c6bbf2c27c2de962f37e347d7fce23efecb90d9ae4144654"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/option-b-workspace-independent-20261214.md",
+                      "state":  "untracked-new",
+                      "bytes":  12853,
+                      "git_blob":  "2d9289a7176a50934394619e9843344ddd1af1bb",
+                      "sha256":  "d49d008e335a92c7b2b8356ddf47a259dab75dba7d554cf34e681c6762f8b769"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/option-b-workspace-independent-retest-20261214.md",
+                      "state":  "untracked-new",
+                      "bytes":  13235,
+                      "git_blob":  "3fe19f756fb4c0154474495be0be7852d7790b70",
+                      "sha256":  "7af62a085c4fcde3fd5075d044fac071d016127f2a83a3c8b7e903de4587f14f"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-independent-20261214/baseline-run-15files.txt",
+                      "state":  "untracked-new",
+                      "bytes":  13720,
+                      "git_blob":  "72dad1fb04b7c6d99681be2b0322b48e487e50cf",
+                      "sha256":  "59ef5661fa9ba1144176b71dbb480cef49c984ab8e2486731744ca78d1373306"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-independent-20261214/counterexamples-20261214.js",
+                      "state":  "untracked-new",
+                      "bytes":  23609,
+                      "git_blob":  "8e11eaee2ff4367a86be2bac2244a4ce3a639dfa",
+                      "sha256":  "97c64203a2223c96f6b1d4b608ab838bfe400c436cc5499313629582a1d920e4"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-independent-20261214/counterexamples-red-20261214.txt",
+                      "state":  "untracked-new",
+                      "bytes":  1039,
+                      "git_blob":  "9a97aed7e6bd040b322610b69529547ae6dd6b26",
+                      "sha256":  "773bfc9b4d25d25039c234ec8ce5c4ca2db3630692a871532b33efe876631e3e"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-independent-20261214/counterexamples-red-pre-fix-20261214.txt",
+                      "state":  "untracked-new",
+                      "bytes":  2401,
+                      "git_blob":  "213b9f88215719a9b020c4077039b7ad73b0b7cd",
+                      "sha256":  "854fd47bebbbc4862f260111de3a6d142bd372e2712f085592a313156dce6f3e"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-independent-20261214/counterexamples-result.txt",
+                      "state":  "untracked-new",
+                      "bytes":  2438,
+                      "git_blob":  "213b9f88215719a9b020c4077039b7ad73b0b7cd",
+                      "sha256":  "19ba7a8df2a7ae213dd2bdc5d62d185518cdc34d06301759625c2071023086d8"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-independent-20261214/current-run-16files.txt",
+                      "state":  "untracked-new",
+                      "bytes":  16665,
+                      "git_blob":  "83b2f88bf76b93983649e89c401840fdc1199f85",
+                      "sha256":  "26add769998b8d3271e9167f8bb56e3037154cf8874bf45267559fd882a87808"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-independent-20261214/git-hygiene.txt",
+                      "state":  "untracked-new",
+                      "bytes":  1657,
+                      "git_blob":  "cbd0389737048d937086bd07c602bf37d5a64a94",
+                      "sha256":  "8de0f16b1e98d761896431760d227de15cce17e99754be7c234adee1bb65fbe3"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-independent-20261214/harness-result.txt",
+                      "state":  "untracked-new",
+                      "bytes":  3101,
+                      "git_blob":  "bd66cf1640644e98b72b97e44bfa2ed0b26c801c",
+                      "sha256":  "b29fdac9cd0b9bf204aa7e2035a48e6527735b3f3412d6d44683180d3cc6c445"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-independent-20261214/hashes.txt",
+                      "state":  "untracked-new",
+                      "bytes":  4484,
+                      "git_blob":  "d5b1ab7979a7c16ce834751a83ce39ff7ceb7093",
+                      "sha256":  "0c8b3535553a30799c8cdb1747f0bb66dd317f9e5f32a7f35b86fec8e5a2a1ac"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-independent-20261214/pin-slice-check.js",
+                      "state":  "untracked-new",
+                      "bytes":  1882,
+                      "git_blob":  "e1ec403bcf99cce6a466dc1cab1245a1a9d51c55",
+                      "sha256":  "7fc76033f675d899ef37eb3837d8430199388f84257c34185faee45be06a49ef"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-independent-20261214/pin-slice-result.txt",
+                      "state":  "untracked-new",
+                      "bytes":  286,
+                      "git_blob":  "8a7716c2d938bd35d814f20a8dc0c4329d342fcd",
+                      "sha256":  "6652be248ac2e80893d8c6183178327f1dc93ea86d2c10aa57143a0dbb442244"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-repair-20261214/counterexamples-post-fix-20261214.txt",
+                      "state":  "untracked-new",
+                      "bytes":  2401,
+                      "git_blob":  "4ac3b88cb0d95011332924c3725a6a6d6de3f2f2",
+                      "sha256":  "1decd7d189bdaf912537e2ea929a16b249fe7d45113077bf664746a19e38f2e7"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-repair-20261214/harness-post-fix-20261214.txt",
+                      "state":  "untracked-new",
+                      "bytes":  3033,
+                      "git_blob":  "a400a36931c204dbf02bb08254cb75a3a1835b34",
+                      "sha256":  "01aa7256b734fbfa57d0846cb253c6cce21a23b09055604a250b143a05e1b305"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-repair-20261214/repair-gates-post-fix-20261214.txt",
+                      "state":  "untracked-new",
+                      "bytes":  1870,
+                      "git_blob":  "4cffdb51659690d62cd453346d7cf350a7bdcdfb",
+                      "sha256":  "7319749e5b1a21a91d2f719b69f4d30babceee4ae09212f3dca545b5ea62beb7"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-repair-20261214/repair-gates-prefix-red-20261214.txt",
+                      "state":  "untracked-new",
+                      "bytes":  1886,
+                      "git_blob":  "8be33251144a9e616721f31091ade1ed0a8810c0",
+                      "sha256":  "6afb48b877e523c3b2351ce5d34020c1a42f35cc27d458fd7682571647ec4672"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-repair-20261214/structural-post-fix-20261214.txt",
+                      "state":  "untracked-new",
+                      "bytes":  906,
+                      "git_blob":  "380d89a25e00a35f495da39b43791b2bfee2698d",
+                      "sha256":  "3ea43aab42b8172cd2886db9869fdd381e765ad04fc2b3ae2cea9758d203931a"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-independent-retest-20261214/counterexamples-original-result.txt",
+                      "state":  "untracked-new",
+                      "bytes":  2401,
+                      "git_blob":  "4ac3b88cb0d95011332924c3725a6a6d6de3f2f2",
+                      "sha256":  "1decd7d189bdaf912537e2ea929a16b249fe7d45113077bf664746a19e38f2e7"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-independent-retest-20261214/git-hygiene.txt",
+                      "state":  "untracked-new",
+                      "bytes":  2470,
+                      "git_blob":  "0ce7f48d75d511a9d0026428a70d8dcd685d837d",
+                      "sha256":  "afaf7a64207b1149b746ed632570adb0acbf7785a12da1c7be6c876dd3cb7337"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-independent-retest-20261214/h12-cohort-result.txt",
+                      "state":  "untracked-new",
+                      "bytes":  15460,
+                      "git_blob":  "f793fa015963789fd60b95b7b21590fb3fd0daa6",
+                      "sha256":  "d6703aa916f9a3fc009fdd3e0dd9bf169140bd1395871539b6c66b36546383aa"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-independent-retest-20261214/hashes.txt",
+                      "state":  "untracked-new",
+                      "bytes":  2067,
+                      "git_blob":  "aa02f7148160a8d9cbe989c201fc8d44867e679f",
+                      "sha256":  "a696dbd288ced3ceffb6b0ea2a765adbbe2c7528b520794caa9df79dcad8af16"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-independent-retest-20261214/pin-slice-result.txt",
+                      "state":  "untracked-new",
+                      "bytes":  281,
+                      "git_blob":  "8a7716c2d938bd35d814f20a8dc0c4329d342fcd",
+                      "sha256":  "74541bae9353be567ab0407902dd42bbb3f4c9e7b5f5912743f03b47add63c89"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-independent-retest-20261214/producer-harness-result.txt",
+                      "state":  "untracked-new",
+                      "bytes":  3033,
+                      "git_blob":  "a400a36931c204dbf02bb08254cb75a3a1835b34",
+                      "sha256":  "01aa7256b734fbfa57d0846cb253c6cce21a23b09055604a250b143a05e1b305"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-independent-retest-20261214/regressions-20261214.js",
+                      "state":  "untracked-new",
+                      "bytes":  31054,
+                      "git_blob":  "220310475e6e08621e1a4b86bc356251772ed301",
+                      "sha256":  "15d11aca066d04bba1d33d23a4f1b3519e21dc3ae6c9142eb14e3fb1bacb8f1f"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-independent-retest-20261214/regressions-result.txt",
+                      "state":  "untracked-new",
+                      "bytes":  4863,
+                      "git_blob":  "f907287bffdda11979c73f11ac2b6334e3016bf4",
+                      "sha256":  "4d21167d0df3378ffc4ec57824682e0494cc4b334f5ac67f3d14aa5127c141b4"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-independent-retest-20261214/repair-harness-green-result.txt",
+                      "state":  "untracked-new",
+                      "bytes":  1870,
+                      "git_blob":  "4cffdb51659690d62cd453346d7cf350a7bdcdfb",
+                      "sha256":  "7319749e5b1a21a91d2f719b69f4d30babceee4ae09212f3dca545b5ea62beb7"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-independent-retest-20261214/repair-harness-prefix-red-result.txt",
+                      "state":  "untracked-new",
+                      "bytes":  1886,
+                      "git_blob":  "8be33251144a9e616721f31091ade1ed0a8810c0",
+                      "sha256":  "6afb48b877e523c3b2351ce5d34020c1a42f35cc27d458fd7682571647ec4672"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/option-b-workspace-independent-retest-20261214/structural-tests-result.txt",
+                      "state":  "untracked-new",
+                      "bytes":  906,
+                      "git_blob":  "380d89a25e00a35f495da39b43791b2bfee2698d",
+                      "sha256":  "3ea43aab42b8172cd2886db9869fdd381e765ad04fc2b3ae2cea9758d203931a"
+                  },
+                  {
+                      "path":  "docs/web-control-centre/CURRENT-STATUS.md",
+                      "state":  "modified-tracked",
+                      "bytes":  337090,
+                      "git_blob":  "048cd94a960d3f6623916dd61643723bc09b5d2a",
+                      "sha256":  "12eca335fc7f91e1dd61b4be4fd6bb09d59789fe267313c0d802f9f0be55fb08"
+                  }
+              ],
+    "excluded":  [
+                     {
+                         "path":  "docs/web-control-centre/evidence/option-b-workspace-independent-retest-20261214/probe-debug.js",
+                         "reason":  "non-evidence diagnostic used during harness-side assertion fixes; retained in working tree, out of commit; privacy decision recorded, no private data captured"
+                     },
+                     {
+                         "path":  "native-replace parked cohort (21 untracked paths)",
+                         "reason":  "unrelated parked work from another worker; preserved untouched, unstaged, uncommitted"
+                     }
+                 ],
+    "hygiene":  {
+                    "credential_pattern_hits":  0,
+                    "trailing_whitespace_lines":  81,
+                    "trailing_whitespace_scope":  "all 81 inside raw pytest run captures (option-b-workspace-baseline-run, option-b-workspace-current-run, evidence baseline-run-15files, current-run-16files, h12-cohort-result); capture fidelity preserved, deliberately not normalised; authored docs/harness/test/manifest carry 0",
+                    "binary_captures":  "none in allowlist"
+                },
+    "notes":  [
+                  "This manifest cannot carry its own hash; it is an additional path beyond the listed files and is not self-listed.",
+                  "Coordinator reviews this allowlist and then orders the commit before the provider-workspace shared-files BUILD.",
+                  "No source, test or other receiptedited in this packet; only CURRENT-STATUS.md appended and this new file created."
+              ]
+}

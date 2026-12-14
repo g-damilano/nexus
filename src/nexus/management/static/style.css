@@ -33,3 +33,14 @@
 }
 .nx-batch-row { min-width: 0; padding-block: var(--nx-space-3); border-bottom: 1px solid var(--nx-control-border); overflow-wrap: anywhere; }
 .nx-batch-row .nx-field, .nx-batch-row .nx-check { min-width: 0; }
+/* Option B object rail: canonical chips only; selection state is aria-current. */
+.nx-object-rail {display:flex;flex-wrap:wrap;gap:var(--nx-space-2);align-items:center;min-width:0}
+.nx-object-rail .nx-object-item {display:inline-flex;align-items:center;gap:var(--nx-space-2);min-height:var(--nx-control);padding-inline:var(--nx-space-3);max-width:100%;scroll-margin-inline:var(--nx-space-2)}
+.nx-object-rail .nx-object-item[aria-current="true"] {background:var(--nx-navy);border-color:var(--nx-navy);color:var(--nx-surface);font-weight:650}
+.nx-object-rail .nx-object-item[aria-current="true"] .nx-icon {color:var(--nx-surface)}
+@media (max-width:720px) {
+  /* Collapse to a single scrollable strip: DOM/keyboard order and the current
+     selection are preserved; the page itself never overflows horizontally. */
+  .nx-object-rail {flex-wrap:nowrap;overflow-x:auto;scrollbar-gutter:stable;padding-block:var(--nx-space-1)}
+  .nx-object-rail .nx-object-item {flex:0 0 auto;max-width:none;white-space:nowrap}
+}

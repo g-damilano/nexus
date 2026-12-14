@@ -4804,3 +4804,53 @@ README-only discovery links, not application merges.
   pre-existing declared synthetic fixtures).
 - Full replay is not installed/human/H12 closure; Q01/G17 remain HOLD; no
   acceptance or terminal claim.
+
+## 2026-12-14: Option B workspace first slice folded at HEAD 48d6feb6 (docs-only, uncommitted)
+
+- [Independent re-test](option-b-workspace-independent-retest-20261214.md)
+  (PASS_SCOPED) over the [independent review](option-b-workspace-independent-20261214.md)
+  REJECT and the [build](option-b-workspace-receipt-20261214.md) /
+  [repair](option-b-workspace-repair-receipt-20261214.md) receipts. **F1, F2, F3
+  are closed at source level only.** Counts read, not rerun: regressions
+  61/61, producer harness 63/63, repair green 30/30, repair `--prefix` RED 18/30
+  with 12 failures (exactly the pre-repair F1/F2/F3 set), counterexamples 29/35
+  plus 6 FINDING failures as designed, structural tests 21 passed with guard
+  `[]`.
+- **Not whole-Option-B acceptance**: no provider-workspace BUILD, no provider
+  credential/library work, no method certification, no human acceptance by
+  inference. **Scoped cohorts carried, not rerun, and these are NOT full-suite
+  populations**: 15-file baseline cohort 7F/279P, 16-file current cohort 10F/294P.
+  This slice produced no full-suite run and makes no full-green claim.
+- **H9 HOLD**: no browser, render, network, Docker, SSH or live run. The focus
+  work is stub-DOM harness evidence; stub-DOM semantics are not browser
+  qualification. **H12 HOLD**: the 10-node family stands — the same 10 nodes as
+  the post-build / post-repair focused cohort, being the 7 baseline
+  AMBIGUOUS-H12 sealed-pin nodes **plus 3 new style.css drift nodes** against the
+  7-node HEAD baseline. The 3 style nodes are recorded drift, not "zero new
+  failures", and are not resolved; no oracle refreeze, no weakening, no waiver.
+- Custody verified without rerun: all 7 static-asset mirror pairs byte-equal
+  (app.js `99caf39a...`, index.html `d5b086cc...`, style.css `8e653835...`, tokens,
+  components, mark, icons unchanged); the 4 sealed slices byte-equal vs HEAD
+  (`servicePresentations` 4436, `controlBlocker` 1159, `requestControl` 2428,
+  `renderEndpoints` 4293); diff is 6 asset files only, 670 insertions / 226
+  deletions. **Runtime scope, stated exactly:** the Python backend, API
+  functions and the legacy engine are untouched (no `api/` or engine file in the
+  diff), but the **frontend runtime did change** — the 6 static asset files above
+  are modified, outside the sealed slices. Reviewed source, harness, test and
+  receipt hashes re-measured and identical to the review custody values.
+- [Allowlist manifest](evidence/option-b-workspace-integration-20261214/integration-allowlist-20261214.json):
+  **45 prospective paths** = the 44 listed in the manifest + the manifest itself.
+  The 44: 6 modified source asset mirrors (3 `src/nexus` + 3 `nexus`), 1 new
+  test, 9 producer harness/receipt/run files, 11 independent-review evidence
+  files, 5 repair evidence files, 11 re-test evidence files, this status file;
+  each carries SHA-256 and Git blob hash. Excluded and preserved untouched:
+  `probe-debug.js` (non-evidence diagnostic; privacy decision recorded, repro
+  retained out-of-commit) and all 21 native-replace parked files (other worker,
+  unrelated to this slice).
+- Privacy/hygiene: 0 credential-pattern hits across the allowlist. 81
+  trailing-whitespace lines exist, **all inside raw pytest run captures** whose
+  fidelity is preserved; this is a recorded exception, not a whole-clean claim.
+  Authored docs, harnesses, test and manifest carry 0.
+- No staging, commit, push or merge in this packet; the coordinator reviews the
+  allowlist and then orders the commit **before** the provider-workspace
+  shared-files BUILD.

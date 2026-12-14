@@ -44,6 +44,7 @@
         <p id="draft-summary" aria-live="polite"></p>
         <button id="resume-edit" class="nx-btn" type="button">Resume editing</button>
       </div>
+      <nav id="object-rail" class="nx-object-rail" aria-label="Workspace objects" hidden></nav>
       <section id="control" class="nx-stack" aria-labelledby="control-title">
         <div id="control-overview" class="nx-stack">
         <div class="nx-row nx-between">
@@ -54,6 +55,14 @@
         <div class="nx-row nx-between"><h2>Your services</h2><div class="nx-row"><button id="library-open" class="nx-btn nx-btn-quiet" type="button">VPN library</button><button id="add-service" class="nx-btn nx-btn-primary" type="button"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-plus"></use></svg>Add service</button></div></div>
         <div id="services" class="nx-columns"></div>
         </div>
+        <section id="control-service" class="nx-stack" aria-labelledby="control-service-title" hidden>
+          <div class="nx-row nx-between">
+            <div class="nx-tight"><h2 id="control-service-title" tabindex="-1">Selected service</h2><p id="control-service-context" class="nx-muted" aria-live="polite"></p></div>
+            <button id="control-service-clear" class="nx-btn nx-btn-quiet" type="button">Back to overview</button>
+          </div>
+          <p class="nx-note">Service context only. Installation-wide facts and controls remain in the overview above. Nothing here starts, stops or applies anything automatically.</p>
+          <div id="control-service-body" class="nx-stack"></div>
+        </section>
         <section id="editor" class="nx-panel nx-form nx-stack" aria-labelledby="editor-title" hidden>
           <div><button id="editor-back" class="nx-btn nx-btn-quiet" type="button">Back to Control</button></div>
           <div class="nx-tight"><h2 id="editor-title" tabindex="-1">Add a service</h2><p class="nx-muted">Choose endpoints first, then review the local listener. No automatic selection or activation.</p></div>

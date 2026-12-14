@@ -1,0 +1,65 @@
+pass boot hides login
+pass boot shows workspace
+pass rail visible after boot
+pass rail starts with Overview
+pass rail lists saved services by id
+pass rail lists unique anonymous legacy listener
+pass both duplicate-port anonymous entries are labelled ambiguous
+pass rail keeps global entries
+pass Overview is current at boot
+pass ambiguous duplicate-port entries are disabled
+pass clicking an ambiguous entry never selects anything
+pass rail lists runtime-only synthesized entry
+pass selecting svc-alpha sets saved selection key
+pass scoped section visible for selection
+pass overview grid hidden while scoped
+pass scoped body renders exactly one service card
+pass scoped context labels installation-wide separation
+pass selection focuses scoped title
+pass overview grid still holds the same service card (hidden, not removed)
+pass scoped card content equals overview card content (one builder)
+pass selected service entry is current in rail
+pass Overview loses current when scoped
+pass svc-alpha scoped card shows operational health from fresh bound observation
+pass scoped summary reflects observed success, not a green guess
+pass scoped Start action binds service id
+pass scoped Stop action carries control action
+pass Stop enabled for retained intent with fresh control
+pass scoped card separates saved intent from applied state
+pass runtime-only selection key used
+pass runtime-only scoped card rendered
+pass runtime-only card states no saved desired service
+pass runtime-only card references retained intent
+pass runtime-only card offers no Configure (no saved config to edit)
+pass runtime-only Start blocked without saved desired
+pass scoped and overview reason ids are distinct (no id collision)
+pass clear button resets selection
+pass scoped section hidden after clear
+pass overview grid visible after clear
+pass clear focuses control title
+pass Providers opens the real settings dialog
+pass Providers triggers real provider loading through api()
+pass VPN library switches to library view
+pass status entry switches to status mode
+pass Overview returns to control overview
+pass svc-beta selected
+pass selection survives refresh
+pass scoped card re-rendered after refresh
+pass svc-beta scoped card shows degraded health from fresh bound incident evidence
+pass degraded summary is explicit, never green
+pass degraded card offers the existing inspect-status action
+pass scoped section stays visible to explain removal
+pass explicit not-available note shown
+pass note states no automatic selection
+pass stale selection key retained for the explicit note
+pass overview grid visible when selection unmatched
+pass no rail entry is current while selection is unmatched
+pass busy blocks rail selection
+pass selection set before sign-out
+pass signedOut clears workspace selection
+pass rail hidden after sign-out
+pass stale 401 from an older session does not sign out the current session
+pass stale request carried its own session header
+pass 401 under the current session still signs out (unchanged semantics)
+
+63/63 assertions passed

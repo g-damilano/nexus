@@ -1,0 +1,45 @@
+﻿# Option B workspace independent re-test - git hygiene capture (2026-12-14)
+
+HEAD: 48d6feb68dc4ceebe0893faa6c4be277f9e341d4
+Branch: feature/web-control-centre-v01
+
+## git status --porcelain
+ M nexus/management/static/app.js
+ M nexus/management/static/index.html
+ M nexus/management/static/style.css
+ M src/nexus/management/static/app.js
+ M src/nexus/management/static/index.html
+ M src/nexus/management/static/style.css
+?? docs/web-control-centre/evidence/native-replace-independent-20261213/
+?? docs/web-control-centre/evidence/native-replace-independent-correction-20261213/
+?? docs/web-control-centre/evidence/native-replace-transaction-20261213/
+?? docs/web-control-centre/evidence/native-replace-transaction-correction-20261213/
+?? docs/web-control-centre/evidence/option-b-workspace-independent-20261214/
+?? docs/web-control-centre/evidence/option-b-workspace-independent-retest-20261214/
+?? docs/web-control-centre/evidence/option-b-workspace-repair-20261214/
+?? docs/web-control-centre/native-replace-independent-20261213.md
+?? docs/web-control-centre/native-replace-independent-correction-20261213.md
+?? docs/web-control-centre/native-replace-transaction-receipt-20261213.md
+?? docs/web-control-centre/option-b-workspace-baseline-run-20261214.txt
+?? docs/web-control-centre/option-b-workspace-current-run-20261214.txt
+?? docs/web-control-centre/option-b-workspace-harness-20261214.js
+?? docs/web-control-centre/option-b-workspace-harness-result-20261214.txt
+?? docs/web-control-centre/option-b-workspace-independent-20261214.md
+?? docs/web-control-centre/option-b-workspace-receipt-20261214.md
+?? docs/web-control-centre/option-b-workspace-repair-harness-20261214.js
+?? docs/web-control-centre/option-b-workspace-repair-receipt-20261214.md
+?? scripts/management_native_replace_transaction.py
+?? tests/test_management_native_replace_transaction.py
+?? tests/test_management_option_b_workspace.py
+
+## git diff --stat (working tree vs HEAD)
+ nexus/management/static/app.js         | 428 ++++++++++++++++++++++++---------
+ nexus/management/static/index.html     |   9 +
+ nexus/management/static/style.css      |  11 +
+ src/nexus/management/static/app.js     | 428 ++++++++++++++++++++++++---------
+ src/nexus/management/static/index.html |   9 +
+ src/nexus/management/static/style.css  |  11 +
+ 6 files changed, 670 insertions(+), 226 deletions(-)
+
+## git diff --cached --stat (must be empty)
+(empty - nothing staged)

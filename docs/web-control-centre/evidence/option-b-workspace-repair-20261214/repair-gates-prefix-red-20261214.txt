@@ -1,0 +1,33 @@
+pass F1 setup: svc-alpha selected
+pass F1: still in editor mode after stale refresh
+FAIL F1-a: scoped section hidden in editor mode with stale selection (guard first)
+pass F1-b: stale selection retained, nothing re-selected automatically
+FAIL F1-c: no removal warning body content while the guard hides the section
+pass F1-d: editor-back returns to overview
+pass F1-e: removal note returns on overview re-entry with stale key retained
+pass F1-f: explicit removal warning present on overview
+pass F1-g: no-auto-reselection stated
+FAIL F1-h: library mode hides the scoped section with stale selection
+FAIL F1-i: library mode stays hidden after stale refresh (guard first)
+FAIL F1-j: status mode hides #control and the scoped section (no stale state)
+pass F2 setup: svc-beta chip present
+pass F2 setup: chip holds keyboard focus
+pass F2-a: rail rebuilt (old chip detached)
+FAIL F2-b: keyboard focus restored to the rebuilt chip (presentationKey), not <body>
+pass F2-c: focus outside the rail is never stolen by re-render
+pass F2 setup: alpha chip focused
+FAIL F2-d: removed rail identity falls back to Overview focus, never <body>
+pass F2-e: rail hidden after signed-out
+pass F2-f: no stale rail focus after signed-out
+pass F3 setup: two svc-dup chips rendered
+FAIL F3-a: duplicate saved ids render disabled (no first-match binding)
+FAIL F3-b: disabled chips carry an explicit ambiguity reason
+FAIL F3-d: clicking a disabled duplicate chip never selects (no first-match binding)
+FAIL F3-c: no duplicated aria-current after the click; only Overview is current
+FAIL F3-e: runtime duplicate ids also fail closed (null keys)
+pass F3-f: legacy duplicate-port ambiguity rule preserved (disabled, labelled)
+pass F3-g: unique saved id selection unchanged
+pass F3-h: unique selection renders the scoped section
+
+18/30 gate assertions passed; failures: 12
+MODE: --prefix (pre-repair reconstruction)

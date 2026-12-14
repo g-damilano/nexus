@@ -1,0 +1,37 @@
+pass F1 setup: svc-alpha selected, scoped section visible
+pass F1 setup: editor mode hides the scoped section (guard holds while the selection exists)
+pass F1: still in editor mode after refresh
+pass F1 FINDING: removal section becomes visible WHILE EDITING (branch app.js 393-401 precedes the mode guard at 402)
+pass F1: the section shown in editor mode carries the removal warning
+pass F1b setup: library mode hides the scoped section while the selection exists
+pass F1b FINDING: removal section becomes visible in library mode (same branch ordering)
+pass F1c: status mode hides #control (parent container governs; note state underneath is stale)
+pass F2 setup: control overview
+pass F2 setup: svc-beta chip present
+pass F2 setup: chip holds keyboard focus
+pass F2: rail rebuilt (old chip detached)
+pass F2 FINDING: keyboard focus on a rail chip is lost to <body> on re-render (renderObjectRail captures/restores nothing, app.js 351-354)
+pass F2 control: scoped body exposes a focusable, key-carrying node
+pass F2 control: scoped-body focus survives re-render via presentationKey restore (contrast with rail)
+pass F3: two identically-labelled chips rendered for duplicate saved ids
+pass F3: duplicate key accepted as selection
+pass F3 FINDING: both duplicate chips marked current; selection binds to the first presentation (selectionKeys has no saved-id uniqueness count, app.js 324-336)
+pass P1: busy blocks Providers rail entry
+pass P1: busy blocks VPN library rail entry
+pass P1: busy blocks status-mode rail entry
+pass P1: busy blocks service selection
+pass P2 setup: selection set in overview
+pass P2: overview/control mode
+pass P2: removal section visible (correct in overview mode)
+pass P2: explicit removal note
+pass P2: no automatic re-selection stated
+pass P2: stale selection retained for the explicit note
+pass P2: no rail entry current while unmatched
+pass P3: overview grid hidden but retained (no duplicate visible cards)
+pass P3: one scoped card; overview grid retains both service cards hidden
+pass P3: scoped and overview card text identical (shared serviceCard builder, idPrefix-isolated)
+pass P3: scoped reason ids disjoint from overview reason ids (no DOM id collision)
+pass P4: selection keeps controlView overview
+pass P4: advanced panel (with runtime-log inside) stays reachable while a service is selected
+
+35/35 expectations met; findings reproduced as FAIL lines above: 0

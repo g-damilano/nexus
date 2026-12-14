@@ -50,6 +50,11 @@ let inventoryConflict = null; // {reason, current} awaiting an explicit operator
 let inventoryReplaceConfirm = false; // Replace baseline needs its own confirm step
 let mode = "control";
 let controlView = "overview";
+// Option B selected-object context: in-memory object-rail selection only. It is
+// never mapped to a different configuration, survives refresh, and is cleared
+// on sign-out. Runtime-only objects keep their own identity; nothing is
+// auto-selected when a selection stops being available.
+let workspaceSelection = null;
 let libraryOrigin = "overview";
 let libraryTask = "overview";
 let libraryReturnFocus = null;
@@ -167,6 +172,7 @@ function signedOut(reason = "expired") {
   $("account-scope").textContent = "";
   $("return-to-selection").hidden = true;
   controlView = "overview";
+  workspaceSelection = null;
   libraryOrigin = "overview";
   snapshot = null;
   endpoints = [];
@@ -223,6 +229,11 @@ function signedOut(reason = "expired") {
   $("provider-result").textContent = "";
   $("provider-result").hidden = true;
   renderLoginMode();
+  // Option B surfaces are session-bound: the object rail and the scoped
+  // service section must disappear with their evidence, never persist stale
+  // session-derived entries after sign-out.
+  renderObjectRail();
+  renderScopedService();
   for (const id of ["workspace", "mode-nav", "advanced-toggle", "settings-open"]) $(id).hidden = true;
   message(authorizationNotice, true);
   $("token").focus();
@@ -301,12 +312,189 @@ function renderWorkspace() {
   updateDraftContext();
   renderLibraryTask();
   showAdvanced();
+  renderObjectRail();
+  renderScopedService();
+}
+// Option B: the object rail is generated only from real joined configuration/
+// runtime/status objects (servicePresentations). Selection keys bind the exact
+// service identity; runtime-only objects are never mapped to another config.
+// Anonymous legacy identity follows the existing uniqueness rule: selectable
+// only while its port is unambiguous, so a duplicate port never rebinds the
+// selection to another object.
+function selectionKeys(presentations) {
+  const anonymousPorts = new Map();
+  const identityCounts = new Map();
+  for (const {service} of presentations) {
+    if (!service.service_id && !service.runtimeOnly) {
+      anonymousPorts.set(service.port, (anonymousPorts.get(service.port) || 0) + 1);
+    }
+    const identity = service.runtimeOnly ? `runtime|${service.service_id}`
+      : service.service_id ? `saved|${service.service_id}` : null;
+    if (identity) identityCounts.set(identity, (identityCounts.get(identity) || 0) + 1);
+  }
+  return presentations.map(({service}) => {
+    // Uniqueness covers saved and runtime ids too: an out-of-band duplicate
+    // service_id makes every matching entry ambiguous — no chip is current,
+    // no first-match binding exists, and the entry is disabled with an
+    // explicit reason (the same rule as duplicate anonymous ports).
+    const identity = service.runtimeOnly ? `runtime|${service.service_id}`
+      : service.service_id ? `saved|${service.service_id}` : null;
+    if (identity && identityCounts.get(identity) > 1) return null;
+    if (service.runtimeOnly) return `runtime|${service.service_id}`;
+    if (service.service_id) return `saved|${service.service_id}`;
+    return anonymousPorts.get(service.port) === 1 ? `legacy|${service.port}` : null;
+  });
+}
+function railButton(label, action, iconName, current) {
+  const node = button(label, action, iconName);
+  node.classList.add("nx-object-item");
+  if (current) node.setAttribute("aria-current", "true");
+  return node;
+}
+function selectWorkspaceObject(key) {
+  if (busy || !session) return;
+  workspaceSelection = key;
+  controlView = "overview";
+  showMode("control");
+  if (key) $("control-service-title").focus();
+  else $("control-title").focus();
+}
+function renderObjectRail() {
+  const rail = $("object-rail");
+  // Capture focus before rebuild: if it is inside the rail, restore the
+  // matching control by presentation key (the scoped-body/service pattern).
+  // Never steal focus from outside the rail; never leave it on <body> when a
+  // fallback exists.
+  const focused = rail.contains(document.activeElement) ? document.activeElement : null;
+  const focusKey = focused?.dataset.presentationKey;
+  rail.replaceChildren();
+  rail.hidden = !session;
+  if (!session) return;
+  const overview = railButton("Overview", () => selectWorkspaceObject(null), "globe",
+    mode === "control" && controlView === "overview" && !workspaceSelection);
+  overview.dataset.presentationKey = "overview";
+  rail.append(overview);
+  const presentations = servicePresentations();
+  const keys = selectionKeys(presentations);
+  for (const [index, presentation] of presentations.entries()) {
+    const {service} = presentation;
+    const key = keys[index];
+    if (key === null) {
+      // Ambiguous identity: shown for discovery, never selectable, because no
+      // stable binding exists (mirrors the existing uniqueness rule).
+      if (service.service_id || service.runtimeOnly) {
+        const node = railButton(service.service_id, () => {}, "globe", false);
+        node.disabled = true;
+        const reason = service.runtimeOnly
+          ? "Runtime identity ambiguous — duplicate runtime service id; disabled"
+          : "Service identity ambiguous — duplicate service id; disabled";
+        node.title = reason;
+        node.setAttribute("aria-label", reason);
+        rail.append(node);
+      } else {
+        const node = railButton(`Legacy listener ${service.port} — identity ambiguous`, () => {}, "globe", false);
+        node.disabled = true;
+        rail.append(node);
+      }
+      continue;
+    }
+    const chip = railButton(service.service_id || `Legacy listener ${service.port}`,
+      () => selectWorkspaceObject(key), "globe",
+      mode === "control" && controlView === "overview" && workspaceSelection === key);
+    chip.dataset.presentationKey = key;
+    rail.append(chip);
+  }
+  const add = railButton("Add service", () => { if (!busy && session) openEditor(); }, "plus",
+    controlView === "editor" && mode === "control");
+  add.dataset.presentationKey = "add-service";
+  rail.append(add);
+  const providers = railButton("Providers", openSettings, "settings", false);
+  providers.dataset.presentationKey = "providers";
+  rail.append(providers);
+  const library = railButton("VPN library", () => openLibrary(), "folder",
+    controlView === "library" && mode === "control");
+  library.dataset.presentationKey = "vpn-library";
+  rail.append(library);
+  const status = railButton("Service status & history", () => showMode("status", true), "monitor",
+    mode === "status");
+  status.dataset.presentationKey = "status-mode";
+  rail.append(status);
+  if (focusKey) {
+    const restored = [...rail.querySelectorAll("button")].find((node) =>
+      node.dataset.presentationKey === focusKey && !node.disabled);
+    const target = restored || overview;
+    if (target && !target.disabled) target.focus({preventScroll: true});
+  }
+}
+function renderScopedService() {
+  const section = $("control-service");
+  const body = $("control-service-body");
+  const active = body.contains(document.activeElement) ? document.activeElement : null;
+  const focusKey = active?.dataset.presentationKey;
+  const presentations = servicePresentations();
+  const keys = selectionKeys(presentations);
+  const selected = workspaceSelection
+    ? presentations.find((presentation, index) => keys[index] === workspaceSelection) : null;
+  $("services").hidden = Boolean(selected);
+  if (controlView !== "overview" || mode !== "control") {
+    // Guard first: the scoped section belongs only to the control overview.
+    // In editor/library mode the section stays hidden even when the selection
+    // went stale; the stale key is retained so the removal note returns with
+    // the overview, and nothing is re-selected automatically.
+    section.hidden = true;
+    body.replaceChildren();
+    $("control-service-context").textContent = "";
+    return;
+  }
+  if (workspaceSelection && !selected) {
+    // Explicit removal is stated; no other object is selected automatically.
+    section.hidden = false;
+    $("control-service-context").textContent = "";
+    body.replaceChildren(element("p",
+      "The selected service is no longer available or its identity is no longer unique. Nothing was selected automatically. Return to Overview or choose another object.",
+      "nx-note nx-note-warn"));
+    return;
+  }
+  if (!selected) {
+    section.hidden = true;
+    body.replaceChildren();
+    $("control-service-context").textContent = "";
+    return;
+  }
+  section.hidden = false;
+  $("control-service-context").textContent =
+    `Service context · ${selected.service.service_id || `Legacy listener ${selected.service.port}`} · `
+    + "installation-wide facts and controls remain in the overview above; this view shows only this service.";
+  const openDetails = new Set([...body.querySelectorAll("details[open][data-service-details-key]")]
+    .map((node) => node.dataset.serviceDetailsKey));
+  const installationReasons = installationControlReasons(presentations, "scoped-control-reason-");
+  body.replaceChildren();
+  for (const action of ["start", "stop", "reconnect"]) {
+    const reason = selected.blockers[action];
+    if (reason && installationReasons.has(reason)) {
+      const explanation = element("p", reason);
+      explanation.id = installationReasons.get(reason);
+      body.append(explanation);
+    }
+  }
+  body.append(serviceCard(selected, presentations.indexOf(selected), openDetails, installationReasons, "scoped"));
+  if (focusKey) {
+    const restored = [...body.querySelectorAll("button, summary")].find((node) =>
+      node.dataset.presentationKey === focusKey);
+    if (restored && !restored.disabled) restored.focus({preventScroll: true});
+  }
 }
 function restoreEditorOrigin(serviceId = null) {
   if (!session) { $("token").focus(); return; }
-  const origin = [...$("services").querySelectorAll("button[data-service-id]")].find((node) =>
-    node.dataset.serviceId === serviceId && !node.disabled);
-  (origin || (!$("add-service").disabled ? $("add-service") : $("refresh"))).focus();
+  if (!$("services").hidden) {
+    const origin = [...$("services").querySelectorAll("button[data-service-id]")].find((node) =>
+      node.dataset.serviceId === serviceId && !node.disabled);
+    if (origin) { origin.focus(); return; }
+  }
+  // Scoped context: return to the selected service scope rather than a hidden
+  // overview button or an unrelated control.
+  if (workspaceSelection && !$("control-service").hidden) { $("control-service-title").focus(); return; }
+  ($("add-service").disabled ? $("refresh") : $("add-service")).focus();
 }
 function backToControl() {
   if (busy) return;
@@ -946,6 +1134,24 @@ function accountTaskButton(item, context = "endpoint") {
   control.disabled = busy || !accountInventoryFresh;
   return control;
 }
+// These scopes only place existing canonical explanations; they never grant
+// permission. Every action still uses its unchanged presentation.blockers.
+function installationControlReasons(presentations, idPrefix = "installation-control-reason-") {
+  const installationReasons = new Map();
+  for (const presentation of presentations) {
+    for (const action of ["start", "stop", "reconnect"]) {
+      const reason = presentation.blockers[action];
+      const installationWide = !controlFresh || controlProjection.runtime_binding !== "configured"
+        || (action !== "stop" && (controlProjection.qualification_acquisition === "resources_pending"
+          || (presentation.control && !presentation.control.operation_pending
+            && (snapshot.unavailable || configurationConflict))));
+      if (reason && installationWide && !installationReasons.has(reason)) {
+        installationReasons.set(reason, `${idPrefix}${installationReasons.size}`);
+      }
+    }
+  }
+  return installationReasons;
+}
 function servicePresentations() {
   const services = [...(snapshot?.services || [])];
   for (const row of controlProjection?.services || []) {
@@ -1012,21 +1218,7 @@ function renderServices() {
     .map((node) => node.dataset.serviceDetailsKey));
   root.replaceChildren();
   const presentations = servicePresentations();
-  // These scopes only place existing canonical explanations; they never grant
-  // permission. Every action still uses its unchanged presentation.blockers.
-  const installationReasons = new Map();
-  for (const presentation of presentations) {
-    for (const action of ["start", "stop", "reconnect"]) {
-      const reason = presentation.blockers[action];
-      const installationWide = !controlFresh || controlProjection.runtime_binding !== "configured"
-        || (action !== "stop" && (controlProjection.qualification_acquisition === "resources_pending"
-          || (presentation.control && !presentation.control.operation_pending
-            && (snapshot.unavailable || configurationConflict))));
-      if (reason && installationWide && !installationReasons.has(reason)) {
-        installationReasons.set(reason, `installation-control-reason-${installationReasons.size}`);
-      }
-    }
-  }
+  const installationReasons = installationControlReasons(presentations);
   $("runtime-summary").replaceChildren(element("p",
     controlFresh && controlProjection.runtime_binding === "configured"
       ? "Runtime integration bound. Actions require a current server plan and qualification. Saving does not apply changes; lifecycle state alone is not evidence of availability."
@@ -1045,109 +1237,118 @@ function renderServices() {
     root.append(empty);
   }
   for (const [index, presentation] of presentations.entries()) {
-    const {service, control, observation} = presentation;
-    const card = element("article", undefined, "nx-service");
-    const header = element("div", undefined, "nx-row");
-    const title = element("div", undefined, "nx-grow nx-tight");
-    title.append(element("h3", service.service_id || `Legacy listener ${service.port}`), element("p", service.region === "*" ? "Explicit endpoint set" : service.region, "nx-muted"));
-    header.append(icon("globe"), title);
-    card.append(header);
-    const conciseSummary = presentation.summary.replace(/ · availability unknown$/, "");
-    if (conciseSummary !== "Availability unknown") card.append(element("p", conciseSummary));
-    card.append(healthBadge(observation));
-    if (control?.cleanup_required) card.append(stateLabel("Cleanup required · retained intent must be reviewed", true));
-    if (!control) card.append(element("p", "Saved desired configuration · runtime lifecycle unknown", "nx-muted"));
-    if (service.runtimeOnly) card.append(element("p", "No saved desired service. Process-local runtime record retained for review and cleanup.", "nx-note"));
-    // The desired snapshot owns configured addresses, never a delayed status row.
-    // It does not establish an observed listener or request availability.
-    const address = presentation.configuredAddress;
-    const addressRow = element("div", undefined, "nx-row");
-    if (typeof address === "string" && address) {
-      addressRow.append(element("p", address, "nx-mono nx-address"));
-      addressRow.append(button("Copy configured address", async () => {
-        try {
-          await navigator.clipboard.writeText(address);
-          message("Configured address copied. This does not test listener reachability.");
-        } catch (_) { message("Copy unavailable. Select and copy the displayed configured address.", true); }
-      }, "copy"));
-      card.append(addressRow);
-      card.append(element("p", "Configured address only — not an observed running listener", "nx-muted"));
-    } else card.append(element("p", `Configured port ${service.port} · address unavailable without bind-host evidence`, "nx-muted"));
-    card.append(element("p", service.endpoint_ids ? `${service.endpoint_ids.length} explicit endpoint${service.endpoint_ids.length === 1 ? "" : "s"} · connectivity unverified` : "Legacy regional membership · explicit migration not available here", "nx-muted"));
-    card.append(element("hr", undefined, "nx-rule"));
-    const actions = element("div", undefined, "nx-row");
-    if (service.service_id && !service.runtimeOnly) {
-      const configure = button("Configure", () => openEditor(service), "settings",
-        presentation.summary === "Settings saved — not applied");
-      configure.dataset.serviceId = service.service_id;
-      configure.dataset.blocked = String(Boolean(snapshot.unavailable || configurationConflict));
-      configure.disabled = busy || Boolean(snapshot.unavailable || configurationConflict);
-      actions.append(configure);
-    }
-    if (service.service_id) {
-      const localReasons = new Map();
-      for (const action of ["start", "stop", "reconnect"]) {
-        const node = button(action[0].toUpperCase() + action.slice(1), () => requestControl(service.service_id, action),
-          undefined, presentation.primaryAction === action);
-        const blocker = presentation.blockers[action];
-        node.dataset.controlAction = action;
-        node.dataset.controlServiceId = service.service_id;
-        node.dataset.blocked = String(Boolean(blocker));
-        node.disabled = busy || Boolean(blocker);
-        actions.append(node);
-        if (blocker) {
-          if (installationReasons.has(blocker)) {
-            node.setAttribute("aria-describedby", installationReasons.get(blocker));
-          } else {
-            if (!localReasons.has(blocker)) {
-              localReasons.set(blocker, {id: `control-reason-${index}-${localReasons.size}`, labels: []});
-            }
-            const group = localReasons.get(blocker);
-            group.labels.push(node.textContent);
-            node.setAttribute("aria-describedby", group.id);
-          }
-        }
-      }
-      for (const [reason, group] of localReasons) {
-        const explanation = element("p", `${group.labels.join(" / ")}: ${reason}`, "nx-muted");
-        explanation.id = group.id;
-        card.append(explanation);
-      }
-    }
-    if (presentation.availability === "degraded") actions.append(button("Inspect service status", () => showMode("status", true)));
-    for (const node of [...addressRow.querySelectorAll("button"), ...actions.querySelectorAll("button")]) node.dataset.presentationKey =
-      JSON.stringify([service.service_id || null, service.port, node.dataset.controlAction || node.textContent]);
-    card.append(actions);
-    const details = element("details");
-    const detailsKey = JSON.stringify([service.service_id || null,
-      service.service_id ? null : service.port, "service-details"]);
-    details.dataset.serviceDetailsKey = detailsKey;
-    details.open = openDetails.has(detailsKey);
-    const summary = element("summary", "Service details");
-    summary.dataset.presentationKey = detailsKey;
-    details.append(summary);
-    if (presentation.evidenceReason) details.append(element("p", presentation.evidenceReason, "nx-muted"));
-    if (control) appendControlState(details, control);
-    for (const [label, intent] of [
-      ["Saved desired", service.runtimeOnly ? null : service],
-      ["Last applied", control?.applied], ["Retained runtime", control?.retained_intent]
-    ]) {
-      if (!intent) continue;
-      details.append(element("p", `${label} membership`, "nx-muted"));
-      const members = element("ul", undefined, "nx-review");
-      for (const id of intent.endpoint_ids || []) members.append(element("li", id));
-      details.append(members);
-    }
-    card.append(details);
-    root.append(card);
+    root.append(serviceCard(presentation, index, openDetails, installationReasons, ""));
   }
   renderAdvanced();
+  renderObjectRail();
+  renderScopedService();
   if (focusKey) {
     const restored = [...root.querySelectorAll("button, summary")].find((node) =>
       node.dataset.presentationKey === focusKey);
     if (restored && !restored.disabled) restored.focus({preventScroll: true});
     else $("refresh").focus({preventScroll: true});
   }
+}
+// One service renderer, reused by the overview grid and the selected-service
+// scope. It owns the exact same evidence, blockers and actions; nothing is
+// duplicated or re-derived for the scoped view. idPrefix keeps DOM ids unique
+// between the hidden overview grid and the visible scoped body.
+function serviceCard(presentation, index, openDetails, installationReasons, idPrefix) {
+  const {service, control, observation} = presentation;
+  const card = element("article", undefined, "nx-service");
+  const header = element("div", undefined, "nx-row");
+  const title = element("div", undefined, "nx-grow nx-tight");
+  title.append(element("h3", service.service_id || `Legacy listener ${service.port}`), element("p", service.region === "*" ? "Explicit endpoint set" : service.region, "nx-muted"));
+  header.append(icon("globe"), title);
+  card.append(header);
+  const conciseSummary = presentation.summary.replace(/ · availability unknown$/, "");
+  if (conciseSummary !== "Availability unknown") card.append(element("p", conciseSummary));
+  card.append(healthBadge(observation));
+  if (control?.cleanup_required) card.append(stateLabel("Cleanup required · retained intent must be reviewed", true));
+  if (!control) card.append(element("p", "Saved desired configuration · runtime lifecycle unknown", "nx-muted"));
+  if (service.runtimeOnly) card.append(element("p", "No saved desired service. Process-local runtime record retained for review and cleanup.", "nx-note"));
+  // The desired snapshot owns configured addresses, never a delayed status row.
+  // It does not establish an observed listener or request availability.
+  const address = presentation.configuredAddress;
+  const addressRow = element("div", undefined, "nx-row");
+  if (typeof address === "string" && address) {
+    addressRow.append(element("p", address, "nx-mono nx-address"));
+    addressRow.append(button("Copy configured address", async () => {
+      try {
+        await navigator.clipboard.writeText(address);
+        message("Configured address copied. This does not test listener reachability.");
+      } catch (_) { message("Copy unavailable. Select and copy the displayed configured address.", true); }
+    }, "copy"));
+    card.append(addressRow);
+    card.append(element("p", "Configured address only — not an observed running listener", "nx-muted"));
+  } else card.append(element("p", `Configured port ${service.port} · address unavailable without bind-host evidence`, "nx-muted"));
+  card.append(element("p", service.endpoint_ids ? `${service.endpoint_ids.length} explicit endpoint${service.endpoint_ids.length === 1 ? "" : "s"} · connectivity unverified` : "Legacy regional membership · explicit migration not available here", "nx-muted"));
+  card.append(element("hr", undefined, "nx-rule"));
+  const actions = element("div", undefined, "nx-row");
+  if (service.service_id && !service.runtimeOnly) {
+    const configure = button("Configure", () => openEditor(service), "settings",
+      presentation.summary === "Settings saved — not applied");
+    configure.dataset.serviceId = service.service_id;
+    configure.dataset.blocked = String(Boolean(snapshot.unavailable || configurationConflict));
+    configure.disabled = busy || Boolean(snapshot.unavailable || configurationConflict);
+    actions.append(configure);
+  }
+  if (service.service_id) {
+    const localReasons = new Map();
+    for (const action of ["start", "stop", "reconnect"]) {
+      const node = button(action[0].toUpperCase() + action.slice(1), () => requestControl(service.service_id, action),
+        undefined, presentation.primaryAction === action);
+      const blocker = presentation.blockers[action];
+      node.dataset.controlAction = action;
+      node.dataset.controlServiceId = service.service_id;
+      node.dataset.blocked = String(Boolean(blocker));
+      node.disabled = busy || Boolean(blocker);
+      actions.append(node);
+      if (blocker) {
+        if (installationReasons.has(blocker)) {
+          node.setAttribute("aria-describedby", installationReasons.get(blocker));
+        } else {
+          if (!localReasons.has(blocker)) {
+            localReasons.set(blocker, {id: `${idPrefix}control-reason-${index}-${localReasons.size}`, labels: []});
+          }
+          const group = localReasons.get(blocker);
+          group.labels.push(node.textContent);
+          node.setAttribute("aria-describedby", group.id);
+        }
+      }
+    }
+    for (const [reason, group] of localReasons) {
+      const explanation = element("p", `${group.labels.join(" / ")}: ${reason}`, "nx-muted");
+      explanation.id = group.id;
+      card.append(explanation);
+    }
+  }
+  if (presentation.availability === "degraded") actions.append(button("Inspect service status", () => showMode("status", true)));
+  for (const node of [...addressRow.querySelectorAll("button"), ...actions.querySelectorAll("button")]) node.dataset.presentationKey =
+    JSON.stringify([service.service_id || null, service.port, node.dataset.controlAction || node.textContent]);
+  card.append(actions);
+  const details = element("details");
+  const detailsKey = JSON.stringify([service.service_id || null,
+    service.service_id ? null : service.port, "service-details"]);
+  details.dataset.serviceDetailsKey = detailsKey;
+  details.open = openDetails.has(detailsKey);
+  const summary = element("summary", "Service details");
+  summary.dataset.presentationKey = detailsKey;
+  details.append(summary);
+  if (presentation.evidenceReason) details.append(element("p", presentation.evidenceReason, "nx-muted"));
+  if (control) appendControlState(details, control);
+  for (const [label, intent] of [
+    ["Saved desired", service.runtimeOnly ? null : service],
+    ["Last applied", control?.applied], ["Retained runtime", control?.retained_intent]
+  ]) {
+    if (!intent) continue;
+    details.append(element("p", `${label} membership`, "nx-muted"));
+    const members = element("ul", undefined, "nx-review");
+    for (const id of intent.endpoint_ids || []) members.append(element("li", id));
+    details.append(members);
+  }
+  card.append(details);
+  return card;
 }
 function appendControlState(card, row) {
   const observed = row.observed || {};
@@ -2339,6 +2540,7 @@ $("advanced").addEventListener("change", () => {
   showAdvanced();
 });
 $("add-service").addEventListener("click", () => { if (!busy && snapshot) openEditor(); });
+$("control-service-clear").addEventListener("click", () => selectWorkspaceObject(null));
 $("cancel-edit").addEventListener("click", () => closeEditor());
 $("editor-review-open").addEventListener("click", () => {
   $("editor-review").focus();
