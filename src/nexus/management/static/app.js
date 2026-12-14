@@ -474,6 +474,11 @@ function renderScopedService() {
   const selected = workspaceSelection
     ? presentations.find((presentation, index) => keys[index] === workspaceSelection) : null;
   $("services").hidden = Boolean(selected);
+  // One display unit: the whole collection (heading + library/Add + grid) is
+  // hidden whenever any selection is active, so no orphaned global list can
+  // appear under the scoped selected-service view. The grid's own flag above
+  // keeps the existing hidden-grid semantics used by editor focus restore.
+  $("services-collection").hidden = workspaceSelection !== null;
   if (controlView !== "overview" || mode !== "control") {
     // Guard first: the scoped section belongs only to the control overview.
     // In editor/library mode the section stays hidden even when the selection
@@ -624,6 +629,10 @@ function closeLibrary() {
     if (libraryOrigin === "settings") {
       showMode(settingsReturnMode);
       openSettings();
+    } else if (workspaceSelection) {
+      // The collection (and its library button) is display-hidden while a
+      // selection is active; focus the scoped title instead of a hidden node.
+      $("control-service-title").focus();
     } else $("library-open").focus();
   }
 }

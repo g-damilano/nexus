@@ -4914,3 +4914,29 @@ README-only discovery links, not application merges.
 - No staging, commit, push or merge in this packet. Next step: coordinator
   review, then local commit under standing authority. No deployment, live VPN
   operation, register promotion or terminal declaration.
+
+## 2026-12-14: Option B scope-display checkpoint — source-qualified scope fold (docs-only, uncommitted)
+
+- Scope behavior (source-qualified only, not acceptance): selecting a service
+  hides the whole collection unit (heading + library/Add + grid) via
+  `renderScopedService`; the close-library focus guard restores the scoped
+  view; the index.html:56 subtitle now truthfully reads "Saved service
+  configuration and retained runtime records for this installation" — the
+  "All configured services" overclaim is absent. UI display logic only, not
+  whole-B/H9/H12 acceptance.
+- Tree vs HEAD `a81bb29b`: exactly 4 static files, 24+/2−; API/backend
+  untouched; app.js byte-identical to the previously validated tree
+  (`05C4206A…`); index.html corrected to `E08008FC…` (supersedes `337315DD…`) —
+  the copy fix touched index.html only.
+- Carried proofs without rerun: structural 7/7 + new truthful-copy oracle
+  16/16 (independent PASS_SCOPED retest); unchanged-JS 60/60 scope harness,
+  66/66 workspace, 30/30 repair. H12 family 10F/53P stays RED; H9/H12 ten-RED
+  retained. 326P vs 119P are different cohorts — NOT a pass-delta; the
+  management-wide run (10F/2252P/1 skip) is NOT the full suite; whole-`tests/`
+  loguru collection errors remain a preserved pre-existing deviation.
+- Manifest `evidence/option-b-scope-integration-202612/manifest.json`: 25-path
+  allowlist (4 static mirrors + 15 evidence files + 5 receipts/harness/test +
+  this status), self-excluding; all 42 untracked files classified (18 status
+  entries) — 20 Option B vs 22 parked native-replace files (16 evidence + 3
+  receipts + script + test + probe-debug.js), zero unknown extras; raw
+  captures keep trailing-whitespace bytes. No staging/commit.
