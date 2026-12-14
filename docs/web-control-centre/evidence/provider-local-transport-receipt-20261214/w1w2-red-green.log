@@ -1,0 +1,30 @@
+W1/W2 RED run — pre-fix module restored (fixed copy held at
+C:\Users\giaco\AppData\Local\Temp\opencode\local_transport_fixed.py), captured verbatim:
+
+============================================ FAILURES ===================================
+E   OSError: private-canary-path-detail
+H:\nexus-wcc-v01\tests\test_provider_local_transport.py:221: OSError: private-canary-path-detail
+E   Failed: DID NOT RAISE LocalTransportError
+H:\nexus-wcc-v01\tests\test_provider_local_transport.py:204: Failed: DID NOT RAISE LocalTransportError
+=========================== short test summary info ===========================
+FAILED H:\nexus-wcc-v01\tests\test_provider_local_transport.py::test_windows_without_junction_detector_fails_closed
+FAILED H:\nexus-wcc-v01\tests\test_provider_local_transport.py::test_ancestor_stat_failure_is_fixed_refusal_without_details
+2 failed, 21 deselected in 0.20s
+Offline guard blocked events: []
+EXIT=1
+
+Command: J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/safe_pytest.py
+tests/test_provider_local_transport.py -o addopts= -q -ra --tb=line
+-k "windows_without_junction or ancestor_stat_failure"
+
+GREEN run (fixed module restored, mirror synced), captured verbatim tail:
+
+101 passed, 1 warning in 25.39s
+Offline guard blocked events: []
+EXIT=0
+
+Command: J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/safe_pytest.py
+tests/test_provider_local_transport.py tests/test_provider_inactive_acquisition.py
+-o addopts= -q -ra --tb=short
+(23 new + 78 existing; 1 pre-existing duplicate-name zip warning in the
+existing suite; no full-suite/cohort repeat.)

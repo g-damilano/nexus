@@ -1,0 +1,14 @@
+﻿PASS P1-platform: python=3.12.10 os=nt is_junction=True O_NOFOLLOW=False (>=3.11 package floor: 3.11 lacks Path.is_junction -> getattr False silently permits unknown junctions; 3.12 supported interpreter has it)
+PASS P2-exact: streamed=100 os_read_bytes=100 expected_cap=100 fd_parity=1
+PASS P2-plus1: streamed=101 os_read_bytes=101 expected_cap=101 fd_parity=1
+PASS P2-plus10: streamed=101 os_read_bytes=101 expected_cap=101 fd_parity=1
+PASS P3-cancel-before-open: reason=cancelled opens=0
+PASS P3-cancel-mid-release: reason=cancelled opens=1 closes=1 first_chunk<=65536=True
+PASS P4-refusal-invariance: leaks=none; str(LocalTransportError())==''
+PASS P5-stat-oserror-escape: escaped=PermissionError; raw OSError (with path content) escapes the constructor instead of a fixed LocalTransportError ù contract wording gap, caller-supplied paths only
+PASS P6-samestat-semantics: doc='Test whether two stat buffers reference the same file'; tuple_order_validated=True; samestat_true_when_only_nlink_differs=True
+PASS P7-end-to-end: sample_bytes_match=True fd_parity=2 sources_untouched=True ready_markers_inert=True
+PASS P8-no-default-wiring: importers_in_src=none
+probe guard blocked events: []
+SUMMARY: 11/11 probes ok; failures=none
+EXIT=0

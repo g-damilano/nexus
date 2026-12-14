@@ -1,0 +1,7 @@
+﻿PASS R1-w1-stat-oserror-fixed-refusal: LocalTransportError raised; leaks=none; str=''=True; from-None suppressed=True; context-chained=False; not-OSError=True
+PASS R2-positive-control: detector present -> _link_free True (no false refusal)
+PASS R2-w2-windows-fail-closed: unit_refused=True; constructor_refused=True; discriminating: same inputs accepted with detector present (below)
+PASS R3-w2-posix-detector-absence-not-a-gap: posix_absent_detector_no_refusal=True; symlink_still_refused=True
+probe guard blocked events: []
+SUMMARY: 4/4 probes ok; failures=none
+EXIT=0

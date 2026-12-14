@@ -1,0 +1,68 @@
+{
+  "receipt": "docs/web-control-centre/provider-local-transport-independent-retest-20261214.md",
+  "role": "independent retest of producer correction v2 (W1-W6); no source/test/old-record/status/register edits, no stage/commit",
+  "head": "0ca1637ca510d0dfc1c8d67ebe8ffbed7e272879 (unchanged; slice identified by post-correction file hashes, files untracked)",
+  "validated_subject": {
+    "src/nexus/providers/local_transport.py": {
+      "sha256": "f4c14499ca09dd9840927abc0b54290287049886a65eebc86db5b05ccc005fbb",
+      "bytes": 8831
+    },
+    "nexus/providers/local_transport.py": {
+      "sha256": "f4c14499ca09dd9840927abc0b54290287049886a65eebc86db5b05ccc005fbb",
+      "bytes": 8831,
+      "mirror_byte_equal": true
+    },
+    "tests/test_provider_local_transport.py": {
+      "sha256": "715ca650bd73a3eb3788bcc67a17117765a0c53314afcf75cb8a360051a7eea9",
+      "bytes": 15788,
+      "tests": 23
+    },
+    "unchanged_modules_verified": {
+      "src/nexus/providers/acquisition.py": "4109ca308050d868e09357c8401ff596a9121b74290a3814512ecf60069eaa85",
+      "src/nexus/providers/library.py": "7cc1d04a0f6b4c971677b40dc36862cdefe4edbf904c6a0e22b652320828e505",
+      "src/nexus/providers/public_data.py": "ff1ff5a06f9bbf816975a8d137c27deb6a0d057d9167664902b05184ef93bbb1",
+      "src/nexus/providers/__init__.py": "192b864c3d670fc799ed7c5088ed3c8ab4fc89dca2baa97d1877e809570ab2f4",
+      "nexus_providers_mirrors": "all four byte-equal to src counterparts; seven static mirrors untouched per git status",
+      "tests/test_provider_inactive_acquisition.py": "d7e525e33f716509f1bfdadd1001ff99fd98c8171feff2e0be8e09489172f917"
+    },
+    "inertness": "no module under src/nexus imports local_transport (grep: no matches); package default unwired; requires-python still >=3.11 (no floor change)",
+    "producer_v2_redgreen_log": "2e84c7850f4f63276b431407a3da1da80639f0430d77566fe481c01fd1cd1c91"
+  },
+  "runs": {
+    "scoped_101p_replay_once": {
+      "interpreter": "J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe (Python 3.12.10)",
+      "command": "-B -P scripts/safe_pytest.py tests/test_provider_local_transport.py tests/test_provider_inactive_acquisition.py -o addopts= -q -ra --tb=short",
+      "passed": 101,
+      "new_tests": 23,
+      "unmodified_existing": 78,
+      "warnings": "1 pre-existing (zipfile duplicate-name, existing suite)",
+      "guard_blocked_events": [],
+      "exit": 0,
+      "log": "docs/web-control-centre/evidence/provider-local-transport-independent-retest-20261214/scoped-101p-independent-run.log",
+      "log_sha256": "3af5b97f00583206a4795fb1e0dd63e4ffdb6920804ee65a7f4921b7475b14fd",
+      "full_suite_rerun": false
+    },
+    "w1w2_probes": {
+      "script": "docs/web-control-centre/evidence/provider-local-transport-independent-retest-20261214/w1w2-retest-probes.py",
+      "script_sha256": "9f570e0d3d7e2bd5db57400fd863b3c9ae1227042a35353c273a5d52fbb56896",
+      "probes": 4,
+      "passed": 4,
+      "guard_blocked_events": [],
+      "exit": 0,
+      "log": "docs/web-control-centre/evidence/provider-local-transport-independent-retest-20261214/w1w2-retest-probes-run.log",
+      "log_sha256": "4451515c999cde83c30208f41f42dcb799805bb8f3151ff1d2254131ff4f6ace"
+    },
+    "v1_probe_rerun": "not performed; v1 P5 expectation adapted (raw PermissionError -> fixed LocalTransportError) via fresh R1 probe instead of frozen oracle"
+  },
+  "verdict": "PASS_SCOPED_SOURCE_ONLY",
+  "preserved": {
+    "stash": "stash@{0} untouched",
+    "parked_files": "native-replace/option-b files untouched",
+    "parallel_lane": "CURRENT-STATUS.md modification and requirement-reconciliation/runner-contract docs belong to the parallel lane; untouched",
+    "created_by_this_retest_only": [
+      "docs/web-control-centre/provider-local-transport-independent-retest-20261214.md",
+      "docs/web-control-centre/evidence/provider-local-transport-independent-retest-20261214/"
+    ]
+  },
+  "held_drift": "94-member composition inventory drift remains held (new package member); test not run; no H12 refreeze"
+}

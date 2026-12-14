@@ -4949,3 +4949,67 @@ README-only discovery links, not application merges.
   scope with no demonstrated further gap and no claim about the whole product surface; real provider
   onboarding and durable verification NOT delivered; all 22 parked native-replace files untouched.
 - Next: coordinator reviews blob hashes of **exactly 7 paths** (this status + receipt + 5 evidence files), then orders the local commit. No staging/commit/push in this packet; privacy: 0 credential hits and 0 trailing-whitespace lines across all 7 paths.
+
+## 2026-12-14: Requirement–NOW reconciliation report (docs-only, uncommitted)
+
+- [Reconciliation report](requirement-reconciliation-20261214.md): maps the 41-row register (**34 PASS_SCOPED / 2 HOLD / 5 NOT_RUN**; unmet L03, D02, H01, H02, Q01, Q02, Q03) and the 41+95 coverage inventory against actual state at docs-only HEAD `0ca1637c` (replay source `45498146`: 10F/4774P/8S/4D, exit 1, guard `[]`; requested-vs-actual subject mismatch — "docs(validation): record integrated Option B replay" vs actual "integrated Option B replay" — recorded, no amend).
+- Dispatch recorded as observed: five real 2026-12-14 audit sessions (requirement-board `ses_d8d350b87ffebJk3DZ62rmBh8a`, H12 `ses_d8d34cdefffehCmrnd8sShRLteH12`, provider `ses_d8d34a272ffegcTV1BkxJlEjRo`, lifecycle `ses_d8d347681ffeR45O5VUrC6M8WQ`, custody `ses_d8d344cceffePLonQsvwLDSAkx`) plus BUILD transport, VALIDATE `ses_d8d231591ffeyMHyLMr636a0bs`, runner contract NOTREADY and this report — not "5 always"; 22 parked native-replace files (REJECT/partial candidate, not ND03) and `stash@{0}` untouched; ND03 committed producer is `scripts/management_deployment_transaction.py`.
+- Corrections: stale `0ca1677` typo and outdated "latest replay 7F/4009P" claim corrected; v0.7 pin **locally verified in `D:\GitHub\barrys-desk`** (commit `1a740f21…`, blob `f362ae14…` present; user invoked v0.7 this session as procedural practice, native certification NOT claimed; public attribution DEFER is product-status axis, separate from method authority); D02 register "Implementation UNKNOWN" is historical — source exists (`d5d2552f`/`945d80bc`); "109-vs-94" **verified read-only** (`git ls-files src/nexus` = 109 tracked at HEAD, untracked local_transport excluded, no test replay needed); H12 = 9 static-pin + 94-closure nodes from receipts/node ids (**no fresh pyc replay**); memo 144–162 re-freeze needs separate explicit authorization. Cleanup: process/workdir proof only — route/DNS/tun teardown UNKNOWN, not complete. No tests, no source/register edits, no staging/commit.
+
+## 2026-12-14: Provider local-transport integration readiness fold (docs-only, uncommitted)
+
+- Outcome: **coherent integration readiness** at HEAD `0ca1637c` — source-qualified
+  local-transport slice (final pair `f4c14499…fbb`, test `715ca650…a7eea9`, source-qualified at
+  **101P + 4/4 probes**), requirement reconciliation with §9 session typo corrected, runner
+  contract **NOTREADY**. All counts read from receipts/retests — **no test reruns, no new tests,
+  no full suite**; the impacted-dependency source-unit 101P cohort is reused by unchanged hashes.
+- Local transport: `src/nexus/providers/local_transport.py` + mirror
+  `nexus/providers/local_transport.py` byte-equal (SHA256
+  `f4c14499ca09dd9840927abc0b54290287049886a65eebc86db5b05ccc005fbb`, 8831 B, LF);
+  `tests/test_provider_local_transport.py` `715ca650bd73a3eb3788bcc67a17117765a0c53314afcf75cb8a360051a7eea9`
+  (15788 B). Producer receipt (v1 99P + correction v2 resolving W1–W6), independent initial
+  **PASS** (99P replay + 11 probes, W1–W6 required) and independent retest
+  **PASS_SCOPED_SOURCE_ONLY** (101P = 23 new + 78 unmodified; 4/4 fresh W1/W2 discriminating
+  probes) all preserved unedited. The **old v1 RED (module renamed away → collection ImportError)
+  is non-discriminating — not a functional RED**; the discriminating oracle is the v2 RED (two
+  actual test failures against the pre-fix code), preserved as recorded.
+- Inactive-consumer facts: the transport is an inert injectable module — no `src/nexus` module
+  imports `local_transport` (verified read-only), **no default wiring, no acquisition enablement,
+  no trust/rights marker, no publishing, no live verification**; downstream `InactiveAcquisition`
+  keeps hash/size/public-profile/ZIP/readback authority. The membership drift (new package member
+  vs the frozen 94-member closure) stays **held** — that test was not run, no H12 refreeze.
+- Runner contract `provider-sample-runner-contract-20261214.md` (correction 1) stays
+  **NOTREADY**: pure outcome adapter may be built offline; the real driver is UNQUALIFIED;
+  **D1–D3 are SOURCE-DESIGN-UNKNOWN, not authority HOLD** — it is false to claim all gaps are
+  held or that no further work exists; no terminal report.
+- Reconciliation report §9 typo corrected in place: the H12 session ID previously read
+  `ses_d8d34cdefffehCmrnd8sShRLteH12`; the **actual ID is `ses_d8d34cdefffehCmrnd8sShRLte`**
+  (trailing `H12` was a transcription artifact). The reconciliation fold above repeats the same
+  typo — preserved as written, superseded by this correction; no extra audit/source claims.
+  Local-transport snapshot: independent **PASS 101+4, uncommitted**; the initial-state sections
+  above are clearly snapshots, not rewritten history.
+- Membership/mirror custody (read-only, no reruns): `git ls-files src/nexus` = **109** tracked at
+  HEAD; the new src member makes **110 once committed** (qualify untracked before commit — not
+  committed yet). Current app **05c420 unaffected**: seven static mirror pairs byte-equal
+  (app.js `05c4206a…`, 206779 B, both trees) plus the new transport pair byte-equal;
+  `acquisition.py` `4109ca30…`, `library.py` `7cc1d04a…`, `public_data.py` `ff1ff5a0…`,
+  `__init__.py` `192b864c…` unchanged and mirror-equal.
+- Method wording: the v0.7 pin is **locally verified in `D:\GitHub\barrys-desk`** (commit
+  `1a740f21…`, blob `f362ae14…`); the user invoked v0.7 this session as **procedural practice,
+  not certification** — no native certification claimed.
+- Manifest `evidence/provider-local-transport-integration-20261214/manifest.json`: exact
+  prospective paths with Git blob / raw SHA-256 / byte counts / line endings; **self-excluded**
+  (20 listed paths; **21 prospective total** = 1 modified status + 19 untracked lane files + the
+  manifest itself); every listed hash machine-checked against the working tree. Post-creation
+  `git status --porcelain -uall` = **43 entries = 21 prospective + 22 parked native-replace**
+  (16 evidence + 3 receipts + probe-debug.js + transaction script + transaction test),
+  **unknown extras 0**; `stash@{0}` untouched; no wildcard staging.
+- Privacy/hygiene: strict secret-value scan = **0 new hits** (one pre-existing declared synthetic
+  fixture `password="synthetic-password"` at CURRENT-STATUS line 1345, present at HEAD,
+  unchanged); broad keyword mentions are prose/field-name references only, no values. Trailing
+  whitespace **0** across all 20 listed files. **One binary capture disclosed:**
+  `scoped-test-run.log` is UTF-16LE (1779 NUL bytes of 3560) — fixed content preserved, not
+  normalized. The producer receipt retains 3 U+FFFD replacement characters and one terminal CRLF
+  as producer encoding artifacts — captured by raw hashes, not normalized.
+- No staging/commit/push/network/browser/Docker/SSH; no register promotion; no status inflation.
+  Awaiting coordinator review of the exact count, manifest hash, blobs and status-append diff.

@@ -1,0 +1,60 @@
+{
+  "receipt": "docs/web-control-centre/provider-local-transport-independent-20261214.md",
+  "role": "independent subagent validation (no source/test/status/register edits, no stage/commit)",
+  "head": "0ca1637ca510d0dfc1c8d67ebe8ffbed7e272879",
+  "validated_subject": {
+    "src/nexus/providers/local_transport.py": {
+      "sha256": "81b20ffe3b95ae744342defbbbabf064331a55cc54526ad8645a814ec7f99757",
+      "bytes": 6557
+    },
+    "nexus/providers/local_transport.py": {
+      "sha256": "81b20ffe3b95ae744342defbbbabf064331a55cc54526ad8645a814ec7f99757",
+      "bytes": 6557,
+      "mirror_byte_equal": true
+    },
+    "tests/test_provider_local_transport.py": {
+      "sha256": "05bf2307a3eab1e29ea7c1188a71ba55e8c49cd26dcbf7ad5d30d1c1a2b900b2",
+      "bytes": 14032
+    },
+    "unchanged_provider_modules_src_equals_mirror": {
+      "acquisition.py": "4109ca308050d868e09357c8401ff596a9121b74290a3814512ecf60069eaa85",
+      "library.py": "7cc1d04a0f6b4c971677b40dc36862cdefe4edbf904c6a0e22b652320828e505",
+      "public_data.py": "ff1ff5a06f9bbf816975a8d137c27deb6a0d057d9167664902b05184ef93bbb1",      "__init__.py": "192b864c3d670fc799ed7c5088ed3c8ab4fc89dca2baa97d1877e809570ab2f4"
+    }
+  },
+  "runs": {
+    "scoped_99p_replay_once": {
+      "interpreter": "J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe (Python 3.12.10)",
+      "command": "-B -P scripts/safe_pytest.py tests/test_provider_local_transport.py tests/test_provider_inactive_acquisition.py -o addopts= -q -ra --tb=short",
+      "passed": 99,
+      "new_tests": 21,
+      "unmodified_existing": 78,
+      "warnings": "1 pre-existing (zipfile duplicate-name from existing suite)",
+      "guard_blocked_events": [],
+      "exit": 0,
+      "log": "docs/web-control-centre/evidence/provider-local-transport-independent-20261214/scoped-99p-independent-run.log",
+      "log_sha256": "5db1cb32f3d5a239fd7f522b1ec93e4407cabc4d5a06923b0d749cfc0f158114"
+    },
+    "independent_probes": {
+      "script": "docs/web-control-centre/evidence/provider-local-transport-independent-20261214/independent-probes.py",
+      "script_sha256": "93e2570e3d610df3e0cecdcfc146d420cfe4dd381f1c67fecb07296a83cde639",
+      "probes": 11,
+      "passed": 11,
+      "guard_blocked_events": [],
+      "exit": 0,
+      "log": "docs/web-control-centre/evidence/provider-local-transport-independent-20261214/independent-probes-run.log",
+      "log_sha256": "39678c214a9673c421571a47f22e2fd223f7784f88cea899af220fbfc7f33378"
+    }
+  },
+  "verdict": "PASS_SCOPED with mandatory wording corrections (receipt section 5); producer RED reclassified as non-discriminating collection ImportError; no functional RED claim",
+  "preserved": {
+    "stash": "stash@{0} WIP on feature/web-control-centre-v01 untouched",
+    "parked_native_files": "untouched",
+    "parallel_lane": "CURRENT-STATUS.md modification and requirement-reconciliation-20261214.md belong to the parallel main session; not touched by this validation",
+    "created_by_this_validation_only": [
+      "docs/web-control-centre/provider-local-transport-independent-20261214.md",
+      "docs/web-control-centre/evidence/provider-local-transport-independent-20261214/"
+    ]
+  },
+  "held_drift": "new package member local_transport.py (+mirror) drifts the frozen 94-member composition inventory test; held per 20261211 authorization; not run here; no H12 re-freeze"
+}

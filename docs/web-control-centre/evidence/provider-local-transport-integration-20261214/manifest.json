@@ -1,0 +1,246 @@
+{
+    "fold":  "provider-local-transport-integration-20261214",
+    "head":  "0ca1637ca510d0dfc1c8d67ebe8ffbed7e272879",
+    "committed":  false,
+    "generated_by":  "docs-only integration-readiness fold; no tests run, no source edits, no staging",
+    "blob_note":  "git_blob is the SHA-1 git would store under .gitattributes (* text=auto, core.autocrlf=true): CRLF-\u003eLF normalization for text files (no NUL bytes); raw content for binary captures. sha256 is over raw file bytes. Computation self-checked against git hash-object for an LF file and a binary capture.",
+    "prospective":  {
+                        "listed_paths":  20,
+                        "self":  "docs/web-control-centre/evidence/provider-local-transport-integration-20261214/manifest.json",
+                        "self_excluded":  true,
+                        "total":  21,
+                        "composition":  "1 modified status (CURRENT-STATUS.md append) + 19 untracked lane files + this manifest"
+                    },
+    "git_status_classification":  {
+                                      "command":  "git status --porcelain -uall (post-creation)",
+                                      "entries_total":  43,
+                                      "prospective":  21,
+                                      "parked_native_replace":  22,
+                                      "parked_composition":  "16 evidence files (4 dirs x 4) + 3 receipts + probe-debug.js + scripts/management_native_replace_transaction.py + tests/test_management_native_replace_transaction.py",
+                                      "unknown_extras":  0,
+                                      "stash":  "stash@{0} WIP on feature/web-control-centre-v01: b2f44a8e - untouched, not popped/dropped/edited",
+                                      "staging":  "none; no wildcard add; parked files excluded"
+                                  },
+    "files":  [
+                  {
+                      "path":  "docs/web-control-centre/CURRENT-STATUS.md",
+                      "state":  "modified",
+                      "sha256":  "9e610d70e05d38be61752f50abe9913caa3227b324fd4c2f5c2587695718c683",
+                      "git_blob":  "30095aff047da6fc01747f8b1677d091d5b83610",
+                      "bytes":  351914,
+                      "crlf_lines":  3670,
+                      "lf_only_lines":  1345,
+                      "nul_bytes":  0
+                  },
+                  {
+                      "path":  "docs/web-control-centre/requirement-reconciliation-20261214.md",
+                      "state":  "untracked-new",
+                      "sha256":  "359ad3428c505f36a24744e0245f5b2ecc6e3000e2d2f93a7f3a8d014ee91ca6",
+                      "git_blob":  "d200d8402d82286d6518b7430ee3063787b28f5e",
+                      "bytes":  16847,
+                      "crlf_lines":  0,
+                      "lf_only_lines":  208,
+                      "nul_bytes":  0
+                  },
+                  {
+                      "path":  "docs/web-control-centre/provider-sample-runner-contract-20261214.md",
+                      "state":  "untracked-new",
+                      "sha256":  "a298989927087995aa7bdb00f1af01907fe362e1526505d9d70ee9d74a567185",
+                      "git_blob":  "e81717598d6fd723e0b9fc560990efb6a4502a7e",
+                      "bytes":  8063,
+                      "crlf_lines":  0,
+                      "lf_only_lines":  62,
+                      "nul_bytes":  0
+                  },
+                  {
+                      "path":  "docs/web-control-centre/provider-local-transport-receipt-20261214.md",
+                      "state":  "untracked-new",
+                      "sha256":  "a00aa0450080127d326635d564c2ab7035db16b6ca7aab9d9605844217e28283",
+                      "git_blob":  "e4d9fc82cc378b53944253d8d399dfdced078a55",
+                      "bytes":  9977,
+                      "crlf_lines":  1,
+                      "lf_only_lines":  157,
+                      "nul_bytes":  0
+                  },
+                  {
+                      "path":  "docs/web-control-centre/provider-local-transport-independent-20261214.md",
+                      "state":  "untracked-new",
+                      "sha256":  "36163a33f2fbbd0a30fb44279a7df0f0c2ad1e7f336617e96f90ad300aa19c6b",
+                      "git_blob":  "c242788ef8cee73a26a915a31334abb70b8ca0c9",
+                      "bytes":  13662,
+                      "crlf_lines":  0,
+                      "lf_only_lines":  181,
+                      "nul_bytes":  0
+                  },
+                  {
+                      "path":  "docs/web-control-centre/provider-local-transport-independent-retest-20261214.md",
+                      "state":  "untracked-new",
+                      "sha256":  "d4d88ce854569ddbb5a3b764d157d6d19c0175b7fd16c1735dc3ebf3d7b4baa0",
+                      "git_blob":  "1ed5310861e8a573670ac28a95cd145bb891ce43",
+                      "bytes":  9073,
+                      "crlf_lines":  0,
+                      "lf_only_lines":  123,
+                      "nul_bytes":  0
+                  },
+                  {
+                      "path":  "src/nexus/providers/local_transport.py",
+                      "state":  "untracked-new",
+                      "sha256":  "f4c14499ca09dd9840927abc0b54290287049886a65eebc86db5b05ccc005fbb",
+                      "git_blob":  "187cc9451472402602a48194e3758ee723d006f4",
+                      "bytes":  8831,
+                      "crlf_lines":  0,
+                      "lf_only_lines":  208,
+                      "nul_bytes":  0
+                  },
+                  {
+                      "path":  "nexus/providers/local_transport.py",
+                      "state":  "untracked-new",
+                      "sha256":  "f4c14499ca09dd9840927abc0b54290287049886a65eebc86db5b05ccc005fbb",
+                      "git_blob":  "187cc9451472402602a48194e3758ee723d006f4",
+                      "bytes":  8831,
+                      "crlf_lines":  0,
+                      "lf_only_lines":  208,
+                      "nul_bytes":  0
+                  },
+                  {
+                      "path":  "tests/test_provider_local_transport.py",
+                      "state":  "untracked-new",
+                      "sha256":  "715ca650bd73a3eb3788bcc67a17117765a0c53314afcf75cb8a360051a7eea9",
+                      "git_blob":  "b50dc526da6cf3dc58cf901e84faf172d490dfb4",
+                      "bytes":  15788,
+                      "crlf_lines":  0,
+                      "lf_only_lines":  349,
+                      "nul_bytes":  0
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/provider-local-transport-receipt-20261214/artifacts.json",
+                      "state":  "untracked-new",
+                      "sha256":  "456ace985972b126e34b7e23769c9db36922072c3007cc530c2ccfe4b893819d",
+                      "git_blob":  "1f224802184ff4b31dd3c05f92d048755fd80250",
+                      "bytes":  2261,
+                      "crlf_lines":  0,
+                      "lf_only_lines":  46,
+                      "nul_bytes":  0
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/provider-local-transport-receipt-20261214/scoped-test-run.log",
+                      "state":  "untracked-new",
+                      "sha256":  "351f5593a93fe4ff6a3b7162d079f9ca2798718a309d8b603fa9ac59e16ddfcc",
+                      "git_blob":  "b6f7101d6126475c7ac2e8d5b2bcb407936d6dda",
+                      "bytes":  3560,
+                      "crlf_lines":  0,
+                      "lf_only_lines":  26,
+                      "nul_bytes":  1779
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/provider-local-transport-receipt-20261214/w1w2-red-green.log",
+                      "state":  "untracked-new",
+                      "sha256":  "2e84c7850f4f63276b431407a3da1da80639f0430d77566fe481c01fd1cd1c91",
+                      "git_blob":  "8e351edca853c4318e33b0ac10313d2816925fa3",
+                      "bytes":  1583,
+                      "crlf_lines":  0,
+                      "lf_only_lines":  30,
+                      "nul_bytes":  0
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/provider-local-transport-independent-20261214/artifacts.json",
+                      "state":  "untracked-new",
+                      "sha256":  "244514dbbf21051c54e60f4ee47add113960ceb4f7f28303efcb706e08d74d38",
+                      "git_blob":  "e7bee258834881872cbaba532bba7007bd6778d5",
+                      "bytes":  3360,
+                      "crlf_lines":  0,
+                      "lf_only_lines":  60,
+                      "nul_bytes":  0
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/provider-local-transport-independent-20261214/independent-probes.py",
+                      "state":  "untracked-new",
+                      "sha256":  "93e2570e3d610df3e0cecdcfc146d420cfe4dd381f1c67fecb07296a83cde639",
+                      "git_blob":  "aa41584447853183bd1f10c76918e6433bf51067",
+                      "bytes":  15420,
+                      "crlf_lines":  0,
+                      "lf_only_lines":  315,
+                      "nul_bytes":  0
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/provider-local-transport-independent-20261214/independent-probes-run.log",
+                      "state":  "untracked-new",
+                      "sha256":  "39678c214a9673c421571a47f22e2fd223f7784f88cea899af220fbfc7f33378",
+                      "git_blob":  "7b460b3c01b062f94b5996f44c3ddd1f81b9c324",
+                      "bytes":  1257,
+                      "crlf_lines":  14,
+                      "lf_only_lines":  0,
+                      "nul_bytes":  0
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/provider-local-transport-independent-20261214/scoped-99p-independent-run.log",
+                      "state":  "untracked-new",
+                      "sha256":  "5db1cb32f3d5a239fd7f522b1ec93e4407cabc4d5a06923b0d749cfc0f158114",
+                      "git_blob":  "09f291c8c84a9b6a82395ba33d8bc88e84732616",
+                      "bytes":  1782,
+                      "crlf_lines":  26,
+                      "lf_only_lines":  0,
+                      "nul_bytes":  0
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/provider-local-transport-independent-retest-20261214/artifacts.json",
+                      "state":  "untracked-new",
+                      "sha256":  "2a54d44d2fa570f249d67f6ea45e23eadcdcf646635f14ea42fab3d721642c43",
+                      "git_blob":  "0ffe145f3d3157b047993642783a026f04badf27",
+                      "bytes":  4105,
+                      "crlf_lines":  67,
+                      "lf_only_lines":  0,
+                      "nul_bytes":  0
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/provider-local-transport-independent-retest-20261214/scoped-101p-independent-run.log",
+                      "state":  "untracked-new",
+                      "sha256":  "3af5b97f00583206a4795fb1e0dd63e4ffdb6920804ee65a7f4921b7475b14fd",
+                      "git_blob":  "1d2045b17f15d71c08956f22e62b195d2260742f",
+                      "bytes":  1783,
+                      "crlf_lines":  26,
+                      "lf_only_lines":  0,
+                      "nul_bytes":  0
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/provider-local-transport-independent-retest-20261214/w1w2-retest-probes.py",
+                      "state":  "untracked-new",
+                      "sha256":  "9f570e0d3d7e2bd5db57400fd863b3c9ae1227042a35353c273a5d52fbb56896",
+                      "git_blob":  "61810b06d0d15d6ca9d8c31e0e4f1b778090bdec",
+                      "bytes":  6684,
+                      "crlf_lines":  0,
+                      "lf_only_lines":  162,
+                      "nul_bytes":  0
+                  },
+                  {
+                      "path":  "docs/web-control-centre/evidence/provider-local-transport-independent-retest-20261214/w1w2-retest-probes-run.log",
+                      "state":  "untracked-new",
+                      "sha256":  "4451515c999cde83c30208f41f42dcb799805bb8f3151ff1d2254131ff4f6ace",
+                      "git_blob":  "18332919cc44bade511bde08165361587e36104a",
+                      "bytes":  581,
+                      "crlf_lines":  7,
+                      "lf_only_lines":  0,
+                      "nul_bytes":  0
+                  }
+              ],
+    "verification_readonly":  {
+                                  "mirror_identity":  "src/nexus/providers/local_transport.py == nexus/providers/local_transport.py (byte-equal, sha256 f4c14499ca09dd9840927abc0b54290287049886a65eebc86db5b05ccc005fbb, 8831 bytes)",
+                                  "test_sha256":  "715ca650bd73a3eb3788bcc67a17117765a0c53314afcf75cb8a360051a7eea9 (15788 bytes)",
+                                  "static_mirror_pairs":  "7/7 byte-equal (app.js, index.html, style.css, tokens/components css, mark, icons per repo layout); app.js sha256 05c4206a... 206779 bytes both trees - current app 05c420 unaffected",
+                                  "providers_unchanged":  "acquisition.py 4109ca30..., library.py 7cc1d04a..., public_data.py ff1ff5a0..., __init__.py 192b864c... - unchanged, mirror-equal",
+                                  "inertness":  "no src/nexus module imports local_transport (read-only grep)",
+                                  "membership":  "git ls-files src/nexus = 109 tracked at HEAD; new src member would make 110 once committed (untracked until then); frozen 94-member closure drift stays held; composition test not run",
+                                  "source_qualification":  "101P (23 new + 78 unmodified) + 4/4 fresh W1/W2 discriminating probes - counts read from producer receipt and independent retest record; NOT rerun in this fold; no new tests, no full suite",
+                                  "red_history":  "v1 RED (module renamed away -\u003e collection ImportError) non-discriminating/non-functional; v2 RED (two actual test failures vs pre-fix code) is the discriminating oracle; both records preserved unedited",
+                                  "reconciliation_typo":  "requirement-reconciliation-20261214.md section 9 H12 session ID corrected in place: was ses_d8d34cdefffehCmrnd8sShRLteH12, actual ses_d8d34cdefffehCmrnd8sShRLte; no extra audit/source claims",
+                                  "runner_contract":  "provider-sample-runner-contract-20261214.md correction 1 stands NOTREADY; pure outcome adapter offline-buildable; real driver UNQUALIFIED; D1-D3 SOURCE-DESIGN-UNKNOWN, not authority HOLD; no terminal claim",
+                                  "method_wording":  "v0.7 pin locally verified in D:\\GitHub\\barrys-desk (commit 1a740f21..., blob f362ae14...); user invoked v0.7 as procedural practice, NOT certification"
+                              },
+    "disclosures":  [
+                        "BINARY CAPTURE: evidence/provider-local-transport-receipt-20261214/scoped-test-run.log is UTF-16LE (1779 NUL bytes of 3560; decodes cleanly as pytest deprecation-warning output) - fixed content preserved, not normalized.",
+                        "PRODUCER RECEIPT ENCODING ARTIFACTS: provider-local-transport-receipt-20261214.md contains 3 U+FFFD replacement characters and one terminal CRLF line among LF lines - preserved as written, captured by raw hashes, not normalized.",
+                        "CURRENT-STATUS.md has mixed line endings (majority CRLF; the append matches the file convention); git autocrlf LF-\u003eCRLF warning is pre-existing behavior.",
+                        "PRE-EXISTING SYNTHETIC FIXTURE: strict secret-value scan found exactly one hit in listed docs - password=\"synthetic-password\" at CURRENT-STATUS.md line 1345, present at HEAD, unchanged, declared synthetic; zero new secret-value hits; broad keyword mentions (credential/token/password/secret) are prose/field-name references only.",
+                        "Trailing whitespace: 0 lines across all 20 listed files."
+                    ]
+}

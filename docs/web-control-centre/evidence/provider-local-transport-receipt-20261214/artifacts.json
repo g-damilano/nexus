@@ -1,0 +1,46 @@
+{
+  "receipt": "docs/web-control-centre/provider-local-transport-receipt-20261214.md",
+  "head": "0ca1637ca510d0dfc1c8d67ebe8ffbed7e272879",
+  "committed": false,
+  "files": {
+    "src/nexus/providers/local_transport.py": {
+      "sha256": "81b20ffe3b95ae744342defbbbabf064331a55cc54526ad8645a814ec7f99757",
+      "bytes": 6557,
+      "line_endings": "LF"
+    },
+    "nexus/providers/local_transport.py": {
+      "sha256": "81b20ffe3b95ae744342defbbbabf064331a55cc54526ad8645a814ec7f99757",
+      "bytes": 6557,
+      "mirror_byte_equal": true
+    },
+    "tests/test_provider_local_transport.py": {
+      "sha256": "05bf2307a3eab1e29ea7c1188a71ba55e8c49cd26dcbf7ad5d30d1c1a2b900b2",
+      "bytes": 14032,
+      "line_endings": "LF"
+    }
+  },
+  "runs": {
+    "red": {
+      "command": "python -B -P scripts/safe_pytest.py tests/test_provider_local_transport.py -o addopts= -q -ra --tb=short",
+      "module_absent": true,
+      "result": "collection ImportError: cannot import name 'local_transport' from 'nexus.providers'",
+      "exit": 2,
+      "guard_blocked_events": []
+    },
+    "green_scoped": {
+      "command": "python -B -P scripts/safe_pytest.py tests/test_provider_local_transport.py tests/test_provider_inactive_acquisition.py -o addopts= -q -ra --tb=short",
+      "passed": 99,
+      "new_tests": 21,
+      "unmodified_existing": 78,
+      "exit": 0,
+      "guard_blocked_events": [],
+      "log": "docs/web-control-centre/evidence/provider-local-transport-receipt-20261214/scoped-test-run.log"
+    }
+  },
+  "preserved": {
+    "stash": "stash@{0} WIP on feature/web-control-centre-v01: b2f44a8e",
+    "parked_untracked": "native-replace*/option-b probe-debug files untouched",
+    "read_only_files": "acquisition.py, provider_setup, server, catalogue, accounts, UI and existing tests unmodified (git status shows no modified entries)"
+  },
+  "known_drift": "src/nexus/providers/local_transport.py is a new tracked package member; tests/test_management_batch_composition.py::test_all_94_composed_package_members_and_mirrors_are_closed asserts an exact 94-file package set and will report membership drift. This drift is explicitly held by the 20261211 authorization and does not qualify the whole campaign; that test was not run in this slice."
+}
