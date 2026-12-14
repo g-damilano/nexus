@@ -1,0 +1,50 @@
+PRIMARY CHECKOUT (H:\nexus-wcc-v01) — before vs after run
+
+HEAD before/after: cb7015604b92015ad428d77c6ed3958aa77a9ccf (feature/web-control-centre-v01) — unchanged
+Parked untracked paths before/after: identical 10 paths (native-replace receipts/evidence dirs,
+  probe-debug.js, scripts/management_native_replace_transaction.py,
+  tests/test_management_native_replace_transaction.py) — untouched; parked native-replace file
+  count unchanged
+scripts/safe_pytest.py SHA-256 before/after: 4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad — identical
+Static members before/after (identical, matching baseline receipt custody):
+  src/nexus/management/static/app.js     05C4206AD9132C8B9CBAB38B315B688DD3E71DC80A790A1740FB3150EDD50358
+  src/nexus/management/static/index.html E08008FC7E5375B2AC14EF97769AE26B533548B5E38C379E3BA7187341C320C4
+  src/nexus/management/static/style.css  8E65383587117CBE902B6283A10CDA3DE2B423B08EEF4D17E8FA56697140F345
+zt plugin H:\nexus-fullsuite-wt\zt_real_loguru.py SHA-256: c56915f7e8765fe99f28c3dafcc5607464f39e7070696e6806aed7c45a279934 (read-only)
+
+ISOLATED WORKTREE — after run
+Path: C:\Users\giaco\AppData\Local\Temp\opencode\nexus-cb701560-replay-20261214
+HEAD: cb7015604b92015ad428d77c6ed3958aa77a9ccf (detached)
+git status --porcelain: empty (tracked-clean)
+native-replace test present: False
+src/nexus files: 111; nexus mirror files: 111; byte-identity mismatches: 0
+
+PRIVATE ARTIFACTS (temp only; paths+hashes published, contents never)
+Full-run capture:   C:\Users\giaco\AppData\Local\Temp\opencode\nexus-cb701560-replay-20261214-fullrun.txt
+                    SHA-256 8b4a4b12a9996cfcb1a93e4d640b4480bffb6f3fe52136788717553c305edf42
+Collect capture:    C:\Users\giaco\AppData\Local\Temp\opencode\nexus-cb701560-replay-20261214-preflight-collect.txt
+                    SHA-256 69a0670ae8270cebca3552b59cb7f03878a3c5c1b370c137336c6fd9f7b0d0de
+Pre-state capture:  C:\Users\giaco\AppData\Local\Temp\opencode\nexus-cb701560-pre-state.txt
+Post-state capture: C:\Users\giaco\AppData\Local\Temp\opencode\nexus-cb701560-post-state.txt
+LOGR facts dir:     C:\Users\giaco\AppData\Local\Temp\opencode\nexus-logr-facts-n9munb84\
+                    logr-facts.json, 329 B, SHA-256 497d4f8d96a4c8d1352743d07d0930c0bf23fea9cbd113fc41653b88e768cbab
+                    (byte-identical to the baseline receipt's deterministic payload)
+
+NEW PUBLIC WRITES (this replay, untracked, not staged/committed)
+docs/web-control-centre/integrated-provider-cb701560-replay-20261214.md
+docs/web-control-centre/evidence/integrated-provider-cb701560-replay-20261214/
+  run-record.json, failed-nodeids.txt, baseline-comparison.json, guard-and-summary.txt, post-run-state.txt
+
+CORRECTION 2026-12-14 (transcription repair; no test/build rerun; outcomes unchanged 10F/4899P/8skip/4deselect, collected 4921, guard []):
+- Full-run capture SHA-256 above was previously recorded as a 65-hex string (transcription
+  error). Corrected value machine-recomputed 2026-12-14 over the retained capture bytes at
+  the approved temp path: 8b4a4b12a9996cfcb1a93e4d640b4480bffb6f3fe52136788717553c305edf42. Prior erroneous value preserved verbatim in
+  run-record.json hash_correction_20261214.
+- zt plugin SHA-256 above was previously recorded with a 3-char substitution (transcription
+  error; corrected value is a current-disk recomputation over H:\nexus-fullsuite-wt\zt_real_loguru.py: the observed path/mtime (2026-12-09) supports continuity, but the retained
+  captures contain no explicit plugin hash, so the historic execution hash is not independently
+  proven (see run-record.json hash_correction_20261214). c56915f7e8765fe99f28c3dafcc5607464f39e7070696e6806aed7c45a279934.
+- Collect capture hash above was already correct; the truncated 48-hex error lived only in
+  run-record.json and is corrected there (see hash_correction_20261214).
+- guard-and-summary.txt line 16 carried the prior erroneous plugin value and has since been
+  corrected under the same authorization; all three published copies are corrected.

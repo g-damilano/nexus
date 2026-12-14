@@ -1,0 +1,16 @@
+Guard self-check: asyncio internal socketpair allowed; application bind/connect/DNS/process blocked before execution
+selfcheck exit: 0
+
+Collect-only preflight (exit 0):
+4917/4921 tests collected (4 deselected) in 7.03s
+Offline guard blocked events: []
+
+Full run (native exit 1):
+Packaged imports: <repo>/src/nexus; offline guard active
+10 failed, 4899 passed, 8 skipped, 4 deselected, 8 warnings in 313.27s (0:05:13)
+Offline guard blocked events: []
+Note: isolated tempdir cleanup incomplete (PermissionError); exit code reflects the pytest result
+
+Plugin resolution preflight:
+loguru 0.8.0 C:\Users\giaco\AppData\Local\Programs\Python\Python312\Lib\site-packages\loguru\__init__.py
+zt_real_loguru imported from H:\nexus-fullsuite-wt\zt_real_loguru.py (SHA-256 c56915f7e8765fe99f28c3dafcc5607464f39e7070696e6806aed7c45a279934)

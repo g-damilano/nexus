@@ -1,0 +1,121 @@
+{
+  "receipt": "integrated-provider-cb701560-replay-20261214",
+  "date": "2026-12-14",
+  "verdict": "DONE_RED",
+  "identity": {
+    "head": "cb7015604b92015ad428d77c6ed3958aa77a9ccf",
+    "branch": "feature/web-control-centre-v01",
+    "commits_under_replay": [
+      "0ca1637c integrated Option B replay (docs)",
+      "e7cfac5e feat(provider): add isolated provider transport",
+      "6677e856 fix(probe): isolate namespace worker DNS state",
+      "87f0f977 feat(provider): add isolated provider-sample-verifier source candidate",
+      "cb701560 feat(provider): classify sample rejection outcomes"
+    ]
+  },
+  "isolation": {
+    "worktree": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\nexus-cb701560-replay-20261214",
+    "mode": "fresh git worktree add --detach at exact commit",
+    "primary_untouched": true,
+    "primary_untracked_paths": 10,
+    "native_replace_test_absent_from_worktree": true,
+    "worktree_finished_tracked_clean": true
+  },
+  "interpreter": {
+    "path": "C:\\Users\\giaco\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "version": "3.12.10",
+    "pytest": "9.2.0",
+    "pytest_asyncio": "1.5.0",
+    "loguru": "0.8.0",
+    "aiohttp": "3.14.5",
+    "cryptography": "51.0.1"
+  },
+  "plugin_pin": {
+    "module": "zt_real_loguru",
+    "path": "H:\\nexus-fullsuite-wt\\zt_real_loguru.py",
+    "sha256": "c56915f7e8765fe99f28c3dafcc5607464f39e7070696e6806aed7c45a279934",
+    "real_loguru_verified": "import resolved to site-packages loguru 0.8.0 (C:\\Users\\giaco\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\loguru\\__init__.py); tests/__init__.py dummy is a no-op"
+  },
+  "harness": {
+    "wrapper": "scripts/safe_pytest.py",
+    "sha256": "4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad",
+    "guard_self_check": "PASS (exit 0)"
+  },
+  "environment": {
+    "PYTHONIOENCODING": "utf-8",
+    "PYTHONPATH": "H:\\nexus-fullsuite-wt;C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\nexus-cb701560-replay-20261214",
+    "TEMP": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode",
+    "LOGR_FACTS": "fresh path from scripts.management_replay_preformat_provision.provision_logr_facts(), provisioned in the SAME shell as the full run"
+  },
+  "commands": {
+    "guard_self_check": "python -B -P scripts/safe_pytest.py --check-guard",
+    "collect_only": "python -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin -p zt_real_loguru --collect-only tests",
+    "full_run": "python -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin -p zt_real_loguru tests"
+  },
+  "results": {
+    "collect_only": {"collected_selected": 4917, "total": 4921, "deselected": 4, "exit": 0, "guard": []},
+    "full_run": {
+      "failed": 10,
+      "passed": 4899,
+      "skipped": 8,
+      "deselected": 4,
+      "warnings": 8,
+      "seconds": 313.27,
+      "native_exit": 1,
+      "guard_blocked_events": [],
+      "deselection_basis": "four canonical NETWORK_TESTS exclusions only (unchanged); no other skips",
+      "collection_errors": 0
+    }
+  },
+  "logr_facts": {
+    "facts_dir": "nexus-logr-facts-n9munb84",
+    "facts_path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\nexus-logr-facts-n9munb84\\logr-facts.json",
+    "facts_size_bytes": 329,
+    "facts_sha256": "497d4f8d96a4c8d1352743d07d0930c0bf23fea9cbd113fc41653b88e768cbab",
+    "matches_baseline_deterministic_payload": true,
+    "consumer_node_in_failed_set": false
+  },
+  "mirrors": {
+    "src_nexus_files": 111,
+    "nexus_mirror_files": 111,
+    "hash_mismatches": 0
+  },
+  "private_captures": {
+    "full_run": {"path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\nexus-cb701560-replay-20261214-fullrun.txt", "sha256": "8b4a4b12a9996cfcb1a93e4d640b4480bffb6f3fe52136788717553c305edf42"},
+    "collect_only": {"path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\nexus-cb701560-replay-20261214-preflight-collect.txt", "sha256": "69a0670ae8270cebca3552b59cb7f03878a3c5c1b370c137336c6fd9f7b0d0de"},
+    "pre_state": {"path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\nexus-cb701560-pre-state.txt"},
+    "post_state": {"path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\nexus-cb701560-post-state.txt"}
+  },
+  "hash_correction_20261214": {
+    "scope": "transcription repair only; no test/build rerun; outcomes unchanged (10F/4899P/8skip/4deselect, collected 4921, guard [])",
+    "recomputation_source": "SHA-256 recomputed 2026-12-14 with Python 3.12 hashlib over the retained private capture bytes at the approved-temp paths recorded in private_captures, and over the current on-disk bytes of H:\\nexus-fullsuite-wt\\zt_real_loguru.py; all corrected values machine-generated from disk, not transcribed",
+    "custody_precision_limit": "The corrected plugin_pin.sha256 is a current-disk recomputation. The retained full-run and collect-only captures were scanned 2026-12-14 and contain no explicit plugin hash at campaign time, and the observed path/mtime (2026-12-09) alone does not prove the plugin bytes at historical execution; the historical execution hash is therefore not independently proven. This does not invalidate the replay: test counts, native exit and guard observations are unchanged and were not rerun.",
+    "corrections": [
+      {
+        "field": "private_captures.full_run.sha256",
+        "prior_recorded_erroneous": "8b4a4b12a9996cfcb1a93e4d640b4480bffbd6f3fe52136788717553c305edf42",
+        "prior_length": 65,
+        "corrected_sha256": "8b4a4b12a9996cfcb1a93e4d640b4480bffb6f3fe52136788717553c305edf42",
+        "note": "65-hex transcription error; same erroneous value present in post-run-state.txt line 24, corrected there too"
+      },
+      {
+        "field": "private_captures.collect_only.sha256",
+        "prior_recorded_erroneous": "69a0670ae8270cebc8a3c5c1b370c137336c6fd9f7b0d0de",
+        "prior_length": 48,
+        "corrected_sha256": "69a0670ae8270cebca3552b59cb7f03878a3c5c1b370c137336c6fd9f7b0d0de",
+        "note": "48-hex truncated transcription error in this file only; post-run-state.txt already carried the correct 64-hex value"
+      },
+      {
+        "field": "plugin_pin.sha256",
+        "prior_recorded_erroneous": "c56915f7e8765fe99f28cadafcc5607464f39e7070696e6806aed7c45a279934",
+        "prior_length": 64,
+        "corrected_sha256": "c56915f7e8765fe99f28c3dafcc5607464f39e7070696e6806aed7c45a279934",
+        "note": "64-hex with 3-char substitution (transcription error); corrected in this file and post-run-state.txt line 13. The same erroneous value also appeared in evidence/integrated-provider-cb701560-replay-20261214/guard-and-summary.txt line 16 and has since been corrected there under the same authorization, so all three published copies are corrected"
+      }
+    ]
+  },
+  "writes_scope": [
+    "docs/web-control-centre/integrated-provider-cb701560-replay-20261214.md",
+    "docs/web-control-centre/evidence/integrated-provider-cb701560-replay-20261214/"
+  ]
+}

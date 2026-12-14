@@ -1,0 +1,46 @@
+{
+  "manifest": "provider-cb701-campaign-artifacts-integration-20261214",
+  "date": "2026-12-14",
+  "head": "cb7015604b92015ad428d77c6ed3958aa77a9ccf",
+  "purpose": "Coherent metadata checkpoint at cb701560 integrating the full-suite replay receipt/evidence cohort with the native wheel/.deb artifact receipt/evidence cohort and its sanitized independent verification. Status append only (<=6 lines) plus this manifest; no source edits, no test campaigns, no artifact regeneration, no deploy/network actions.",
+  "cohort": {
+    "files": 12,
+    "future_commit_paths": 13,
+    "self_excluded": true,
+    "note": "The 12 bound paths plus this manifest form the future documentation commit. This manifest's own identity is reported to the coordinator after write and is deliberately not embedded (no self-referential hash)."
+  },
+  "identity_method": {
+    "sha256": "SHA-256 of raw on-disk file bytes, lowercase hex, computed at manifest generation time (not transcribed)",
+    "git_blob": "git hash-object with repository filters applied (core.autocrlf=true; same convention as the pending status fold identity fa1e4e2f...); for LF-on-disk files it equals the raw-bytes blob",
+    "bytes": "on-disk file size"
+  },
+  "files": [
+    {"role": "status", "path": "docs/web-control-centre/CURRENT-STATUS.md", "sha256": "bfcfb62012f2ae3bf97775c69c4793a27ed1e202fa942ed40a56c29602b6f6ae", "git_blob": "104d63ce88720ca9ac08368baa19154bc8157a59", "bytes": 362567},
+    {"role": "replay_receipt", "path": "docs/web-control-centre/integrated-provider-cb701560-replay-20261214.md", "sha256": "80933b7e8a88870ffc2fe58fdf485110d49c4252980ef08bf9b7dea34e30ac18", "git_blob": "27504d4a383a5a7c4c019a437039d42710f63e60", "bytes": 10807},
+    {"role": "replay_evidence", "path": "docs/web-control-centre/evidence/integrated-provider-cb701560-replay-20261214/run-record.json", "sha256": "1581321724c24020eb3bca0e0f4e09d8d31ac8e5193557070e600d8d07a9c50a", "git_blob": "a5b60992a5c8e103c961745c88bbdab2428c4a98", "bytes": 6935},
+    {"role": "replay_evidence", "path": "docs/web-control-centre/evidence/integrated-provider-cb701560-replay-20261214/failed-nodeids.txt", "sha256": "33d6b5784c6197b5131219846beefde15343aa07ba8768364c84a208ce9d46c9", "git_blob": "4c28d8b9ae70e0595e1c3060bbedf623e342fdcc", "bytes": 976},
+    {"role": "replay_evidence", "path": "docs/web-control-centre/evidence/integrated-provider-cb701560-replay-20261214/baseline-comparison.json", "sha256": "f44a2b5a5bbe93d256a9acdab2b850b8b06ed034e93c3f69011f9b3078b39d0d", "git_blob": "3eac126a1f36dc7a4f89e98d727e788313867896", "bytes": 2703},
+    {"role": "replay_evidence", "path": "docs/web-control-centre/evidence/integrated-provider-cb701560-replay-20261214/guard-and-summary.txt", "sha256": "975cff03695411ef7c8da3e45b9cba12a37c1702b1920c20fbeecf3fb9d9a0ac", "git_blob": "07566b776b5b664a607c793d93c5541c377d073f", "bytes": 826},
+    {"role": "replay_evidence", "path": "docs/web-control-centre/evidence/integrated-provider-cb701560-replay-20261214/post-run-state.txt", "sha256": "db97f7fb266bfca9a7a7cb1e08bf79b7df8ca6755f2a8710c20053abf0792835", "git_blob": "06fa0d9bb429e41363f9c30a511c4150400cdf6f", "bytes": 4039},
+    {"role": "artifact_receipt", "path": "docs/web-control-centre/current-native-cb701-artifacts-20261214.md", "sha256": "dd029a46f5a9ae95686a4ee98e42ec3e47727b958cbd7fc8843d67f74f3aacb7", "git_blob": "3afcdf4a1c4b0c15839335f78feb0b0b745e1ad0", "bytes": 7392},
+    {"role": "artifact_evidence", "path": "docs/web-control-centre/evidence/native-cb701-current-artifacts-20261214/wheel-build.json", "sha256": "53ea85da8db7237df12eb1c827dcd36bcb5316d8e5dc9e1ca7f64ed5b1f260d4", "git_blob": "e9fd89ae20c6117c397f6673c90c967b19158dcc", "bytes": 3135},
+    {"role": "artifact_evidence", "path": "docs/web-control-centre/evidence/native-cb701-current-artifacts-20261214/candidate-deb.json", "sha256": "55e8c19b044b18ab83dba9373663c73f25fcaef348056a6fc8c865e1e0a345dc", "git_blob": "f25f20e6e607634a78638d2d6ce9b527baad02a7", "bytes": 3096},
+    {"role": "independent_receipt", "path": "docs/web-control-centre/current-native-cb701-independent-20261214.md", "sha256": "e168d6c1d77efa75b4fc0b7041b54da07ee297ee94d4ef0e34341f7cc7cdaa89", "git_blob": "0804c21ab9fc87f58eab78d47ccf76c03fa7036f", "bytes": 10579},
+    {"role": "independent_evidence", "path": "docs/web-control-centre/evidence/native-cb701-independent-20261214/independent-verification.json", "sha256": "91e0c00523f8edaa2aa787e2ac009faaf5b13cde5856c9268ce045bee86fbc66", "git_blob": "fbcc7edd32320fb896fb4463cf66c88763f1854a", "bytes": 17689}
+  ],
+  "verification": {
+    "all_12_paths_exist": true,
+    "hashes_recomputed_at_generation": true,
+    "source_custody": "worktree blobs of the four backend-commit source files (src/nexus/executors/connection_executor.py, src/nexus/management/namespace_worker.py, src/nexus/management/provider_sample_verifier.py, src/nexus/providers/local_transport.py) equal their cb701560 committed blobs; static retention hashes app.js/index.html/style.css match the recorded custody values; static member count 7; tracked src/nexus count 111; src/nexus vs nexus mirror 111/111 equal",
+    "privacy": "no new credential strings (appended status block and this manifest scan clean; only synthetic existing references in prior records); private run captures referenced by hash only, no raw binary content or private paths published",
+    "whitespace": "0 trailing-whitespace lines in the appended status block and in this manifest"
+  },
+  "holds_non_claims": [
+    "Campaign RED unchanged: 10F/4899P/8skip/4deselect, collected 4921, guard []; H12 known-10 failed set exactly unchanged; no H9/G17 claims; no new source outcome or 'complete' claims",
+    "Native artifact acceptance is output-inspection only: no H01 installed-journey claim, no publisher authentication, no READY, no real-driver qualification, no runtime qualification",
+    "proof.json is self-reported build custody only - not a signature, attestation or publisher guarantee",
+    "Build interpreter 3.14.6 is producer-reported; runtime interpreter 3.12.10 ran the actual full population - distinct facts; pure-Python raw-Git 110-member equality at source cb701560 is not whole-platform proof",
+    "Wheel packaged count 110 = tracked 111 minus src/nexus/providers/.gitattributes (declared metadata exclusion, not a source gap)",
+    "No staging, commit, push, browser, network, Docker, SSH or archive execution performed by this checkpoint; parked 22 and stash untouched"
+  ]
+}

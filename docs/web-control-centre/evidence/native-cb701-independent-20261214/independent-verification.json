@@ -1,0 +1,638 @@
+{
+  "commit": "cb7015604b92015ad428d77c6ed3958aa77a9ccf",
+  "verifier": "independent-general-read subagent (separate parser pass; not the producer actor)",
+  "python": "3.12.10",
+  "approved_hashes": {
+    "wheel_sha256": "a0afeaa85c35dd09cbb3bc2d6627b9992a8318e6d4a81817fdbf7da3798eac9b",
+    "wheel_bytes": 388109,
+    "proof_sha256": "08b4b3b6429f16bdd3e134722b1b525b3b4f89ec70be1dca6c2c699365e624b8",
+    "deb_sha256": "e9b12d5685ea8a7cd9cf5ffc9e2245475ccc5789bd318325d0ea6d33c0edc3d6",
+    "deb_bytes": 385458
+  },
+  "actual": {
+    "wheel_sha256": "a0afeaa85c35dd09cbb3bc2d6627b9992a8318e6d4a81817fdbf7da3798eac9b",
+    "proof_sha256": "08b4b3b6429f16bdd3e134722b1b525b3b4f89ec70be1dca6c2c699365e624b8",
+    "deb_sha256": "e9b12d5685ea8a7cd9cf5ffc9e2245475ccc5789bd318325d0ea6d33c0edc3d6",
+    "pkgjson_sha256": "dfaa46a73f954a8b58c075a033265e8d71be4b1dc540dd0b84041ea2fbb825f4",
+    "builder_blob_sha256": "4367b74db6471077a5d0da94e90c738847752ba9ba454452baf5c97f4496acfe",
+    "frozen_asset_blob_sha256": {
+      "preinst": "a670479f92eeed09b8f4f655c6bfc8d73ab399e1993f73ff58334d6e863b8808",
+      "postinst": "824717931cfb3c8582b35814018ffd4403db7b022704f9c64250b0f5ea96a14c",
+      "prerm": "d14075a9fd7ea115c7d923ea41cd060b7b0b2ebde55261ab23ca3f47683e16f1",
+      "postrm": "c2da7de51983e1998d23b04192b02391f1d68456c81f43b73eb0d4875223307b",
+      "nexus-server-status": "482dbcbefee619a8638993af90a5f437a7b3df1070f8f051ce317f43ff0eabf9"
+    }
+  },
+  "counts": {
+    "tracked_src_nexus": 111,
+    "wheel_members": 115,
+    "wheel_package_files": 110,
+    "byte_mismatches_vs_git": 0,
+    "cr_containing_blobs": 0
+  },
+  "checks": [
+    {
+      "check": "source.tracked_src_nexus_count_111",
+      "ok": true,
+      "detail": "111"
+    },
+    {
+      "check": "source.blob_read_complete",
+      "ok": true,
+      "detail": "111"
+    },
+    {
+      "check": "source.worktree_unmodified:scripts/package_linux_server_current.py",
+      "ok": true,
+      "detail": "disk==committed blob"
+    },
+    {
+      "check": "source.worktree_unmodified:scripts/server-install-v1/preinst",
+      "ok": true,
+      "detail": "disk==committed blob"
+    },
+    {
+      "check": "source.worktree_unmodified:scripts/server-install-v1/postinst",
+      "ok": true,
+      "detail": "disk==committed blob"
+    },
+    {
+      "check": "source.worktree_unmodified:scripts/server-install-v1/prerm",
+      "ok": true,
+      "detail": "disk==committed blob"
+    },
+    {
+      "check": "source.worktree_unmodified:scripts/server-install-v1/postrm",
+      "ok": true,
+      "detail": "disk==committed blob"
+    },
+    {
+      "check": "source.worktree_unmodified:scripts/server-install-v1/nexus-server-status",
+      "ok": true,
+      "detail": "disk==committed blob"
+    },
+    {
+      "check": "source.no_cr_bytes_in_raw_blobs",
+      "ok": true,
+      "detail": "0 files contain CR"
+    },
+    {
+      "check": "wheel.sha256_matches_approved",
+      "ok": true,
+      "detail": "a0afeaa85c35dd09cbb3bc2d6627b9992a8318e6d4a81817fdbf7da3798eac9b"
+    },
+    {
+      "check": "wheel.size_matches_approved",
+      "ok": true,
+      "detail": "388109"
+    },
+    {
+      "check": "wheel.no_duplicate_members",
+      "ok": true,
+      "detail": "115"
+    },
+    {
+      "check": "wheel.member_count_115",
+      "ok": true,
+      "detail": "115"
+    },
+    {
+      "check": "wheel.package_files_110",
+      "ok": true,
+      "detail": "110"
+    },
+    {
+      "check": "wheel.package_dir_entries_0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "check": "wheel.dist_info_members_5",
+      "ok": true,
+      "detail": "['nexus_router-0.1.0.dist-info/METADATA', 'nexus_router-0.1.0.dist-info/WHEEL', 'nexus_router-0.1.0.dist-info/entry_points.txt', 'nexus_router-0.1.0.dist-info/top_level.txt', 'nexus_router-0.1.0.dist-info/RECORD']"
+    },
+    {
+      "check": "wheel.all_members_typed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "wheel.no_unsafe_names",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "wheel.no_compiled_or_native_members",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "wheel.no_pyc_anywhere",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "wheel.record_covers_all_members",
+      "ok": true,
+      "detail": "115 rows vs 115 members"
+    },
+    {
+      "check": "wheel.record_self_entry_empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "wheel.record_hashes_sizes_exact",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "wheel.metadata_name_version",
+      "ok": true,
+      "detail": "nexus-router 0.1.0"
+    },
+    {
+      "check": "wheel.metadata_version_le_80",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "wheel.metadata_version_regex",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "wheel.wheel_version_1_0",
+      "ok": true,
+      "detail": "1.0"
+    },
+    {
+      "check": "wheel.root_is_purelib_true",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "check": "wheel.tag_py3_none_any",
+      "ok": true,
+      "detail": "py3-none-any"
+    },
+    {
+      "check": "wheel.filename_tag_consistent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "wheel.requires_python_matches_pyproject",
+      "ok": true,
+      "detail": "wheel='>=3.11' pyproject='>=3.11'"
+    },
+    {
+      "check": "wheel.generator_reported",
+      "ok": true,
+      "detail": "setuptools (83.0.0)"
+    },
+    {
+      "check": "wheel.single_entry_points_file",
+      "ok": true,
+      "detail": "['nexus_router-0.1.0.dist-info/entry_points.txt']"
+    },
+    {
+      "check": "wheel.entry_points_count_5",
+      "ok": true,
+      "detail": "{'nexus-config': 'nexus.utilities.config_tools:main', 'nexus-diagnostics': 'nexus.testing_cli:main', 'nexus-management': 'nexus.management.bootstrap:main', 'nexus-runtime': 'nexus.runtime_service:main', 'nexus-secrets': 'nexus.utilities.secret_tools:main'}"
+    },
+    {
+      "check": "wheel.entry_points_equal_committed_pyproject",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "wheel.entry_points_equal_expected_receipt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "wheel.member_set_equals_tracked_minus_gitattributes",
+      "ok": true,
+      "detail": "missing=[] extra=[]"
+    },
+    {
+      "check": "wheel.all_110_members_byte_equal_raw_git_blobs",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "proof.sha256_matches_approved",
+      "ok": true,
+      "detail": "08b4b3b6429f16bdd3e134722b1b525b3b4f89ec70be1dca6c2c699365e624b8"
+    },
+    {
+      "check": "proof.strict_json_parses",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "proof.wheel_sha256_binds_actual_wheel",
+      "ok": true,
+      "detail": "a0afeaa85c35dd09cbb3bc2d6627b9992a8318e6d4a81817fdbf7da3798eac9b"
+    },
+    {
+      "check": "proof.source_commit_binds_head",
+      "ok": true,
+      "detail": "cb7015604b92015ad428d77c6ed3958aa77a9ccf"
+    },
+    {
+      "check": "proof.package_map_is_dict_110",
+      "ok": true,
+      "detail": "110"
+    },
+    {
+      "check": "proof.package_map_matches_actual_wheel_bytes",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "proof.entries_equal_wheel_entry_points",
+      "ok": true,
+      "detail": "{'nexus-config': 'nexus.utilities.config_tools:main', 'nexus-diagnostics': 'nexus.testing_cli:main', 'nexus-management': 'nexus.management.bootstrap:main', 'nexus-runtime': 'nexus.runtime_service:main', 'nexus-secrets': 'nexus.utilities.secret_tools:main'}"
+    },
+    {
+      "check": "proof.keys_only_bind_fields",
+      "ok": true,
+      "detail": "['entries', 'package_sha256', 'source_commit', 'wheel_sha256']"
+    },
+    {
+      "check": "deb.sha256_matches_approved",
+      "ok": true,
+      "detail": "e9b12d5685ea8a7cd9cf5ffc9e2245475ccc5789bd318325d0ea6d33c0edc3d6"
+    },
+    {
+      "check": "deb.size_matches_approved",
+      "ok": true,
+      "detail": "385458"
+    },
+    {
+      "check": "deb.ar_magic",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.ar_members_exact_order",
+      "ok": true,
+      "detail": "['debian-binary', 'control.tar.gz', 'data.tar.gz']"
+    },
+    {
+      "check": "deb.ar_no_trailing_bytes",
+      "ok": true,
+      "detail": "pos=385458 len=385458"
+    },
+    {
+      "check": "deb.debian_binary_2_0",
+      "ok": true,
+      "detail": "b'2.0\\n'"
+    },
+    {
+      "check": "deb.control_member_set",
+      "ok": true,
+      "detail": "['./control', './md5sums', './postinst', './postrm', './preinst', './prerm']"
+    },
+    {
+      "check": "deb.control_package",
+      "ok": true,
+      "detail": "nexus-server"
+    },
+    {
+      "check": "deb.control_version",
+      "ok": true,
+      "detail": "0.1.0+candidate.c1780ec9b47d"
+    },
+    {
+      "check": "deb.control_architecture_all",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.control_depends_python_ge_3_11",
+      "ok": true,
+      "detail": "python3 (>= 3.11), python3-venv, python3-loguru, python3-aiohttp, python3-httptools, python3-cryptography, systemd, systemd-sysv"
+    },
+    {
+      "check": "deb.control_description",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.script_mode_0755:preinst",
+      "ok": true,
+      "detail": "0o755"
+    },
+    {
+      "check": "deb.script_byte_equal_frozen_with_declared_subst:preinst",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.script_no_residual_markers:preinst",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.script_mode_0755:postinst",
+      "ok": true,
+      "detail": "0o755"
+    },
+    {
+      "check": "deb.script_byte_equal_frozen_with_declared_subst:postinst",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.script_no_residual_markers:postinst",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.script_mode_0755:prerm",
+      "ok": true,
+      "detail": "0o755"
+    },
+    {
+      "check": "deb.script_byte_equal_frozen_with_declared_subst:prerm",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.script_no_residual_markers:prerm",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.script_mode_0755:postrm",
+      "ok": true,
+      "detail": "0o755"
+    },
+    {
+      "check": "deb.script_byte_equal_frozen_with_declared_subst:postrm",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.script_no_residual_markers:postrm",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.guard_upgrades_not_qualified_in_preinst",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.guard_no_adoption_reset_upgrade_in_preinst",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.postrm_handles_upgrade_noop",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.data_file_set",
+      "ok": true,
+      "detail": "['./opt/nexus/releases/a0afeaa85c35dd09cbb3bc2d6627b9992a8318e6d4a81817fdbf7da3798eac9b/installation.json', './opt/nexus/releases/a0afeaa85c35dd09cbb3bc2d6627b9992a8318e6d4a81817fdbf7da3798eac9b/nexus_router-0.1.0-py3-none-any.whl', './usr/bin/nexus-server-status', './usr/lib/systemd/system/nexus-management.service', './usr/lib/sysusers.d/nexus.conf']"
+    },
+    {
+      "check": "deb.wheel_mode_0644",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.embedded_wheel_byte_identical_to_built_wheel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.unit_mode_0644",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.sysusers_mode_0644",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.helper_mode_0755",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.tar_files_uid_gid_mtime_zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.tar_dirs_mode_0755",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.unit_state_dir_boundary_once_in_asset",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "check": "deb.unit_byte_equal_expected_render",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.unit_binds_port_8766_once",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.sysusers_byte_equal_expected_render",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.helper_port_marker_once_in_frozen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.helper_token_print_once_in_frozen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.helper_byte_equal_expected_render",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.helper_renders_port_8766",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.helper_no_token_print",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.helper_password_guidance_once",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.helper_no_real_credentials",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.md5sums_covers_all_data_files",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "deb.md5sums_match_actual_bytes",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "deb.md5sums_sorted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.manifest_purpose",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.manifest_builder_base_commit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.manifest_wheel_source_commit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.manifest_wheel_sha256_binds_actual",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.manifest_proof_sha256_binds_actual",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.manifest_package_count_110",
+      "ok": true,
+      "detail": "110"
+    },
+    {
+      "check": "deb.manifest_port_8766",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.manifest_url",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.manifest_safety_flags_false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.manifest_wheel_filename",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.manifest_runtime_target_password_first",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deb.manifest_files_cover_payload_except_self",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "deb.manifest_file_hashes_modes_exact",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "deb.builder_files_path_set",
+      "ok": true,
+      "detail": "['scripts/package_linux_server_current.py', 'scripts/server-install-v1/nexus-server-status', 'scripts/server-install-v1/postinst', 'scripts/server-install-v1/postrm', 'scripts/server-install-v1/preinst', 'scripts/server-install-v1/prerm']"
+    },
+    {
+      "check": "deb.builder_files_hashes_equal_committed_cb701_blobs",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "deb.version_rederived_by_unmodified_formula",
+      "ok": true,
+      "detail": "0.1.0+candidate.c1780ec9b47d"
+    },
+    {
+      "check": "deb.version_differs_from_frozen_a97",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "pkgjson.sha_recorded",
+      "ok": true,
+      "detail": "dfaa46a73f954a8b58c075a033265e8d71be4b1dc540dd0b84041ea2fbb825f4"
+    },
+    {
+      "check": "pkgjson.package_field_matches_actual",
+      "ok": true,
+      "detail": "nexus-server_0.1.0+candidate.c1780ec9b47d_all.deb"
+    },
+    {
+      "check": "pkgjson.sha_matches_actual_deb",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "pkgjson.bytes_match_actual_deb",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "pkgjson.manifest_equals_embedded_manifest",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "pkgjson.scope_disclaims_install",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "failures": [],
+  "verdict": "PASS_SCOPED_ARTIFACT",
+  "summary_by_group": {
+    "source": 9,
+    "wheel": 29,
+    "proof": 8,
+    "deb": 66,
+    "pkgjson": 6
+  },
+  "method": "separate-session independent general read; own stdlib parsers (zipfile/tarfile/manual ar/csv/tomllib/email); raw git cat-file blobs as ground truth; read-only; nothing from wheel/deb imported or executed; no network, no dpkg/apt/systemd, no regeneration, no test rerun",
+  "role_custody": "producer receipt section 5 labeled independent structural verification was a secondary parser pass by the SAME producer session, not an independent actor; this receipt is a separate session/parser, still not human acceptance and claims no installed-journey test",
+  "toolchain_note": "wheel WHEEL metadata reports Generator setuptools (83.0.0) only; build interpreter 3.14.6 is producer-reported and not verifiable from artifact bytes; payload is pure Python byte-identical to git blobs with no compiled artifacts, so the build interpreter cannot alter payload semantics; runtime qualification is separate (deb Depends python3 >= 3.11; repository test interpreter 3.12.10; this verification ran on 3.12.10)",
+  "proof_caps": "proof.json is self-reported build custody with exactly four binding fields (wheel_sha256, source_commit, package_sha256, entries); no signature or attestation field exists; it binds the actual wheel bytes, the cb701560 source commit and the five console-script entries, all re-verified here against actual bytes"
+}

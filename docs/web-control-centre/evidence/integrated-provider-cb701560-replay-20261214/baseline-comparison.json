@@ -1,0 +1,45 @@
+{
+  "baseline_receipt": "docs/web-control-centre/integrated-option-b-45498146-replay-20261214.md",
+  "baseline_head": "454981460c59b704e1563e039a849065f0b63ba2",
+  "baseline_counts": {"failed": 10, "passed": 4774, "skipped": 8, "deselected": 4, "collected": 4796},
+  "current_head": "cb7015604b92015ad428d77c6ed3958aa77a9ccf",
+  "current_counts": {"failed": 10, "passed": 4899, "skipped": 8, "deselected": 4, "collected": 4921},
+  "failed_set_comparison": {
+    "method": "normalized node-id set equality against baseline evidence failed-nodeids.txt",
+    "baseline_nodes": 10,
+    "current_nodes": 10,
+    "missing_vs_baseline": 0,
+    "new_vs_baseline": 0,
+    "set_equal": true,
+    "family_counts": {
+      "test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected": 3,
+      "test_management_batch_composition.py::test_exact_both_parent_projections": 6,
+      "test_management_batch_composition.py::test_all_94_composed_package_members_and_mirrors_are_closed": 1
+    }
+  },
+  "closure_node_detail": {
+    "node": "tests/test_management_batch_composition.py::test_all_94_composed_package_members_and_mirrors_are_closed",
+    "failure_line": "tests/test_management_batch_composition.py:117",
+    "assertion": "assert actual == set(expected)",
+    "actual_package_files": 111,
+    "expected_evidence_count": 94,
+    "note": "same node as baseline; failure is the actual-vs-evidence inventory closure mismatch (new provider/management members beyond the 94-member evidence chain), not a new regression; no refreeze attempted"
+  },
+  "population_delta_attribution": {
+    "collected_delta": 125,
+    "tests_diff": "git diff --name-status 45498146..cb701560 -- tests/ => M test_connection_executor.py; A test_namespace_worker_dns_isolation.py; A test_provider_local_transport.py; A test_provider_sample_verifier.py",
+    "per_file_nodes": {
+      "tests/test_namespace_worker_dns_isolation.py": 7,
+      "tests/test_provider_local_transport.py": 23,
+      "tests/test_provider_sample_verifier.py": 87,
+      "tests/test_connection_executor.py_added": 8
+    },
+    "connection_executor_detail": "append-only single hunk (+96 lines): test_p6_typed_rejection_is_a_runtime_error_export (1) + test_p6_definitive_auth_failed_token_is_typed (3 params) + test_p6_embedded_or_loose_matches_stay_generic (3 params) + test_p6_completed_sequence_is_not_an_auth_failure (1) = 8 nodes; no deletions; the two canonical OpenVPN spawn-probe deselections unchanged",
+    "sum_check": "7 + 23 + 87 + 8 = 125 = 4921 - 4796",
+    "passed_delta": 125,
+    "all_added_nodes_passed": true,
+    "skipped_delta": 0,
+    "deselected_delta": 0
+  },
+  "waivers": "none; no unknown current failures waived"
+}

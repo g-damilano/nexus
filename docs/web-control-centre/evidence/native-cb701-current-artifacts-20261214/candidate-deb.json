@@ -1,0 +1,63 @@
+{
+  "receipt": "docs/web-control-centre/current-native-cb701-artifacts-20261214.md",
+  "date": "2026-12-14",
+  "builder": {
+    "script": "scripts/package_linux_server_current.py",
+    "modified": false,
+    "frozen_v1_sources_verified_identical_to_cb701560_blobs": [
+      "scripts/server-install-v1/preinst",
+      "scripts/server-install-v1/postinst",
+      "scripts/server-install-v1/prerm",
+      "scripts/server-install-v1/postrm",
+      "scripts/server-install-v1/nexus-server-status"
+    ],
+    "cli": "--output <fresh private dir> --wheel <cb701 wheel> --artifact <proof.json> --source-commit cb7015604b92015ad428d77c6ed3958aa77a9ccf --port 8766",
+    "interpreter": "Python 3.12.10 (repository test interpreter; builder imports are pure-helper only, no runtime start)",
+    "inspect_current_wheel": "PASS (strict v2 custody inspection)",
+    "native_exit": 0,
+    "fresh_output_dir": true
+  },
+  "candidate": {
+    "filename": "nexus-server_0.1.0+candidate.c1780ec9b47d_all.deb",
+    "bytes": 385458,
+    "sha256": "e9b12d5685ea8a7cd9cf5ffc9e2245475ccc5789bd318325d0ea6d33c0edc3d6",
+    "version": "0.1.0+candidate.c1780ec9b47d",
+    "version_derivation": "sha256(purpose + wheel_sha256 + wheel_source_commit + builder_files + management_port)[:12]; re-derived and matched; differs from the frozen a97 candidate suffix 4276708745ce"
+  },
+  "manifest": {
+    "purpose": "nexus-current-source-first-install-candidate-v2",
+    "builder_base_commit": "cb7015604b92015ad428d77c6ed3958aa77a9ccf",
+    "wheel_source_commit": "cb7015604b92015ad428d77c6ed3958aa77a9ccf",
+    "wheel_sha256": "a0afeaa85c35dd09cbb3bc2d6627b9992a8318e6d4a81817fdbf7da3798eac9b",
+    "proof_sha256": "08b4b3b6429f16bdd3e134722b1b525b3b4f89ec70be1dca6c2c699365e624b8",
+    "package_count": 110,
+    "management_port": 8766,
+    "management_url": "http://127.0.0.1:8766/",
+    "vpn_started": false,
+    "upgrades_qualified": false,
+    "publisher_authenticated": false,
+    "builder_files_hashes": "all six match worktree bytes == committed cb701560 blobs (verified)"
+  },
+  "structural_verification": {
+    "checks": 52,
+    "failures": 0,
+    "highlights": [
+      "ar members exactly debian-binary/control.tar.gz/data.tar.gz; debian-binary 2.0",
+      "all four maintainer scripts mode 0755, byte-equal to frozen v1 sources with only @RELEASE@/@WHEEL@ substituted",
+      "first-install-only guards unchanged (no adoption/reset/upgrade; upgrades not qualified)",
+      "embedded wheel byte-identical to the built wheel, mode 0644",
+      "installation.json equals the builder manifest",
+      "unit binds --port 8766 and the state-dir boundary exactly once, mode 0644",
+      "helper PORT = 8766, no bootstrap-token print, password-first guidance exactly once, mode 0755",
+      "sysusers fragment present; md5sums match every data member"
+    ]
+  },
+  "isolation": {
+    "apt_dpkg_systemd_executed": false,
+    "app_server_bound": false,
+    "network_used": false,
+    "writes_outside_private_workspace": false,
+    "private_paths_withheld_from_this_receipt": true,
+    "frozen_a97_artifacts_untouched": true
+  }
+}
