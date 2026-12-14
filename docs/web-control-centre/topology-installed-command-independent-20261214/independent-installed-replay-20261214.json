@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-14",
+  "interpreter": "Python 3.12.10",
+  "venv": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\topology-installed-command-20261214\\venv-312",
+  "neutral_cwd": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\topology-installed-command-20261214",
+  "PYTHONPATH_cleared": true,
+  "installed_byte_map": {
+    "site_root": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\topology-installed-command-20261214\\venv-312\\Lib\\site-packages",
+    "installed_files_excl_pycache": 112,
+    "wheel_package_members": 112,
+    "byte_mismatches": [],
+    "installed_not_in_wheel": [],
+    "wheel_not_installed": []
+  },
+  "import_resolution": {
+    "module_file": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\topology-installed-command-20261214\\venv-312\\Lib\\site-packages\\nexus\\management\\topology_collector.py",
+    "under_site_packages": true,
+    "not_repo_src": true
+  },
+  "replay": {
+    "no_args": {
+      "exit": 0,
+      "installed_usage": true,
+      "stderr_empty": true
+    },
+    "help": {
+      "exit": 0,
+      "installed_usage": true
+    },
+    "module_I_help": {
+      "exit": 0,
+      "installed_usage": true
+    },
+    "collect_direct_server_direct_win32": {
+      "exit": 2,
+      "outcome": "BLOCKED",
+      "code": "non_linux_platform_unsupported",
+      "collected": false,
+      "authority_flags_all_false": true,
+      "stderr_empty": true,
+      "platform": "actual win32 process; no Linux collect, no fake-platform process, no server/socket/netns/Docker/SSH"
+    }
+  },
+  "installed_sha256": {
+    "evaluator": "4B63F53513CFD207FA33C108686BE3FE13AF159016B3A111686500ACD2E04435",
+    "collector": "36D94C88669C68E16A40AA8DBA1DA77F8529347E6BBF6968C7D1F419C59596FA"
+  }
+}

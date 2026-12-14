@@ -13,7 +13,9 @@ from nexus.management import bootstrap, container_transport
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_registered_console_boundary_is_bootstrap_and_other_commands_unchanged():
+def test_registered_console_boundary_is_bootstrap_topology_and_other_commands_unchanged():
+    # Admitted exact-set extension 2026-12-14: the sixth entry is the installed
+    # topology preflight command; the other five registrations stay unchanged.
     scripts = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["scripts"]
     assert scripts == {
         "nexus-runtime": "nexus.runtime_service:main",
@@ -21,6 +23,7 @@ def test_registered_console_boundary_is_bootstrap_and_other_commands_unchanged()
         "nexus-secrets": "nexus.utilities.secret_tools:main",
         "nexus-diagnostics": "nexus.testing_cli:main",
         "nexus-management": "nexus.management.bootstrap:main",
+        "nexus-topology-preflight": "nexus.management.topology_collector:main",
     }
 
 

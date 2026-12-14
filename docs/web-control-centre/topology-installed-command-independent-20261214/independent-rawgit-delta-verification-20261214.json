@@ -1,0 +1,159 @@
+{
+  "review": "artifact-only delta review of the producer's raw-Git corrected wheel (coordinator-directed, 2026-12-14)",
+  "method": "binary reads only (zipfile read, git cat-file blob via subprocess capture_output); no text mode, no PowerShell line joining; git status not used as byte evidence",
+  "parent": "27876285cfef7de558645d148fa3aa5d81a9826d",
+  "new_wheel": {
+    "path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\topology-installed-rawgit-20261214\\dist\\nexus_router-0.1.0-py3-none-any.whl",
+    "sha256": "FBBCDF0D9C0DC2D03B8E167E9BB588BDDF8BFA7EEC708ED677881F2F79D525B7",
+    "bytes": 402209,
+    "matches_record": true,
+    "members_total": 117,
+    "package_members": 112,
+    "dist_info_members": 5,
+    "stray_members": [],
+    "record_problems": [],
+    "record_missing_members": [],
+    "entry_points_count": 6,
+    "topology_entry_binding": "nexus-topology-preflight = nexus.management.topology_collector:main",
+    "metadata_name_version_ok": true,
+    "requires_python": ">=3.11",
+    "wheel_tag": "py3-none-any",
+    "root_is_purelib": true
+  },
+  "raw_git_comparison": {
+    "existing_members_raw_blob_equal": 110,
+    "existing_members_total": 110,
+    "normalization_performed": false,
+    "package_members_with_cr": [],
+    "new_module_pins": {
+      "nexus/management/topology_collector.py": "36D94C88669C68E16A40AA8DBA1DA77F8529347E6BBF6968C7D1F419C59596FA",
+      "nexus/management/topology_preflight.py": "4B63F53513CFD207FA33C108686BE3FE13AF159016B3A111686500ACD2E04435"
+    },
+    "new_modules_match_pins_and_worktree_and_mirror": true,
+    "input_map_rows": 115,
+    "input_map_git_blob_rows": 112,
+    "input_map_overlay_rows": 3,
+    "input_map_reverify_failures": [],
+    "input_map_git_blob_rows_with_cr": [],
+    "overlay_notes": {
+      "pyproject.toml_sha256": "6060A2096A6599FD6DCDB28A8EA69324F76BC244B407B40EDF4344B05F85A35D",
+      "pyproject.toml_is_crlf_in_worktree": true,
+      "pyproject.toml_cr_count": 76,
+      "pyproject.toml_declared_raw_admitted": true,
+      "pyproject.toml_is_package_member": false,
+      "two_topology_modules": "admitted RAW, LF, pin-checked by producer build"
+    },
+    "tracked_src_nexus_not_packaged": [
+      "src/nexus/providers/.gitattributes"
+    ],
+    "readme": {
+      "git_blob_sha256": "9E2C30F6778C4CAE014F89846488958E52F266FAC19338CAECAC4D07A7867D65",
+      "git_blob_bytes": 55296,
+      "git_blob_cr_count": 0,
+      "first_line_present_in_metadata": true,
+      "producer_tree_readme_equals_blob": true,
+      "note": "machine-computed by this review from git cat-file at the parent"
+    }
+  },
+  "metadata_crlf_note": {
+    "metadata_has_cr": true,
+    "old_wheel_metadata_has_cr": true,
+    "per_member_dist_info_cr_pattern_old_equals_new": true,
+    "interpretation": "email-serializer CRLF in METADATA only; separate from package blob custody; no all-zip zero-CR claim made"
+  },
+  "producer_records_review": {
+    "rawgit_build_report": "matches independent findings; network_events []",
+    "rawgit_wheel_verification": "every field corroborated by independent binary verification",
+    "rawgit_install_verification": "corroborated by independent installed replay",
+    "rawgit_artifact_hashes": "all 5 pinned files (4 JSON + wheel) match filesystem hashes",
+    "receipt_correction": "receipt Supersession section withdraws the false prior raw-Git LF custody claim for the old wheel (identity bound in the original machine hash record); old wheel preserved historical/behavior-only; 211 campaign remains valid"
+  },
+  "old_overlay_context": "the 13-overlay build snapshot is NOT fully current (wrapper/test drift acknowledged in receipt); no all-source custody claims from that context are reused in this delta review",
+  "source_drift_check": {
+    "modified_files": [
+      "pyproject.toml",
+      "scripts/management_topology_collector.py",
+      "scripts/management_topology_preflight.py",
+      "scripts/package_linux_server_current.py",
+      "tests/test_linux_server_package_current.py",
+      "tests/test_management_entry_boundary.py",
+      "tests/test_management_topology_collector.py",
+      "tests/test_management_topology_preflight.py"
+    ],
+    "modified_file_list_same_as_211_campaign_snapshot": true,
+    "recorded_hash_files": 16,
+    "recorded_hash_drift": [],
+    "retest_performed": false,
+    "retest_rationale": "no source/test/packaged-module bytes changed since the 211-pass campaign; coordinator directive not to retest unchanged files"
+  },
+  "installed_replay": {
+    "venv": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\topology-installed-command-20261214\\venv-312",
+    "venv_python": "3.12.10",
+    "reinstall_by": "producer (no install/build performed by this review)",
+    "installed_members_raw_equal_new_wheel": 112,
+    "installed_total_checked_excluding_pycache": 112,
+    "installed_mismatch": [],
+    "installed_not_in_wheel": [],
+    "wheel_not_installed": [],
+    "installed_entry_points_count": 6,
+    "import_resolves_to_site_packages": true,
+    "import_not_repo": true,
+    "cwd": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode (neutral)",
+    "pythonpath_cleared": true,
+    "entry_runs": {
+      "no_args": {
+        "exit": 0,
+        "usage_present": true,
+        "stderr_empty": true
+      },
+      "help": {
+        "exit": 0,
+        "usage_present": true
+      },
+      "module_implied_help": {
+        "exit": 0,
+        "usage_present": true
+      },
+      "collect_direct_server_direct_win32": {
+        "exit": 2,
+        "outcome": "BLOCKED",
+        "code": "non_linux_platform_unsupported",
+        "collected": false,
+        "authority_flags_all_false": true,
+        "authority_flags_checked": [
+          "launch_authorized",
+          "authentication_change_authorized",
+          "migration_authorized",
+          "routing_verified",
+          "actual_host_inspection_authorized",
+          "management_ready"
+        ],
+        "stderr_empty": true
+      }
+    },
+    "forbidden_actions_not_performed": [
+      "ProcReader construction",
+      "proc/host reads",
+      "network/socket/netns operations",
+      "SSH",
+      "Docker",
+      "real server interaction"
+    ]
+  },
+  "qualification_limits": [
+    "data/direct-copy metadata evidence only; not a normal-host installation qualification",
+    "no ND-08, H01, H12, G00, G17 closure claim",
+    "no publisher attestation or deb-install claim",
+    "parent + overlays are not committed-source proof",
+    "no Linux host qualification; Windows Win32 BLOCKED path only"
+  ],
+  "verdict": {
+    "result": "PASS_SCOPED_INSTALLED_COMMAND_ONLY",
+    "raw_git_artifact_custody": "CLOSED - 110/110 existing members raw-equal Git blobs at parent, 2/2 new modules pin-exact; no repair required",
+    "holds_unchanged": true
+  },
+  "writes_this_review": [
+    "docs/web-control-centre/topology-installed-command-independent-20261214.md (appended DELTA section)",
+    "docs/web-control-centre/topology-installed-command-independent-20261214/independent-rawgit-delta-verification-20261214.json (this file)"
+  ]
+}

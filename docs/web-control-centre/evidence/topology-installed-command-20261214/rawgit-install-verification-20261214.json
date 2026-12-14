@@ -1,0 +1,57 @@
+{
+  "venv_python": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\topology-installed-command-20261214\\venv-312\\Scripts\\python.exe",
+  "runtime": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "installed_site_packages": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\topology-installed-command-20261214\\venv-312\\Lib\\site-packages",
+  "package_members_checked": 112,
+  "installed_members_raw_equal_new_wheel": 112,
+  "installed_mismatch": [],
+  "console_exe": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\topology-installed-command-20261214\\venv-312\\Scripts\\nexus-topology-preflight.exe",
+  "no_args": {
+    "exit": 0,
+    "stdout_head": "Read-only Linux coexistence preflight collector (ND-02, source-only slice).\nusage: nexus-topology-preflight\n       --collect --profile {DIRECT-SERVER|LOCAL-DOCKER}\n       --invocation {direct|local}\nR"
+  },
+  "help": {
+    "exit": 0,
+    "stdout_head": "Read-only Linux coexistence preflight collector (ND-02, source-only slice).\nusage: nexus-topology-preflight\n       --collect --profile {DIRECT-SERVER|LOCAL-DOCKER}\n       --invocation {direct|local}\nR"
+  },
+  "module_implied_help": {
+    "exit": 0,
+    "stdout_head": "Read-only Linux coexistence preflight collector (ND-02, source-only slice).\nusage: nexus-topology-preflight\n       --collect --profile {DIRECT-SERVER|LOCAL-DOCKER}\n       --invocation {direct|local}\nR"
+  },
+  "collect_win32": {
+    "exit": 2,
+    "stdout_head": "{\"actual_host_inspection_authorized\":false,\"authentication_change_authorized\":false,\"code\":\"non_linux_platform_unsupported\",\"collected\":false,\"contract\":\"nexus.management-topology-collector/1\",\"discla"
+  },
+  "collect_blocked_json": {
+    "actual_host_inspection_authorized": false,
+    "authentication_change_authorized": false,
+    "code": "non_linux_platform_unsupported",
+    "collected": false,
+    "contract": "nexus.management-topology-collector/1",
+    "disclaimers": [
+      "passive_read_only_collection_no_mutation",
+      "unobserved_domains_remain_unknown",
+      "no_dns_firewall_pihole_or_other_vpn_qualification",
+      "no_readiness_launch_migration_or_routing_authority",
+      "no_clean_host_interoperability_h01_h12_or_nd08_closure_claim",
+      "actual_host_inspection_remains_separately_authorized"
+    ],
+    "invocation": null,
+    "launch_authorized": false,
+    "management_ready": false,
+    "migration_authorized": false,
+    "observed_domains": [],
+    "outcome": "BLOCKED",
+    "profile": null,
+    "routing_verified": false,
+    "unobserved_domains": [
+      "interfaces_tunnels",
+      "dns_topology",
+      "dns_ownership",
+      "firewall_backends",
+      "docker_presence",
+      "vpn_workloads"
+    ]
+  },
+  "ok": true
+}

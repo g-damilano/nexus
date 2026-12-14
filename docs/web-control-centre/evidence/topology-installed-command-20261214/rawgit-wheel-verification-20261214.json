@@ -1,0 +1,32 @@
+{
+  "wheel_sha256": "FBBCDF0D9C0DC2D03B8E167E9BB588BDDF8BFA7EEC708ED677881F2F79D525B7",
+  "wheel_bytes": 402209,
+  "member_total": 117,
+  "package_members": 112,
+  "dist_info_members": 5,
+  "stray_members": [],
+  "existing_members_raw_blob_equal": 110,
+  "new_members_pin_equal": 2,
+  "problems": [],
+  "tracked_src_nexus_not_packaged": [
+    "src/nexus/providers/.gitattributes"
+  ],
+  "members_with_cr": [],
+  "record_problems": [],
+  "entry_points": "[console_scripts]\nnexus-config = nexus.utilities.config_tools:main\nnexus-diagnostics = nexus.testing_cli:main\nnexus-management = nexus.management.bootstrap:main\nnexus-runtime = nexus.runtime_service:main\nnexus-secrets = nexus.utilities.secret_tools:main\nnexus-topology-preflight = nexus.management.topology_collector:main\n",
+  "wheel_marker": "Wheel-Version: 1.0\nGenerator: setuptools (83.0.0)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+  "requires_python_line": "Requires-Python: >=3.11",
+  "metadata_has_cr": true,
+  "metadata_cr_matches_old_wheel_pattern": true,
+  "old_wheel_dist_info_cr": {
+    "nexus_router-0.1.0.dist-info/METADATA": true,
+    "nexus_router-0.1.0.dist-info/WHEEL": false,
+    "nexus_router-0.1.0.dist-info/entry_points.txt": false,
+    "nexus_router-0.1.0.dist-info/top_level.txt": false,
+    "nexus_router-0.1.0.dist-info/RECORD": false
+  },
+  "readme_first_line_in_metadata": true,
+  "readme_sha256": "9E2C30F6778C4CAE014F89846488958E52F266FAC19338CAECAC4D07A7867D65",
+  "readme_has_cr": false,
+  "console_entry_count": 6
+}

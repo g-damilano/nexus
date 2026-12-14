@@ -28,6 +28,7 @@ ENTRY_POINTS = (
     "nexus-management = nexus.management.bootstrap:main\n"
     "nexus-runtime = nexus.runtime_service:main\n"
     "nexus-secrets = nexus.utilities.secret_tools:main\n"
+    "nexus-topology-preflight = nexus.management.topology_collector:main\n"
 )
 DISTRIBUTION = "nexus_router-0.1.0.dist-info/"
 SOURCE_COMMIT = "c" * 40
@@ -64,7 +65,7 @@ def _with_record(files):
 
 
 def current_qualified_wheel(tag="current"):
-    """Synthetic canonical wheel: retained fixture plus the five console entries."""
+    """Synthetic canonical wheel: retained fixture plus the six console entries."""
     files = _read_zip(synthetic_wheel(tag))
     files[DISTRIBUTION + "entry_points.txt"] = ENTRY_POINTS.encode()
     return _rezip(_with_record(files))
@@ -324,10 +325,12 @@ def test_missing_entry_metadata_is_refused(tmp_path, qualified_inputs):
     assert not output.exists()
 
 
-def test_entry_targets_must_be_exactly_five_and_bound(tmp_path, qualified_inputs):
-    four = ENTRY_POINTS.replace("nexus-runtime = nexus.runtime_service:main\n", "")
-    replaced = wheel_with_entry_override(four)
-    pair = write_pair(tmp_path, replaced, synthetic_proof(replaced), "four-entries")
+def test_entry_targets_must_be_exactly_six_and_bound(tmp_path, qualified_inputs):
+    # Admitted exact-set extension 2026-12-14: five entries (any one removed)
+    # is now a count mismatch, and the sixth topology target is bound exactly.
+    five = ENTRY_POINTS.replace("nexus-runtime = nexus.runtime_service:main\n", "")
+    replaced = wheel_with_entry_override(five)
+    pair = write_pair(tmp_path, replaced, synthetic_proof(replaced), "five-entries")
     output = tmp_path / "absent"
     with pytest.raises(ValueError, match="wheel_proof_entry_mismatch"):
         current.build_current(output, *pair, SOURCE_COMMIT, 8766)
@@ -336,6 +339,24 @@ def test_entry_targets_must_be_exactly_five_and_bound(tmp_path, qualified_inputs
         ENTRY_POINTS.replace("nexus-management = nexus.management.bootstrap:main",
                              "nexus-management = nexus.management.bootstrap:other"))
     pair = write_pair(tmp_path, tampered, synthetic_proof(tampered), "tampered-entry")
+    output = tmp_path / "absent"
+    with pytest.raises(ValueError, match="wheel_proof_entry_mismatch"):
+        current.build_current(output, *pair, SOURCE_COMMIT, 8766)
+    assert not output.exists()
+    topology_tampered = wheel_with_entry_override(
+        ENTRY_POINTS.replace("nexus-topology-preflight = nexus.management.topology_collector:main",
+                             "nexus-topology-preflight = nexus.management.topology_collector:other"))
+    pair = write_pair(tmp_path, topology_tampered,
+                      synthetic_proof(topology_tampered), "tampered-topology-entry")
+    output = tmp_path / "absent"
+    with pytest.raises(ValueError, match="wheel_proof_entry_mismatch"):
+        current.build_current(output, *pair, SOURCE_COMMIT, 8766)
+    assert not output.exists()
+    topology_missing = ENTRY_POINTS.replace(
+        "nexus-topology-preflight = nexus.management.topology_collector:main\n", "")
+    pair = write_pair(tmp_path, wheel_with_entry_override(topology_missing),
+                      synthetic_proof(wheel_with_entry_override(topology_missing)),
+                      "missing-topology-entry")
     output = tmp_path / "absent"
     with pytest.raises(ValueError, match="wheel_proof_entry_mismatch"):
         current.build_current(output, *pair, SOURCE_COMMIT, 8766)
@@ -413,7 +434,9 @@ def test_inspect_current_wheel_binds_all_proof_fields(tmp_path, qualified_inputs
     assert inspected["source_commit"] == SOURCE_COMMIT
     assert inspected["package_count"] == 9
     assert inspected["console_scripts"]["nexus-management"] == "nexus.management.bootstrap:main"
-    assert len(inspected["console_scripts"]) == 5
+    assert inspected["console_scripts"]["nexus-topology-preflight"] == \
+        "nexus.management.topology_collector:main"
+    assert len(inspected["console_scripts"]) == 6
     assert set(inspected["package_sha256"]) == {
         name for name in _read_zip(raw) if name.startswith("nexus/")}
 

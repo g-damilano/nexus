@@ -59,8 +59,9 @@ HELPER_PASSWORD_FIRST_PRINT = ('print("Open the management URL to create your ad
                                'password.")').encode()
 SHA64 = re.compile(r"[0-9a-f]{64}")
 SHA40 = re.compile(r"[0-9a-f]{40}")
-ENTRY_TARGETS = 5
+ENTRY_TARGETS = 6
 MANAGEMENT_ENTRY = "nexus-management = nexus.management.bootstrap:main"
+TOPOLOGY_ENTRY = "nexus-topology-preflight = nexus.management.topology_collector:main"
 
 
 def digest(raw):
@@ -139,7 +140,8 @@ def _inspect_current(wheel_bytes, proof_bytes):
             parsed.read_string(archive.read(entry_names[0]).decode("utf-8"))
             entry_map = dict(parsed["console_scripts"])
             if (len(entry_map) != ENTRY_TARGETS or entry_map != entries
-                    or entry_map.get("nexus-management") != "nexus.management.bootstrap:main"):
+                    or entry_map.get("nexus-management") != "nexus.management.bootstrap:main"
+                    or entry_map.get("nexus-topology-preflight") != "nexus.management.topology_collector:main"):
                 raise ValueError("wheel_proof_entry_mismatch")
     except zipfile.BadZipFile:
         raise ValueError("wheel_zip_rejected") from None

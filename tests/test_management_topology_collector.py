@@ -33,16 +33,13 @@ is recorded as REJECTED source grammar, not as qualified evidence.
 """
 import json
 import sys
-from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
-from scripts import management_topology_collector as collector
-from scripts.management_topology_collector import (
+# Retargeted 2026-12-14 to the canonical packaged module (installed-command
+# slice); the scripts/ entry is now a compatibility reexport wrapper.
+from nexus.management import topology_collector as collector
+from nexus.management.topology_collector import (
     CONTRACT,
     EXIT_CODES,
     MAX_INIT_COMM_BYTES,
@@ -56,7 +53,7 @@ from scripts.management_topology_collector import (
     collect_systemd_presence,
     main,
 )
-from scripts.management_topology_preflight import (
+from nexus.management.topology_preflight import (
     DOMAINS,
     MANAGEMENT_PORT,
     evaluate_topology,

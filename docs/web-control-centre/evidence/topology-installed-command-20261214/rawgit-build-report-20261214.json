@@ -1,0 +1,17 @@
+{
+  "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:29:05) [MSC v.1942 64 bit (AMD64)]",
+  "executable": "C:\\ProgramData\\anaconda3\\python.exe",
+  "setuptools": "83.0.0",
+  "wheel": "0.47.0",
+  "network_events": [],
+  "custodian": {
+    "candidate_parent": "27876285cfef7de558645d148fa3aa5d81a9826d",
+    "admitted_overlays": [
+      "pyproject.toml",
+      "src/nexus/management/topology_collector.py",
+      "src/nexus/management/topology_preflight.py"
+    ],
+    "note": "README.md and the 110 existing src/nexus members are raw Git blobs of the parent (per-file git cat-file), not overlays. This record is not committed-source proof; no publisher claim."
+  },
+  "built": "nexus_router-0.1.0-py3-none-any.whl"
+}

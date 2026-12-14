@@ -3,7 +3,9 @@ from copy import deepcopy
 
 import pytest
 
-from scripts.management_topology_preflight import (
+# Retargeted 2026-12-14 to the canonical packaged module (installed-command
+# slice); the scripts/ entry is now a compatibility reexport wrapper.
+from nexus.management.topology_preflight import (
     CONTRACT, DIAGNOSTICS, DNS_PORT, DOMAINS, FIREWALL_BACKENDS, MANAGEMENT_PORT, PAIRS,
     PROTECTED_PATHS, evaluate_topology, topology_contract,
 )
@@ -425,7 +427,7 @@ def test_module_imports_are_pinned_to_the_approved_stdlib_set():
     import ast
     from pathlib import Path
 
-    import scripts.management_topology_preflight as module
+    import nexus.management.topology_preflight as module
 
     tree = ast.parse(Path(module.__file__).read_text(encoding="utf-8"))
     imported = set()
@@ -454,7 +456,7 @@ def test_module_has_no_dynamic_import_or_code_execution_vectors():
     import ast
     from pathlib import Path
 
-    import scripts.management_topology_preflight as module
+    import nexus.management.topology_preflight as module
 
     tree = ast.parse(Path(module.__file__).read_text(encoding="utf-8"))
     offenders = []

@@ -1,0 +1,20 @@
+{
+  "import_files": [
+    "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\topology-installed-command-20261214\\venv-312\\Lib\\site-packages\\nexus\\management\\topology_collector.py",
+    "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\topology-installed-command-20261214\\venv-312\\Lib\\site-packages\\nexus\\management\\topology_preflight.py"
+  ],
+  "import_ok": true,
+  "no_args_exit": 0,
+  "no_args_out": "Read-only Linux coexistence preflight collector (ND-02, source-only slice).\nusage: nexus-topology-preflight\n       --collect --profile {DIRECT-SERVER|LOCAL-DOCKER}\n       --invocation {direct|local}\nRead-only Linux passive inspection. With no arguments nothing is read.\n",
+  "no_args_usage_ok": true,
+  "no_args_stderr": "",
+  "help_exit": 0,
+  "help_usage_ok": true,
+  "python_im_help_exit": 0,
+  "python_im_usage_ok": true,
+  "collect_exit": 2,
+  "collect_outcome": "BLOCKED",
+  "collect_code": "non_linux_platform_unsupported",
+  "collect_no_authority": true,
+  "installed_evaluator_sha256": "4B63F53513CFD207FA33C108686BE3FE13AF159016B3A111686500ACD2E04435"
+}

@@ -1,0 +1,23 @@
+{
+  "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:29:05) [MSC v.1942 64 bit (AMD64)]",
+  "executable": "C:\\ProgramData\\anaconda3\\python.exe",
+  "setuptools": "83.0.0",
+  "wheel": "0.47.0",
+  "network_events": [],
+  "overlays": [
+    "pyproject.toml",
+    "scripts/management_topology_collector.py",
+    "scripts/management_topology_preflight.py",
+    "scripts/package_linux_server_current.py",
+    "src/nexus/management/topology_collector.py",
+    "src/nexus/management/topology_preflight.py",
+    "nexus/management/topology_collector.py",
+    "nexus/management/topology_preflight.py",
+    "tests/test_management_topology_collector.py",
+    "tests/test_management_topology_preflight.py",
+    "tests/test_management_entry_boundary.py",
+    "tests/test_linux_server_package_current.py",
+    "tests/test_topology_installed_command.py"
+  ],
+  "built": "nexus_router-0.1.0-py3-none-any.whl"
+}

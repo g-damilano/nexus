@@ -43,6 +43,7 @@ nexus-config = "nexus.utilities.config_tools:main"
 nexus-secrets = "nexus.utilities.secret_tools:main"
 nexus-diagnostics = "nexus.testing_cli:main"
 nexus-management = "nexus.management.bootstrap:main"
+nexus-topology-preflight = "nexus.management.topology_collector:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

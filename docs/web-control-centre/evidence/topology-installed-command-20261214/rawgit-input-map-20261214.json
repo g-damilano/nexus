@@ -1,0 +1,934 @@
+{
+  "summary": {
+    "parent": "27876285cfef7de558645d148fa3aa5d81a9826d",
+    "inputs": 115,
+    "git_blob_inputs": 112,
+    "overlay_inputs": 3,
+    "git_blob_files_with_cr_in_raw_blob": [],
+    "overlay_files_with_cr": [
+      "pyproject.toml"
+    ]
+  },
+  "input_map": [
+    {
+      "path": "README.md",
+      "origin": "git-blob",
+      "blob_oid": "9949060bb39d5871dcde687ac572a47a0fc842ca",
+      "sha256": "9E2C30F6778C4CAE014F89846488958E52F266FAC19338CAECAC4D07A7867D65",
+      "bytes": 55296,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/__init__.py",
+      "origin": "git-blob",
+      "blob_oid": "086472a3ddeccc6f5af20285fea25b9ece78c43a",
+      "sha256": "B545263251DEEFFD3B6E7B2A21379BD110010825C54632DDE8D30578A0101E81",
+      "bytes": 1007,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/cli.py",
+      "origin": "git-blob",
+      "blob_oid": "dc029597c578999501fde75b97b44ab5bdfc79b5",
+      "sha256": "41EB81BD4BEB0CB36B8EB8628D3237A7EDED400988ED0A85D7B8AB693B8B1FA2",
+      "bytes": 17854,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/config.py",
+      "origin": "git-blob",
+      "blob_oid": "cef37f973f68239feb5e9e75234191f51ab93938",
+      "sha256": "DB9FA18703F5F2444F8CBD70D42B71F406A63DC8A3CF7E285694CBC896D33B0B",
+      "bytes": 2643,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/connection_pool.py",
+      "origin": "git-blob",
+      "blob_oid": "c38909c50d7c28cb9248dc710ed7d090281b6bab",
+      "sha256": "2FB8623BCEA531AB12BD9D4F67B24610DF2D6A8D730A92ACFD3597A62A99C450",
+      "bytes": 1417,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/controllers/__init__.py",
+      "origin": "git-blob",
+      "blob_oid": "70f74a637d9613926b711c68f08a61e4077df443",
+      "sha256": "793DC01343EAEBEF3AE82E17CBA6990803617F14A79C2ACB6881EDD7B175F561",
+      "bytes": 140,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/controllers/base_controller.py",
+      "origin": "git-blob",
+      "blob_oid": "66a5d021e38dd881c06c27fdccdd8a7753ce0e83",
+      "sha256": "D547CB136474EEF8144FFF743EDE1F2574AD40306F4327FEEA8F49ECFDDCE805",
+      "bytes": 10835,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/controllers/connection_controller.py",
+      "origin": "git-blob",
+      "blob_oid": "b69a30de3788df7785da051ea241fce1c4fad7df",
+      "sha256": "B0A4F894AB5824557CF97D259F54E726E758BB3A458DB633B9D5B19868F6EA9A",
+      "bytes": 28577,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/controllers/transaction_controller.py",
+      "origin": "git-blob",
+      "blob_oid": "dc35b2033c799c2438a884ecf3c9dbb570fa254c",
+      "sha256": "963552C56353963CD4BD0FF46CB4CF0CFA6F8D529C30EA8DF0463E05183E4757",
+      "bytes": 10891,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/database/db_handler.py",
+      "origin": "git-blob",
+      "blob_oid": "2d654a3e818afea7f03e41839081773e45c1aba1",
+      "sha256": "C4F55CB711A8CAC3030012BA2CC661277F8C829FB0F90E7F36AD14DAF437C545",
+      "bytes": 7218,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/debug/__init__.py",
+      "origin": "git-blob",
+      "blob_oid": "fc05577d023ab722e4ca83dec2d6f7f608a1242f",
+      "sha256": "2CB4100D7458FF6347AE4E2ABF8061249726470F3C8ACB8EEF537CDB582CC71A",
+      "bytes": 173,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/debug/connection_flow_tracer.py",
+      "origin": "git-blob",
+      "blob_oid": "e9807daf5d4a02ca756fc08415d03a824a391e54",
+      "sha256": "87C74F1D3DB1267539981B35373917114008A2A3ABBE3146F0A2031C75AF7C85",
+      "bytes": 5261,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/executors/__init__.py",
+      "origin": "git-blob",
+      "blob_oid": "50dd75ed4ea0e986ade943108ad4a877d020cf0a",
+      "sha256": "B2F779B6380DAA2EF7575D2474C9894C0492268F8A1742ADCDBF2CD69D6C877F",
+      "bytes": 130,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/executors/base_executor.py",
+      "origin": "git-blob",
+      "blob_oid": "8f72d40b2cf369acfc734ba85a64034a13d0462a",
+      "sha256": "158BAF9C8E1B2C1DB0DDCCF0654D9C229B8A5DFB0DF61C03A16A2EA7DC743BF5",
+      "bytes": 7734,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/executors/connection_executor.py",
+      "origin": "git-blob",
+      "blob_oid": "3c879983cdd2b989100f4e8fa40ee8c3c31303d6",
+      "sha256": "805797681FD5F169B1239D6C380E75F9572BD5681C7254D91D7E1123D228CE51",
+      "bytes": 114129,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/executors/transaction_executor.py",
+      "origin": "git-blob",
+      "blob_oid": "3613e1c3163cef146e77c25505d89506a6bb1252",
+      "sha256": "F2AB6C319B863CA7B0C9DB58BDA27564C7954D00F9D48AFD5E1E6851D6C1498E",
+      "bytes": 2832,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/log_compat.py",
+      "origin": "git-blob",
+      "blob_oid": "82a8d786bfc2ffd57b4f7f968a5c0fe03bb9a96a",
+      "sha256": "883D7B4AA78897FDB5DC3FE892F21346F4ABBB488AEF144CAD0F7D40F0C0D659",
+      "bytes": 110,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/logger.py",
+      "origin": "git-blob",
+      "blob_oid": "5a96523cdaa2e7f0108862f52f76875fa65a8f2d",
+      "sha256": "F136D24F9EB93ED19AA77FD3EBAE574F29D948DA394CA35BCCA3B5DB255B4C46",
+      "bytes": 274,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/__init__.py",
+      "origin": "git-blob",
+      "blob_oid": "41c4dd2eed76fd2aaad1cac4e7ea48b9adb9da93",
+      "sha256": "B65E1B334499615F50DB46C6F9219CA7BF6D3D7D29DAE495AE7CC2F5FFCF6B4B",
+      "bytes": 57,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/accounts.py",
+      "origin": "git-blob",
+      "blob_oid": "3be46aab0004ddd0c7fff791f1e1c117756b3c97",
+      "sha256": "39FEBBD3350D487976F24EF0C66752DA130D6A26154BEE3B3AE6CAFC683DE500",
+      "bytes": 24882,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/admin_auth.py",
+      "origin": "git-blob",
+      "blob_oid": "096a819d7d91970b23ee80fe2f981c559fa9e187",
+      "sha256": "3C582FD3DE18696290C59C695C7B7DBE6FF0637328AD17970DAFC381EA289CA0",
+      "bytes": 9249,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/archive_custody.py",
+      "origin": "git-blob",
+      "blob_oid": "7697a275bdfeb3e74258b1b11d8dc3105dd69195",
+      "sha256": "846899DCAB68C3204950A7C6B8909242C6053CAD61028A14F33E821996DC08E0",
+      "bytes": 7988,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/bootstrap.py",
+      "origin": "git-blob",
+      "blob_oid": "cc8d0da62c46f78073c83f5db9c375f88156304f",
+      "sha256": "528AB95363F1CDF0D5D85804B1B271C5751C0FC930FBEEDEEB779B8C038032D1",
+      "bytes": 15010,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/configuration.py",
+      "origin": "git-blob",
+      "blob_oid": "5eec75d414f9c4a7cb3901c7ca263a41f2f6e560",
+      "sha256": "EE091B545613B971EAAAD71319257337045C98B91582792214AEA4E032283A96",
+      "bytes": 28758,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/container_transport.py",
+      "origin": "git-blob",
+      "blob_oid": "103ce64ba5775e07bda57126bc5e59901de30f80",
+      "sha256": "6D57363D2E45D67EDAB2B1431010CC1662B2E9CF9E414AE68768646E62570971",
+      "bytes": 5937,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/diagnostic_history.py",
+      "origin": "git-blob",
+      "blob_oid": "f9b0416dcb2ceda6f9efabe3a9c572dd72cec8e0",
+      "sha256": "79C5B3C1A4E919BFB384D85184D3EAA3F4DFFEB64760A0AAC4C35774B6295830",
+      "bytes": 9970,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/diagnostics.py",
+      "origin": "git-blob",
+      "blob_oid": "6651af520316ef111c8d2175aca36c90174ac40f",
+      "sha256": "B789F310434D93159A3108A87656A3B524AF39315453B0585EACFAB8B59365F8",
+      "bytes": 19366,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/events.py",
+      "origin": "git-blob",
+      "blob_oid": "e780168f1f1c0ec31242288c2da1b40aa85622f1",
+      "sha256": "6164E6FD14E96419F670B844D6A03EBE9819D2DB59591236FC63D28AB0247D23",
+      "bytes": 6558,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/history_recovery.py",
+      "origin": "git-blob",
+      "blob_oid": "27d1f939e49c1328d2734e8fb1fe0187f37692c5",
+      "sha256": "38A5DA7A241B3529EBA722E8AB1CFC4B0105ECF747B4C57A2C092CF5F5F5670C",
+      "bytes": 12946,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/integration.py",
+      "origin": "git-blob",
+      "blob_oid": "7be0d926461291a46f7c09dc827cb87303715f62",
+      "sha256": "B0F3715E4BE1B5F316F57F16FFC7E984AB9F6DB23C3B123EA3DAC679A97B835C",
+      "bytes": 11273,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/inventory_report.py",
+      "origin": "git-blob",
+      "blob_oid": "b35345e26c911167075919ba6ac8959b2581b469",
+      "sha256": "ADD4C0D85753FDDCF7FD66CD124DE1C720852D5909AEBA942657433374F4B9B9",
+      "bytes": 23187,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/inventory_review.py",
+      "origin": "git-blob",
+      "blob_oid": "757e131ade9933ad91c6853de09b9779bd146451",
+      "sha256": "321E11D8067AD916560883B7F830B2F195A54C64D9959073A73DBAC4B4C12DCF",
+      "bytes": 27134,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/namespace_probe.py",
+      "origin": "git-blob",
+      "blob_oid": "43ec4bc6dfa10495c96a37202b9aa5a801f9a5b8",
+      "sha256": "795CBDA7CCC70FC8602A4D39276D1356BDB67B17C6184F236E87DD4B326AA064",
+      "bytes": 15175,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/namespace_worker.py",
+      "origin": "git-blob",
+      "blob_oid": "2d19b5386bb9773bb8a35505412e07d3255db48c",
+      "sha256": "057B554CA9954224C810A94506F02FE72178D80B7CFB4E6950002A9D7E038E24",
+      "bytes": 13301,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/probe_broker.py",
+      "origin": "git-blob",
+      "blob_oid": "17830ee1887f65c84489da35bc9ed60d329934c0",
+      "sha256": "7A9BF06AB16B8943C710A09053091AD51CB4C05526FD353E252EBF7C5870D5E5",
+      "bytes": 15577,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/probe_custody.py",
+      "origin": "git-blob",
+      "blob_oid": "4bed1d3cb97b325787c814019c83c1cdbd53949f",
+      "sha256": "3F8142C8D04F639311406259A3B584A9415ECFB1888C83314B2AF7899B7A1B28",
+      "bytes": 3821,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/probe_service.py",
+      "origin": "git-blob",
+      "blob_oid": "aa32fd3c18e5c000467d8da467270ac9a6112235",
+      "sha256": "45DF6CF1666ED8FCB7A676332F352C4BF34610CAD3E7213168CF7C3B8D2255BB",
+      "bytes": 11297,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/probe_socket.py",
+      "origin": "git-blob",
+      "blob_oid": "b8f2e8106b20ccc9131124416e8131cd09827d91",
+      "sha256": "23122188C22B1D0D5C09766DC30D9217D02C93890B590F2DC5A54E15AA88B8C6",
+      "bytes": 6293,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/probe_supervisor.py",
+      "origin": "git-blob",
+      "blob_oid": "ff0677d3c406336655be4ea080feaaedfb6e211d",
+      "sha256": "1BC17E4EBCB4C2553356369532AB1D863BDCB98DD2E089B9396F18B2438AD9E9",
+      "bytes": 16906,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/profile_library.py",
+      "origin": "git-blob",
+      "blob_oid": "41871dccde313523f492e65dd1c64aa2dbf0cc9b",
+      "sha256": "265E5AD9C35BEB22EB463D68BDA50C96A5895D3C84C9857BB6A6D2F6DCFCEBF2",
+      "bytes": 19169,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/provider_sample_verifier.py",
+      "origin": "git-blob",
+      "blob_oid": "5cb10ffca9cb0f6de10381002028804d47a9da95",
+      "sha256": "CF68E1490E01EFC7D2CFC6174914CA9D4FDA2F697EBD37D41194FEAF627A6D24",
+      "bytes": 42258,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/provider_settings_integration.py",
+      "origin": "git-blob",
+      "blob_oid": "43283bc32e7a1e8b0687e8a9df8e48e0c5a22eca",
+      "sha256": "3908412340BDDEDB2A274DF1D5EFAADCF6E223A645E9AD8C02B5C6DFDB29EC6F",
+      "bytes": 7466,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/provider_setup.py",
+      "origin": "git-blob",
+      "blob_oid": "c20e2b6936864372a5b19ac169e2b9c331925f38",
+      "sha256": "59A9834F718377FEA307C2F2BF72CBB31FBFD274A42D69AFFA974F23A9BA7FDC",
+      "bytes": 39647,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/qualification.py",
+      "origin": "git-blob",
+      "blob_oid": "46e21629cc1aa4db3efcbbafb9b35852480cf971",
+      "sha256": "218A8A6E3CCB8B4D1D8837C6F6A055AB9BF437980D263716DA6572CAA1B5BA4C",
+      "bytes": 17300,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/qualification_fence.py",
+      "origin": "git-blob",
+      "blob_oid": "1e4e50e90fb2945cd67e35d8cd490a18174243de",
+      "sha256": "4AD79D778D16C3A0FFE1EB3372B747F5AE5E3AD4AE4DDB60842050F4947AB3C5",
+      "bytes": 1971,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/runtime_adapter.py",
+      "origin": "git-blob",
+      "blob_oid": "03e61f87116150016c548ca42c0406098cbdba12",
+      "sha256": "8717AE4B16F175022B8AABD9F43E8081C34C9659CE7F319DB208ADB2DCF8316F",
+      "bytes": 7744,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/server.py",
+      "origin": "git-blob",
+      "blob_oid": "18d7844532dc678c7e6c5853dcfa7cae5d43d2d5",
+      "sha256": "C6374842B2C2B9BCCA60446D92F54075363AC69A27F6622E289D531C8DF3AB58",
+      "bytes": 78016,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/service_assets/nexus-management.service",
+      "origin": "git-blob",
+      "blob_oid": "8b98be9a05ebaa3a7c04fb9fb4e3f490d41d7f56",
+      "sha256": "A3F5E044A769EA5E76A867F9ACE6FD7140B8589E4A4712DBB986567BA043B783",
+      "bytes": 822,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/service_assets/nexus-probe.service",
+      "origin": "git-blob",
+      "blob_oid": "694af60919390eef3e1d1adf969bfbebed209a1f",
+      "sha256": "A06B105A3C40F76C4A8D7800CF52719DA95AE7DB378EA60891ECBD79E6811B4C",
+      "bytes": 1174,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/service_assets/nexus-probe.socket",
+      "origin": "git-blob",
+      "blob_oid": "eb4b8be0bd5962fa862374f83f43003a3ccb969a",
+      "sha256": "455B1C5D9D8305B91AEA269793649EC2D027E91741B0CE5221B65A5EAC711E59",
+      "bytes": 305,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/service_assets/nexus.sysusers",
+      "origin": "git-blob",
+      "blob_oid": "7795412d9783b196555e3e47a9fcbb32651eeb03",
+      "sha256": "EDE54AF8D5729EDD35BFA9E2CA824D4E1078F5D4B88E563E49E829C450A3B51A",
+      "bytes": 72,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/service_assets/probe-policy.disabled.json",
+      "origin": "git-blob",
+      "blob_oid": "4cba2500c7d7e76a8fa0aaaf7c84e6b86c6d5266",
+      "sha256": "C000A7D86A127BB078A12B98972CAF252AC91B6FFCC67D1AB5875B4F8C02DF0F",
+      "bytes": 30,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/service_assets/service-contract.json",
+      "origin": "git-blob",
+      "blob_oid": "e22ac16ce072c7b7681dc55d3427e1f24fe37051",
+      "sha256": "E2A528F6404AF0F591ADB96039F2C69B4C3A646906155C1A79D006A280132BBD",
+      "bytes": 117,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/service_control.py",
+      "origin": "git-blob",
+      "blob_oid": "f270ffe88a9b07cacf078ab4e1bec4fec2143553",
+      "sha256": "FD213E6F1A50EF25667FF23EB6B5A9E66C5D05729BA2184841A2F2110FB490A0",
+      "bytes": 19282,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/service_packaging.py",
+      "origin": "git-blob",
+      "blob_oid": "b2512bf74f6207e2ebadcd3b6629be44a5c8fd64",
+      "sha256": "2995005C9DB1972F7D1FB81B639F099DDD8F0537D149366502133FAADEECFDF3",
+      "bytes": 16454,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/state_recreation.py",
+      "origin": "git-blob",
+      "blob_oid": "d724b5c9a3fa0205bbd1e7575f64a4fe6e56dad3",
+      "sha256": "E9A7FC9B2A71E4A2055A32D09D5B1A902F01D78ABAC7E19A4F56A08C78110301",
+      "bytes": 9164,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/static/app.js",
+      "origin": "git-blob",
+      "blob_oid": "46249a6956bb040ba6d18752de241414ad9262f1",
+      "sha256": "BBA47BD70372DCF9D7D2E66DC3A83FD5EFECC09EBFB9140E2F1C9BC0BF43A728",
+      "bytes": 203170,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/static/components.css",
+      "origin": "git-blob",
+      "blob_oid": "cca6ffe49cbe588c63f1f9bdebcd7811e2f0d882",
+      "sha256": "9544E5B5A831DE89C8A855486E6DAC26B131B0918D33BD2465228B583A3A2C20",
+      "bytes": 7656,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/static/icons.svg",
+      "origin": "git-blob",
+      "blob_oid": "9986cd8c5fd1d7c21e398ba4992d4a22f019848c",
+      "sha256": "926CFACDDEC327D29CEB1FD2281CFCF61ED8AFCDD5AEB6AC1759B2CB5C2D5CB1",
+      "bytes": 5090,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/static/index.html",
+      "origin": "git-blob",
+      "blob_oid": "d19fb26ecd5f3047909f2482185f612283251cce",
+      "sha256": "01A276CD3DECD3B75D48B640CA3AD2C412F8D62C37C6FA690F1CDBA5CDAF3EDC",
+      "bytes": 37053,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/static/nexus-mark.svg",
+      "origin": "git-blob",
+      "blob_oid": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+      "sha256": "EA2E79BD2FF36C4DC32621984DF03C146B617AD2E870D4B0566AAB48516824FF",
+      "bytes": 587,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/static/style.css",
+      "origin": "git-blob",
+      "blob_oid": "ad5c0265e082319e2eecc0877b34c7ab061d69ae",
+      "sha256": "29839E3F9EC5C246295B2E4A65FD92B687C0CFC6CA353200061010610872E416",
+      "bytes": 3374,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/static/tokens.css",
+      "origin": "git-blob",
+      "blob_oid": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+      "sha256": "F8E6D7365A6C68106492E869632857DB3524FF078F47431F4ACDA60B26C64863",
+      "bytes": 1397,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/management/status_projection.py",
+      "origin": "git-blob",
+      "blob_oid": "7307f0ee3ef6a21a59f59630f051a7a84ffbbb6c",
+      "sha256": "5655E53600A1CA537DE66927B32641F9910649129775765E2A5ED02247480F38",
+      "bytes": 13596,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/nexus_config.sample.json",
+      "origin": "git-blob",
+      "blob_oid": "b5920d66e86cc680170fa29a95d2b5591dd435ca",
+      "sha256": "00596E4153032FB1B14E60B50686F23D559D5B8ED9BA4B8FDC87D3075FEBF8ED",
+      "bytes": 1141,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/observability/__init__.py",
+      "origin": "git-blob",
+      "blob_oid": "ce585438ca2ca3f869d3ebd8dccac9b7714eea4b",
+      "sha256": "01D94E30BF7A3DBDA0F1DC49916E6ABECA186884BD129A31FB74F27B73160906",
+      "bytes": 179,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/observability/metrics_server.py",
+      "origin": "git-blob",
+      "blob_oid": "a997c1a082dbe94f16f7a67672fb19cbd48bd3a4",
+      "sha256": "B774F598841A2B38B7B5880CB060AF1BBBAC45FE75C57CC6250C747CED5FE00C",
+      "bytes": 1980,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/observability/prometheus.py",
+      "origin": "git-blob",
+      "blob_oid": "f911bf825ec344a1c9cd1d48ea1aa9ba38ed40b3",
+      "sha256": "85BDE5BC2A039AA7FF60774B516274020FDD4AF39B4414FD55BA84CC71D93532",
+      "bytes": 4364,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/observability/runtime_logs.py",
+      "origin": "git-blob",
+      "blob_oid": "5408f510ed24aa521fd3093bce7c4dab2c274ae6",
+      "sha256": "883AA59568F9814450086876D67944E79484A0201054E776D7571DB204C96230",
+      "bytes": 8559,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/providers/.gitattributes",
+      "origin": "git-blob",
+      "blob_oid": "54cd3487b9f1d1cb62155df749d32fe86351e528",
+      "sha256": "E6EB0F2733FB6671C58E3E97610585AA7B9DAF29A58403A958B32D8971A1C7BC",
+      "bytes": 32,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/providers/README.md",
+      "origin": "git-blob",
+      "blob_oid": "ba54d2eb2fdfacb7f471fb865e53ec9ec28e5023",
+      "sha256": "4673B207DE34C2875934C7DC86ED7B07DEED7E7D4AA7489CC6631B4B00C5A1E4",
+      "bytes": 1905,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/providers/__init__.py",
+      "origin": "git-blob",
+      "blob_oid": "b1e9329f8b107777e66f6b3c7e515401b6720024",
+      "sha256": "2A8C76CC9AEFD504076F75E8F30EFE20DB82FB47965C067DEE50E25183CBBDEE",
+      "bytes": 80,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/providers/acquisition.py",
+      "origin": "git-blob",
+      "blob_oid": "707dea07710517fc897d35a33afc90cbce94b25e",
+      "sha256": "4109CA308050D868E09357C8401FF596A9121B74290A3814512ECF60069EAA85",
+      "bytes": 22475,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/providers/index.json",
+      "origin": "git-blob",
+      "blob_oid": "45896a2852107d7b41984d6826e2282d8e4dfaf6",
+      "sha256": "3166060A47D66F0997C5F2798C591996A3E89BA0DACF2A97D9A82B113FF93344",
+      "bytes": 74,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/providers/library.py",
+      "origin": "git-blob",
+      "blob_oid": "5cb06fa7ce27606e67e7719083f914204fc15e7e",
+      "sha256": "26015E1E55643422AA559FC86BDAA9C17D8B9552E8C90E48410BD3973638FF0C",
+      "bytes": 9221,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/providers/local_transport.py",
+      "origin": "git-blob",
+      "blob_oid": "187cc9451472402602a48194e3758ee723d006f4",
+      "sha256": "F4C14499CA09DD9840927ABC0B54290287049886A65EEBC86DB5B05CCC005FBB",
+      "bytes": 8831,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/providers/public_data.py",
+      "origin": "git-blob",
+      "blob_oid": "86271a2b96fc46af55e807cff4b51cc8e8668116",
+      "sha256": "FF1FF5A06F9BBF816975A8D137C27DEB6A0D057D9167664902B05184EF93BBB1",
+      "bytes": 4778,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/proxy/__init__.py",
+      "origin": "git-blob",
+      "blob_oid": "6376e87ee1dd3f0e63eee3a96d725f71fedf6398",
+      "sha256": "B5A0F4B33D54C9878E523A787729FD0B2D0687EC695FC080B4573EDE9252B3BF",
+      "bytes": 62,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/proxy/proxy_controller.py",
+      "origin": "git-blob",
+      "blob_oid": "7298185bf535a46194786295432d0fc8f5543a68",
+      "sha256": "C7BE503EEDA79CA5F50870CB748B4DB0195849A841892CD6981F1FF784E89208",
+      "bytes": 23144,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/proxy/proxy_executor.py",
+      "origin": "git-blob",
+      "blob_oid": "542b7ab57961412d6849d7654884e93240209d07",
+      "sha256": "4A2DCAF553DB85D346E5A2DE7716B364A956E0F4F39208D3937B2F505281F7EA",
+      "bytes": 2139,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/proxy/proxy_listener.py",
+      "origin": "git-blob",
+      "blob_oid": "69dcd8533fceed2758dfbe9b35d6ca682cdcc2e5",
+      "sha256": "FCF146E09D54B810467F6BAC693ED8C9184F71831C26404949E53B4C8154E0E3",
+      "bytes": 29975,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/runtime.py",
+      "origin": "git-blob",
+      "blob_oid": "dc9af70cbae04f4dfc76bda315511b09f0a5a438",
+      "sha256": "AA05FA8EF01D66364B3B81D97E3AA056C6B9EF878AFA06F79D8D9E151394A1D1",
+      "bytes": 35926,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/runtime_config.py",
+      "origin": "git-blob",
+      "blob_oid": "1446fea3dab64fa90a578af21d112d198316d829",
+      "sha256": "71887481DC41ADC9B78F4357FA86D92FE60182F16C1018BD2F1B368D7783241C",
+      "bytes": 21075,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/runtime_service.py",
+      "origin": "git-blob",
+      "blob_oid": "6aeb027887399a50020b41050134f1858f6285a2",
+      "sha256": "3FC8138AEF818EC4CF0DB41C7D9955817C7651D20C27AF3D340C3ADCA98FDF8A",
+      "bytes": 723,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/testing_cli.py",
+      "origin": "git-blob",
+      "blob_oid": "976c85cedc41b7e15f3cfc6368ff5f5feb563780",
+      "sha256": "BCC8F01C3755C653A70BC40CC31A5496C3F32CEE905D53A0BF007F5EA77D06EE",
+      "bytes": 19286,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/tracers/__init__.py",
+      "origin": "git-blob",
+      "blob_oid": "fcac9ae490c1cef7f6d71214e5a5374de7e4df9e",
+      "sha256": "A4B0B7D03AC43344E8D36AB84E15CEA6A54EE478433F278C0A60534BB427E3E2",
+      "bytes": 120,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/tracers/base_tracer.py",
+      "origin": "git-blob",
+      "blob_oid": "48753875f0c2dd092e3d69a5b821d3a448c4f250",
+      "sha256": "3E8282BB7CEF31627F43679FEBDDCA740E4EBD6A5BB385293956CD45495D2457",
+      "bytes": 3427,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/tracers/connection_tracer.py",
+      "origin": "git-blob",
+      "blob_oid": "3ec6021339051b0cdc4fc68b9dce329d129b0537",
+      "sha256": "DE0339CBA85D20CBDE835F07198EA20098283EC9F4F1B2939CA451CCC796A08F",
+      "bytes": 5319,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/tracers/transaction_tracer.py",
+      "origin": "git-blob",
+      "blob_oid": "40ebe1125925d84ba69eee1f3441373e01cf7185",
+      "sha256": "44EB27388BF1429E5068F21B64F656F584E1F9B096AB62DC4561FBAA06B88988",
+      "bytes": 4519,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/utilities/__init__.py",
+      "origin": "git-blob",
+      "blob_oid": "d88c2e0ee2fd2f87a0ec87784d89a6c7c0a8e512",
+      "sha256": "5059B0B5D296D8A6BABC888465A6DA1D41EF0BDF3A06E3DA6B82CDA0448E013E",
+      "bytes": 508,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/utilities/config_tools.py",
+      "origin": "git-blob",
+      "blob_oid": "1084570213fc98fe402b185acc5e8481efc717d5",
+      "sha256": "45E3B4EEE93CB53D89D85F4D7EB401492557EC867CDC556402086716BE1F9306",
+      "bytes": 14136,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/utilities/credentials_store.py",
+      "origin": "git-blob",
+      "blob_oid": "e07d396d4107887e9a0128d6d7faa25df2d97fa6",
+      "sha256": "89132201AC3DDC0E6390837CDE17283F36C397748ACD1D10ADA9B9216C6C67F2",
+      "bytes": 1834,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/utilities/endpoint_selection.py",
+      "origin": "git-blob",
+      "blob_oid": "b8fe9a7fd5d5cf79faa620443f08d970537936ec",
+      "sha256": "8BD6F1D2436FC801B3A70E9E5473E81A5A651194ECA0B44C84C644FE3A16E78C",
+      "bytes": 1966,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/utilities/logger.py",
+      "origin": "git-blob",
+      "blob_oid": "840e8784bfa9e60ff17204169ffcdd73decdb515",
+      "sha256": "8A3AF066633F5DC94B8FDCD2F48376A2E86884AD7BB7EF9AE528C7B6F974E623",
+      "bytes": 4741,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/utilities/profile_inventory.py",
+      "origin": "git-blob",
+      "blob_oid": "359ee8b7a85f16aae5625ae7270853970bbe0472",
+      "sha256": "7FBCB07983AA704E4424B18FEF7B593142FB759531B53D7006AAF2FC09F28666",
+      "bytes": 15277,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/utilities/secret_tools.py",
+      "origin": "git-blob",
+      "blob_oid": "92cd996600d874e4b74ef7bb3041a7fd15389d04",
+      "sha256": "A23738FBFCBA3AAD23294C01F55EB830170EA126FADC1D83F6844191A792D5E8",
+      "bytes": 1368,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/utilities/secrets.py",
+      "origin": "git-blob",
+      "blob_oid": "4231d416c9a4727d188e829eb8e04e00dde16195",
+      "sha256": "D81B648CC048C15DCC15FAF9E91A5B9DEC925D27CBC55BDD07883526AD7705CB",
+      "bytes": 1285,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/utilities/vpn_populator.py",
+      "origin": "git-blob",
+      "blob_oid": "452be28d923ae50b519ac86b14dec62949cfef7f",
+      "sha256": "B0C9BB5AF6DA4FAD14AAA40428348DA30ADC70B674D2910BA2968A9F8D7F15C2",
+      "bytes": 8205,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/utilities/vpn_registry.py",
+      "origin": "git-blob",
+      "blob_oid": "47f792c5726adabc155b19799327b4b15024bd8d",
+      "sha256": "3441F5C2D912580384D2840A88EFF4A696A6FCC1099496FD6551280BF3CA42FD",
+      "bytes": 19657,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/utils/__init__.py",
+      "origin": "git-blob",
+      "blob_oid": "2b716f8635edffe40a90bd94c0cd952525c4c9aa",
+      "sha256": "7B90421021502CD4B7D2E735C0FFE6F11F3A60391FC664C5EEA64E2708ED3E69",
+      "bytes": 384,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/utils/async_tools.py",
+      "origin": "git-blob",
+      "blob_oid": "2b08f88a401c87feee66a6de93c017b8a688ca9c",
+      "sha256": "D9CB22898AD3F99CCB0FC5D1304552DCDE97CBB263134FEE53F1673412C91278",
+      "bytes": 8011,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/utils/credentials_store.py",
+      "origin": "git-blob",
+      "blob_oid": "34f404288017cfe4192b04676c66a4700e5e3fab",
+      "sha256": "D11959621A0791D58B6CA005506F232D86BB7B5D7883CF354D96C7183D1A419A",
+      "bytes": 501,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/utils/policies.py",
+      "origin": "git-blob",
+      "blob_oid": "ee63086d9fee9867c23e5821e82713625a6a0edd",
+      "sha256": "C9926FCF8B5105FA02AB9A5F2D3127FEEBC7176ABCD73801B2415347EC099F9E",
+      "bytes": 364,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/utils/structured_error.py",
+      "origin": "git-blob",
+      "blob_oid": "c81fe2b6f834f1dbd91bc84dbe998fe29f7b09d3",
+      "sha256": "ECF1C6135941A21A3EB6AC4C94E47107556D37355EA8F3FBF7007F5F3D47AD2A",
+      "bytes": 2512,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/utils/vpn_populator.py",
+      "origin": "git-blob",
+      "blob_oid": "5eea2e076930663b49af7dc04e43c62d92d85407",
+      "sha256": "CB0A96BDA5655511237A6C7A859B9C3BF2841535A8AE862BD49C6B98B107B19F",
+      "bytes": 2641,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/utils/vpn_registry.py",
+      "origin": "git-blob",
+      "blob_oid": "4ec327fe9560f6df590b7336cb65b4f8cf5a0e02",
+      "sha256": "C1F4570DD0236E288F3563A768388AF1DFB3B1EC68393FA5F4920B53DD94B259",
+      "bytes": 3479,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/utils/vpn_scoring.py",
+      "origin": "git-blob",
+      "blob_oid": "664e1cb0cdc97cf93e080346670a5daf0d04cc3c",
+      "sha256": "0C3082D7B8F85DDDE4A739CD14422C60B98AEF8FF1F541586932A703E38D07AB",
+      "bytes": 1230,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/vpn_loader.py",
+      "origin": "git-blob",
+      "blob_oid": "4df82bd04a8e436090d90692d40dc321ef4169b3",
+      "sha256": "82D6169B13083BCB0576E570E8A952F90D640D3C3899C56974830CABFDBB4CB0",
+      "bytes": 1576,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/wrappers/__init__.py",
+      "origin": "git-blob",
+      "blob_oid": "ccea589ddea73b76fce6245e2abed7e6b01db9ff",
+      "sha256": "93DBFA8B82A428045D644DE3C46164CBC763F46915D2143757570680AFF8A5B1",
+      "bytes": 139,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/wrappers/base_wrapper.py",
+      "origin": "git-blob",
+      "blob_oid": "a945352de44f2331c9e5688c27a10861b1273840",
+      "sha256": "D447623258C7D31640BC3C17D64425A7DED9E71C87ED3820BC95BC57E4086AAD",
+      "bytes": 3050,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/wrappers/http_wrapper.py",
+      "origin": "git-blob",
+      "blob_oid": "9e4c491006c33c477a083e11da9748ab2e51b8ca",
+      "sha256": "A19EE4028C273C002BE3C40C6FE348134406743B37F757F31D9D2B411ED16C30",
+      "bytes": 2404,
+      "cr_count": 0
+    },
+    {
+      "path": "src/nexus/wrappers/https_wrapper.py",
+      "origin": "git-blob",
+      "blob_oid": "9c3148279712d4d2fef986469dc237fafab148e2",
+      "sha256": "659DD254A7715D0C235F7C265200ABE76F4F7B760D331EABB05C118C1EE7F584",
+      "bytes": 532,
+      "cr_count": 0
+    },
+    {
+      "path": "pyproject.toml",
+      "origin": "admitted-overlay",
+      "sha256": "6060A2096A6599FD6DCDB28A8EA69324F76BC244B407B40EDF4344B05F85A35D",
+      "bytes": 2070,
+      "cr_count": 76,
+      "pin_match": true
+    },
+    {
+      "path": "src/nexus/management/topology_collector.py",
+      "origin": "admitted-overlay",
+      "sha256": "36D94C88669C68E16A40AA8DBA1DA77F8529347E6BBF6968C7D1F419C59596FA",
+      "bytes": 28597,
+      "cr_count": 0,
+      "pin_match": true
+    },
+    {
+      "path": "src/nexus/management/topology_preflight.py",
+      "origin": "admitted-overlay",
+      "sha256": "4B63F53513CFD207FA33C108686BE3FE13AF159016B3A111686500ACD2E04435",
+      "bytes": 17766,
+      "cr_count": 0,
+      "pin_match": true
+    }
+  ]
+}
