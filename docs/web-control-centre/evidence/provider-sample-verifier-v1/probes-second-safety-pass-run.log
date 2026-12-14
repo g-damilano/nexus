@@ -1,0 +1,10 @@
+OBSERVATION P1-late-spawn-custody: discarded_while_pending=False child_process_object_completed_after_discard=True custody_retained=True defect=no
+OBSERVATION P2-child-expired-guard: expired_rejected_by_boolean=False precedent_rejects_expired=True live_expired_connect_reached=False expired_disposition=raised:ValueError:sample_authority_expired live_valid_connect_reached=False valid_disposition=raised:ValueError:sample_authority_expired executor_shutdown_calls=0 defect=no
+OBSERVATION P3-cleanup-budget: result=success admission_timeouts=[30.0] cleanup_timeouts=[15.0] cleanup_timeout=15.0 execution_timeout=30.0 cleanup_phase_within_cleanup_budget=True defect=no
+OBSERVATION P4-stale-fd-double-close: disposition=sample_cleanup_unconfirmed held=True stale_lock_fd=77 close_attempts_on_fd77=1 retry_outcome=cleaned proof_recorded=False defect=no
+OBSERVATION P5-cleanup-after-cancel: disposition=sample_result_revoked process_object_exited=True custody_retained=False lock_fd_retained=None success_never_returned=True note=entry _phase_guard rejects the cleanup proof on cancel; only kill+hold runs, the snapshot-equality proof is skipped
+OBSERVATION P6-typed-outcomes: pre_spawn_profile_disposition=sample_profile_rejected spawned=False typed_rows_reachable=False all_non_success_fenced_as_cleanup_unconfirmed=True
+OBSERVATION P7-snapshot-scope: pids_gate=True routes_rules=True resolver_state_in_snapshot=False child_checks_boot_id=True handshake_carries_boot_id=True note=DNS state is private per child (state_path in bundle); namespace resolv.conf is not part of the equality gate (matches contract D1 wording)
+OBSERVATION P8-hashes: src=b470887779e1de9b5bfcab9b906ef69028c3a0de6efbe5de6de39859babfb936 mirror=b470887779e1de9b5bfcab9b906ef69028c3a0de6efbe5de6de39859babfb936 tests=4bef3a316d70ed95c6befa1e15dbf399f387991e1cb04a0834e0d551d4ce30b5 mirror_equal=True
+probe guard blocked events: []
+SUMMARY: 8/8 probes completed; harness_failures=[]

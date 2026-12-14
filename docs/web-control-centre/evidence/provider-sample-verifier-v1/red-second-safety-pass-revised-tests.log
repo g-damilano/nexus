@@ -1,0 +1,257 @@
+C:\Users\giaco\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+...................................................FFFF.FFFF.            [100%]
+================================== FAILURES ===================================
+___________ test_p3_snapshot_commands_receive_decreasing_remaining ____________
+
+budget_verifier = <nexus.management.provider_sample_verifier.ProviderSampleVerifier object at 0x0000023A1CF90770>
+
+    @pytest.mark.asyncio
+    async def test_p3_snapshot_commands_receive_decreasing_remaining(budget_verifier):
+        """P3: snapshot commands get TOTAL remaining monotonic time, recomputed
+        now per command — never the same full phase budget copied each time."""
+        verifier = budget_verifier
+        timeouts = _record_commands(verifier)
+        context, _ = _admit(verifier)
+    
+        # Advance between every command so each later command sees less time.
+        original_command = verifier._command
+    
+        async def advancing(args, timeout):
+            _advance(verifier, 1.0)
+            return await original_command(args, timeout)
+        verifier._command = advancing
+    
+        try:
+            await verifier(context)
+        except psv.ProviderSampleVerifierError:
+            pass  # admission snapshot may exhaust; the recorded sequence is asserted
+        admission = timeouts[:7]
+        assert admission, "no snapshot commands were bounded"
+        remaining = [t for t, _ in admission]
+        assert len(remaining) >= 2, "fewer than two bounded commands recorded"
+        # DECREASING remaining after fake-clock advance (TOTAL, not full interval).
+>       assert all(later < earlier for earlier, later in zip(remaining, remaining[1:]))
+E       assert False
+E        +  where False = all(<generator object test_p3_snapshot_commands_receive_decreasing_remaining.<locals>.<genexpr> at 0x0000023A1CFA58A0>)
+
+H:\nexus-wcc-v01\tests\test_provider_sample_verifier.py:812: AssertionError
+___________ test_p3_phase_exhaustion_refuses_before_another_command ___________
+
+budget_verifier = <nexus.management.provider_sample_verifier.ProviderSampleVerifier object at 0x0000023A1CF4E8A0>
+
+    @pytest.mark.asyncio
+    async def test_p3_phase_exhaustion_refuses_before_another_command(budget_verifier):
+        """P3: once the phase deadline passes, the next command is refused."""
+        verifier = budget_verifier
+        timeouts = _record_commands(verifier)
+        context, _ = _admit(verifier)
+        original_command = verifier._command
+    
+        async def exhaust_after_first(args, timeout):
+            # Exhaust the phase while the FIRST command runs: the next admission
+            # must see a passed deadline and refuse before running it.
+            if not timeouts:
+                _advance(verifier, verifier.execution_timeout)
+            return await original_command(args, timeout)
+        verifier._command = exhaust_after_first
+    
+        with pytest.raises(psv.ProviderSampleVerifierError):
+            await verifier(context)
+>       assert len(timeouts) == 1, "a command ran after phase exhaustion"
+E       AssertionError: a command ran after phase exhaustion
+E       assert 7 == 1
+E        +  where 7 = len([(30.0, 1030.0), (30.0, 1030.0), (30.0, 1030.0), (30.0, 1030.0), (30.0, 1030.0), (30.0, 1030.0), ...])
+
+H:\nexus-wcc-v01\tests\test_provider_sample_verifier.py:835: AssertionError
+________________ test_p3_cleanup_runs_under_one_total_deadline ________________
+
+budget_verifier = <nexus.management.provider_sample_verifier.ProviderSampleVerifier object at 0x0000023A1CF92810>
+
+    @pytest.mark.asyncio
+    async def test_p3_cleanup_runs_under_one_total_deadline(budget_verifier):
+        """P3: cleanup termination+resolve+snapshot share ONE cleanup deadline;
+        remaining decreases and never re-opens the full budget mid-phase."""
+        verifier = budget_verifier
+        context, _ = _admit(verifier)
+        timeouts = _record_commands(verifier)
+        original_command = verifier._command
+    
+        async def advancing(args, timeout):
+            _advance(verifier, 1.0)
+            return await original_command(args, timeout)
+        verifier._command = advancing
+    
+        await verifier(context)
+        cleanup = timeouts[7:14]
+        assert len(cleanup) == 7, "cleanup snapshot did not run seven bounded commands"
+        remaining = [t for t, _ in cleanup]
+>       assert all(later < earlier for earlier, later in zip(remaining, remaining[1:]))
+E       assert False
+E        +  where False = all(<generator object test_p3_cleanup_runs_under_one_total_deadline.<locals>.<genexpr> at 0x0000023A1CFA6DC0>)
+
+H:\nexus-wcc-v01\tests\test_provider_sample_verifier.py:856: AssertionError
+__________ test_p3_retry_cleanup_uses_one_deadline_and_never_proofs ___________
+
+budget_verifier = <nexus.management.provider_sample_verifier.ProviderSampleVerifier object at 0x0000023A1CF91A60>
+
+    @pytest.mark.asyncio
+    async def test_p3_retry_cleanup_uses_one_deadline_and_never_proofs(budget_verifier):
+        """P3: retry_cleanup runs resolve+terminate+snapshot under ONE cleanup
+        deadline with decreasing remaining; a proof is never minted."""
+        verifier = budget_verifier
+        context, _ = _admit(verifier)
+        process = verifier._test_state["process"]
+        original = process.readline
+    
+        async def fail_dns():
+            reply = json.loads(await original())
+            if reply.get("check") == "dns":
+                return json.dumps({"nonce": "foreign", "check": "dns",
+                                   "passed": True}).encode() + b"\n"
+            return json.dumps(reply).encode() + b"\n"
+        process.readline = fail_dns
+        # The recording seam (REAL zero-arg _snapshot over a canned _command) is
+        # installed BEFORE the run so the baseline and the retry snapshot share
+        # the same inspection semantics.
+        timeouts = _record_commands(verifier)
+        original_command = verifier._command
+    
+        async def advancing(args, timeout):
+            _advance(verifier, 1.0)
+            return await original_command(args, timeout)
+        verifier._command = advancing
+    
+        with pytest.raises(psv.ProviderSampleVerifierError):
+            await verifier(context)
+        assert verifier._quarantine
+    
+        outcome = await verifier.retry_cleanup()
+        assert outcome["proof_recorded"] is False, "retry minted a success proof"
+        assert outcome["outcome"] == "cleaned"
+        # The retry's seven snapshot commands run under ONE cleanup deadline:
+        # each receives the TOTAL remaining, decreasing after every command —
+        # never the full budget re-copied per command.
+        cleanup = timeouts[7:14]
+        assert len(cleanup) == 7, "retry snapshot did not run seven bounded commands"
+        remaining = [t for t, _ in cleanup]
+>       assert all(later < earlier for earlier, later in zip(remaining, remaining[1:]))
+E       assert False
+E        +  where False = all(<generator object test_p3_retry_cleanup_uses_one_deadline_and_never_proofs.<locals>.<genexpr> at 0x0000023A1CFA5490>)
+
+H:\nexus-wcc-v01\tests\test_provider_sample_verifier.py:901: AssertionError
+__________ test_p3_cleanup_refuses_while_owned_inspection_unresolved __________
+
+budget_verifier = <nexus.management.provider_sample_verifier.ProviderSampleVerifier object at 0x0000023A1D020680>
+
+    @pytest.mark.asyncio
+    async def test_p3_cleanup_refuses_while_owned_inspection_unresolved(budget_verifier):
+        """P3: cleanup never grants while an owned inspection task is pending."""
+        verifier = budget_verifier
+        context, _ = _admit(verifier)
+        armed = []
+    
+        async def canned_with_pending(args, timeout):
+            if args[0] == "netns":
+                return b""
+            # The first inspection arms a pending owned task that never resolves.
+            if not armed:
+                task = asyncio.create_task(asyncio.sleep(300))
+                verifier._inspections.add(task)
+                armed.append(task)
+            return b"[]"
+        verifier._command = canned_with_pending
+        verifier._snapshot = lambda: psv.ProviderSampleVerifier._snapshot(verifier)
+    
+>       with pytest.raises(psv.ProviderSampleVerifierError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ProviderSampleVerifierError
+
+H:\nexus-wcc-v01\tests\test_provider_sample_verifier.py:963: Failed
+____________ test_p5_cancelled_flag_after_cleanup_revokes_success _____________
+
+budget_verifier = <nexus.management.provider_sample_verifier.ProviderSampleVerifier object at 0x0000023A1D0217F0>
+
+    @pytest.mark.asyncio
+    async def test_p5_cancelled_flag_after_cleanup_revokes_success(budget_verifier):
+        """P5: cancelled set during cleanup proof must revoke the grant — the
+        fixed revocation error is raised, never a false success."""
+        verifier = budget_verifier
+        context, _ = _admit(verifier)
+        proof = verifier._cleanup_proof
+    
+        async def cancel_then_prove(session, ctx, permit, deadline):
+            ok = await proof(session, ctx, permit, deadline)
+            ctx.cancelled.set()  # cancellation lands after FULL cleanup completed
+            return ok
+        verifier._cleanup_proof = cancel_then_prove
+    
+>       with pytest.raises(psv.ProviderSampleVerifierError) as exc:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ProviderSampleVerifierError
+
+H:\nexus-wcc-v01\tests\test_provider_sample_verifier.py:986: Failed
+___________ test_p5_authority_revoked_after_cleanup_revokes_success ___________
+
+budget_verifier = <nexus.management.provider_sample_verifier.ProviderSampleVerifier object at 0x0000023A1D023080>
+
+    @pytest.mark.asyncio
+    async def test_p5_authority_revoked_after_cleanup_revokes_success(budget_verifier):
+        """P5: authorized() flipping false during cleanup revokes the grant."""
+        verifier = budget_verifier
+        state = {"authorized": True}
+    
+        def authorized():
+            return state["authorized"]
+        context, _ = _admit(verifier, _context(authorized=authorized))
+        proof = verifier._cleanup_proof
+    
+        async def revoke_then_prove(session, ctx, permit, deadline):
+            ok = await proof(session, ctx, permit, deadline)
+            state["authorized"] = False
+            return ok
+        verifier._cleanup_proof = revoke_then_prove
+    
+>       with pytest.raises(psv.ProviderSampleVerifierError) as exc:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ProviderSampleVerifierError
+
+H:\nexus-wcc-v01\tests\test_provider_sample_verifier.py:1013: Failed
+____________ test_p5_permit_expiry_during_cleanup_revokes_success _____________
+
+budget_verifier = <nexus.management.provider_sample_verifier.ProviderSampleVerifier object at 0x0000023A1D02C470>
+
+    @pytest.mark.asyncio
+    async def test_p5_permit_expiry_during_cleanup_revokes_success(budget_verifier):
+        """P5: permit expiry during cleanup (wall clock past expires_at) revokes
+        the grant; cleanup still completed exactly once."""
+        verifier = budget_verifier
+        context, _ = _admit(verifier)
+        proof = verifier._cleanup_proof
+        original_wall = verifier._now_wall
+    
+        async def expire_then_prove(session, ctx, permit, deadline):
+            ok = await proof(session, ctx, permit, deadline)
+            # Wall clock jumps past the permit expiry after cleanup completed.
+            verifier._now_wall = lambda: original_wall() + 1000.0
+            return ok
+        verifier._cleanup_proof = expire_then_prove
+    
+>       with pytest.raises(psv.ProviderSampleVerifierError) as exc:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ProviderSampleVerifierError
+
+H:\nexus-wcc-v01\tests\test_provider_sample_verifier.py:1036: Failed
+=========================== short test summary info ===========================
+FAILED H:\nexus-wcc-v01\tests\test_provider_sample_verifier.py::test_p3_snapshot_commands_receive_decreasing_remaining
+FAILED H:\nexus-wcc-v01\tests\test_provider_sample_verifier.py::test_p3_phase_exhaustion_refuses_before_another_command
+FAILED H:\nexus-wcc-v01\tests\test_provider_sample_verifier.py::test_p3_cleanup_runs_under_one_total_deadline
+FAILED H:\nexus-wcc-v01\tests\test_provider_sample_verifier.py::test_p3_retry_cleanup_uses_one_deadline_and_never_proofs
+FAILED H:\nexus-wcc-v01\tests\test_provider_sample_verifier.py::test_p3_cleanup_refuses_while_owned_inspection_unresolved
+FAILED H:\nexus-wcc-v01\tests\test_provider_sample_verifier.py::test_p5_cancelled_flag_after_cleanup_revokes_success
+FAILED H:\nexus-wcc-v01\tests\test_provider_sample_verifier.py::test_p5_authority_revoked_after_cleanup_revokes_success
+FAILED H:\nexus-wcc-v01\tests\test_provider_sample_verifier.py::test_p5_permit_expiry_during_cleanup_revokes_success
+Offline guard blocked events: []

@@ -1,0 +1,3 @@
+OBSERVATION E2-unbounded-drain: exchange_timeout_param=15.0 outer_wait=0.05 outcome=outer_wait_for_timeout inner_exchange_still_pending_on_drain=True drain_bounded_by_exchange_timeout=False source_site=_exchange stdin.drain (345) vs readline (346)
+guard blocked events: []
+SUMMARY: 2/2 counterexample cases completed; failures=["E1: ProviderSampleVerifierError('sample_phase_timeout')"]
