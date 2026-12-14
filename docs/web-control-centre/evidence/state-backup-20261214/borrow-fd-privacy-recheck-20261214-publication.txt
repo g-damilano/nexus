@@ -1,0 +1,277 @@
+PUBLICATION DERIVATIVE - NOT RAW. Authorized by coordinator publication-derivative decision (2026-12-14): preserve originals, replace offending index entries with derivatives; originals NOT normalized; gate NOT waived; no .gitattributes/gitconfig whitespace exception.
+
+Original file: borrow-fd-privacy-recheck-20261214.txt
+Original SHA-256 (raw bytes): 5B8D83F3FCB30E136AC046AE749379998BE5E52FB5A639B9D9314E604F2F14DB (12735 bytes)
+Original encoding: UTF-8 without BOM
+This file is itself an authored verification capture (header + raw runner output + actual diffs + pins); its embedded raw-output and diff sections are preserved verbatim modulo the listed transformations.
+Original custody: byte-identical copy in <temp>\state-backup-stage-20261214\raw-preserved\; original remains byte-identical on disk, untracked; original is NOT part of this checkpoint.
+
+Exact transformations applied (nothing else changed):
+1. Path aliasing: operator-specific path prefixes were replaced by aliases - the Python install prefix by <python>, the user temp prefix by <temp>, any remaining user-home prefix by <home>, and the workspace repository root by <repo>. The literal alias table is recorded in the receipt's publication-mapping appendix.
+2. Trailing horizontal whitespace (spaces/tabs) removed at end of lines only (the lines flagged by git diff --cached --check).
+3. Excess blank lines at end of file removed; exactly one terminal newline.
+4. Line endings LF; encoding UTF-8 without BOM.
+
+All substantive output preserved verbatim, including pass/fail/skip counts, warnings, the PowerShell NativeCommandError wrapper text, guard lines, and any rejected-prototype or failure disclosures. No status, count, or exit value was reinterpreted.
+
+Borrowed-FD privacy recheck repair - focused verification capture (2026-12-14)
+
+Scope: src/nexus/management/bootstrap.py (+ byte-identical mirror) and
+tests/test_management_bootstrap.py only. HEAD a7ef2aaf unchanged; nothing
+staged or committed; no full-suite or 5-file campaign run for this repair.
+
+Repair: instance_lock(existing_only=True) now re-checks the canonical POSIX
+current-user-owned 0600 gate on the OPENED FD via _borrowed_lock_privacy,
+the same shared validator the lstat preflight uses (no duplicated logic).
+NT path unchanged (gate is a no-op; no ACL mutation). Default
+(existing_only=False) path unchanged. No bytes/mode/ACL write on borrow.
+
+Runner: py -3.12 scripts/safe_pytest.py (packaged imports: <repo>/src/nexus;
+offline guard active). Native exit code captured directly from the process
+(subprocess returncode, no pipeline): 0. Offline guard blocked events:
+[] (last line of raw output below).
+
+Focused node IDs (10: 3 new + 7 existing strict-borrow):
+
+
+  tests/test_management_bootstrap.py::test_existing_only_preflight_posix_privacy_gate_fails_before_open  [new]
+
+  tests/test_management_bootstrap.py::test_existing_only_borrowed_fd_rechecks_posix_privacy  [new]
+
+  tests/test_management_bootstrap.py::test_existing_only_borrowed_fd_privacy_gate_unchanged_on_nt  [new]
+
+  tests/test_management_bootstrap.py::test_existing_only_missing_sources_fail_without_creation
+
+  tests/test_management_bootstrap.py::test_existing_only_zero_byte_lock_stays_absent_or_untouched
+
+  tests/test_management_bootstrap.py::test_existing_only_busy_lock_refuses_without_permission_mutation
+
+  tests/test_management_bootstrap.py::test_existing_only_valid_lock_acquires_and_releases_same_os_lock
+
+  tests/test_management_bootstrap.py::test_existing_only_linked_sources_refused
+
+  tests/test_management_bootstrap.py::test_existing_only_nt_junction_probe_must_be_callable
+
+  tests/test_management_bootstrap.py::test_existing_only_rechecks_shape_and_identity_on_opened_fd
+
+--- Raw runner output (stdout+stderr, verbatim) ---
+
+<python>\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+..........                                                               [100%]
+10 passed in 0.13s
+Offline guard blocked events: []
+
+--- Actual diff: bootstrap.py ---
+
+--- a/src/nexus/management/bootstrap.py (pre-edit reconstruction, pin AF0305...)
++++ b/src/nexus/management/bootstrap.py (post-edit)
+@@ -113,6 +113,20 @@
+         raise BootstrapError("Management state lock must be nonempty.")
+
+
++def _borrowed_lock_privacy(info: os.stat_result) -> None:
++    """Canonical POSIX current-user-owned 0600 gate for the borrowed lock.
++
++    Shared by the preflight lstat check and the opened-FD recheck so both
++    enforce the same gate with no duplicated drift. No-op on Windows: NT
++    borrows use current OS access with no ACL mutation and no invented
++    ownership proof, so no mode-bit proof is claimed there.
++    """
++    if os.name == "nt":
++        return
++    if info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) != 0o600:
++        raise BootstrapError("Management state lock must be current-user-owned 0600.")
++
++
+ def _borrow_preflight(directory: Path, lock: Path) -> os.stat_result:
+     """Strict preflight for an existing_only borrow; no filesystem mutation.
+
+@@ -144,8 +158,7 @@
+     if os.name != "nt":
+         if directory_info.st_uid != os.getuid() or stat.S_IMODE(directory_info.st_mode) != 0o700:
+             raise BootstrapError("Management state directory must be current-user-owned 0700.")
+-        if lock_info.st_uid != os.getuid() or stat.S_IMODE(lock_info.st_mode) != 0o600:
+-            raise BootstrapError("Management state lock must be current-user-owned 0600.")
++    _borrowed_lock_privacy(lock_info)  # Same gate as the opened-FD recheck.
+     return lock_info
+
+
+@@ -184,6 +197,7 @@
+             if (opened_info.st_dev, opened_info.st_ino) != (borrowed_info.st_dev, borrowed_info.st_ino):
+                 raise BootstrapError("Management lock identity changed while opening.")
+             _borrowed_lock_requirements(opened_info)  # Recheck shape on the opened FD.
++            _borrowed_lock_privacy(opened_info)  # Recheck canonical POSIX owner/0600.
+         else:
+             if not stat.S_ISREG(os.fstat(descriptor).st_mode) or os.fstat(descriptor).st_nlink != 1:
+                 raise BootstrapError("Management lock must be an ordinary, unlinked file.")
+
+--- Actual diff: tests/test_management_bootstrap.py ---
+
+--- a/tests/test_management_bootstrap.py (pre-edit, lines 1-416 unchanged)
++++ b/tests/test_management_bootstrap.py (post-edit)
+@@ -414,3 +414,149 @@
+     assert (after.st_ino, after.st_dev, after.st_size) == (before_stat.st_ino, before_stat.st_dev, before_stat.st_size)
+     with instance_lock(tmp_path, existing_only=True):
+         pass  # Still borrowable: neither recheck wrote or corrupted anything.
++
++
++def _privacy_view(info, *, mode=None, uid=None):
++    """Synthetic POSIX privacy view of a real stat object for borrow-gate
++    probes: every real stat field is carried over and only the owner/mode
++    fields are replaced. Windows metadata is never modified."""
++    from types import SimpleNamespace
++    view = SimpleNamespace(**{
++        name: getattr(info, name)
++        for name in dir(info)
++        if name.startswith("st_") and not callable(getattr(info, name))
++    })
++    if mode is not None:
++        view.st_mode = (info.st_mode & ~0o7777) | mode
++    if uid is not None:
++        view.st_uid = uid
++    return view
++
++
++class _SyntheticPosixOs:
++    """Module-view proxy presenting a synthetic POSIX identity to the
++    bootstrap module only: overrides win, everything else forwards to the
++    real os module. The real os module (and pathlib) is never patched, so
++    Windows path behavior is untouched."""
++
++    def __init__(self, real, **overrides):
++        self.__dict__["_real"] = real
++        self.__dict__.update(overrides)
++
++    def __getattr__(self, name):
++        return getattr(self.__dict__["_real"], name)
++
++
++def test_existing_only_preflight_posix_privacy_gate_fails_before_open(tmp_path):
++    """The borrow preflight enforces the shared canonical POSIX owner/0600
++    gate on the lstat: a world-readable or foreign-owned lock is refused
++    before the lock FD is opened, with no bytes or metadata change."""
++    with instance_lock(tmp_path):
++        pass
++    lock = tmp_path / ".management.lock"
++    before_bytes = lock.read_bytes()
++    before_stat = lock.stat()
++    opens: list = []
++    real_uid = 4242
++    real_open = os.open
++    real_lstat = os.lstat
++
++    def drifted_lstat(path):
++        info = real_lstat(path)
++        mode = 0o700 if stat.S_ISDIR(info.st_mode) else 0o644
++        return _privacy_view(info, mode=mode, uid=real_uid)
++
++    def probe_open(path, flags, *args, **kwargs):
++        opens.append(str(path))
++        return real_open(path, flags, *args, **kwargs)
++
++    synthetic = _SyntheticPosixOs(
++        os, name="posix", getuid=lambda: real_uid,
++        lstat=drifted_lstat, open=probe_open,
++    )
++    with pytest.MonkeyPatch.context() as mp:
++        mp.setattr(bootstrap_module, "os", synthetic)
++        with pytest.raises(BootstrapError, match="current-user-owned 0600"):
++            with instance_lock(tmp_path, existing_only=True):
++                pass
++    assert opens == []  # Refused before the lock FD was opened.
++    assert lock.read_bytes() == before_bytes
++    after = lock.stat()
++    assert (after.st_ino, after.st_dev, after.st_size) == (before_stat.st_ino, before_stat.st_dev, before_stat.st_size)
++
++
++def test_existing_only_borrowed_fd_rechecks_posix_privacy(tmp_path):
++    """The opened-FD recheck enforces the same canonical POSIX owner/0600 gate
++    as the preflight: a post-open mode drift and an owner swap each fail closed
++    before any OS lock acquisition, the descriptor is closed, and the lock's
++    real bytes/metadata are untouched. Simulated with synthetic stat objects;
++    the Windows filesystem itself is never modified."""
++    with instance_lock(tmp_path):
++        pass
++    lock = tmp_path / ".management.lock"
++    before_bytes = lock.read_bytes()
++    before_stat = lock.stat()
++    real_uid = 4242
++    real_fstat = os.fstat
++    real_lstat = os.lstat
++    real_close = os.close
++    closes: list = []
++
++    def canonical_lstat(path):
++        info = real_lstat(path)
++        mode = 0o700 if stat.S_ISDIR(info.st_mode) else 0o600
++        return _privacy_view(info, mode=mode, uid=real_uid)
++
++    def probe_close(fd):
++        closes.append(fd)
++        return real_close(fd)
++
++    def drifted_fstat(descriptor, mode=0o600, uid=None):
++        return _privacy_view(real_fstat(descriptor), mode=mode,
++                             uid=real_uid if uid is None else uid)
++
++    # Post-open mode drift: preflight passed (canonical view), FD says 0644.
++    with pytest.MonkeyPatch.context() as mp:
++        mp.setattr(bootstrap_module, "os", _SyntheticPosixOs(
++            os, name="posix", getuid=lambda: real_uid,
++            lstat=canonical_lstat, close=probe_close,
++            fstat=lambda fd: drifted_fstat(fd, mode=0o644),
++        ))
++        with pytest.raises(BootstrapError, match="current-user-owned 0600"):
++            with instance_lock(tmp_path, existing_only=True):
++                pass
++    assert len(closes) == 1  # The borrowed FD was closed on failure.
++
++    # Owner swap: canonical mode, foreign UID.
++    with pytest.MonkeyPatch.context() as mp:
++        mp.setattr(bootstrap_module, "os", _SyntheticPosixOs(
++            os, name="posix", getuid=lambda: real_uid,
++            lstat=canonical_lstat, close=probe_close,
++            fstat=lambda fd: drifted_fstat(fd, mode=0o600, uid=real_uid + 1),
++        ))
++        with pytest.raises(BootstrapError, match="current-user-owned 0600"):
++            with instance_lock(tmp_path, existing_only=True):
++                pass
++    assert len(closes) == 2
++
++    assert lock.read_bytes() == before_bytes
++    after = lock.stat()
++    assert (after.st_ino, after.st_dev, after.st_size) == (before_stat.st_ino, before_stat.st_dev, before_stat.st_size)
++    with instance_lock(tmp_path, existing_only=True):
++        pass  # Still borrowable: neither recheck wrote or corrupted anything.
++
++
++def test_existing_only_borrowed_fd_privacy_gate_unchanged_on_nt(tmp_path):
++    """NT borrows use current OS access with no ACL mutation: the shared gate
++    is a no-op on Windows even for foreign-looking synthetic metadata, and a
++    canonical borrow still succeeds end to end."""
++    with instance_lock(tmp_path):
++        pass
++    lock = tmp_path / ".management.lock"
++    before_bytes = lock.read_bytes()
++    from types import SimpleNamespace
++    foreign = SimpleNamespace(st_mode=0o100644, st_uid=999999)
++    assert bootstrap_module._borrowed_lock_privacy(foreign) is None  # NT no-op.
++    with instance_lock(tmp_path, existing_only=True):
++        pass
++    assert lock.read_bytes() == before_bytes
+
+--- SHA-256 pins (post-edit) ---
+src/nexus/management/bootstrap.py: DC412D5C1F982FAD912A061697A3E252D5903D34DDF15DB9D7521ADAA40B7E0B
+nexus/management/bootstrap.py:     DC412D5C1F982FAD912A061697A3E252D5903D34DDF15DB9D7521ADAA40B7E0B
+mirror byte-identical: True
+tests/test_management_bootstrap.py: 824F6001AE182090FE3D54A7C9BC5FDB88D2F6BD712FA1EAA47400B3761D2340
+pre-edit bootstrap.py reconstruction: AF0305778D5FB23BA36D481608AF7BDEDBBF3CCBCDA9EAD4FE76799F57B37C31
+receipt Batch-A pin:                  AF0305778D5FB23BA36D481608AF7BDEDBBF3CCBCDA9EAD4FE76799F57B37C31
+reconstruction matches receipt pin: True
+(Reconstruction verified by reversing the three verbatim edits; it also
+matches the independent reviewer's pin AF0305... recorded in
+review-findings-20261214.md section 1.)

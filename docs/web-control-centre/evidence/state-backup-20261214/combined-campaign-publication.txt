@@ -1,0 +1,42 @@
+PUBLICATION DERIVATIVE - NOT RAW. Authorized by coordinator publication-derivative decision (2026-12-14): preserve originals, replace offending index entries with derivatives; originals NOT normalized; gate NOT waived; no .gitattributes/gitconfig whitespace exception.
+
+Original file: combined-campaign.txt
+Original SHA-256 (raw bytes): F2A0A0F00459D5A5AFA10A8DAE1A8976A0C05595EC2A423B973C4C3651F7A488 (1852 bytes)
+Original encoding: UTF-8 with BOM (BOM not carried into this derivative)
+Authored combined-campaign run capture; the leading BOM byte is the only encoding-level difference and is not restated as content.
+Original custody: byte-identical copy in <temp>\state-backup-stage-20261214\raw-preserved\; original remains byte-identical on disk, untracked; original is NOT part of this checkpoint.
+
+Exact transformations applied (nothing else changed):
+1. Path aliasing: operator-specific path prefixes were replaced by aliases - the Python install prefix by <python>, the user temp prefix by <temp>, any remaining user-home prefix by <home>, and the workspace repository root by <repo>. The literal alias table is recorded in the receipt's publication-mapping appendix.
+2. Trailing horizontal whitespace (spaces/tabs) removed at end of lines only (the lines flagged by git diff --cached --check).
+3. Excess blank lines at end of file removed; exactly one terminal newline.
+4. Line endings LF; encoding UTF-8 without BOM.
+
+All substantive output preserved verbatim, including pass/fail/skip counts, warnings, the PowerShell NativeCommandError wrapper text, guard lines, and any rejected-prototype or failure disclosures. No status, count, or exit value was reinterpreted.
+
+py : <python>\Lib\site-packages\pytest_asyncio\plugin.py:306:
+PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:110
++ ... | Out-Null; py -3.12 scripts/safe_pytest.py tests/test_state_backup.p ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (<home>\...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio
+will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope
+explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class",
+"module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+.........................s.............................................. [ 70%]
+..............................                                           [100%]
+============================== warnings summary ===============================
+tests/test_state_recreation.py::test_recreated_state_authentication_and_accounts
+  <repo>\src\nexus\management\server.py:512: NotAppKeyWarning: It is recommended to use web.RequestKey instances for keys.
+  https://docs.aiohttp.org/en/stable/web_advanced.html#request-s-storage
+    request["management_event"] = event
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+101 passed, 1 skipped, 1 warning in 9.29s
+Offline guard blocked events: []

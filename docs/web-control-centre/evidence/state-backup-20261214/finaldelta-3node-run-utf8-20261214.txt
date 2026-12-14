@@ -1,0 +1,32 @@
+Final-delta 3-node focused run - UTF-8 derivative (2026-12-14, stage checkpoint)
+
+Provenance
+- Original capture: three-node-run.txt, review temp dir (independent review
+  session; original preserved and never overwritten by this work unit).
+- Original encoding: UTF-16LE with BOM, NUL bytes present (tool-binary
+  output, not plain text). Original SHA-256:
+  08CD724D223BF414D43C3B8677FFE530398EEBB1D7AD2730B6B36DB675E75810 (2514 B).
+- Derivative encoding: UTF-8, no BOM, LF.
+- Sanitization: the PowerShell NativeCommandError wrapper (a stderr-record
+  artifact of the capture pipeline, not pytest output) and the user Python
+  install path were removed. The pytest payload below is verbatim.
+- No test reruns; nothing was executed in this work unit.
+
+Packaged imports: <repo>/src/nexus; offline guard active
+...                                                                      [100%]
+3 passed in 0.10s
+Offline guard blocked events: []
+
+Companion facts (same review temp dir; hashes of the originals)
+- Native exit: three-node-exit.txt reads "native exit: 0"
+  (UTF-8 BOM, 19 B, SHA-256
+  3D2D87EC23A41F429CA50BA9FEFA345D37DC5C13F1A29AF0C10CBEED42DE7000).
+- Diagnostic-log residue around this final delta: sizes and mtimes are
+  identical before and after the run - nexus_debug.log 9492681 B and
+  nexus_info.log 29534695 B, mtime 12/14/2026 16:34:23 on both sides
+  (log-sizes-before-3node-run.txt and log-sizes-after-3node-run.txt, both
+  115 B, both SHA-256
+  9FC4B131B7E64CDF1182D190AB78AFD95A0A9C8D0C40B0B73ECA1C0DC543B3B2).
+  The focused final delta appended ZERO lines to the tracked logs.
+- Scope: 3 focused nodes only (borrowed-FD privacy repair regressions);
+  not a campaign and not a full-suite run; no qualification beyond scope.

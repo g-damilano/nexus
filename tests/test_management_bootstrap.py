@@ -2,11 +2,20 @@
 import json
 import os
 import stat
+from pathlib import Path
 from unittest.mock import patch
 
 import pytest
 
+from nexus.management import bootstrap as bootstrap_module
 from nexus.management.bootstrap import BootstrapError, instance_lock, main, prepare_state
+
+
+def _canonical_posix_mode(path: Path, mode: int) -> None:
+    """POSIX canonical mode only; nt has no mode-bit proof and chmod(0o600)
+    would set the read-only attribute and break later O_RDWR opens."""
+    if os.name != "nt":
+        path.chmod(mode)
 
 
 def test_empty_start_and_restart_preserve_identity_key_configuration(tmp_path):
@@ -188,3 +197,366 @@ def test_running_instance_lock_prevents_second_start(tmp_path, capsys):
     assert "already using this state directory" in capsys.readouterr().err
     with instance_lock(tmp_path):
         pass  # OS lock released, lock file need not be deleted to restart.
+
+
+def test_existing_only_missing_sources_fail_without_creation(tmp_path):
+    """Borrow preflight fails closed; nothing is created or mutated."""
+    missing = tmp_path / "absent"
+    with pytest.raises(BootstrapError, match="does not exist"):
+        with instance_lock(missing, existing_only=True):
+            pass
+    assert not missing.exists()
+
+    not_a_directory = tmp_path / "plain-file"
+    not_a_directory.write_bytes(b"keep me")
+    with pytest.raises(BootstrapError, match="does not exist"):
+        with instance_lock(not_a_directory, existing_only=True):
+            pass
+    assert not_a_directory.read_bytes() == b"keep me"
+    assert not (not_a_directory / ".management.lock").exists()
+
+    directory = tmp_path / "no-lock"
+    directory.mkdir()
+    _canonical_posix_mode(directory, 0o700)
+    with pytest.raises(BootstrapError, match="lock does not exist"):
+        with instance_lock(directory, existing_only=True):
+            pass
+    assert not (directory / ".management.lock").exists()
+    assert sorted(p.name for p in directory.iterdir()) == []
+
+
+def test_existing_only_zero_byte_lock_stays_absent_or_untouched(tmp_path):
+    directory = tmp_path / "empty-lock"
+    directory.mkdir()
+    _canonical_posix_mode(directory, 0o700)
+    lock = directory / ".management.lock"
+    lock.touch()
+    _canonical_posix_mode(lock, 0o600)
+    with pytest.raises(BootstrapError, match="nonempty"):
+        with instance_lock(directory, existing_only=True):
+            pass
+    assert lock.stat().st_size == 0  # No zero-byte initialization write happened.
+    if os.name != "nt":
+        assert stat.S_IMODE(lock.stat().st_mode) == 0o600
+    # contextmanager bodies run at enter, so the malformed flag must be entered.
+    with pytest.raises(BootstrapError, match="must be a bool"):
+        with instance_lock(directory, existing_only="yes"):
+            pass
+    with pytest.raises(BootstrapError, match="must be a bool"):
+        with instance_lock(directory, existing_only=1):
+            pass
+
+
+def test_existing_only_busy_lock_refuses_without_permission_mutation(tmp_path):
+    """A busy canonical lock fails with no _private_permissions call and no
+    byte/mode change: borrowed mode never chmods/chowns/sets DACLs. On Windows
+    the held byte-range lock also blocks foreign reads, so in-hold checks use
+    stat metadata and the full byte comparison runs after release."""
+    with instance_lock(tmp_path):  # Canonical creation stays the default path.
+        pass
+    lock = tmp_path / ".management.lock"
+    before_bytes = lock.read_bytes()
+    before_mode = stat.S_IMODE(lock.stat().st_mode)
+    before_stat = lock.stat()
+
+    with instance_lock(tmp_path):  # Hold the canonical lock busy.
+        with patch.object(
+            bootstrap_module,
+            "_private_permissions",
+            side_effect=AssertionError("_private_permissions must not run for borrowed locks"),
+        ) as permissions:
+            with pytest.raises(BootstrapError, match="already using this state directory"):
+                with instance_lock(tmp_path, existing_only=True):
+                    pass
+        assert not permissions.called
+        held = lock.stat()
+        assert held.st_size == before_stat.st_size
+        assert held.st_mtime_ns == before_stat.st_mtime_ns
+        assert stat.S_IMODE(held.st_mode) == before_mode
+        assert (held.st_ino, held.st_dev) == (before_stat.st_ino, before_stat.st_dev)
+    assert lock.read_bytes() == before_bytes
+    assert stat.S_IMODE(lock.stat().st_mode) == before_mode
+    assert (lock.stat().st_ino, lock.stat().st_dev) == (before_stat.st_ino, before_stat.st_dev)
+
+
+def test_existing_only_valid_lock_acquires_and_releases_same_os_lock(tmp_path):
+    """Borrow of a valid canonical lock really holds the OS lock, releases it,
+    and leaves bytes/mode/identity untouched."""
+    with instance_lock(tmp_path):
+        pass
+    lock = tmp_path / ".management.lock"
+    before_bytes = lock.read_bytes()
+    before_mode = stat.S_IMODE(lock.stat().st_mode)
+    before_stat = lock.stat()
+
+    for _ in range(2):  # Release really returns the lock for the next borrow.
+        with instance_lock(tmp_path, existing_only=True):
+            probe = os.open(lock, os.O_RDWR | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0))
+            try:
+                with pytest.raises(OSError):  # Held lock: a second handle cannot acquire it.
+                    if os.name == "nt":
+                        import msvcrt
+                        msvcrt.locking(probe, msvcrt.LK_NBLCK, 1)
+                    else:
+                        import fcntl
+                        fcntl.flock(probe, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            finally:
+                os.close(probe)
+
+    assert lock.read_bytes() == before_bytes
+    assert stat.S_IMODE(lock.stat().st_mode) == before_mode
+    assert (lock.stat().st_ino, lock.stat().st_dev) == (before_stat.st_ino, before_stat.st_dev)
+
+
+def test_existing_only_linked_sources_refused(tmp_path):
+    """Symlinked directory/lock and hardlinked lock are refused without
+    touching the link target; unsupported NT junction capability fails closed."""
+    target = tmp_path / "outside"
+    target.mkdir()
+    _canonical_posix_mode(target, 0o700)
+    linked = tmp_path / "linked-dir"
+    try:
+        linked.symlink_to(target, target_is_directory=True)
+    except OSError:
+        pytest.skip("Symlink permission is unavailable")
+    with pytest.raises(BootstrapError, match="Linked"):
+        with instance_lock(linked, existing_only=True):
+            pass
+    assert sorted(p.name for p in target.iterdir()) == []
+
+    directory = tmp_path / "hardlink-lock"
+    directory.mkdir()
+    _canonical_posix_mode(directory, 0o700)
+    lock = directory / ".management.lock"
+    lock.write_bytes(b"\0")
+    _canonical_posix_mode(lock, 0o600)
+    hardlink = tmp_path / "hardlink-twin"
+    try:
+        os.link(lock, hardlink)
+    except (OSError, AttributeError):
+        pytest.skip("Hard links are unavailable here")
+    with pytest.raises(BootstrapError, match="ordinary, unlinked"):
+        with instance_lock(directory, existing_only=True):
+            pass
+    assert hardlink.read_bytes() == b"\0"
+
+    if os.name != "nt":
+        pytest.skip("NT junction-capability fail-closed branch is Windows-only")
+    with pytest.MonkeyPatch.context() as mp:
+        mp.delattr(Path, "is_junction")  # Simulate the Python 3.11 Windows limitation.
+        with pytest.raises(BootstrapError, match="cannot be verified"):
+            with instance_lock(directory, existing_only=True):
+                pass
+    assert lock.read_bytes() == b"\0"
+
+
+def test_existing_only_nt_junction_probe_must_be_callable(tmp_path, monkeypatch):
+    """A present-but-non-callable Path.is_junction must fail closed, not be
+    silently tolerated by hasattr-style probing (batch A correction)."""
+    if os.name != "nt":
+        pytest.skip("NT junction-capability probe is Windows-only")
+    with instance_lock(tmp_path):
+        pass
+    lock = tmp_path / ".management.lock"
+    before_bytes = lock.read_bytes()
+    before_mode = stat.S_IMODE(lock.stat().st_mode)
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(Path, "is_junction", "not-callable")
+        with pytest.raises(BootstrapError, match="cannot be verified"):
+            with instance_lock(tmp_path, existing_only=True):
+                pass
+    assert lock.read_bytes() == before_bytes
+    assert stat.S_IMODE(lock.stat().st_mode) == before_mode
+    # The real callable probe still works after the patch is undone.
+    with instance_lock(tmp_path, existing_only=True):
+        pass
+
+
+def test_existing_only_rechecks_shape_and_identity_on_opened_fd(tmp_path, monkeypatch):
+    """The borrowed FD recheck rejects a post-open shape drift (nlink) and an
+    identity swap, without touching bytes or the lock's real metadata."""
+    with instance_lock(tmp_path):
+        pass
+    lock = tmp_path / ".management.lock"
+    before_bytes = lock.read_bytes()
+    before_stat = lock.stat()
+
+    real_fstat = os.fstat
+
+    def _shape(info, *, nlink=None, ino=None):
+        # os.stat_result cannot be constructed positionally; mirror the
+        # attributes the recheck reads.
+        from types import SimpleNamespace
+        return SimpleNamespace(st_mode=info.st_mode, st_ino=info.st_ino if ino is None else ino,
+                              st_dev=info.st_dev, st_size=info.st_size,
+                              st_nlink=info.st_nlink if nlink is None else nlink)
+
+    def drifted(descriptor):
+        return _shape(real_fstat(descriptor), nlink=real_fstat(descriptor).st_nlink + 1)
+
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(bootstrap_module.os, "fstat", drifted)
+        with pytest.raises(BootstrapError, match="ordinary, unlinked"):
+            with instance_lock(tmp_path, existing_only=True):
+                pass
+
+    def swapped(descriptor):
+        return _shape(real_fstat(descriptor), ino=real_fstat(descriptor).st_ino + 1)
+
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(bootstrap_module.os, "fstat", swapped)
+        with pytest.raises(BootstrapError, match="identity changed"):
+            with instance_lock(tmp_path, existing_only=True):
+                pass
+
+    assert lock.read_bytes() == before_bytes
+    after = lock.stat()
+    assert (after.st_ino, after.st_dev, after.st_size) == (before_stat.st_ino, before_stat.st_dev, before_stat.st_size)
+    with instance_lock(tmp_path, existing_only=True):
+        pass  # Still borrowable: neither recheck wrote or corrupted anything.
+
+
+def _privacy_view(info, *, mode=None, uid=None):
+    """Synthetic POSIX privacy view of a real stat object for borrow-gate
+    probes: every real stat field is carried over and only the owner/mode
+    fields are replaced. Windows metadata is never modified."""
+    from types import SimpleNamespace
+    view = SimpleNamespace(**{
+        name: getattr(info, name)
+        for name in dir(info)
+        if name.startswith("st_") and not callable(getattr(info, name))
+    })
+    if mode is not None:
+        view.st_mode = (info.st_mode & ~0o7777) | mode
+    if uid is not None:
+        view.st_uid = uid
+    return view
+
+
+class _SyntheticPosixOs:
+    """Module-view proxy presenting a synthetic POSIX identity to the
+    bootstrap module only: overrides win, everything else forwards to the
+    real os module. The real os module (and pathlib) is never patched, so
+    Windows path behavior is untouched."""
+
+    def __init__(self, real, **overrides):
+        self.__dict__["_real"] = real
+        self.__dict__.update(overrides)
+
+    def __getattr__(self, name):
+        return getattr(self.__dict__["_real"], name)
+
+
+def test_existing_only_preflight_posix_privacy_gate_fails_before_open(tmp_path):
+    """The borrow preflight enforces the shared canonical POSIX owner/0600
+    gate on the lstat: a world-readable or foreign-owned lock is refused
+    before the lock FD is opened, with no bytes or metadata change."""
+    with instance_lock(tmp_path):
+        pass
+    lock = tmp_path / ".management.lock"
+    before_bytes = lock.read_bytes()
+    before_stat = lock.stat()
+    opens: list = []
+    real_uid = 4242
+    real_open = os.open
+    real_lstat = os.lstat
+
+    def drifted_lstat(path):
+        info = real_lstat(path)
+        mode = 0o700 if stat.S_ISDIR(info.st_mode) else 0o644
+        return _privacy_view(info, mode=mode, uid=real_uid)
+
+    def probe_open(path, flags, *args, **kwargs):
+        opens.append(str(path))
+        return real_open(path, flags, *args, **kwargs)
+
+    synthetic = _SyntheticPosixOs(
+        os, name="posix", getuid=lambda: real_uid,
+        lstat=drifted_lstat, open=probe_open,
+    )
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(bootstrap_module, "os", synthetic)
+        with pytest.raises(BootstrapError, match="current-user-owned 0600"):
+            with instance_lock(tmp_path, existing_only=True):
+                pass
+    assert opens == []  # Refused before the lock FD was opened.
+    assert lock.read_bytes() == before_bytes
+    after = lock.stat()
+    assert (after.st_ino, after.st_dev, after.st_size) == (before_stat.st_ino, before_stat.st_dev, before_stat.st_size)
+
+
+def test_existing_only_borrowed_fd_rechecks_posix_privacy(tmp_path):
+    """The opened-FD recheck enforces the same canonical POSIX owner/0600 gate
+    as the preflight: a post-open mode drift and an owner swap each fail closed
+    before any OS lock acquisition, the descriptor is closed, and the lock's
+    real bytes/metadata are untouched. Simulated with synthetic stat objects;
+    the Windows filesystem itself is never modified."""
+    with instance_lock(tmp_path):
+        pass
+    lock = tmp_path / ".management.lock"
+    before_bytes = lock.read_bytes()
+    before_stat = lock.stat()
+    real_uid = 4242
+    real_fstat = os.fstat
+    real_lstat = os.lstat
+    real_close = os.close
+    closes: list = []
+
+    def canonical_lstat(path):
+        info = real_lstat(path)
+        mode = 0o700 if stat.S_ISDIR(info.st_mode) else 0o600
+        return _privacy_view(info, mode=mode, uid=real_uid)
+
+    def probe_close(fd):
+        closes.append(fd)
+        return real_close(fd)
+
+    def drifted_fstat(descriptor, mode=0o600, uid=None):
+        return _privacy_view(real_fstat(descriptor), mode=mode,
+                             uid=real_uid if uid is None else uid)
+
+    # Post-open mode drift: preflight passed (canonical view), FD says 0644.
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(bootstrap_module, "os", _SyntheticPosixOs(
+            os, name="posix", getuid=lambda: real_uid,
+            lstat=canonical_lstat, close=probe_close,
+            fstat=lambda fd: drifted_fstat(fd, mode=0o644),
+        ))
+        with pytest.raises(BootstrapError, match="current-user-owned 0600"):
+            with instance_lock(tmp_path, existing_only=True):
+                pass
+    assert len(closes) == 1  # The borrowed FD was closed on failure.
+
+    # Owner swap: canonical mode, foreign UID.
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(bootstrap_module, "os", _SyntheticPosixOs(
+            os, name="posix", getuid=lambda: real_uid,
+            lstat=canonical_lstat, close=probe_close,
+            fstat=lambda fd: drifted_fstat(fd, mode=0o600, uid=real_uid + 1),
+        ))
+        with pytest.raises(BootstrapError, match="current-user-owned 0600"):
+            with instance_lock(tmp_path, existing_only=True):
+                pass
+    assert len(closes) == 2
+
+    assert lock.read_bytes() == before_bytes
+    after = lock.stat()
+    assert (after.st_ino, after.st_dev, after.st_size) == (before_stat.st_ino, before_stat.st_dev, before_stat.st_size)
+    with instance_lock(tmp_path, existing_only=True):
+        pass  # Still borrowable: neither recheck wrote or corrupted anything.
+
+
+def test_existing_only_borrowed_fd_privacy_gate_unchanged_on_nt(tmp_path):
+    """NT borrows use current OS access with no ACL mutation: the shared gate
+    is a no-op on Windows even for foreign-looking synthetic metadata, and a
+    canonical borrow still succeeds end to end."""
+    with instance_lock(tmp_path):
+        pass
+    lock = tmp_path / ".management.lock"
+    before_bytes = lock.read_bytes()
+    from types import SimpleNamespace
+    foreign = SimpleNamespace(st_mode=0o100644, st_uid=999999)
+    assert bootstrap_module._borrowed_lock_privacy(foreign) is None  # NT no-op.
+    with instance_lock(tmp_path, existing_only=True):
+        pass
+    assert lock.read_bytes() == before_bytes

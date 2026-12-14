@@ -1,10 +1,13 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import pytest
 
+from nexus.management.admin_auth import AdminAuthentication
+from nexus.management.bootstrap import instance_lock, prepare_state
 from nexus.utilities import config_tools
 from nexus.utilities.secrets import decrypt_secret, generate_key
 
@@ -166,3 +169,84 @@ def test_replace_credential_entry(tmp_path):
     entry = config["credentials"]["entries"][0]
     assert entry["username"] == "user2"
     assert entry["password"] == "pass2"
+
+
+def _canonical_state(root: Path) -> Path:
+    state_dir = root / "state"
+    prepare_state(state_dir)
+    with instance_lock(state_dir):
+        pass
+    AdminAuthentication(state_dir).set_password("synthetic administrator test password")
+    return state_dir
+
+
+def test_backup_state_cli_round_trip(tmp_path, capsys):
+    state_dir = _canonical_state(tmp_path)
+    destination = tmp_path / "backup"
+    result = config_tools.main(
+        ["backup-state", "--state-dir", str(state_dir), "--destination", str(destination)]
+    )
+    assert result == 0
+    output = capsys.readouterr().out
+    match = re.search(r"manifest_sha256=([0-9a-f]{64}) files=(\d+) profiles=(\d+)", output)
+    assert match is not None
+    assert config_tools.main(
+        [
+            "verify-state-backup",
+            "--backup-dir", str(destination),
+            "--expected-manifest-sha256", match.group(1),
+        ]
+    ) == 0
+    assert capsys.readouterr().out.strip() == "verify-complete"
+
+
+def test_backup_state_cli_requires_every_flag():
+    with pytest.raises(SystemExit) as exit_info:
+        config_tools.main(["backup-state"])
+    assert exit_info.value.code == 2
+    with pytest.raises(SystemExit) as exit_info:
+        config_tools.main(["verify-state-backup", "--backup-dir", "x"])
+    assert exit_info.value.code == 2
+
+
+def test_backup_state_cli_failure_uses_fixed_codes_only(tmp_path, capsys, monkeypatch):
+    state_dir = _canonical_state(tmp_path)
+    destination = tmp_path / "backup"
+    destination.mkdir()  # Existing destination: a fixed-code BackupError.
+    assert config_tools.main(
+        ["backup-state", "--state-dir", str(state_dir), "--destination", str(destination)]
+    ) == 1
+    captured = capsys.readouterr()
+    assert str(tmp_path) not in captured.err
+    assert captured.out == ""
+
+    # Unexpected exceptions must never reach the legacy parser.error text path.
+    def exploding(*_args, **_kwargs):
+        raise RuntimeError("synthetic secret-ish detail")
+
+    monkeypatch.setattr("nexus.management.state_backup.create_backup", exploding)
+    assert config_tools.main(
+        ["backup-state", "--state-dir", str(state_dir), "--destination", str(tmp_path / "b2")]
+    ) == 1
+    captured = capsys.readouterr()
+    assert captured.err.strip() == "backup-failed"
+    assert "secret-ish" not in captured.err + captured.out
+
+
+def test_verify_state_backup_cli_rejects_wrong_pin(tmp_path, capsys):
+    state_dir = _canonical_state(tmp_path)
+    destination = tmp_path / "backup"
+    config_tools.main(
+        ["backup-state", "--state-dir", str(state_dir), "--destination", str(destination)]
+    )
+    capsys.readouterr()  # Discard the backup success output.
+    assert config_tools.main(
+        [
+            "verify-state-backup",
+            "--backup-dir", str(destination),
+            "--expected-manifest-sha256", "0" * 64,
+        ]
+    ) == 1
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err.strip() != ""

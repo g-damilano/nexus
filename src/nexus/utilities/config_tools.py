@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 from getpass import getpass
 from pathlib import Path
 from typing import Any, Dict, List, MutableMapping, Optional
@@ -247,6 +248,25 @@ def _write_show(args: argparse.Namespace) -> int:
     return 0
 
 
+def _write_backup_state(args: argparse.Namespace) -> int:
+    from nexus.management.state_backup import create_backup
+
+    result = create_backup(Path(args.state_dir), Path(args.destination))
+    print(
+        f"backup-complete manifest_sha256={result['manifest_sha256']} "
+        f"files={result['files']} profiles={result['profiles']}"
+    )
+    return 0
+
+
+def _write_verify_state_backup(args: argparse.Namespace) -> int:
+    from nexus.management.state_backup import verify_backup
+
+    verify_backup(Path(args.backup_dir), args.expected_manifest_sha256)
+    print("verify-complete")
+    return 0
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Manage Nexus runtime configuration files")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -337,12 +357,47 @@ def _build_parser() -> argparse.ArgumentParser:
     show_parser.add_argument("path", help="Configuration file path")
     show_parser.set_defaults(func=_write_show)
 
+    backup_parser = sub.add_parser(
+        "backup-state",
+        help="Copy stopped canonical management state to an absent private backup destination",
+    )
+    backup_parser.add_argument("--state-dir", required=True, help="Canonical management state directory")
+    backup_parser.add_argument(
+        "--destination", required=True, help="Backup destination directory; must not exist"
+    )
+    backup_parser.set_defaults(func=_write_backup_state)
+
+    verify_parser = sub.add_parser(
+        "verify-state-backup",
+        help="Verify a backup against an externally pinned manifest SHA-256",
+    )
+    verify_parser.add_argument("--backup-dir", required=True, help="Backup directory to verify")
+    verify_parser.add_argument(
+        "--expected-manifest-sha256", required=True,
+        help="Pinned manifest SHA-256; checked before the manifest is parsed",
+    )
+    verify_parser.set_defaults(func=_write_verify_state_backup)
+
     return parser
 
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
+    if args.command in ("backup-state", "verify-state-backup"):
+        # Backup commands fail closed with fixed codes only: exception text may
+        # carry paths or credential-adjacent detail and is never echoed, and
+        # the legacy parser.error path is not used here.
+        from nexus.management.state_backup import BackupError
+
+        try:
+            return args.func(args)
+        except BackupError as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
+        except Exception:
+            print("backup-failed", file=sys.stderr)
+            return 1
     try:
         return args.func(args)
     except Exception as exc:  # pragma: no cover - CLI friendly error surface

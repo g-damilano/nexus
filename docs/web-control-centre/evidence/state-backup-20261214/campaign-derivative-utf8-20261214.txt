@@ -1,0 +1,39 @@
+Canonical campaign - reconciled UTF-8 derivative (2026-12-14, stage checkpoint)
+
+Provenance
+- Source: the single canonical campaign run from the independent review
+  session (review temp dir; originals preserved, never overwritten). No
+  pytest was rerun in this work unit.
+- Originals and SHA-256 (original encoding noted):
+  campaign-native.txt  UTF-16LE BOM  D9C59248E10010936135147854FFCD218676C5B7EFF2E9C1BDE569B8C4FA08DD (6080 B)
+  campaign-count.txt   UTF-8 BOM     9F04B06313164681020EF767CB64D70A1F7B141C7E0FBD7DD86E6662E35BF123 (702 B)
+  campaign-exit.txt    UTF-8 BOM     3D2D87EC23A41F429CA50BA9FEFA345D37DC5C13F1A29AF0C10CBEED42DE7000 (19 B)
+
+Reconciled counts
+collected=135 passed=133 skipped=2 failed=0 warnings=1 native_exit=0
+per-file: test_state_backup=44 (43P+1skip) test_config_tools=9
+test_management_bootstrap=19 (18P+1skip) test_state_recreation=37
+test_admin_password_auth=26
+tail line of campaign-native.txt: '133 passed, 2 skipped, 1 warning in 16.52s'
+Offline guard blocked events: [] (campaign-native.txt tail)
+
+Skip reasons (verbatim from campaign-native.txt short summary)
+SKIPPED [1] <repo>\tests\test_state_backup.py:1068: POSIX private owner/mode gates do not apply on Windows
+SKIPPED [1] <repo>\tests\test_management_bootstrap.py:85: POSIX mode bits do not prove Windows DACL protection
+- Skip 1 sits inside a NEW test in the untracked working-tree file
+  tests/test_state_backup.py (test_posix_private_source_gates_refuse_world_readable_state).
+- Skip 2 is the PRE-EXISTING bootstrap POSIX mode-bit gate.
+- No Linux qualification follows from either skip.
+
+Attribution correction (append-only; the earlier receipt text is preserved,
+not edited): the "80 review log lines" attributed to "the mandated campaign
+and first probe runs" came from the three un-isolated 16:34 probe runs only
+(probe-results.txt timestamps begin 2026-12-14T16:34:00). The canonical
+campaign appended zero lines to nexus_debug.log / nexus_info.log, and the
+focused final delta appended zero (log sizes identical before/after, see
+finaldelta-3node-run-utf8-20261214.txt). The tracked diagnostic logs remain
+unstaged and unreverted.
+
+Scope: Windows-only unit verification; not deployment qualification. Full
+suite remains recorded at 11 failed / 4979 passed / 8 skipped / 4 deselected
+(collected 5002) at b5d39897 - no all-green claim at the current head.

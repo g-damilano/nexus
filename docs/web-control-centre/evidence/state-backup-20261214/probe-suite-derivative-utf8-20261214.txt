@@ -1,0 +1,94 @@
+Probe-suite derivatives - v1 disclosure and v2 corrected run (2026-12-14, stage checkpoint)
+
+Provenance: originals from the independent review session (review temp dir),
+preserved and never overwritten. No probe reruns and nothing was executed in
+this work unit. Original encodings: probe-results.txt and probe-results-v2.txt
+are UTF-16LE with BOM (tool-binary output). The verdict lines below are
+verbatim extractions of the [PASS]/[FAIL]/TOTAL lines; surrounding log noise
+(no user paths, no secrets in verdict lines) is not carried over.
+
+v1 - disclosure, retained and not erased
+- 30 checks; FAIL 2; native exit 1 (probe-exit.txt: "native exit: 1").
+- Original probe-results.txt SHA-256:
+  4876F186C57F6EAC60FBABF3A778888BCE0DB17A97AB751A0990669CF1DDEA16 (14434 B)
+- The two v1 failures are probe-oracle failures (defects of the probe suite
+  itself, corrected in v2), not confirmed product defects: "[FAIL] FAILURE
+  fixed code" and "[FAIL] tampered payload refused  -- Backup file shape is
+  unsupported." They are preserved here as disclosure.
+
+v1 verdict lines (verbatim):
+[PASS] CONTRACT literal exact
+[PASS] create_backup signature
+[PASS] verify_backup signature
+[PASS] public verify_backup has no allow_pending
+[PASS] private _verify_backup has allow_pending keyword
+[FAIL] FAILURE fixed code  -- Backup failed; source and any partial destination are retained private and blocked.
+[PASS] CLI backup-state exit 0
+[PASS] CLI backup-complete format
+[PASS] pin is 64 lowercase hex
+[PASS] CLI verify-complete exit 0
+[PASS] wrong pin exit 1
+[PASS] wrong pin fixed message
+[PASS] wrong pin leaks no paths
+[PASS] corrupt manifest with old pin reports pin error
+[FAIL] tampered payload refused  -- Backup file shape is unsupported.
+[PASS] existing destination refused
+[PASS] existing destination untouched
+[PASS] manifest exact keys
+[PASS] manifest contract value
+[PASS] lock never in manifest
+[PASS] lock never in payload
+[PASS] payload has no extra root entries
+[PASS] required files exactly 5 + 1 profile
+[PASS] profile directory declared
+[PASS] source_key_binding equals raw config value
+[PASS] pending marker removed on success
+[PASS] root recreation marker canonical
+[PASS] payload recreation marker canonical
+[PASS] prepare_state refuses backup dir
+[PASS] verify succeeds with source gone
+TOTAL 30 checks; FAIL 2
+
+v2 - corrected suite
+- 32 checks; FAIL 0; native exit 0 (probe-exit-v2.txt: "native exit: 0").
+- Original probe-results-v2.txt SHA-256:
+  5A31C452DE7C803D7153820B67F6BFD69F2E892CD00320067D01A1FAD82D39EB (14510 B)
+
+v2 verdict lines (verbatim):
+[PASS] CONTRACT literal exact
+[PASS] create_backup signature
+[PASS] verify_backup signature
+[PASS] public verify_backup has no allow_pending
+[PASS] private _verify_backup has allow_pending keyword
+[PASS] FAILURE fixed code (module constant, receipt 138)
+[PASS] CLI fallback literal backup-failed in config_tools.main
+[PASS] CLI backup-state exit 0
+[PASS] CLI backup-complete format
+[PASS] pin is 64 lowercase hex
+[PASS] CLI verify-complete exit 0
+[PASS] wrong pin exit 1
+[PASS] wrong pin fixed message
+[PASS] wrong pin leaks no paths
+[PASS] corrupt manifest with old pin reports pin error
+[PASS] size-changed tamper refused by shape gate
+[PASS] same-length tamper refused by manifest hash
+[PASS] existing destination refused
+[PASS] existing destination untouched
+[PASS] manifest exact keys
+[PASS] manifest contract value
+[PASS] lock never in manifest
+[PASS] lock never in payload
+[PASS] payload has no extra root entries
+[PASS] required files exactly 5 + 1 profile
+[PASS] profile directory declared
+[PASS] source_key_binding equals raw config value
+[PASS] pending marker removed on success
+[PASS] root recreation marker canonical
+[PASS] payload recreation marker canonical
+[PASS] prepare_state refuses backup dir
+[PASS] verify succeeds with source gone
+TOTAL 32 checks; FAIL 0
+
+Scope: the probe suite exercises the state-backup CLI/contract surface only.
+It does not qualify deployment, packaging, or any hold. Windows-only; no
+Linux qualification.

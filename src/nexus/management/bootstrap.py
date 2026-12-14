@@ -105,23 +105,105 @@ def private_write(path: Path, content: bytes, *, create_only: bool = False) -> N
         os.close(descriptor)
 
 
-@contextmanager
-def instance_lock(directory: Path | str):
-    """Hold an OS-released lock for CLI lifetime, including first-run setup."""
-    directory = Path(directory).absolute()
+def _borrowed_lock_requirements(info: os.stat_result) -> None:
+    """Ordinary, single-linked, nonempty canonical lock shape."""
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        raise BootstrapError("Management lock must be an ordinary, unlinked file.")
+    if info.st_size == 0:
+        raise BootstrapError("Management state lock must be nonempty.")
+
+
+def _borrowed_lock_privacy(info: os.stat_result) -> None:
+    """Canonical POSIX current-user-owned 0600 gate for the borrowed lock.
+
+    Shared by the preflight lstat check and the opened-FD recheck so both
+    enforce the same gate with no duplicated drift. No-op on Windows: NT
+    borrows use current OS access with no ACL mutation and no invented
+    ownership proof, so no mode-bit proof is claimed there.
+    """
+    if os.name == "nt":
+        return
+    if info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) != 0o600:
+        raise BootstrapError("Management state lock must be current-user-owned 0600.")
+
+
+def _borrow_preflight(directory: Path, lock: Path) -> os.stat_result:
+    """Strict preflight for an existing_only borrow; no filesystem mutation.
+
+    Fails closed before any change when the directory is missing, not a
+    directory, or linked, when the lock is missing, not ordinary, linked or
+    empty, or (POSIX only) when the directory/lock deviate from the canonical
+    current UID and 0700/0600 modes. Windows borrows use current OS access
+    with no ACL mutation and no invented NT ownership proof. A non-callable
+    Path.is_junction on Windows (the Python 3.11 limitation) refuses here
+    instead of silently inheriting the weaker default capability probe.
+    """
+    if os.name == "nt" and not callable(getattr(Path, "is_junction", None)):
+        raise BootstrapError(
+            "Linked management state paths cannot be verified on this Python; "
+            "borrowed locks require Python 3.12 or newer on Windows.")
     _unlinked(directory)
-    directory.mkdir(parents=True, exist_ok=True, mode=0o700)
-    _private_permissions(directory, directory=True)
+    try:
+        directory_info = os.lstat(directory)
+    except OSError:
+        raise BootstrapError("Management state directory does not exist.") from None
+    if not stat.S_ISDIR(directory_info.st_mode):
+        raise BootstrapError("Management state directory does not exist.") from None
+    _unlinked(lock)
+    try:
+        lock_info = os.lstat(lock)
+    except OSError:
+        raise BootstrapError("Management state lock does not exist.") from None
+    _borrowed_lock_requirements(lock_info)
+    if os.name != "nt":
+        if directory_info.st_uid != os.getuid() or stat.S_IMODE(directory_info.st_mode) != 0o700:
+            raise BootstrapError("Management state directory must be current-user-owned 0700.")
+    _borrowed_lock_privacy(lock_info)  # Same gate as the opened-FD recheck.
+    return lock_info
+
+
+@contextmanager
+def instance_lock(directory: Path | str, *, existing_only: bool = False):
+    """Hold an OS-released lock for CLI lifetime, including first-run setup.
+
+    existing_only=True borrows an ALREADY initialized canonical lock: no
+    directory creation, lock creation, zero-byte initialization, chmod/chown/
+    DACL application or other file-byte writes. The default False behavior is
+    unchanged for startup, recreation and admin CLI callers. The flag is not
+    a public CLI option or a permission grant; callers must complete their
+    own canonical preflight before borrowing.
+    """
+    if not isinstance(existing_only, bool):
+        raise BootstrapError("instance_lock existing_only must be a bool.")
+    directory = Path(directory).absolute()
     path = directory / ".management.lock"
-    _unlinked(path)
-    descriptor = os.open(path, os.O_CREAT | os.O_RDWR | getattr(os, "O_NOFOLLOW", 0), 0o600)
+    borrowed_info = None
+    if existing_only:
+        borrowed_info = _borrow_preflight(directory, path)
+        descriptor = os.open(
+            path,
+            os.O_RDWR | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0),
+        )
+    else:
+        _unlinked(directory)
+        directory.mkdir(parents=True, exist_ok=True, mode=0o700)
+        _private_permissions(directory, directory=True)
+        _unlinked(path)
+        descriptor = os.open(path, os.O_CREAT | os.O_RDWR | getattr(os, "O_NOFOLLOW", 0), 0o600)
     locked = False
     try:
-        if not stat.S_ISREG(os.fstat(descriptor).st_mode) or os.fstat(descriptor).st_nlink != 1:
-            raise BootstrapError("Management lock must be an ordinary, unlinked file.")
-        _private_permissions(path)
-        if os.fstat(descriptor).st_size == 0:
-            os.write(descriptor, b"\0")
+        if borrowed_info is not None:
+            opened_info = os.fstat(descriptor)
+            if (opened_info.st_dev, opened_info.st_ino) != (borrowed_info.st_dev, borrowed_info.st_ino):
+                raise BootstrapError("Management lock identity changed while opening.")
+            _borrowed_lock_requirements(opened_info)  # Recheck shape on the opened FD.
+            _borrowed_lock_privacy(opened_info)  # Recheck canonical POSIX owner/0600.
+        else:
+            if not stat.S_ISREG(os.fstat(descriptor).st_mode) or os.fstat(descriptor).st_nlink != 1:
+                raise BootstrapError("Management lock must be an ordinary, unlinked file.")
+            _private_permissions(path)
+            if os.fstat(descriptor).st_size == 0:
+                os.write(descriptor, b"\0")
         os.lseek(descriptor, 0, os.SEEK_SET)
         try:
             if os.name == "nt":

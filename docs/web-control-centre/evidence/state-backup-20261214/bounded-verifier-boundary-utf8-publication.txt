@@ -1,0 +1,39 @@
+PUBLICATION DERIVATIVE - NOT RAW. Authorized by coordinator publication-derivative decision (2026-12-14): preserve originals, replace offending index entries with derivatives; originals NOT normalized; gate NOT waived; no .gitattributes/gitconfig whitespace exception.
+
+Original file: bounded-verifier-boundary-utf8.txt
+Original SHA-256 (raw bytes): 60B7A2B0C2247B6754C065E83913813C17576B0BC3BB4244BDAB60A0480890B5 (1538 bytes)
+Original encoding: UTF-8 without BOM
+Derivative chain: this file is itself a prior authored UTF-8 derivative of bounded-verifier-boundary.txt (UTF-16LE with BOM); that original derivative header, including its recorded SHA-256 of the UTF-16LE original, is preserved verbatim in the body below.
+Original custody: byte-identical copy in <temp>\state-backup-stage-20261214\raw-preserved\; original remains byte-identical on disk, untracked; original is NOT part of this checkpoint.
+
+Exact transformations applied (nothing else changed):
+1. Path aliasing: operator-specific path prefixes were replaced by aliases - the Python install prefix by <python>, the user temp prefix by <temp>, any remaining user-home prefix by <home>, and the workspace repository root by <repo>. The literal alias table is recorded in the receipt's publication-mapping appendix.
+2. Trailing horizontal whitespace (spaces/tabs) removed at end of lines only (the lines flagged by git diff --cached --check).
+3. Excess blank lines at end of file removed; exactly one terminal newline.
+4. Line endings LF; encoding UTF-8 without BOM.
+
+All substantive output preserved verbatim, including pass/fail/skip counts, warnings, the PowerShell NativeCommandError wrapper text, guard lines, and any rejected-prototype or failure disclosures. No status, count, or exit value was reinterpreted.
+
+UTF-8 derivative of bounded-verifier-boundary.txt; original preserved and never overwritten.
+Original file: bounded-verifier-boundary.txt (UTF-16LE with BOM).
+Original SHA-256: 0A80DDAA8EF3FFBCDBEED0CCCEC15C842B1FEAF489FF09BCA6AE33DDADDC926C
+Derivative encoding: UTF-8 without BOM.
+
+py : <python>\Lib\site-packages\pytest_asyncio\plugin.py:306:
+PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:1
++ py -3.12 scripts/safe_pytest.py tests/test_state_backup.py -rs *> doc ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (<home>\...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio
+will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope
+explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class",
+"module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+.....................................                                    [100%]
+37 passed in 6.42s
+Offline guard blocked events: []
