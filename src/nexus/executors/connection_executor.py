@@ -49,8 +49,24 @@ _LEGACY_CIPHER_DIRECTIVE = re.compile(
     r"^\s*cipher\s+([^\s#;]+)", re.IGNORECASE | re.MULTILINE
 )
 _PING_AVG_LATENCY = re.compile(r"=\s*[^/=]+/([^/]+)/", re.IGNORECASE)
+# P6: definitive authentication failure — a COMPLETE AUTH_FAILED token only.
+# Bounded so embedded fragments (XAUTH_FAILEDY, MYAUTH_FAILED_TOKEN) never
+# classify; the loose AUTH ... FAILED branch stays the legacy RuntimeError.
+_AUTH_FAILED_TOKEN = re.compile(
+    r"(?<![A-Za-z0-9_-])AUTH_FAILED(?![A-Za-z0-9_-])"
+)
 _DEFAULT_DATA_CIPHERS: tuple[str, ...] = ("AES-256-GCM", "AES-128-GCM")
 _CAP_NET_ADMIN_BIT = 1 << 12
+
+
+class OpenVPNAuthenticationRejected(RuntimeError):
+    """OpenVPN server authoritatively rejected the supplied credentials.
+
+    Raised ONLY at the definitive AUTH_FAILED token branch of stream
+    consumption. Callers (including the provider-sample verifier child) may
+    translate this typed failure into the ``auth_rejected`` classification;
+    embedded/loose matches keep raising the generic RuntimeError.
+    """
 
 
 @dataclass(frozen=True, eq=False, slots=True)
@@ -2574,8 +2590,10 @@ class ConnectionExecutor(BaseExecutor):
                     self._record_interface_name(connection, text, endpoint)
                     self._record_dns_servers(connection, text, endpoint)
                 upper = text.upper()
-                if "AUTH_FAILED" in upper:
-                    raise RuntimeError("OpenVPN authentication failed")
+                if _AUTH_FAILED_TOKEN.search(upper):
+                    raise OpenVPNAuthenticationRejected(
+                        "OpenVPN authentication failed"
+                    )
                 if "AUTH" in upper and "FAILED" in upper:
                     raise RuntimeError(text or "OpenVPN authentication failure")
                 if "INITIALIZATION SEQUENCE COMPLETED" in upper:

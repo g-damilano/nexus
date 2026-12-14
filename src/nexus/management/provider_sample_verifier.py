@@ -37,6 +37,8 @@ import sys
 import tempfile
 import time
 
+from ..providers.public_data import public_profile
+
 from .namespace_probe import ProbeDestination
 from .namespace_worker import _dns, _interface, _isolated, _traffic
 from .provider_setup import SampleContext, SampleResult
@@ -284,6 +286,10 @@ class ProviderSampleVerifier:
     # ------------------------------------------------------------------
     # Admission guards
     def _check_context(self, context):
+        """Context STRUCTURE, identity, credential format, cancellation and
+        authorization — all fixed exceptions, checked before any profile
+        classification. The profile TYPE is context; profile ADMISSIBILITY is
+        classified separately in ``_profile_admissible``."""
         if type(context) is not SampleContext:
             raise ProviderSampleVerifierError("sample_context_rejected")
         for value in (context.provider_id, context.library_version,
@@ -296,27 +302,45 @@ class ProviderSampleVerifier:
         if (not isinstance(password, str) or not password or len(password) > 4096
                 or any(c in password for c in ("\r", "\n", "\0"))):
             raise ProviderSampleVerifierError("sample_credentials_rejected")
-        profile = context.profile
-        if not isinstance(profile, bytes) or not profile or len(profile) > 128 * 1024:
+        if not isinstance(context.profile, bytes):
             raise ProviderSampleVerifierError("sample_profile_rejected")
-        if b"\0" in profile or b"PRIVATE KEY" in profile:
-            raise ProviderSampleVerifierError("sample_profile_rejected")
-        try:
-            text = profile.decode("utf-8")
-        except UnicodeDecodeError:
-            raise ProviderSampleVerifierError("sample_profile_rejected") from None
-        for line in text.splitlines():
-            stripped = line.strip()
-            if not stripped or stripped[0] in "#;":
-                continue
-            if stripped.split()[0].lower() in _PROFILE_DENY:
-                raise ProviderSampleVerifierError("sample_profile_rejected")
         if not isinstance(context.cancelled, asyncio.Event):
             raise ProviderSampleVerifierError("sample_context_rejected")
         if context.cancelled.is_set():
             raise ProviderSampleVerifierError("sample_cancelled")
         if not callable(context.authorized) or context.authorized() is not True:
             raise ProviderSampleVerifierError("sample_not_authorized")
+
+    def _profile_admissible(self, profile):
+        """Public-data ADMISSIBILITY only — never context or authorization.
+
+        With a valid, authorized context, ANY failure here means the profile
+        is a REJECTED public-data candidate: it classifies unsupported_profile
+        before any namespace observation, lock, workspace or spawn, so nothing
+        is allocated and no global cleanup hold is needed. It never relabels a
+        context/credential rejection, never weakens the child's own
+        ``public_profile`` safety gate, and an admissible profile still has to
+        pass every execution check — success is never implied here.
+        """
+        if not profile or len(profile) > 128 * 1024:
+            return False
+        if b"\0" in profile or b"PRIVATE KEY" in profile:
+            return False
+        try:
+            text = profile.decode("utf-8")
+        except UnicodeDecodeError:
+            return False
+        for line in text.splitlines():
+            stripped = line.strip()
+            if not stripped or stripped[0] in "#;":
+                continue
+            if stripped.split()[0].lower() in _PROFILE_DENY:
+                return False
+        try:
+            public_profile(profile)
+        except ValueError:
+            return False
+        return True
 
     def _authorize(self, target):
         permit = self._permit_provider(target)
@@ -555,6 +579,15 @@ class ProviderSampleVerifier:
         if self._target is not None or self._quarantine:
             raise ProviderSampleVerifierError("sample_cleanup_required")
         self._check_context(context)
+        # P6 correction: with a valid context and authorization, EVERY profile
+        # admissibility failure classifies unsupported_profile BEFORE any
+        # namespace observation, lock, workspace or child — nothing is
+        # allocated, so no cleanup hold is warranted. Context structure,
+        # credential format, cancellation and authorization were already
+        # checked above and are never relabeled. An unsupported result means
+        # a REJECTED profile, never verified credentials or a valid profile.
+        if not self._profile_admissible(context.profile):
+            return SampleResult(context.attempt_id, "unsupported_profile", True)
         self._observed_identity = self._namespace_identity()
         self._observed_boot_id = self._boot_identity()
         target = SampleTarget(
@@ -598,6 +631,21 @@ class ProviderSampleVerifier:
                 "destination": vars(self.destination),
                 "expires_at": permit.expires_at,
             }, deadline - self._clock())
+            if (type(reply) is dict and set(reply) == {"nonce", "state"}
+                    and reply["nonce"] == session.nonce
+                    and reply["state"] == "auth_rejected"):
+                # P6: the child observed a definitive AUTH_FAILED rejection.
+                # Run the SAME unconditional cleanup proof, then recheck
+                # authority/cancellation/permit SYNCHRONOUSLY before granting
+                # the terminal negative. Failed cleanup retains custody; no
+                # phantom quarantine and no second cleanup budget.
+                if not await self._cleanup_proof(session, context, permit, deadline):
+                    self._hold(session, "sample_cleanup_unconfirmed")
+                    raise ProviderSampleVerifierError("sample_cleanup_unconfirmed")
+                cleanup_complete = True
+                if not self._authority_intact(context, permit):
+                    raise ProviderSampleVerifierError("sample_result_revoked")
+                return SampleResult(context.attempt_id, "credentials_rejected", True)
             if reply != {"nonce": session.nonce, "state": "ready"}:
                 raise ProviderSampleVerifierError("sample_worker_rejected")
             for check in ("authentication", "tunnel", "dns", "traffic"):
@@ -737,7 +785,8 @@ def _read():
 
 async def _run(request, emit):
     """Child entrypoint: fresh executor + private state inside the netns."""
-    from nexus.executors.connection_executor import ConnectionExecutor
+    from nexus.executors.connection_executor import (
+        ConnectionExecutor, OpenVPNAuthenticationRejected)
     from nexus.providers.public_data import public_profile
     from nexus.utilities.credentials_store import CredentialsStore
     from nexus.utilities.vpn_registry import EndpointInfo
@@ -784,8 +833,16 @@ async def _run(request, emit):
                                       state_path=bundle_root / "dns-state.json")
         guard()
         # OpenVPN resolves relative certificate paths from its process cwd.
-        with chdir(frozen.parent):
-            await executor.connect(endpoint)
+        try:
+            with chdir(frozen.parent):
+                await executor.connect(endpoint)
+        except OpenVPNAuthenticationRejected:
+            # P6: definitive server-side credential rejection — emit the exact
+            # typed frame (no raw OpenVPN output, no credential bytes) and let
+            # the enclosing finally still terminate the engine and remove the
+            # bundle. Every other error keeps the generic rejected path.
+            emit({"nonce": nonce, "state": "auth_rejected"})
+            return
         guard()
         emit({"nonce": nonce, "state": "ready"})
         for check in ("authentication", "tunnel", "dns", "traffic"):

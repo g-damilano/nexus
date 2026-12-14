@@ -30,6 +30,38 @@ SYNTHETIC_USER = "synthetic-user"
 SYNTHETIC_PASSWORD = "SYNTHETIC-SECRET-password"
 
 
+def _synthetic_inline_ca_profile():
+    """Valid synthetic profile: admitted directives + a synthetic inline <ca>.
+
+    Fixture correction (P6): the child already gated on ``public_profile``,
+    which requires an inline valid CA block, so bare ``b"client\\n"`` could
+    never have been a SUCCESS fixture. This replaces it with a genuinely
+    admissible profile; no oracle is weakened.
+    """
+    from cryptography import x509
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from cryptography.hazmat.primitives.serialization import Encoding
+    from datetime import datetime, timezone
+
+    key = ec.generate_private_key(ec.SECP256R1())
+    name = x509.Name([x509.NameAttribute(x509.NameOID.COMMON_NAME,
+                                         "nexus-synthetic-ca")])
+    cert = (x509.CertificateBuilder()
+            .subject_name(name).issuer_name(name)
+            .public_key(key.public_key())
+            .serial_number(x509.random_serial_number())
+            .not_valid_before(datetime(2026, 1, 1, tzinfo=timezone.utc))
+            .not_valid_after(datetime(2027, 1, 1, tzinfo=timezone.utc))
+            .sign(key, hashes.SHA256()))
+    pem = cert.public_bytes(Encoding.PEM)
+    return (b"client\ndev tun\nremote sample.synthetic.invalid 1198\n"
+            b"auth-user-pass\n<ca>\n" + pem + b"</ca>\n")
+
+
+VALID_PROFILE = _synthetic_inline_ca_profile()
+
+
 def _context(**overrides):
     values = dict(
         provider_id="synthetic-provider",
@@ -38,7 +70,7 @@ def _context(**overrides):
         attempt_id="attempt-1",
         username=SYNTHETIC_USER,
         password=SYNTHETIC_PASSWORD,
-        profile=b"client\n",
+        profile=VALID_PROFILE,
         cancelled=asyncio.Event(),
         authorized=lambda: True,
     )
@@ -280,11 +312,21 @@ async def test_cancelled_or_unauthorized_context_is_rejected_before_spawn(verifi
 
 @pytest.mark.asyncio
 async def test_unsafe_profile_is_rejected_before_spawn_with_trivial_cleanup(verifier):
+    """Controlled requirement change (P6 correction): with valid context and
+    authorization, a denied script directive is profile INADMISSIBILITY, not a
+    context/credential rejection. It classifies unsupported_profile with zero
+    allocations instead of raising — the no-allocation assertions are kept and
+    strengthened; malformed-CONTEXT behavior is covered separately."""
     context, _ = _admit(verifier)
-    with pytest.raises(psv.ProviderSampleVerifierError):
-        await verifier(_context(profile=b"client\nscript-security 2\nup /bin/sh\n"))
+    result = await verifier(_context(profile=b"client\nscript-security 2\nup /bin/sh\n"))
+    assert type(result) is SampleResult
+    assert result.outcome == "unsupported_profile"
+    assert result.cleanup_confirmed is True
     assert not verifier._test_state["spawned"]
+    assert not verifier._inspections
     assert not any(workspace_children(verifier))
+    assert verifier._quarantine == []
+    assert verifier._target is None
 
 
 def workspace_children(verifier):
@@ -1063,3 +1105,365 @@ async def test_p5_valid_permit_cleanup_outliving_execution_still_succeeds(budget
     assert verifier._quarantine == []
     assert verifier._target is None
     assert list(verifier.work_directory.iterdir()) == []
+
+
+# ---------------------------------------------------------------------------
+# P6 outcome path: typed child auth rejection -> credentials_rejected, and
+# parent-side public_profile classification -> unsupported_profile with zero
+# allocations. Genuine RED against the unpatched module (no typed frame
+# acceptance, no parent-side profile classification yet).
+# ---------------------------------------------------------------------------
+
+def _auth_reply(request, nonce=None, state="auth_rejected"):
+    return json.dumps({"nonce": nonce if nonce is not None else request["nonce"],
+                       "state": state}).encode() + b"\n"
+
+
+@pytest.mark.asyncio
+async def test_p6_auth_rejected_frame_yields_credentials_rejected(verifier):
+    """The exact child auth_rejected frame is accepted ONLY for the current
+    nonce; the same independent cleanup proof and authority recheck run before
+    the terminal negative is granted."""
+    context, holder = _admit(verifier)
+    process = verifier._test_state["process"]
+    original = process.readline
+
+    async def reject_open():
+        request = process.requests[-1]
+        if "check" not in request and request.get("close") is not True:
+            return _auth_reply(request)
+        return await original()
+    process.readline = reject_open
+
+    # Record ordering: cleanup must COMPLETE before the result is granted.
+    events = []
+    proof = verifier._cleanup_proof
+
+    async def recorded(session, ctx, permit, deadline):
+        ok = await proof(session, ctx, permit, deadline)
+        events.append(("cleanup", ok))
+        return ok
+    verifier._cleanup_proof = recorded
+
+    result = await verifier(context)
+
+    assert type(result) is SampleResult
+    assert result.outcome == "credentials_rejected"
+    assert result.cleanup_confirmed is True
+    assert result.attempt_id == context.attempt_id
+    # The cleanup proof COMPLETED before the grant: the recorded event exists
+    # at the moment the result is returned.
+    assert events == [("cleanup", True)], \
+        "credentials_rejected granted without a completed cleanup proof"
+    # Terminal negative: no check/close protocol commands were ever sent.
+    kinds = [r.get("check") or ("close" if r.get("close") else "open")
+             for r in process.requests]
+    assert kinds == ["open"], "protocol commands followed the auth rejection"
+    # Cleanup evidence: owned child terminated, workspace removed, no custody.
+    assert process.killed or process.returncode is not None
+    assert list(verifier.work_directory.iterdir()) == []
+    assert verifier._quarantine == []
+    assert verifier._target is None
+
+
+@pytest.mark.asyncio
+async def test_p6_auth_rejected_with_revoked_authority_is_never_granted(verifier):
+    """Cancellation landing after the completed cleanup proof revokes the
+    negative just as it revokes success: fixed error, no phantom quarantine,
+    no double close."""
+    context, _ = _admit(verifier)
+    process = verifier._test_state["process"]
+    original = process.readline
+
+    async def reject_open():
+        request = process.requests[-1]
+        if "check" not in request and request.get("close") is not True:
+            return _auth_reply(request)
+        return await original()
+    process.readline = reject_open
+    proof = verifier._cleanup_proof
+
+    async def cancel_then_prove(session, ctx, permit, deadline):
+        ok = await proof(session, ctx, permit, deadline)
+        ctx.cancelled.set()  # revocation lands after cleanup completed
+        return ok
+    verifier._cleanup_proof = cancel_then_prove
+
+    with pytest.raises(psv.ProviderSampleVerifierError) as exc:
+        await verifier(context)
+    assert str(exc.value) == "sample_result_revoked"
+    assert verifier._quarantine == []
+    assert verifier._target is None
+    assert list(verifier.work_directory.iterdir()) == []
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("kind", ["foreign", "rejected-state", "extra-field"])
+async def test_p6_non_conforming_rejection_frames_stay_inconclusive(verifier, kind):
+    """Only the EXACT current-nonce auth_rejected frame is a negative; any
+    other frame keeps the conservative cleanup fence."""
+    context, _ = _admit(verifier)
+    process = verifier._test_state["process"]
+    original = process.readline
+
+    async def foreign_frame():
+        request = process.requests[-1]
+        if "check" not in request and request.get("close") is not True:
+            if kind == "foreign":
+                return _auth_reply(request, nonce="f" * 48)
+            if kind == "rejected-state":
+                return _auth_reply(request, state="rejected")
+            raw = json.loads(_auth_reply(request))
+            raw["detail"] = 1
+            return json.dumps(raw).encode() + b"\n"
+        return await original()
+    process.readline = foreign_frame
+
+    with pytest.raises(psv.ProviderSampleVerifierError):
+        await verifier(context)
+    # Inconclusive: custody retained, never a credentials_rejected claim.
+    assert verifier._quarantine
+    kinds = [r.get("check") or ("close" if r.get("close") else "open")
+             for r in process.requests]
+    assert kinds == ["open"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("profile", [
+    b"client\n",  # legacy bare fixture: no inline CA at all
+    b"client\ndev tun\nremote sample.synthetic.invalid 1198\nauth-user-pass\n",
+    b"client\nnot-a-reviewed-directive\n",
+])
+async def test_p6_unsupported_profile_is_classified_before_any_allocation(
+        verifier, profile):
+    """Profiles the authoritative public_profile gate cannot admit are
+    classified unsupported_profile with NO namespace observation, lock,
+    workspace or spawn — never relabeled as a context/credential rejection."""
+    context, holder = _admit(verifier, _context(profile=profile))
+    result = await verifier(context)
+    assert type(result) is SampleResult
+    assert result.outcome == "unsupported_profile"
+    assert result.cleanup_confirmed is True
+    assert result.attempt_id == context.attempt_id
+    # Zero allocations: nothing spawned, nothing observed, nothing held.
+    assert not verifier._test_state["spawned"]
+    assert not verifier._inspections
+    assert not any(workspace_children(verifier))
+    assert verifier._quarantine == []
+    assert verifier._target is None
+    assert verifier._phase_deadline is None
+
+
+@pytest.mark.asyncio
+async def test_p6_unsupported_profile_never_masks_context_or_auth_rejection(
+        verifier):
+    """P6 correction boundary: context/credential TYPE and shape failures keep
+    their fixed exceptions; profile ADMISSIBILITY failures (here a denied
+    script directive) map to unsupported_profile — never the reverse."""
+    with pytest.raises(psv.ProviderSampleVerifierError):
+        await verifier(_context(password="bad\r\npassword"))
+    with pytest.raises(psv.ProviderSampleVerifierError):
+        await verifier(_context(profile=bytearray(b"client\n")))
+    result = await verifier(_context(profile=b"client\nscript-security 2\nup /bin/sh\n"))
+    assert type(result) is SampleResult
+    assert result.outcome == "unsupported_profile"
+    assert result.cleanup_confirmed is True
+    assert not verifier._test_state["spawned"]
+
+
+@pytest.mark.asyncio
+async def test_p6_typed_outcomes_reach_real_provider_setup_without_fence(
+        workspace, verifier):
+    """End-to-end through the REAL ProviderSetup with the synthetic verifier
+    seams: a synthetic-library profile without inline CA classifies as
+    unsupported_profile before any allocation, and a valid inline-CA profile
+    whose child emits the typed auth_rejected frame classifies as
+    credentials_rejected — neither trips the cleanup fence, neither can
+    complete the draft."""
+    from nexus.management.accounts import AccountStore
+    from nexus.management.bootstrap import prepare_state
+    from nexus.management.configuration import ConfigurationStore
+    from nexus.management.provider_setup import ProviderSetupError
+    from tests.provider_setup_fixtures import synthetic_factory
+
+    USER = "synthetic-provider-user"
+    PASSWORD = "synthetic-provider-password"
+    OWNER = "owner"
+
+    state = prepare_state(workspace / "setup-state")
+    accounts = AccountStore(ConfigurationStore(state.config_path), state.key_path)
+    setup = synthetic_factory(accounts)
+    setup.verifier = verifier  # the synthetic-seam ProviderSampleVerifier
+
+    def row(provider="alpha"):
+        return next(p for p in setup.snapshot(OWNER)["providers"]
+                    if p["id"] == provider)
+
+    # 1. The synthetic library profile has NO inline CA: the authoritative
+    #    public_profile gate classifies it unsupported_profile before any
+    #    allocation — a typed outcome, not the cleanup fence.
+    setup.stage(OWNER, "alpha", row()["revision"], USER, PASSWORD)
+    await setup.verify(OWNER, "alpha", row()["revision"], consent=True,
+                       authorized=lambda: True)
+    assert row()["phase"] == "unsupported_profile"
+    assert not row()["can_complete"]
+    assert not setup._cleanup_hold
+    assert not verifier._test_state["spawned"]
+    with pytest.raises(ProviderSetupError):
+        setup.complete(OWNER, "alpha", row()["revision"], authorized=lambda: True)
+
+    # 2. A valid inline-CA profile whose child reports the typed rejection
+    #    grants credentials_rejected through the same real gates.
+    _admit(verifier)
+    setup.library.raw = VALID_PROFILE
+    setup.stage(OWNER, "alpha", row()["revision"], USER, PASSWORD)
+    process = verifier._test_state["process"]
+    original = process.readline
+
+    async def reject_open():
+        request = process.requests[-1]
+        if "check" not in request and request.get("close") is not True:
+            return _auth_reply(request)
+        return await original()
+    process.readline = reject_open
+
+    await setup.verify(OWNER, "alpha", row()["revision"], consent=True,
+                       authorized=lambda: True)
+    assert row()["phase"] == "credentials_rejected"
+    assert not row()["can_complete"]
+    assert not setup._cleanup_hold
+    assert verifier._quarantine == [] and verifier._target is None
+    with pytest.raises(ProviderSetupError):
+        setup.complete(OWNER, "alpha", row()["revision"], authorized=lambda: True)
+
+
+# ---------------------------------------------------------------------------
+# P6 correction (coordinator disposition): context validation is split from
+# profile ADMISSIBILITY. With a VALID context and authorization, EVERY
+# profile-admissibility failure classifies unsupported_profile BEFORE any
+# namespace observation, lock, workspace or spawn — preventing an unnecessary
+# global ProviderSetup cleanup hold when nothing was allocated. Context
+# structure, credential format, cancellation and authorization denials keep
+# their fixed exceptions and are checked BEFORE profile classification; they
+# are never relabeled. Genuine RED against the un-refactored source.
+# ---------------------------------------------------------------------------
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("profile", [
+    b"",                                            # empty bytes
+    b"client\n\x00\n",                              # NUL byte
+    b"client\n\xff\xfe\n",                          # invalid UTF-8
+    b"client\n-----BEGIN PRIVATE KEY-----\n",       # private-key marker
+    b"client\nscript-security 2\nup /bin/sh\n",     # denied script directive
+    b"client\n" + b"a" * (128 * 1024),              # oversize profile
+])
+async def test_p6_correction_every_profile_admissibility_failure_is_unsupported(
+        verifier, profile):
+    context, _ = _admit(verifier, _context(profile=profile))
+    result = await verifier(context)
+    assert type(result) is SampleResult
+    assert result.outcome == "unsupported_profile"
+    assert result.cleanup_confirmed is True
+    assert result.attempt_id == context.attempt_id
+    # Zero allocations regardless of which admissibility gate fired.
+    assert not verifier._test_state["spawned"]
+    assert not verifier._inspections
+    assert not list(verifier.work_directory.iterdir())
+    assert verifier._quarantine == []
+    assert verifier._target is None
+    assert verifier._phase_deadline is None
+
+
+@pytest.mark.asyncio
+async def test_p6_correction_auth_denial_precedes_profile_classification(verifier):
+    """authorized()=False with an inadmissible profile stays an AUTH denial;
+    profile classification never masks it."""
+    context, _ = _admit(verifier,
+                         _context(profile=b"client\n", authorized=lambda: False))
+    with pytest.raises(psv.ProviderSampleVerifierError) as exc:
+        await verifier(context)
+    assert str(exc.value) == "sample_not_authorized"
+    assert not verifier._test_state["spawned"]
+    assert verifier._quarantine == []
+    assert verifier._target is None
+    assert verifier._phase_deadline is None
+
+
+@pytest.mark.asyncio
+async def test_p6_correction_cancelled_precedes_profile_classification(verifier):
+    event = asyncio.Event()
+    event.set()
+    context, _ = _admit(verifier, _context(profile=b"client\n", cancelled=event))
+    with pytest.raises(psv.ProviderSampleVerifierError) as exc:
+        await verifier(context)
+    assert str(exc.value) == "sample_cancelled"
+    assert not verifier._test_state["spawned"]
+    assert verifier._quarantine == []
+    assert verifier._target is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("overrides, code", [
+    ({"provider_id": ""}, "sample_context_rejected"),
+    ({"library_version": "1.0\x07"}, "sample_context_rejected"),
+    ({"configuration_revision": "x" * 4097}, "sample_context_rejected"),
+    ({"password": ""}, "sample_credentials_rejected"),
+    ({"password": "bad\r\npassword"}, "sample_credentials_rejected"),
+    ({"profile": bytearray(b"client\n")}, "sample_profile_rejected"),
+])
+async def test_p6_correction_malformed_context_stays_a_fixed_exception(
+        verifier, overrides, code):
+    context, _ = _admit(verifier, _context(**overrides))
+    with pytest.raises(psv.ProviderSampleVerifierError) as exc:
+        await verifier(context)
+    assert str(exc.value) == code
+    assert not verifier._test_state["spawned"]
+    assert verifier._quarantine == []
+    assert verifier._target is None
+    assert verifier._phase_deadline is None
+
+
+@pytest.mark.asyncio
+async def test_p6_correction_non_sample_context_stays_a_fixed_exception(verifier):
+    with pytest.raises(psv.ProviderSampleVerifierError) as exc:
+        await verifier(object())
+    assert str(exc.value) == "sample_context_rejected"
+    assert not verifier._test_state["spawned"]
+
+
+@pytest.mark.asyncio
+async def test_p6_correction_denied_script_profile_never_trips_cleanup_hold(
+        workspace, verifier):
+    """A real ProviderSetup draft with a denied script directive reaches the
+    unsupported_profile phase with NO cleanup hold and no new resources —
+    the global fence is not triggered when nothing was allocated."""
+    from nexus.management.accounts import AccountStore
+    from nexus.management.bootstrap import prepare_state
+    from nexus.management.configuration import ConfigurationStore
+    from nexus.management.provider_setup import ProviderSetupError
+    from tests.provider_setup_fixtures import synthetic_factory
+
+    USER = "synthetic-provider-user"
+    PASSWORD = "synthetic-provider-password"
+    OWNER = "owner"
+
+    state = prepare_state(workspace / "setup-state-hold")
+    accounts = AccountStore(ConfigurationStore(state.config_path), state.key_path)
+    setup = synthetic_factory(accounts)
+    setup.verifier = verifier
+
+    def row(provider="alpha"):
+        return next(p for p in setup.snapshot(OWNER)["providers"]
+                    if p["id"] == provider)
+
+    setup.library.raw = b"client\nscript-security 2\nup /bin/sh\n"
+    setup.stage(OWNER, "alpha", row()["revision"], USER, PASSWORD)
+    await setup.verify(OWNER, "alpha", row()["revision"], consent=True,
+                       authorized=lambda: True)
+    assert row()["phase"] == "unsupported_profile"
+    assert not row()["can_complete"]
+    assert not setup._cleanup_hold
+    assert not verifier._test_state["spawned"]
+    assert verifier._quarantine == [] and verifier._target is None
+    with pytest.raises(ProviderSetupError):
+        setup.complete(OWNER, "alpha", row()["revision"], authorized=lambda: True)

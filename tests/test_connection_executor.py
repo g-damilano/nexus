@@ -1779,3 +1779,99 @@ async def test_spawn_openvpn_honours_redirect_gateway_flag(
     assert "--pull-filter" not in captured_args
 
     await connection.process.wait()
+
+
+# ---------------------------------------------------------------------------
+# P6: definitive OpenVPN authentication rejection is classified by a typed
+# exception at the authoritative stream-consumption site. Embedded or loose
+# AUTH/FAILED matches keep the legacy generic RuntimeError; no caller edits.
+# Genuine RED against the unpatched module (the type does not exist yet).
+# ---------------------------------------------------------------------------
+
+class _LineStream:
+    """Minimal asyncio.StreamReader shim for _consume_vpn_stream."""
+
+    def __init__(self, lines: list[bytes]) -> None:
+        self._lines = list(lines)
+
+    async def readline(self) -> bytes:
+        if self._lines:
+            return self._lines.pop(0)
+        return b""
+
+
+def test_p6_typed_rejection_is_a_runtime_error_export():
+    assert issubclass(
+        connection_executor_module.OpenVPNAuthenticationRejected, RuntimeError
+    )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "line",
+    [
+        b"AUTH_FAILED\n",
+        b"Thu Dec 11 09:00:00 2026 AUTH_FAILED,client:bad username/password\n",
+        b"AUTH_FAILED: bad password\n",
+    ],
+)
+async def test_p6_definitive_auth_failed_token_is_typed(
+    tmp_path: Path, line: bytes
+) -> None:
+    executor = ConnectionExecutor(dry_run=True)
+    endpoint = _create_endpoint(tmp_path, "typed-auth")
+    connection = _stub_connection(tmp_path)
+    ready = asyncio.get_running_loop().create_future()
+
+    await executor._consume_vpn_stream(
+        _LineStream([line]), endpoint, ready, "stdout", connection
+    )
+
+    with pytest.raises(connection_executor_module.OpenVPNAuthenticationRejected):
+        await ready
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "line",
+    [
+        # Embedded tokens must NOT classify as definitive.
+        b"XAUTH_FAILEDY\n",
+        b"MYAUTH_FAILED_TOKEN\n",
+        # Loose AUTH ... FAILED keeps the legacy generic RuntimeError.
+        b"AUTH sequence FAILED later\n",
+    ],
+)
+async def test_p6_embedded_or_loose_matches_stay_generic(
+    tmp_path: Path, line: bytes
+) -> None:
+    executor = ConnectionExecutor(dry_run=True)
+    endpoint = _create_endpoint(tmp_path, "generic-auth")
+    connection = _stub_connection(tmp_path)
+    ready = asyncio.get_running_loop().create_future()
+
+    await executor._consume_vpn_stream(
+        _LineStream([line]), endpoint, ready, "stdout", connection
+    )
+
+    with pytest.raises(RuntimeError) as excinfo:
+        await ready
+    assert not isinstance(
+        excinfo.value, connection_executor_module.OpenVPNAuthenticationRejected
+    ), "embedded/loose match was misclassified as definitive rejection"
+
+
+@pytest.mark.asyncio
+async def test_p6_completed_sequence_is_not_an_auth_failure(tmp_path: Path) -> None:
+    executor = ConnectionExecutor(dry_run=True)
+    endpoint = _create_endpoint(tmp_path, "completed-auth")
+    connection = _stub_connection(tmp_path)
+    ready = asyncio.get_running_loop().create_future()
+
+    await executor._consume_vpn_stream(
+        _LineStream([b"Initialization Sequence Completed\n"]),
+        endpoint, ready, "stdout", connection,
+    )
+
+    assert ready.done() and not ready.cancelled()
+    assert ready.exception() is None
