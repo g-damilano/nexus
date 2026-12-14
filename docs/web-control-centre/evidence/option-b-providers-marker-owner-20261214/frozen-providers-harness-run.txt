@@ -1,0 +1,67 @@
+Command: node docs/web-control-centre/option-b-providers-harness-20261214.js
+Exit code: 1
+Mode: frozen 60-assertion harness (unedited; documented 58/60 stale-cumulative delta expected)
+Captured: 2026-12-14T03:19:46.314Z (UTF-8, no BOM)
+------------------------------------------------------------------------
+pass Providers opens the first-class provider workspace
+pass providers pane is visible
+pass settings dialog stays closed (global settings separated)
+pass Providers rail chip is current
+pass provider select disabled with empty catalogue
+pass empty catalogue offers exactly one disabled 'No provider libraries available' option
+pass provider list renders zero chips for the empty catalogue
+pass scope note states no distributable provider libraries
+pass empty catalogue issues zero provider POSTs (no enabled secrets)
+pass setup panel hidden with no provider
+pass list renders one chip per provider
+pass synthetic scope is labelled as simulation only
+pass chip selection selects the provider
+pass details panel shown for selected provider
+pass credentials_required phase text shown
+pass cancel enabled when can_cancel
+pass test/complete gated by can_test/can_complete
+pass dirty form reports credentials are not staged/tested
+pass credentials POST targets the provider with its expected revision
+pass credentials POST carries the staged draft credentials
+pass form is cleared after staging (no secret retention in the form)
+pass phase advances to sample_required after staging
+pass sample request marks the provider pending
+pass pending provider fields are disabled
+pass another provider can be selected while one is pending
+pass pending alpha does not block beta's own request (per-provider pending)
+pass pending clears after the held response arrives
+pass refused operation shows an explicit result (no silent failure)
+pass failed operation marks the provider uncertain
+pass uncertain provider blocks further non-cancel operations
+pass refresh reconciles the uncertain state
+pass refusal evidence persists across refresh until the next explicit action
+pass beta selected before removal
+pass removed provider selection is cleared, never auto-replaced
+pass details panel hidden after selection removal
+pass list re-renders with the remaining provider only
+pass duplicate provider ids render every matching entry disabled
+pass duplicate entries carry the explicit ambiguity label
+pass ambiguous selection is never auto-selected
+pass ambiguous id cannot be selected programmatically
+pass select change handler rejects ambiguous ids too
+pass single provider listed before the stale-load test
+pass stale load response is ignored after the view epoch moved
+pass stale response does not repopulate the cleared list
+pass leaving the view deactivates it
+pass response under an older session never lands in the current session
+pass VPN library opens from the providers workspace
+pass providers pane hidden while the library is open
+pass closing the library returns to the providers workspace
+pass returning to providers reloads its evidence through api()
+pass refresh does not leave the providers view
+pass providers pane survives refresh
+pass refresh does not steal focus from the providers pane
+pass alpha selected for leave compensation
+FAIL leaving the view issues exactly one cancel for the selected provider at its revision
+pass failed leave compensation is reported for reconciliation
+pass provider evidence and list clear on leave (session-bound hygiene)
+FAIL failed compensation is never retried
+pass sign-out hides the providers workspace
+pass sign-out clears provider list, projection and view state
+
+58/60 assertions passed

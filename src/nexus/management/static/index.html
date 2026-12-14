@@ -63,6 +63,32 @@
           <p class="nx-note">Service context only. Installation-wide facts and controls remain in the overview above. Nothing here starts, stops or applies anything automatically.</p>
           <div id="control-service-body" class="nx-stack"></div>
         </section>
+        <section id="providers" class="nx-panel nx-stack" aria-labelledby="providers-title" hidden>
+          <div class="nx-row nx-between">
+            <div class="nx-tight"><h2 id="providers-title" tabindex="-1">VPN providers</h2><p class="nx-muted">Provider libraries for this installation. Global settings stay in Settings; nothing here starts, applies or verifies a VPN automatically.</p></div>
+            <div class="nx-row"><button id="providers-library" class="nx-btn nx-btn-quiet" type="button">VPN library</button><button id="provider-refresh" class="nx-btn nx-btn-quiet" type="button">Refresh provider setup</button></div>
+          </div>
+          <p id="provider-scope" class="nx-note" role="status">Loading provider setup availability…</p>
+          <div id="provider-list" class="nx-stack" aria-label="Provider libraries"></div>
+          <div class="nx-field"><label for="provider-select">Provider</label><select id="provider-select" class="nx-input" disabled><option value="">No provider selected</option></select></div>
+          <section id="provider-setup-panel" class="nx-stack" hidden aria-labelledby="provider-setup-title">
+            <h4 id="provider-setup-title">Provider setup</h4>
+            <p id="provider-library-version" class="nx-muted"></p>
+            <p id="provider-phase" class="nx-note" role="status" aria-live="polite"></p>
+            <form id="provider-credentials-form" class="nx-stack">
+              <fieldset id="provider-credential-fields" class="nx-stack" disabled>
+                <legend>1 · Provider service credentials</legend>
+                <div class="nx-field"><label for="provider-username">Service username</label><input id="provider-username" class="nx-input" autocomplete="off" maxlength="1024" required></div>
+                <div class="nx-field"><label for="provider-password">Service password</label><input id="provider-password" class="nx-input" type="password" autocomplete="off" maxlength="1024" required></div>
+                <button id="provider-stage" class="nx-btn" type="submit">Stage credentials for the sample test</button>
+              </fieldset>
+            </form>
+            <p class="nx-muted">Draft credentials are encrypted for this setup session only. Persistent provider accounts and downloads are not connected in this build. HTTP does not encrypt credentials in transit.</p>
+            <div class="nx-row"><button id="provider-test" class="nx-btn nx-btn-primary" type="button" disabled>2 · Test one sample connection</button><button id="provider-complete" class="nx-btn" type="button" disabled>3 · Continue setup</button><button id="provider-cancel" class="nx-btn nx-btn-quiet" type="button" disabled>Cancel provider setup</button></div>
+          </section>
+          <p id="provider-result" class="nx-note" role="status" aria-live="polite" hidden></p>
+          <p class="nx-muted">Use your provider's VPN/service credentials, which may differ from its website login. Saved credentials are encrypted for this installation and reused for the profiles you select.</p>
+        </section>
         <section id="editor" class="nx-panel nx-form nx-stack" aria-labelledby="editor-title" hidden>
           <div><button id="editor-back" class="nx-btn nx-btn-quiet" type="button">Back to Control</button></div>
           <div class="nx-tight"><h2 id="editor-title" tabindex="-1">Add a service</h2><p class="nx-muted">Choose endpoints first, then review the local listener. No automatic selection or activation.</p></div>
@@ -266,32 +292,9 @@
   </main>
   <dialog id="settings-dialog" class="nx-panel nx-stack nx-control-review" aria-labelledby="settings-title" aria-describedby="settings-help">
     <h2 id="settings-title">Settings</h2>
-    <p id="settings-help" class="nx-muted">Manage VPN provider connection files and saved service credentials. These are separate from your Nexus administrator password.</p>
-    <section class="nx-stack" aria-labelledby="settings-provider-title">
-      <h3 id="settings-provider-title">VPN provider setup</h3>
-      <p id="provider-scope" class="nx-note" role="status">Loading provider setup availability…</p>
-      <div class="nx-field"><label for="provider-select">Provider</label><select id="provider-select" class="nx-input" disabled><option value="">No provider selected</option></select></div>
-      <div class="nx-row"><button id="provider-refresh" class="nx-btn nx-btn-quiet" type="button">Refresh provider setup</button></div>
-      <section id="provider-setup-panel" class="nx-stack" hidden aria-labelledby="provider-setup-title">
-        <h4 id="provider-setup-title">Provider setup</h4>
-        <p id="provider-library-version" class="nx-muted"></p>
-        <p id="provider-phase" class="nx-note" role="status" aria-live="polite"></p>
-        <form id="provider-credentials-form" class="nx-stack">
-          <fieldset id="provider-credential-fields" class="nx-stack" disabled>
-            <legend>1 · Provider service credentials</legend>
-            <div class="nx-field"><label for="provider-username">Service username</label><input id="provider-username" class="nx-input" autocomplete="off" maxlength="1024" required></div>
-            <div class="nx-field"><label for="provider-password">Service password</label><input id="provider-password" class="nx-input" type="password" autocomplete="off" maxlength="1024" required></div>
-            <button id="provider-stage" class="nx-btn" type="submit">Stage credentials for the sample test</button>
-          </fieldset>
-        </form>
-        <p class="nx-muted">Draft credentials are encrypted for this setup session only. Persistent provider accounts and downloads are not connected in this build. HTTP does not encrypt credentials in transit.</p>
-        <div class="nx-row"><button id="provider-test" class="nx-btn nx-btn-primary" type="button" disabled>2 · Test one sample connection</button><button id="provider-complete" class="nx-btn" type="button" disabled>3 · Continue setup</button><button id="provider-cancel" class="nx-btn nx-btn-quiet" type="button" disabled>Cancel provider setup</button></div>
-      </section>
-      <p id="provider-result" class="nx-note" role="status" aria-live="polite" hidden></p>
-      <p>Use your provider's VPN/service credentials, which may differ from its website login. Saved credentials are encrypted for this installation and reused for the profiles you select.</p>
-      <div class="nx-row"><button id="settings-import" class="nx-btn nx-btn-primary" type="button">Import provider files</button><button id="settings-accounts" class="nx-btn" type="button">Manage service credentials</button></div>
-      <p class="nx-muted">Current setup uses provider-supplied files. Automatic provider-specific retrieval is not available yet. Importing or saving credentials does not start or verify a VPN.</p>
-    </section>
+    <p id="settings-help" class="nx-muted">Global settings: VPN provider connection files and saved service credentials. These are separate from your Nexus administrator password. Provider library setup is a workspace view, not a setting here.</p>
+    <p class="nx-muted">Current setup uses provider-supplied files. Automatic provider-specific retrieval is not available yet. Importing or saving credentials does not start or verify a VPN.</p>
+    <div class="nx-row"><button id="settings-import" class="nx-btn nx-btn-primary" type="button">Import provider files</button><button id="settings-accounts" class="nx-btn" type="button">Manage service credentials</button></div>
     <div class="nx-row"><button id="settings-sessions" class="nx-btn" type="button" hidden>Sign out other devices</button><button id="settings-close" class="nx-btn nx-btn-quiet" type="button">Close settings</button></div>
   </dialog>
   <dialog id="control-dialog" class="nx-panel nx-stack nx-control-review" aria-labelledby="control-review-title" aria-describedby="control-review-help">

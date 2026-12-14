@@ -9,6 +9,28 @@ let providerViewEpoch = 0;
 let providerFetchEpoch = 0;
 const providerPending = new Set();
 const providerUncertain = new Set();
+// Rows abandoned by an explicit switch while an operation was still in flight:
+// the switch must not issue a mid-flight cancel (the pending fence blocks it),
+// so the row is marked here and the operation's own result reconciles it once
+// through the late path, with its CAS revision and the ownership/session
+// fences. Session-bound: cleared with the rest of the provider state on
+// sign-out. The mark is owner-scoped — the value is the exact in-flight
+// operation's owner token, so a newer operation's result only reconciles
+// through the mark when the mark belongs to its own owner: a stale mark from
+// a failed older operation can never cancel credentials staged by newer work,
+// and the owning operation consumes its own mark even when it fails.
+const providerOperationAbandoned = new Map();
+// Bounded per-provider operation ownership: at most one entry per provider id.
+// A late operation result may reconcile (cancel once, with CAS) only while its
+// sequence number is still the latest issued for that provider, so a stale
+// result after leave→reopen never cancels credentials staged by a newer
+// operation. Entries are removed on sign-out and when superseded.
+let providerOperationSeq = 0;
+const providerOperationOwner = new Map();
+// Canonical committed provider selection, mirrored wherever the select value
+// is committed, so an explicit switch knows the previous row even after the
+// DOM value has already changed (the select change event fires post-change).
+let providerSelectedId = "";
 let snapshot = null;
 let endpoints = [];
 let accountProjection = null;
@@ -55,6 +77,7 @@ let controlView = "overview";
 // on sign-out. Runtime-only objects keep their own identity; nothing is
 // auto-selected when a selection stops being available.
 let workspaceSelection = null;
+let providersViewActive = false; // Option B providers workspace: session-bound view state.
 let libraryOrigin = "overview";
 let libraryTask = "overview";
 let libraryReturnFocus = null;
@@ -221,6 +244,13 @@ function signedOut(reason = "expired") {
   providerProjection = null;
   providerPending.clear();
   providerUncertain.clear();
+  providerOperationAbandoned.clear();
+  providerOperationOwner.clear();
+  providersViewActive = false;
+  $("providers").hidden = true;
+  $("provider-list").replaceChildren();
+  $("provider-select").value = "";
+  providerSelectedId = "";
   $("provider-credentials-form").reset();
   $("provider-setup-panel").hidden = true;
   $("provider-select").replaceChildren();
@@ -307,7 +337,14 @@ function updateDraftContext() {
 function renderWorkspace() {
   $("control-overview").hidden = controlView !== "overview";
   $("editor").hidden = controlView !== "editor" || !draft;
-  $("library").hidden = controlView === "editor";
+  $("library").hidden = controlView === "editor" || controlView === "providers";
+  // Providers is a first-class workspace view. Leaving it clears staged
+  // credential forms and issues the same cancellation compensation as before
+  // (failed compensation is reported, never retried silently).
+  const leavingProviders = providersViewActive && controlView !== "providers";
+  $("providers").hidden = controlView !== "providers";
+  if (leavingProviders) closeProviderView();
+  providersViewActive = controlView === "providers";
   if (controlView !== "library") $("library-tasks").open = false;
   updateDraftContext();
   renderLibraryTask();
@@ -408,7 +445,8 @@ function renderObjectRail() {
     controlView === "editor" && mode === "control");
   add.dataset.presentationKey = "add-service";
   rail.append(add);
-  const providers = railButton("Providers", openSettings, "settings", false);
+  const providers = railButton("Providers", openProviders, "settings",
+    mode === "control" && controlView === "providers");
   providers.dataset.presentationKey = "providers";
   rail.append(providers);
   const library = railButton("VPN library", () => openLibrary(), "folder",
@@ -551,7 +589,8 @@ function openLibrary(origin = "overview", importProfile = false, task = importPr
   accountContext = null;
   libraryTask = task;
   libraryOrigin = origin;
-  $("library-close").textContent = origin === "settings" ? "Back to Settings" : "Close library";
+  $("library-close").textContent = origin === "settings" ? "Back to Settings"
+    : origin === "providers" ? "Back to providers" : "Close library";
   controlView = "library";
   showMode("control");
   $("library-tasks").open = true;
@@ -575,6 +614,10 @@ function closeLibrary() {
       const target = $(libraryReturnFocus?.id || "endpoint-search");
       (target && !target.disabled && target.getClientRects().length ? target : $("endpoint-search")).focus();
     }
+  } else if (libraryOrigin === "providers") {
+    // Back from the library to the providers workspace: reload its evidence
+    // through the same gated path as opening the view directly.
+    openProviders();
   } else {
     controlView = "overview";
     renderWorkspace();
@@ -584,18 +627,181 @@ function closeLibrary() {
     } else $("library-open").focus();
   }
 }
+// Option B providers workspace: the provider list/details view is a
+// first-class control workspace, separate from the global settings dialog.
+// Selection follows the existing uniqueness rule: a removed provider is never
+// auto-selected, and a duplicate provider id makes every matching entry
+// ambiguous (disabled, no selection) instead of picking one implicitly.
+function providerIdentityCounts() {
+  const counts = new Map();
+  for (const row of providerProjection?.providers || []) {
+    counts.set(row.id, (counts.get(row.id) || 0) + 1);
+  }
+  return counts;
+}
+// Clear the transient credential inputs by their actual values, not only by
+// the form reset, so a removed/ambiguous selection or an unavailable
+// projection never leaves secrets lingering in a hidden panel or under
+// another provider's identity.
+function clearProviderCredentialSecrets() {
+  $("provider-username").value = "";
+  $("provider-password").value = "";
+  $("provider-credentials-form").reset();
+}
+function openProviders() {
+  if (busy || !session || initialisationMode) return;
+  captureDraftFields();
+  controlView = "providers";
+  showMode("control");
+  providerViewEpoch++;
+  loadProviderSetup();
+  $("providers-title").focus();
+}
+function closeProviderView() {
+  const row = currentProvider(), capability = session;
+  providerViewEpoch++;
+  providerProjection = null;
+  $("provider-credentials-form").reset();
+  $("provider-setup-panel").hidden = true;
+  $("provider-select").value = "";
+  providerSelectedId = "";
+  $("provider-list").replaceChildren();
+  $("provider-result").textContent = "";
+  $("provider-result").hidden = true;
+  // Cancellation compensation on leave is equivalent to the former settings
+  // close path: one explicit cancel for the selected provider at its exact CAS
+  // revision; a conflict or failure is a visible unconfirmed hold on that
+  // provider only — never retried, never blocking unrelated providers.
+  if (capability) cancelProviderDraft(row, capability);
+}
+function renderProviderList() {
+  const list = $("provider-list");
+  // Capture keyboard focus before rebuild (workspace F2 pattern): if focus is
+  // inside the list, restore the matching entry by its stable provider key.
+  // Never steal focus from outside the list or a modal; a removed or ambiguous
+  // identity falls back to the enabled provider select or the visible pane
+  // heading — never <body>.
+  const focused = list.contains(document.activeElement) ? document.activeElement : null;
+  const focusKey = focused?.dataset.providerKey;
+  list.replaceChildren();
+  const rows = providerProjection?.providers || [];
+  const counts = providerIdentityCounts();
+  for (const row of rows) {
+    const ambiguous = counts.get(row.id) > 1;
+    const pending = providerPending.has(row.id), uncertain = providerUncertain.has(row.id);
+    const selected = !ambiguous && $("provider-select").value === row.id;
+    const label = ambiguous ? `${row.name} — identity ambiguous; disabled`
+      : `${row.name} — ${providerPhaseText(row, pending, uncertain, false)}`;
+    const node = railButton(label, () => selectProvider(row.id), "globe", selected);
+    node.dataset.providerKey = row.id;
+    if (ambiguous) {
+      node.disabled = true;
+      node.title = "Provider identity ambiguous — duplicate provider id; disabled";
+    } else if (pending || uncertain) {
+      node.title = uncertain ? "Provider request outcome unconfirmed" : "Provider request in progress";
+    }
+    node.setAttribute("aria-label", label);
+    list.append(node);
+  }
+  if (focusKey) {
+    const restored = [...list.querySelectorAll("button")].find((node) =>
+      node.dataset.providerKey === focusKey && !node.disabled);
+    const select = $("provider-select");
+    const target = restored || (select.disabled ? $("providers-title") : select);
+    if (target && !target.disabled) target.focus({preventScroll: true});
+  }
+}
+// Cancellation compensation: one cancel per row, CAS-guarded with that row's
+// exact revision from its own evidence snapshot. A conflict (409) or failure is
+// a visible unconfirmed hold on that provider only — never retried, never
+// blocking unrelated providers, and never claiming cleanup is confirmed.
+function cancelProviderDraft(row, capability) {
+  if (!row?.can_cancel) return;
+  api("/api/provider-setup", "POST", {
+    operation: "cancel", provider_id: row.id, expected_revision: row.revision
+  }).catch(() => {
+    // CAS conflict (provider_setup_changed) or failure: the outcome is
+    // unconfirmed. Keep a visible per-provider hold until an authoritative
+    // refresh reconciles it; do not retry and do not touch other providers.
+    // The hold and its notice are session-scoped: a refusal landing under a
+    // different session must never hold that session's provider.
+    if (session === capability) {
+      providerUncertain.add(row.id);
+      message("Provider cancellation is unconfirmed. Reopen the providers view to reconcile; no automatic retry was sent.", true);
+    }
+  });
+}
+function selectProvider(id) {
+  if (busy || !session) return;
+  const counts = providerIdentityCounts();
+  if (counts.get(id) !== 1) return; // Ambiguous identities are never selected.
+  const previous = providerProjection?.providers.find((row) => row.id === providerSelectedId);
+  // Explicit provider switch: the previous row's server-side staging is not
+  // discarded by the local form reset. Reconcile it once with the exact CAS
+  // revision before new work on another provider; a conflict leaves a visible
+  // unconfirmed hold on the affected provider, never a silent discard. A
+  // provider with an in-flight operation is excluded: its pending fence
+  // already blocks new work, and the operation's own authoritative result
+  // reconciles the row through the late/finally path — a mid-flight cancel
+  // would only add a CAS conflict, not cleanup.
+  if (previous && previous.id !== id && !providerPending.has(previous.id)) {
+    cancelProviderDraft(previous, session);
+  }
+  if (previous && previous.id !== id && providerPending.has(previous.id)) {
+    // Switching away from a row with an in-flight operation: the pending fence
+    // blocks a mid-flight cancel, so the row is marked abandoned — with the
+    // exact owner token of its in-flight operation — and the operation's own
+    // result reconciles it once through the late path — with its CAS revision
+    // and the ownership/session fences — instead of the switch silently
+    // discarding server-side staging. A newer operation on this row owns a
+    // different token, so it never reconciles through this mark.
+    providerOperationAbandoned.set(previous.id, providerOperationOwner.get(previous.id));
+  }
+  $("provider-select").value = id;
+  providerSelectedId = id;
+  $("provider-credentials-form").reset();
+  $("provider-result").hidden = true;
+  renderProviderSetup();
+}
 function openSettings() {
   if (busy || !session || initialisationMode) return;
   settingsReturnMode = mode;
   $("settings-dialog").returnValue = "";
   $("settings-dialog").showModal();
-  providerViewEpoch++;
-  loadProviderSetup();
 }
 function currentProvider() {
   return providerProjection?.providers.find((row) => row.id === $("provider-select").value);
 }
+const PROVIDER_PHASE_LABELS = {
+  credentials_required: "Enter this provider's service login.",
+  sample_required: "Credentials staged. Test one sample before continuing.",
+  sample_testing: "Testing one sample; full setup has not started.",
+  sample_verified: "Sample verification succeeded in simulation only.",
+  credentials_rejected: "The sample verifier rejected the service credentials.",
+  network_error: "Sample network failure; login is not verified.",
+  tunnel_error: "Sample tunnel failure; login is not verified.",
+  unsupported_profile: "Unsupported sample profile; login is not verified.",
+  cleanup_unconfirmed: "Sample cleanup is unconfirmed. New tests are blocked.",
+  setup_unconfirmed: "Setup outcome is unconfirmed. Reconciliation is required.",
+  setup_simulated: "Setup handoff simulated. No durable provider account or VPN connection was created.",
+  cancelling: "Cancellation requested; waiting for sample cleanup.",
+  cancelled: "Provider setup cancelled; staged credentials cleared.",
+  library_changed: "The library changed. Stage credentials and test again.",
+  account_state_changed: "Canonical account state changed. Stage credentials and test again.",
+  account_or_library_changed: "Account or library inputs changed. Stage credentials and test again.",
+  expired: "Provider setup expired.",
+  unavailable: "No qualified sample verifier is available."
+};
+function providerPhaseText(row, pending, uncertain, dirty) {
+  return uncertain ? "Request outcome unconfirmed. Refresh status before another action."
+    : row.setup_hold ? PROVIDER_PHASE_LABELS.setup_unconfirmed
+    : providerProjection.cleanup_hold ? PROVIDER_PHASE_LABELS.cleanup_unconfirmed
+    : dirty ? "New credentials are not staged; they have not been tested."
+    : pending ? "Provider setup request in progress; no automatic retry."
+    : PROVIDER_PHASE_LABELS[row.phase] || "Provider state is unknown.";
+}
 function renderProviderSetup() {
+  renderProviderList();
   const row = currentProvider();
   $("provider-setup-panel").hidden = !row;
   if (!row) return;
@@ -603,31 +809,7 @@ function renderProviderSetup() {
   const dirty = !!($("provider-username").value || $("provider-password").value);
   $("provider-setup-title").textContent = row.name;
   $("provider-library-version").textContent = `Library ${row.version} · ${row.profile_count} profiles; connectivity is not established by this count.`;
-  const labels = {
-    credentials_required: "Enter this provider's service login.",
-    sample_required: "Credentials staged. Test one sample before continuing.",
-    sample_testing: "Testing one sample; full setup has not started.",
-    sample_verified: "Sample verification succeeded in simulation only.",
-    credentials_rejected: "The sample verifier rejected the service credentials.",
-    network_error: "Sample network failure; login is not verified.",
-    tunnel_error: "Sample tunnel failure; login is not verified.",
-    unsupported_profile: "Unsupported sample profile; login is not verified.",
-    cleanup_unconfirmed: "Sample cleanup is unconfirmed. New tests are blocked.",
-    setup_unconfirmed: "Setup outcome is unconfirmed. Reconciliation is required.",
-    setup_simulated: "Setup handoff simulated. No durable provider account or VPN connection was created.",
-    cancelling: "Cancellation requested; waiting for sample cleanup.",
-    cancelled: "Provider setup cancelled; staged credentials cleared.",
-    library_changed: "The library changed. Stage credentials and test again.",
-    account_state_changed: "Canonical account state changed. Stage credentials and test again.",
-    account_or_library_changed: "Account or library inputs changed. Stage credentials and test again.",
-    expired: "Provider setup expired.",
-    unavailable: "No qualified sample verifier is available."
-  };
-  $("provider-phase").textContent = uncertain ? "Request outcome unconfirmed. Refresh status before another action."
-    : row.setup_hold ? labels.setup_unconfirmed
-    : providerProjection.cleanup_hold ? labels.cleanup_unconfirmed
-    : dirty ? "New credentials are not staged; they have not been tested."
-    : pending ? "Provider setup request in progress; no automatic retry." : labels[row.phase] || "Provider state is unknown.";
+  $("provider-phase").textContent = providerPhaseText(row, pending, uncertain, dirty);
   $("provider-credential-fields").disabled = busy || pending || uncertain || row.can_stage !== true;
   $("provider-test").disabled = busy || pending || uncertain || dirty || row.can_test !== true;
   $("provider-complete").disabled = busy || pending || uncertain || dirty || row.can_complete !== true;
@@ -656,7 +838,14 @@ async function loadProviderSetup() {
       const option = document.createElement("option");
       option.value = ""; option.textContent = "No provider libraries available"; $("provider-select").append(option);
     }
-    if (value.providers.some((row) => row.id === selected)) $("provider-select").value = selected;
+    if (value.providers.some((row) => row.id === selected)
+        && providerIdentityCounts().get(selected) === 1) $("provider-select").value = selected;
+    else $("provider-select").value = ""; // Removed or ambiguous selection is never auto-replaced.
+    providerSelectedId = $("provider-select").value;
+    // A removed or ambiguous selection never leaves the previous row's staged
+    // credential inputs behind: clear them before the panel hides, so nothing
+    // lingers hidden or transfers to another provider's identity.
+    if ($("provider-select").value !== selected) clearProviderCredentialSecrets();
     $("provider-select").disabled = !value.providers.length;
     $("provider-scope").textContent = value.verification_scope === "synthetic"
       ? "Simulation only: no real VPN login or persistent provider setup is verified."
@@ -664,9 +853,16 @@ async function loadProviderSetup() {
       : "No distributable provider libraries are available. A compatible library and qualified sample verifier are required.";
     renderProviderSetup();
   } catch (_) {
-    if (view !== providerViewEpoch || capability !== session) return;
+    // Same ownership fence as the success path: a superseded request must
+    // never wipe a newer projection, and an older session's failure must
+    // never touch a newer session.
+    if (view !== providerViewEpoch || request !== providerFetchEpoch || capability !== session) return;
     providerProjection = null;
     $("provider-select").disabled = true;
+    $("provider-select").value = "";
+    providerSelectedId = "";
+    clearProviderCredentialSecrets();
+    $("provider-list").replaceChildren();
     $("provider-setup-panel").hidden = true;
     $("provider-scope").textContent = "Provider setup evidence unavailable. Refresh to reconcile; no setup action was retried.";
   }
@@ -676,17 +872,52 @@ async function providerOperation(operation, credentials) {
   if (!row || busy || providerPending.has(row.id) && operation !== "cancel") return;
   if (operation !== "cancel" && providerUncertain.has(row.id)) return;
   if (operation === "sample" && $("provider-test").disabled || operation === "complete" && $("provider-complete").disabled) return;
+  // Operation ownership: this operation is the latest issued for its provider.
+  // A late result may reconcile only while it still owns the entry, so a stale
+  // response after leave→reopen never cancels credentials staged by a newer
+  // operation on the same provider.
+  const owner = {seq: ++providerOperationSeq};
+  providerOperationOwner.set(row.id, owner);
+  // Supersede any abandonment mark for this row: it can only belong to an
+  // older operation, and this operation now owns the row — keeping the stale
+  // mark could let it linger after this operation finishes.
+  providerOperationAbandoned.delete(row.id);
   const body = {operation, provider_id: row.id, expected_revision: row.revision,
     ...(operation === "sample" ? {consent: true} : {}), ...(credentials || {})};
   providerPending.add(row.id); renderProviderSetup();
   $("provider-result").hidden = true;
   try {
     const result = await api("/api/provider-setup", "POST", body);
-    if (view !== providerViewEpoch && capability === session && !$("settings-dialog").open) {
+    // Late result after the view moved, or for a row abandoned by an explicit
+    // switch while this operation was in flight: reconcile once, guarded by
+    // ownership, with the CAS revision from this response's own snapshot —
+    // never a naive cancel that could drop credentials staged by a newer
+    // operation. Works whether the view is closed or reopened; ownership is
+    // the at-most-once fence (one response per operation, superseded entries
+    // fail). The abandonment mark is owner-scoped: a newer operation issued
+    // for this row owns a different token, so the stale mark from a failed
+    // older operation can never reconcile — or cancel — the newer operation's
+    // own result.
+    if ((view !== providerViewEpoch || providerOperationAbandoned.get(row.id) === owner) && capability === session
+        && providerOperationOwner.get(row.id) === owner) {
+      providerOperationAbandoned.delete(row.id); // Consumed once by this result.
       const closed = result?.providers?.find((value) => value.id === row.id);
-      if (closed?.can_cancel) await api("/api/provider-setup", "POST", {
-        operation: "cancel", provider_id: row.id, expected_revision: closed.revision
-      });
+      if (closed?.can_cancel) {
+        try {
+          await api("/api/provider-setup", "POST", {
+            operation: "cancel", provider_id: row.id, expected_revision: closed.revision
+          });
+        } catch (_) {
+          // CAS conflict (provider_setup_changed) or failure: a visible
+          // unconfirmed hold on this provider only — no automatic retry, no
+          // unrelated provider disabled, no cleanup claim without evidence.
+          // An older session's failure never holds a newer session.
+          if (session === capability) {
+            providerUncertain.add(row.id);
+            message("Provider cancellation is unconfirmed. Reopen the providers view to reconcile; no automatic retry was sent.", true);
+          }
+        }
+      }
     }
     if (view === providerViewEpoch && capability === session) await loadProviderSetup();
   } catch (error) {
@@ -697,8 +928,19 @@ async function providerOperation(operation, credentials) {
       : "Provider request outcome unconfirmed. Refresh before retrying; no automatic retry was sent.";
     $("provider-result").hidden = false;
   } finally {
-    providerPending.delete(row.id);
-    if (capability === session && $("settings-dialog").open) renderProviderSetup();
+    // Ownership-scoped cleanup: a superseded operation never clears a newer
+    // operation's pending state or owner entry for the same provider. The
+    // abandonment mark this operation owns is consumed here on both the
+    // success and rejection paths — a rejected abandoned operation still
+    // resolves its own mark, so it can never fire for a later operation.
+    if (providerOperationOwner.get(row.id) === owner) {
+      providerOperationOwner.delete(row.id);
+      providerPending.delete(row.id);
+    }
+    if (providerOperationAbandoned.get(row.id) === owner) {
+      providerOperationAbandoned.delete(row.id);
+    }
+    if (capability === session && providersViewActive) renderProviderSetup();
   }
 }
 function settingsLibrary(task) {
@@ -2938,22 +3180,27 @@ $("settings-sessions").addEventListener("click", () => {
   $("revoke-sessions").click();
 });
 $("settings-dialog").addEventListener("close", () => {
-  const row = currentProvider(), capability = session;
-  providerViewEpoch++;
-  providerProjection = null;
-  $("provider-credentials-form").reset();
-  $("provider-setup-panel").hidden = true;
-  if (capability && row?.can_cancel) api("/api/provider-setup", "POST", {
-    operation: "cancel", provider_id: row.id, expected_revision: row.revision
-  }).catch(() => {
-    if (session === capability) message("Provider cancellation is unconfirmed. Reopen Settings to reconcile; no full setup was retried.", true);
-  });
+  // Provider state is owned by the providers workspace, not by this dialog;
+  // closing settings only restores focus to the entry point it came from.
   if (session && $("settings-dialog").returnValue !== "navigate") $("settings-open").focus();
 });
 $("provider-select").addEventListener("change", () => {
-  $("provider-credentials-form").reset(); $("provider-result").hidden = true; renderProviderSetup();
+  // The select is the same explicit provider switch as the rail chips: an
+  // ambiguous id is never auto-selected (same uniqueness rule as the list and
+  // the service rail), and a valid switch reconciles the previous row's
+  // staging once through the same CAS compensation.
+  const value = $("provider-select").value;
+  if (providerIdentityCounts().get(value) !== 1) {
+    $("provider-select").value = "";
+    providerSelectedId = "";
+    $("provider-credentials-form").reset(); $("provider-result").hidden = true;
+    renderProviderSetup();
+    return;
+  }
+  selectProvider(value);
 });
 $("provider-refresh").addEventListener("click", loadProviderSetup);
+$("providers-library").addEventListener("click", () => openLibrary("providers"));
 $("provider-credentials-form").addEventListener("submit", (event) => {
   event.preventDefault();
   if ($("provider-credential-fields").disabled) return;

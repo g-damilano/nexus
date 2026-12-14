@@ -1,0 +1,47 @@
+Command: node docs/web-control-centre/option-b-providers-marker-owner-harness-20261214.js
+Exit code: 0
+Mode: current (post-patch source); harness unmodified this slice
+Captured: 2026-12-14T03:30:08.357Z (UTF-8, no BOM)
+------------------------------------------------------------------------
+pass F setup: alpha sample request in flight (held)
+pass F setup: the abandoned pending row is marked (pre- and post-patch)
+pass F setup: the failed abandoned operation holds alpha uncertain
+pass F-1: the FAILED abandoned operation consumes its own owner-scoped mark in its finally block (no leak)
+pass F-1: the failed operation's pending state is cleared
+pass F-2: a fresh view clears the prior uncertain hold
+pass F-2: a refresh/reopen does not leave a stale abandonment mark behind
+pass F-3: a NEW successful operation after a failed abandoned operation issues NO cancel of the newer staging
+pass F-3: no abandonment mark lingers after the newer operation
+pass F-3: the newer operation completes cleanly (no unconfirmed hold)
+pass G: with no stale marker, the same new operation issues no cancel
+pass R2-a: the abandoned pending row reconciles once with its own CAS revision
+pass R2-a: the mark is consumed once by the reconciling result
+pass R2-a: a successful reconciliation leaves no unconfirmed hold
+pass R2-a: the abandoned row's pending state is cleared
+pass R2-b: the conflicted reconciliation issued exactly one cancel
+pass R2-b: a CAS conflict leaves a visible unconfirmed hold while no authoritative refresh confirmed it
+pass R2-b: the unrelated provider is not disabled by the conflict
+pass R2-b: the conflict is reported for reconciliation, never silently discarded
+pass R2-b: no automatic retry after the conflict
+pass R2-b: the authoritative refresh reconciles the unconfirmed hold
+pass R3 setup: view reopened (A's late result must still be ownership-fenced)
+pass R3 setup: the superseding cancel operation issued its own cancel
+pass R3: a superseded late result never cancels (ownership fence; newer staging preserved)
+pass S setup: alpha pending
+pass S-a: sign-out clears the abandonment state (Set/Map-safe)
+pass S-a: sign-out clears pending and uncertain sets
+pass S-a: sign-out clears the committed selection mirror
+pass S setup: a new session is established
+pass S: the old session's late result never cancels in the new session
+pass S: no marker leak across the session boundary
+pass O-1: the abandonment mark records the exact owner token of the in-flight operation
+pass O-2: returning to the pending row issues no mid-flight cancel
+pass O-2: no abandonment mark is added for the other provider
+pass O-2: the abandoned row's mark survives the round trip (owned by the in-flight op)
+pass O-3 setup: the abandoned row is marked (owned by operation A)
+pass O-3: issuing a cancel for the abandoned row supersedes the stale mark at issue time
+pass O-3: the superseding cancel operation issued exactly one cancel
+pass O-3: the superseded late result never cancels (ownership fence preserved)
+pass O-3: no abandonment mark lingers after the sequence
+
+40/40 assertions passed; failures: 0

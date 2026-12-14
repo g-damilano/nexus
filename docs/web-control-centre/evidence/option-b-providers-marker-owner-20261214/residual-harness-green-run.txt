@@ -1,0 +1,40 @@
+Command: node docs/web-control-centre/option-b-providers-residual-harness-20261214.js
+Exit code: 0
+Mode: current (33-assertion residual harness, unedited)
+Captured: 2026-12-14T03:19:44.689Z (UTF-8, no BOM)
+------------------------------------------------------------------------
+pass R1 setup: first session active
+pass R1 setup: alpha selected
+pass R1 setup: leave issued exactly one cancel (held in flight)
+pass R1 setup: sign-out ends the session and clears the uncertain set
+pass R1 setup: second session established through the real login form
+pass R1 setup: providers view re-entered under the new session
+pass R1-a: a cancel refused under an old session never marks the new session's provider uncertain
+pass R1-a: no phantom uncertain hold on alpha in the new session
+pass R1-a: the new session's message is untouched by the old session's refusal
+pass R1-a: no retry of the refused cancel (never retried)
+pass R2 setup: alpha selected
+pass R2 setup: alpha sample request in flight (held)
+pass R2 setup: the pending fence still blocks a mid-flight cancel on switch
+pass R2 setup: the switch still selects the new provider
+pass R2-a: the abandoned pending row reconciles once with its own CAS revision
+pass R2-a: a successful reconciliation leaves no unconfirmed hold
+pass R2-a: the abandoned row's pending state is cleared by its own result
+pass R2-b setup: alpha sample request in flight (held)
+pass R2-b: the conflicted reconciliation issued exactly one cancel (no silent discard)
+pass R2-b: a CAS conflict leaves a visible unconfirmed hold while no authoritative refresh confirmed it
+pass R2-b: the unrelated provider is not disabled by the conflict
+pass R2-b: the conflict is reported for reconciliation, never silently discarded
+pass R2-b: no automatic retry after the conflict
+pass R2-b: the authoritative refresh reconciles the unconfirmed hold
+pass R3 setup: operation A in flight (held)
+pass R3 setup: view reopened (A's late result must still be ownership-fenced)
+pass R3 setup: the superseding cancel operation completed
+pass R3 setup: C issued its own cancel
+pass R3-a: superseded late result never cancels (ownership fence; newer staging preserved)
+pass S setup: alpha pending
+pass S-a: sign-out clears the abandonment state
+pass S-a: sign-out clears pending and uncertain sets
+pass S-a: sign-out clears the committed selection mirror
+
+33/33 assertions passed; failures: 0

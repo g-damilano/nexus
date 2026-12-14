@@ -4854,3 +4854,63 @@ README-only discovery links, not application merges.
 - No staging, commit, push or merge in this packet; the coordinator reviews the
   allowlist and then orders the commit **before** the provider-workspace
   shared-files BUILD.
+
+## 2026-12-14: Option B providers workspace integration custody fold (docs-only, uncommitted)
+
+- Feature: the providers list/detail workspace slice — `controlView ===
+  "providers"` first-class pane, settings dialog slimmed to global items only.
+  Chain of records (all preserved, none rewritten):
+  [build receipt](option-b-providers-receipt-20261214.md) → independent
+  review REJECT (P1–P5 + erratum E1–E6) → [repair receipt](option-b-providers-repair-receipt-20261214.md)
+  → [independent re-test](option-b-providers-independent-retest-20261214.md)
+  PASS_SCOPED (P1–P5) → [residual receipt](option-b-providers-residual-receipt-20261214.md)
+  (R1/R2) → [final independent](option-b-providers-final-independent-20261214.md)
+  bounded REJECT §5a (abandonment-marker leak, Event F/G oracle-confirmed) →
+  [marker-owner receipt](option-b-providers-marker-owner-receipt-20261214.md)
+  (owner-scoped Map, 8 sites) → [final independent marker re-test](option-b-providers-final-independent-marker-retest-20261214.md)
+  **PASS (source-only, conditional)** → [test maintenance](option-b-providers-test-maintenance-20261214.md)
+  (the §8 packet: exactly 4 stale Set→Map pins + 1 comment in the one untracked
+  providers test; APPROVED shape; nothing else touched).
+- Test counts read from receipts, NOT rerun in this fold: structural 50 passed +
+  visual 16 passed + backend 68 passed (post-maintenance); marker harness 40/40;
+  Event H oracle 16/16 independent. Prior-round figures preserved: workspace
+  harness 66/66, workspace repair 30/30 green / 18/30 `--prefix` with the 12
+  F1/F2/F3 failures, repair harness 53/53 green. The frozen 60-assertion
+  providers harness stands at **58/60** — the two failures are stale
+  cumulative-count assertions (lines 459/465), recorded, harness unedited, **not
+  waived**. The repair `--prefix` run exits 2 (stale-anchor diagnostic, "edit 6
+  post-repair text not found"); that is **NOT a product pass** and is recorded as
+  a gap, not green. The 39-event oracle replays 36/39 with exactly the 3
+  defect-presence probes failing appropriately (defect gone) — diagnostic, not
+  product failures.
+- **H9 HOLD absolute**: no browser, DOM engine, network, Docker, SSH or live run
+  anywhere in this chain; stub-DOM semantics are not browser qualification.
+  **H12 HOLD**: the 10-node sealed-pin RED set (a02 projection ×3, batch
+  parent ×3, batch slice ×3, 94-member closure) is recorded, not resolved; no
+  re-freeze, no weakening, no waiver. Whole-Option-B acceptance, method
+  certification and human acceptance are NOT claimed.
+- Custody verified without rerun: app.js SHA-256 `523C5955…` both trees
+  byte-equal (206,163 B), index.html `3AC2DBB5…` both trees (unchanged by the
+  repairs), providers test POST-edit `0C2F8CFC…` matches the maintenance
+  custody pin; frozen pre-patch copy `180AB341…` (204,909 B) byte-exact.
+  Diff vs HEAD `f07d1bfef2436f5bd1bafed4cbb6512790beca64` — exact: 6 tracked files,
+  663 insertions / 156 deletions (app.js/index.html both trees, workspace
+  harness, workspace test); workspace harness/test diffs audited: approved
+  behavior-change shape only (Providers opens the workspace, settings
+  global-only), additive, no safety assertion removed. Backend/API/runtime
+  Python sources untouched; frontend static assets changed.
+- [Allowlist manifest](evidence/option-b-providers-integration-20261214/manifest.json):
+  **92 listed paths** = 6 modified tracked files + 85 untracked providers
+  artifacts (14 top-level receipts/harnesses/run captures, 70 evidence files
+  across 9 evidence dirs, 1 new providers test) + this status file; manifest
+  itself excluded from the list (self-excluding) → **93 prospective commit paths**.
+  Excluded and preserved untouched: `probe-debug.js` (workspace re-test
+  diagnostic) and all **21 native-replace parked files** (other worker; 16
+  evidence + 3 receipts + transaction script + transaction test).
+- Privacy/hygiene: credential-pattern scan of all 91 cohort files: **0 hits**.
+  57 trailing-whitespace lines exist, **all inside raw pytest run captures**
+  (7 files) whose fidelity is preserved — recorded exception, not a
+  whole-clean claim; every authored doc/harness/test/receipt carries 0.
+- No staging, commit, push or merge in this packet. Next step: coordinator
+  review, then local commit under standing authority. No deployment, live VPN
+  operation, register promotion or terminal declaration.

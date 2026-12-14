@@ -1,0 +1,412 @@
+{
+    "purpose":  "Option B providers workspace slice - custody-only allowlist manifest. Lists the computed file set for the pending local commit under standing authority; the manifest itself is excluded (self-excluding).",
+    "head":  "f07d1bfef2436f5bd1bafed4cbb6512790beca64",
+    "branch":  "feature/web-control-centre-v01",
+    "date":  "2026-12-14",
+    "status":  "custody-only; no staging, commit, push or merge in this packet; no test reruns; no deployment/live/browser/network activity",
+    "self_excluding":  true,
+    "counts":  {
+                   "listed_paths":  92,
+                   "modified_tracked":  7,
+                   "untracked_providers":  85,
+                   "excluded_preserved":  22
+               },
+    "files":  {
+                  "docs/web-control-centre/CURRENT-STATUS.md":  {
+                                                                    "sha256":  "848c1120cae6e1d9b0960369829746b8f265c81a7b664ba8cfc99178efc15a23",
+                                                                    "bytes":  341558
+                                                                },
+                  "docs/web-control-centre/evidence/option-b-providers-eventf-g-20261214/pre-patch-app-frozen.js":  {
+                                                                                                                        "sha256":  "180ab3413e3cc2efcacab57ef67e54fc9632acc12a68a88239e7a496aabc35da",
+                                                                                                                        "bytes":  204909
+                                                                                                                    },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-20261214/event-isolated-oracle-20261214.js":  {
+                                                                                                                                           "sha256":  "86bcbbabceb0dcb63eac591d98347c400a44fb355afcf2823fc4fabc3382792e",
+                                                                                                                                           "bytes":  28595
+                                                                                                                                       },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-20261214/event-isolated-oracle-run.txt":  {
+                                                                                                                                       "sha256":  "d0273a3aa21b0d823574bbfcda6cb966274d571392c74d0ec1a7c38d64f6ca02",
+                                                                                                                                       "bytes":  2824
+                                                                                                                                   },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-20261214/frozen-providers-harness-run.txt":  {
+                                                                                                                                          "sha256":  "0c163241ed4bf03e3c89d8f8fd86d1a8571cfff91eff4e3fd428251e0c6180d7",
+                                                                                                                                          "bytes":  3325
+                                                                                                                                      },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-20261214/repair-harness-green-run.txt":  {
+                                                                                                                                      "sha256":  "8754e60cf9ce6f1ab95a94956dd65daf6c16de5fbb075197c0e1ca95c472f277",
+                                                                                                                                      "bytes":  3357
+                                                                                                                                  },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-20261214/repair-harness-prefix-red-run.txt":  {
+                                                                                                                                           "sha256":  "54f1a3d7db0e8db9d56a1f053ad1d462927fd2cda5fd8563c298e98c5b468643",
+                                                                                                                                           "bytes":  3373
+                                                                                                                                       },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-20261214/residual-harness-run.txt":  {
+                                                                                                                                  "sha256":  "244e63460bed90ad5f18a8b4d708aeb5bf0dff65a5c3e0f188565881c802306d",
+                                                                                                                                  "bytes":  2113
+                                                                                                                              },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-20261214/structural-contracts-run.txt":  {
+                                                                                                                                      "sha256":  "0a1c309322a205563c1d9c1588aa6d1cd3197512bf2a55d738258291ec1ab477",
+                                                                                                                                      "bytes":  2514
+                                                                                                                                  },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-20261214/visual-contract-run.txt":  {
+                                                                                                                                 "sha256":  "6083f8c358f1ae641dd3e4888457306a4e16e636fbf8aa8cd8c26f17d623cc6e",
+                                                                                                                                 "bytes":  2514
+                                                                                                                             },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-20261214/workspace-harness-run.txt":  {
+                                                                                                                                   "sha256":  "88b01f2a4d928ac9945e2fc4d8cd1ea17909259d13e8279783275bbf87d7b260",
+                                                                                                                                   "bytes":  3186
+                                                                                                                               },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-20261214/workspace-repair-harness-green-run.txt":  {
+                                                                                                                                                "sha256":  "7319749e5b1a21a91d2f719b69f4d30babceee4ae09212f3dca545b5ea62beb7",
+                                                                                                                                                "bytes":  1870
+                                                                                                                                            },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-20261214/workspace-repair-harness-prefix-red-run.txt":  {
+                                                                                                                                                     "sha256":  "6afb48b877e523c3b2351ce5d34020c1a42f35cc27d458fd7682571647ec4672",
+                                                                                                                                                     "bytes":  1886
+                                                                                                                                                 },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-marker-retest-20261214/event-local-oracle-event-h-20261214.js":  {
+                                                                                                                                                              "sha256":  "3c61698a1badb5be3c99bc7e37664f148732f0c9f97fe34c32ae0e9a91d98f47",
+                                                                                                                                                              "bytes":  16677
+                                                                                                                                                          },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-marker-retest-20261214/event-local-oracle-event-h-red-frozen-run.txt":  {
+                                                                                                                                                                     "sha256":  "f1f1ba7d17f1cca087476de81c4a9a1200cfac8e0c2904cd1925f2f66b704dcc",
+                                                                                                                                                                     "bytes":  1173
+                                                                                                                                                                 },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-marker-retest-20261214/event-local-oracle-event-h-run.txt":  {
+                                                                                                                                                          "sha256":  "5c57bdaf4771d3b7fa8c18608c56b9f1ce46a82e906141bc1c9548a81d468eb0",
+                                                                                                                                                          "bytes":  1173
+                                                                                                                                                      },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-marker-retest-20261214/frozen-providers-harness-run.txt":  {
+                                                                                                                                                        "sha256":  "0c163241ed4bf03e3c89d8f8fd86d1a8571cfff91eff4e3fd428251e0c6180d7",
+                                                                                                                                                        "bytes":  3325
+                                                                                                                                                    },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-marker-retest-20261214/marker-owner-harness-green-replay.txt":  {
+                                                                                                                                                             "sha256":  "28a6fd5cb6352148ed60009afedafe238ca432c1c21b3482494ff3a741b1247c",
+                                                                                                                                                             "bytes":  2807
+                                                                                                                                                         },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-marker-retest-20261214/marker-owner-harness-red-replay.txt":  {
+                                                                                                                                                           "sha256":  "c7ed8b299d36d8b479fe023f975a8aca0b919d22247348d3e814ab7b71baf189",
+                                                                                                                                                           "bytes":  2807
+                                                                                                                                                       },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-marker-retest-20261214/prior-oracle-defect-presence-fails.txt":  {
+                                                                                                                                                              "sha256":  "d75e7f2ea3da071ede1b704334545706e63636b3f12135adf0d1b7e0378d0475",
+                                                                                                                                                              "bytes":  2824
+                                                                                                                                                          },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-marker-retest-20261214/repair-harness-green-run.txt":  {
+                                                                                                                                                    "sha256":  "8754e60cf9ce6f1ab95a94956dd65daf6c16de5fbb075197c0e1ca95c472f277",
+                                                                                                                                                    "bytes":  3357
+                                                                                                                                                },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-marker-retest-20261214/repair-harness-prefix-stale-anchor-run.txt":  {
+                                                                                                                                                                  "sha256":  "8862c14a8cbdbc777400cbce238f49776c81d637466090a184a181646d330539",
+                                                                                                                                                                  "bytes":  121
+                                                                                                                                                              },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-marker-retest-20261214/residual-harness-run.txt":  {
+                                                                                                                                                "sha256":  "244e63460bed90ad5f18a8b4d708aeb5bf0dff65a5c3e0f188565881c802306d",
+                                                                                                                                                "bytes":  2113
+                                                                                                                                            },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-marker-retest-20261214/structural-contracts-run.txt":  {
+                                                                                                                                                    "sha256":  "91c44dc009393635828b2e6934c37d004caf2eda428243aeeebb97f5f4d28806",
+                                                                                                                                                    "bytes":  4350
+                                                                                                                                                },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-marker-retest-20261214/visual-contract-run.txt":  {
+                                                                                                                                               "sha256":  "526bcd599f100f6a1943596639caed7e55ce2e060dc1e78e57c25f9eb3ec2fff",
+                                                                                                                                               "bytes":  906
+                                                                                                                                           },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-marker-retest-20261214/workspace-harness-run.txt":  {
+                                                                                                                                                 "sha256":  "88b01f2a4d928ac9945e2fc4d8cd1ea17909259d13e8279783275bbf87d7b260",
+                                                                                                                                                 "bytes":  3186
+                                                                                                                                             },
+                  "docs/web-control-centre/evidence/option-b-providers-final-independent-marker-retest-20261214/workspace-repair-harness-green-run.txt":  {
+                                                                                                                                                              "sha256":  "7319749e5b1a21a91d2f719b69f4d30babceee4ae09212f3dca545b5ea62beb7",
+                                                                                                                                                              "bytes":  1870
+                                                                                                                                                          },
+                  "docs/web-control-centre/evidence/option-b-providers-independent-20261214/probe-coordinator-20261214.js":  {
+                                                                                                                                 "sha256":  "02d6eb8a240ccf0a74d007c5751b1b735562f37ea9b92aaa7c92c4e8856c8bae",
+                                                                                                                                 "bytes":  18198
+                                                                                                                             },
+                  "docs/web-control-centre/evidence/option-b-providers-independent-20261214/probe-findings-20261214.md":  {
+                                                                                                                              "sha256":  "3bf6c953689b1b484f1e71cb98d06d0e28560edf4982d9e4d3e1bd09c9276d17",
+                                                                                                                              "bytes":  25569
+                                                                                                                          },
+                  "docs/web-control-centre/evidence/option-b-providers-independent-retest-20261214/cohort-run.txt":  {
+                                                                                                                         "sha256":  "588692ea13b2660a79e1b8977f4a36598e2a0c47c455e8139d161a6e76c153d0",
+                                                                                                                         "bytes":  33280
+                                                                                                                     },
+                  "docs/web-control-centre/evidence/option-b-providers-independent-retest-20261214/old-probe-defect-run.txt":  {
+                                                                                                                                   "sha256":  "f6ffa6212d62047541f6bcdd2202313832dfae6e7a8f8e0f5024d76c46b935ae",
+                                                                                                                                   "bytes":  3894
+                                                                                                                               },
+                  "docs/web-control-centre/evidence/option-b-providers-independent-retest-20261214/prefix-mutant-run.txt":  {
+                                                                                                                                "sha256":  "6b5de436b8ed28eee32c96545cc66030302c45542bbb93813679147c17eeeb8d",
+                                                                                                                                "bytes":  6860
+                                                                                                                            },
+                  "docs/web-control-centre/evidence/option-b-providers-independent-retest-20261214/python-structural-run.txt":  {
+                                                                                                                                    "sha256":  "f94d9ebeb05ba0d3233cbd2a8ce6778d4700dde7164f3d31652c7b20a18c6c6d",
+                                                                                                                                    "bytes":  2514
+                                                                                                                                },
+                  "docs/web-control-centre/evidence/option-b-providers-independent-retest-20261214/regression-retest-20261214.js":  {
+                                                                                                                                        "sha256":  "6720f7ed59b11b00dbdf0574373b0b0b78514ab2d4a74739f082b17d9f2abc1a",
+                                                                                                                                        "bytes":  34962
+                                                                                                                                    },
+                  "docs/web-control-centre/evidence/option-b-providers-independent-retest-20261214/regression-run.txt":  {
+                                                                                                                             "sha256":  "0c255dc923c7d60149a290ac00ccc69df19ae9f8010a6c4d4708689f14b544fb",
+                                                                                                                             "bytes":  9152
+                                                                                                                         },
+                  "docs/web-control-centre/evidence/option-b-providers-marker-owner-20261214/app-js-sha256-post-patch.txt":  {
+                                                                                                                                 "sha256":  "46037b2037d030d031663256f130b81dcf0b43cecb651924c06468e4b9dbc066",
+                                                                                                                                 "bytes":  916
+                                                                                                                             },
+                  "docs/web-control-centre/evidence/option-b-providers-marker-owner-20261214/frozen-providers-harness-run.txt":  {
+                                                                                                                                     "sha256":  "a6ce14f40d0e53bbca0aaa6d5efc8a4265f7062c66ab76b84e8a223aa167d52c",
+                                                                                                                                     "bytes":  3701
+                                                                                                                                 },
+                  "docs/web-control-centre/evidence/option-b-providers-marker-owner-20261214/marker-owner-harness-green-run.txt":  {
+                                                                                                                                       "sha256":  "bd49bf296f6ea8584db29be199a696b9d0f67d628e09aa3ed5ea5ba5fc446029",
+                                                                                                                                       "bytes":  3154
+                                                                                                                                   },
+                  "docs/web-control-centre/evidence/option-b-providers-marker-owner-20261214/marker-owner-harness-red-run.txt":  {
+                                                                                                                                     "sha256":  "5465d960ba2f3e47f4421b3fd9bdd1d798e76edb382948bb92b7147d4bf9e4fe",
+                                                                                                                                     "bytes":  3250
+                                                                                                                                 },
+                  "docs/web-control-centre/evidence/option-b-providers-marker-owner-20261214/repair-harness-green-run.txt":  {
+                                                                                                                                 "sha256":  "f6f5a90687046dce9e8017507bb761180b8f869eec8b3d207425b7358f3aea0b",
+                                                                                                                                 "bytes":  3667
+                                                                                                                             },
+                  "docs/web-control-centre/evidence/option-b-providers-marker-owner-20261214/repair-harness-prefix-stale-anchor-run.txt":  {
+                                                                                                                                               "sha256":  "39f35542a84579fc989fad4ce98be25be813ef3fcf4e8d169677ae49fc334a8f",
+                                                                                                                                               "bytes":  488
+                                                                                                                                           },
+                  "docs/web-control-centre/evidence/option-b-providers-marker-owner-20261214/residual-harness-green-run.txt":  {
+                                                                                                                                   "sha256":  "5cf524c0b3fe25b53788a869f2092fd05554d4974237e51e2c1f5e0445e42751",
+                                                                                                                                   "bytes":  2432
+                                                                                                                               },
+                  "docs/web-control-centre/evidence/option-b-providers-marker-owner-20261214/structural-contracts-run.txt":  {
+                                                                                                                                 "sha256":  "9127f2eb1d801b9d94fc51c01aeddd13096440315e2ecfc8cab3d582067e163f",
+                                                                                                                                 "bytes":  4780
+                                                                                                                             },
+                  "docs/web-control-centre/evidence/option-b-providers-marker-owner-20261214/visual-contract-run.txt":  {
+                                                                                                                            "sha256":  "7dacc00d1fc98106b8989b408977242bea13f5e519bece744913d2767f756080",
+                                                                                                                            "bytes":  1286
+                                                                                                                        },
+                  "docs/web-control-centre/evidence/option-b-providers-marker-owner-20261214/workspace-harness-run.txt":  {
+                                                                                                                              "sha256":  "1d58184fed148dfb8659cae6b14933d763cbb747751c0b74529521fee53a6dc3",
+                                                                                                                              "bytes":  3530
+                                                                                                                          },
+                  "docs/web-control-centre/evidence/option-b-providers-marker-owner-20261214/workspace-repair-harness-green-run.txt":  {
+                                                                                                                                           "sha256":  "35ca4f1ddc6bac4acb39a0152abf2dbfdb96c852e360490df38f154986dfcef9",
+                                                                                                                                           "bytes":  2157
+                                                                                                                                       },
+                  "docs/web-control-centre/evidence/option-b-providers-marker-owner-20261214/workspace-repair-harness-prefix-red-run.txt":  {
+                                                                                                                                                "sha256":  "bbc736a83161a0d1c0ee7269e0b1240c9087590b7d45b0654c51278bfc0b3a56",
+                                                                                                                                                "bytes":  2197
+                                                                                                                                            },
+                  "docs/web-control-centre/evidence/option-b-providers-repair-20261214/green-run.txt":  {
+                                                                                                            "sha256":  "d404facb90f6ffc1f6d36e1e5a6a62adf222aa80c2ee2c24b9ae6a3b08985d2d",
+                                                                                                            "bytes":  3611
+                                                                                                        },
+                  "docs/web-control-centre/evidence/option-b-providers-repair-20261214/population-run.txt":  {
+                                                                                                                 "sha256":  "cd6d26e56032842537bb6cc0645542b8e257490684f439d038fd64fedf4a1c2d",
+                                                                                                                 "bytes":  17400
+                                                                                                             },
+                  "docs/web-control-centre/evidence/option-b-providers-repair-20261214/prefix-red-run.txt":  {
+                                                                                                                 "sha256":  "1a501a20d7eaf8f0d124d429f2b09de267f3533ddaa979ce978fbb7893bad2ae",
+                                                                                                                 "bytes":  3651
+                                                                                                             },
+                  "docs/web-control-centre/evidence/option-b-providers-repair-20261214/structural-contracts-run.txt":  {
+                                                                                                                           "sha256":  "81938a7be99f1258346be0a72d417bce35bd4b7e80d47fc252e7992ef468b1ef",
+                                                                                                                           "bytes":  596
+                                                                                                                       },
+                  "docs/web-control-centre/evidence/option-b-providers-residual-20261214/app-js-sha256-post-patch.txt":  {
+                                                                                                                             "sha256":  "7884e9101f384fdf4127e7f63173445e64b3105f86ee5fa3909304b9b7700838",
+                                                                                                                             "bytes":  216
+                                                                                                                         },
+                  "docs/web-control-centre/evidence/option-b-providers-residual-20261214/app-js-sha256-pre-patch.txt":  {
+                                                                                                                            "sha256":  "90a64c605d71e3f945960686b44a227c0ca4efa4002b494855342d6aa3df6c10",
+                                                                                                                            "bytes":  218
+                                                                                                                        },
+                  "docs/web-control-centre/evidence/option-b-providers-residual-20261214/frozen-providers-harness-run.txt":  {
+                                                                                                                                 "sha256":  "cb41b11e2e21bafdedd1ea7f298819358c8eb9cdcefee54a7b38e159e5047cc0",
+                                                                                                                                 "bytes":  3544
+                                                                                                                             },
+                  "docs/web-control-centre/evidence/option-b-providers-residual-20261214/population-run.txt":  {
+                                                                                                                   "sha256":  "eb0135860e4d18f29deefd529fc3dee90af9faebabd021805262c064120118cd",
+                                                                                                                   "bytes":  17392
+                                                                                                               },
+                  "docs/web-control-centre/evidence/option-b-providers-residual-20261214/red-run-pre-patch.txt":  {
+                                                                                                                      "sha256":  "c3f195b2778ef1493e2ff1dfd1c8b8c1fb496d6b45b5f2b60549108f0896f6b7",
+                                                                                                                      "bytes":  2800
+                                                                                                                  },
+                  "docs/web-control-centre/evidence/option-b-providers-residual-20261214/repair-harness-green-run.txt":  {
+                                                                                                                             "sha256":  "97cc6ef3b65e1967e97027dc5a3037538810cb22f8a4aaf2d7d72fb375bc147e",
+                                                                                                                             "bytes":  3612
+                                                                                                                         },
+                  "docs/web-control-centre/evidence/option-b-providers-residual-20261214/repair-harness-prefix-red-run.txt":  {
+                                                                                                                                  "sha256":  "ddae5cafd8dc07c61cfc9c92686e7833602791eaeb56303e96f70b56fb3cd0f2",
+                                                                                                                                  "bytes":  3652
+                                                                                                                              },
+                  "docs/web-control-centre/evidence/option-b-providers-residual-20261214/residual-harness-green-run.txt":  {
+                                                                                                                               "sha256":  "d02e0573d9459afc5bcd7584a7efd8fb334c50724dc6b873fcf7c7de7cbff529",
+                                                                                                                               "bytes":  2341
+                                                                                                                           },
+                  "docs/web-control-centre/evidence/option-b-providers-residual-20261214/structural-contracts-run.txt":  {
+                                                                                                                             "sha256":  "43559971773c15be1da035d9fff7f3cc2272875dda65288d1f5f6f7f7c5e6f42",
+                                                                                                                             "bytes":  596
+                                                                                                                         },
+                  "docs/web-control-centre/evidence/option-b-providers-residual-20261214/visual-contract-run.txt":  {
+                                                                                                                        "sha256":  "bebbe6935849051c018a7b3f0981e3fe689b8460e432942d7e8bd7b8b46d251a",
+                                                                                                                        "bytes":  464
+                                                                                                                    },
+                  "docs/web-control-centre/evidence/option-b-providers-residual-20261214/workspace-harness-run.txt":  {
+                                                                                                                          "sha256":  "76ca96d4aca34ad529f747d1b1b1bc8ccd49cd7980f0812641ced8967b2997b2",
+                                                                                                                          "bytes":  3405
+                                                                                                                      },
+                  "docs/web-control-centre/evidence/option-b-providers-residual-20261214/workspace-repair-harness-green-run.txt":  {
+                                                                                                                                       "sha256":  "6eb62a1f00ccce510448b34ecd7135a5783905f815bf687aacf93c522693b6c5",
+                                                                                                                                       "bytes":  2125
+                                                                                                                                   },
+                  "docs/web-control-centre/evidence/option-b-providers-residual-20261214/workspace-repair-harness-prefix-red-run.txt":  {
+                                                                                                                                            "sha256":  "7482a56ef862c045887e24cbe81a93677076135001c6cc6a90132705b2e34264",
+                                                                                                                                            "bytes":  2165
+                                                                                                                                        },
+                  "docs/web-control-centre/evidence/option-b-providers-test-maintenance-20261214/backend-decision-library-run.txt":  {
+                                                                                                                                         "sha256":  "083fe7a9b9618ff8834310d70284f5710af8d17b7f47dafa1db1e396c06fff31",
+                                                                                                                                         "bytes":  1400
+                                                                                                                                     },
+                  "docs/web-control-centre/evidence/option-b-providers-test-maintenance-20261214/custody-hashes.txt":  {
+                                                                                                                           "sha256":  "cd66378a24e065bcdad17f3821d35761690645123a1be6d4a7831bf108ae709f",
+                                                                                                                           "bytes":  1466
+                                                                                                                       },
+                  "docs/web-control-centre/evidence/option-b-providers-test-maintenance-20261214/event-h-oracle-run.txt":  {
+                                                                                                                               "sha256":  "c4f02871b1037dcb480cd3641300234aa518d2d7c230130dd7abfa586d6b1598",
+                                                                                                                               "bytes":  1598
+                                                                                                                           },
+                  "docs/web-control-centre/evidence/option-b-providers-test-maintenance-20261214/marker-owner-harness-green-run.txt":  {
+                                                                                                                                           "sha256":  "3076d75dc32f238cf866e67ea8eeb12d2efbe78f24c34bc4945fea939efa963e",
+                                                                                                                                           "bytes":  3146
+                                                                                                                                       },
+                  "docs/web-control-centre/evidence/option-b-providers-test-maintenance-20261214/structural-contracts-run.txt":  {
+                                                                                                                                     "sha256":  "f8764141f83d017482cf01b77dc71f22b96ae8bfdf832a717f9dbc4f7d0a051c",
+                                                                                                                                     "bytes":  1359
+                                                                                                                                 },
+                  "docs/web-control-centre/evidence/option-b-providers-test-maintenance-20261214/test-file-exact-diff.txt":  {
+                                                                                                                                 "sha256":  "5b00476f4983221dd4e83326b17705836bf92634653e91090598ec305dba4701",
+                                                                                                                                 "bytes":  3604
+                                                                                                                             },
+                  "docs/web-control-centre/evidence/option-b-providers-test-maintenance-20261214/visual-contract-run.txt":  {
+                                                                                                                                "sha256":  "aa53e2c5def0e69719041bbd7a18824f9d949fb70ac0acd50208ce5f5a00bbf3",
+                                                                                                                                "bytes":  1286
+                                                                                                                            },
+                  "docs/web-control-centre/option-b-providers-final-independent-20261214.md":  {
+                                                                                                   "sha256":  "f2b979ebbddceb79dc6763fe7f8fd5b3640d58ba4bfbc96c413766dd9cdfff0d",
+                                                                                                   "bytes":  13280
+                                                                                               },
+                  "docs/web-control-centre/option-b-providers-final-independent-marker-retest-20261214.md":  {
+                                                                                                                 "sha256":  "cf2fb348a6d7bf69ee1364d2cdebd00414d87054af0a9319f49cf7f35482980f",
+                                                                                                                 "bytes":  13055
+                                                                                                             },
+                  "docs/web-control-centre/option-b-providers-harness-20261214.js":  {
+                                                                                         "sha256":  "59e452aabde5879d3af64a7c3d9c0c330dc7eda56af9816c55213cc9cebfcf84",
+                                                                                         "bytes":  23948
+                                                                                     },
+                  "docs/web-control-centre/option-b-providers-harness-run-20261214.txt":  {
+                                                                                              "sha256":  "f307b621440908f8af59a8b9a270802cb3052414cca52927077d9b51cecf7452",
+                                                                                              "bytes":  3390
+                                                                                          },
+                  "docs/web-control-centre/option-b-providers-independent-retest-20261214.md":  {
+                                                                                                    "sha256":  "eb8c1c5ee1f10b9a6d55e470ceb698e7cd31cebbf4c50db37e4ff7ce7061043c",
+                                                                                                    "bytes":  9665
+                                                                                                },
+                  "docs/web-control-centre/option-b-providers-marker-owner-harness-20261214.js":  {
+                                                                                                      "sha256":  "b8c7d884e2000468dc079666555f45afcef0214c833b2b6e539b33eebb93cb0e",
+                                                                                                      "bytes":  30765
+                                                                                                  },
+                  "docs/web-control-centre/option-b-providers-marker-owner-receipt-20261214.md":  {
+                                                                                                      "sha256":  "fd7aa8a0c3be6d947f4516c72d1a9a5f52a5ba96f11c415428babc2fe92c595a",
+                                                                                                      "bytes":  12979
+                                                                                                  },
+                  "docs/web-control-centre/option-b-providers-population-run-20261214.txt":  {
+                                                                                                 "sha256":  "8a9bfde84805d3e79a0a8ce5ea9b9b9c3aa74f7b5640d5380e4f1302babf861f",
+                                                                                                 "bytes":  16653
+                                                                                             },
+                  "docs/web-control-centre/option-b-providers-receipt-20261214.md":  {
+                                                                                         "sha256":  "4ae36265da43dab28e46927c7ab4d02b8155bdef94d3f6e365b1b65d2d2f6ea7",
+                                                                                         "bytes":  10572
+                                                                                     },
+                  "docs/web-control-centre/option-b-providers-repair-harness-20261214.js":  {
+                                                                                                "sha256":  "3e53853bdd2695e163505598d8d79bf9053c11031c4471687a01e18e201c8afc",
+                                                                                                "bytes":  37949
+                                                                                            },
+                  "docs/web-control-centre/option-b-providers-repair-receipt-20261214.md":  {
+                                                                                                "sha256":  "e7567d5e24f7364f4899a49455a5eefb91589cdd22c9e2ebba9b2f3526a88426",
+                                                                                                "bytes":  13516
+                                                                                            },
+                  "docs/web-control-centre/option-b-providers-residual-harness-20261214.js":  {
+                                                                                                  "sha256":  "5db5920aa290a477d1257d3fa29977e71225da82cbb29c1c463cbd560e5c5624",
+                                                                                                  "bytes":  23755
+                                                                                              },
+                  "docs/web-control-centre/option-b-providers-residual-receipt-20261214.md":  {
+                                                                                                  "sha256":  "8151fe47f0c9c65d1b7410751d5be904b9778ffa5571adc8faec97a0d602d43f",
+                                                                                                  "bytes":  11317
+                                                                                              },
+                  "docs/web-control-centre/option-b-providers-test-maintenance-20261214.md":  {
+                                                                                                  "sha256":  "4e1497e20750dc0af88cf6f8201b327204debe316354faa809b02b274ee30fa5",
+                                                                                                  "bytes":  5710
+                                                                                              },
+                  "docs/web-control-centre/option-b-workspace-harness-20261214.js":  {
+                                                                                         "sha256":  "f7fcbc640cabd6c48fb3d8c5fefb2031afceef88bae3e077413444ca8b12cd1b",
+                                                                                         "bytes":  26088
+                                                                                     },
+                  "nexus/management/static/app.js":  {
+                                                         "sha256":  "523c59553cf7bd1ad51061522c26f0da60c8516310c5e470f51f07ab85e31c36",
+                                                         "bytes":  206163
+                                                     },
+                  "nexus/management/static/index.html":  {
+                                                             "sha256":  "3ac2dbb55a9a3a927bf2d80b19f8e85e4472f0ab36347b27e0e5da7b0a2f86b9",
+                                                             "bytes":  37044
+                                                         },
+                  "src/nexus/management/static/app.js":  {
+                                                             "sha256":  "523c59553cf7bd1ad51061522c26f0da60c8516310c5e470f51f07ab85e31c36",
+                                                             "bytes":  206163
+                                                         },
+                  "src/nexus/management/static/index.html":  {
+                                                                 "sha256":  "3ac2dbb55a9a3a927bf2d80b19f8e85e4472f0ab36347b27e0e5da7b0a2f86b9",
+                                                                 "bytes":  37044
+                                                             },
+                  "tests/test_management_option_b_providers.py":  {
+                                                                      "sha256":  "0c2f8cfc3d7c7d37938e7321494dcb37b8b88dac1f775354a5d18926292d7e59",
+                                                                      "bytes":  24589
+                                                                  },
+                  "tests/test_management_option_b_workspace.py":  {
+                                                                      "sha256":  "5f599f999917a85240d5e4745bbd208fe440ad76ba58cc0d35c6afd03426324c",
+                                                                      "bytes":  12414
+                                                                  }
+              },
+    "excluded_preserved":  {
+                               "probe_debug_diagnostic":  [
+                                                              "docs/web-control-centre/evidence/option-b-workspace-independent-retest-20261214/probe-debug.js"
+                                                          ],
+                               "native_replace_parked_other_worker":  [
+                                                                          "docs/web-control-centre/evidence/native-replace-independent-20261213/file-custody.json",
+                                                                          "docs/web-control-centre/evidence/native-replace-independent-20261213/test-run-baseline-63.txt",
+                                                                          "docs/web-control-centre/evidence/native-replace-independent-20261213/test-run-holdout-9.txt",
+                                                                          "docs/web-control-centre/evidence/native-replace-independent-20261213/test_independent_native_replace_20261213.py",
+                                                                          "docs/web-control-centre/evidence/native-replace-independent-correction-20261213/file-custody.json",
+                                                                          "docs/web-control-centre/evidence/native-replace-independent-correction-20261213/test-run-baseline-77.txt",
+                                                                          "docs/web-control-centre/evidence/native-replace-independent-correction-20261213/test-run-regression-9.txt",
+                                                                          "docs/web-control-centre/evidence/native-replace-independent-correction-20261213/test_independent_correction_regression_20261213.py",
+                                                                          "docs/web-control-centre/evidence/native-replace-transaction-20261213/file-custody.json",
+                                                                          "docs/web-control-centre/evidence/native-replace-transaction-20261213/test-collect-counts.txt",
+                                                                          "docs/web-control-centre/evidence/native-replace-transaction-20261213/test-run-new.txt",
+                                                                          "docs/web-control-centre/evidence/native-replace-transaction-20261213/test-run-siblings.txt",
+                                                                          "docs/web-control-centre/evidence/native-replace-transaction-correction-20261213/file-custody.json",
+                                                                          "docs/web-control-centre/evidence/native-replace-transaction-correction-20261213/test-run-correction.txt",
+                                                                          "docs/web-control-centre/evidence/native-replace-transaction-correction-20261213/test-run-holdout-replay.txt",
+                                                                          "docs/web-control-centre/evidence/native-replace-transaction-correction-20261213/test-run-lifecycle.txt",
+                                                                          "docs/web-control-centre/native-replace-independent-20261213.md",
+                                                                          "docs/web-control-centre/native-replace-independent-correction-20261213.md",
+                                                                          "docs/web-control-centre/native-replace-transaction-receipt-20261213.md",
+                                                                          "scripts/management_native_replace_transaction.py",
+                                                                          "tests/test_management_native_replace_transaction.py"
+                                                                      ]
+                           }
+}

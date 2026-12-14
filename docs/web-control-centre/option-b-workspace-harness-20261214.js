@@ -442,12 +442,18 @@ function controlService() { return document.getElementById("control-service"); }
   ok(document.getElementById("services").hidden === false, "overview grid visible after clear");
   ok(document.getElementById("control-title") === document.activeElement, "clear focuses control title");
 
-  // -- 6. Providers / VPN library / status rail entries reuse real handlers.
+  // -- 6. Providers workspace / VPN library / status rail entries.
+  // Approved behavior change (providers pane slice): Providers now opens the
+  // first-class provider workspace instead of the settings dialog.
   const before = apiCalls.length;
   railByText("Providers").click();
-  ok(document.getElementById("settings-dialog").open === true, "Providers opens the real settings dialog");
+  ok(g("controlView") === "providers", "Providers opens the provider workspace view");
+  ok(document.getElementById("providers").hidden === false, "providers pane visible");
+  ok(document.getElementById("settings-dialog").open === false, "Providers no longer opens the settings dialog");
   ok(apiCalls.length > before, "Providers triggers real provider loading through api()");
-  document.getElementById("settings-dialog").close();
+  railByText("Overview").click();
+  ok(g("controlView") === "overview" && document.getElementById("providers").hidden === true,
+    "leaving the providers view hides it (compensation path, no retry)");
   railByText("VPN library").click();
   ok(g("controlView") === "library", "VPN library switches to library view");
   railByText("Service status & history").click();

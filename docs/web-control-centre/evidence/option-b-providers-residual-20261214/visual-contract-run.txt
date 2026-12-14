@@ -1,0 +1,8 @@
+Command: python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin tests/test_management_visual_contract.py
+Exit code: 0
+Captured: 2026-12-14T02:56:01.375Z (UTF-8, no BOM)
+------------------------------------------------------------------------
+Packaged imports: <repo>/src/nexus; offline guard active
+................                                                         [100%]
+16 passed in 0.10s
+Offline guard blocked events: []

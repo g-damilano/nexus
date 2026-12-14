@@ -1,0 +1,51 @@
+Command: python.exe -B -P scripts/safe_pytest.py tests/test_management_option_b_providers.py tests/test_management_option_b_workspace.py -q -o addopts= -p pytest_asyncio.plugin
+Exit code: 1
+Population: the two Option B contract files (standalone, 50 tests)
+Captured: 2026-12-14T03:19:45.731Z (UTF-8, no BOM)
+------------------------------------------------------------------------
+C:\Users\giaco\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+System.Management.Automation.RemoteException
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+..........F................F......................                       [100%]
+================================== FAILURES ===================================
+______ test_provider_operation_guards_pending_uncertain_and_closed_view _______
+
+    def test_provider_operation_guards_pending_uncertain_and_closed_view():
+        js = _src("app.js")
+        operation = _between(js, "async function providerOperation(", "\nfunction settingsLibrary(")
+        assert "const row = currentProvider(), view = providerViewEpoch, capability = session;" in operation
+        # Per-provider pending blocks non-cancel operations for that provider only.
+        assert ('if (!row || busy || providerPending.has(row.id) && operation !== "cancel") return;') in operation
+        # Uncertain outcome blocks every new non-cancel operation.
+        assert 'if (operation !== "cancel" && providerUncertain.has(row.id)) return;' in operation
+        # Sample/complete honour the rendered button gating.
+        assert ('if (operation === "sample" && $("provider-test").disabled '
+                '|| operation === "complete" && $("provider-complete").disabled) return;') in operation
+        # A late result reconciles once, guarded by per-provider ownership and the
+        # response's own CAS revision; a stale response never cancels credentials
+        # staged by a newer operation, and a failed cancel is a visible hold. A row
+        # abandoned by an explicit switch while an operation was in flight also
+        # reconciles through this branch (the marker is consumed once by that result).
+>       assert ("if ((view !== providerViewEpoch || providerOperationAbandoned.has(row.id)) && capability === session\n"
+                "        && providerOperationOwner.get(row.id) === owner) {") in operation
+E       AssertionError: assert 'if ((view !== providerViewEpoch || providerOperationAbandoned.has(row.id)) && capability === session\n        && providerOperationOwner.get(row.id) === owner) {' in 'async function providerOperation(operation, credentials) {\n  const row = currentProvider(), view = providerViewEpoch...bandoned.delete(row.id);\n    }\n    if (capability === session && providersViewActive) renderProviderSetup();\n  }\n}'
+
+H:\nexus-wcc-v01\tests\test_management_option_b_providers.py:205: AssertionError
+____ test_residual_r2_pending_switch_marks_abandonment_and_reconciles_once ____
+
+    def test_residual_r2_pending_switch_marks_abandonment_and_reconciles_once():
+        """R2: switching away from a pending row marks it abandoned; the late
+        branch consumes the marker once; sign-out clears the marker state.
+        """
+        js = _src("app.js")
+>       assert "const providerOperationAbandoned = new Set();" in js
+E       assert 'const providerOperationAbandoned = new Set();' in '"use strict";\nlet csrf = "";\nlet session = sessionStorage.getItem("nexus.management.session") || localStorage.getIt...;\n    csrf = result.csrf;\n    await openWorkspace();\n  }\n}).catch((error) => { message(error.message, true); });\n'
+
+H:\nexus-wcc-v01\tests\test_management_option_b_providers.py:422: AssertionError
+=========================== short test summary info ===========================
+FAILED H:\nexus-wcc-v01\tests\test_management_option_b_providers.py::test_provider_operation_guards_pending_uncertain_and_closed_view
+FAILED H:\nexus-wcc-v01\tests\test_management_option_b_providers.py::test_residual_r2_pending_switch_marks_abandonment_and_reconciles_once
+2 failed, 48 passed in 0.20s
+Offline guard blocked events: []

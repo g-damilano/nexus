@@ -1,0 +1,43 @@
+Residual-harness RED capture — run against the byte-exact pre-patch app reconstruction.
+harness  docs/web-control-centre/option-b-providers-residual-harness-20261214.js  SHA-256: 5DB5920AA290A477D1257D3FA29977E71225DA82CBB29C1C463CBD560E5C5624
+app      src/nexus/management/static/app.js  SHA-256: 31ECD5CA736E6CFB42A371C8ADA49E0E170893462F0FC15828EB063610049BFA
+mirror   nexus/management/static/app.js  SHA-256: 31ECD5CA736E6CFB42A371C8ADA49E0E170893462F0FC15828EB063610049BFA
+note     pre-patch app reconstructed by reverse-applying the residual repair edits;
+note     reconstruction verified byte-exact against the recorded pre-patch hash and the untouched mirror.
+
+pass R1 setup: first session active
+pass R1 setup: alpha selected
+pass R1 setup: leave issued exactly one cancel (held in flight)
+pass R1 setup: sign-out ends the session and clears the uncertain set
+pass R1 setup: second session established through the real login form
+pass R1 setup: providers view re-entered under the new session
+FAIL R1-a: a cancel refused under an old session never marks the new session's provider uncertain
+FAIL R1-a: no phantom uncertain hold on alpha in the new session
+pass R1-a: the new session's message is untouched by the old session's refusal
+pass R1-a: no retry of the refused cancel (never retried)
+pass R2 setup: alpha selected
+pass R2 setup: alpha sample request in flight (held)
+pass R2 setup: the pending fence still blocks a mid-flight cancel on switch
+pass R2 setup: the switch still selects the new provider
+FAIL R2-a: the abandoned pending row reconciles once with its own CAS revision
+pass R2-a: a successful reconciliation leaves no unconfirmed hold
+pass R2-a: the abandoned row's pending state is cleared by its own result
+pass R2-b setup: alpha sample request in flight (held)
+FAIL R2-b: the conflicted reconciliation issued exactly one cancel (no silent discard)
+FAIL R2-b: a CAS conflict leaves a visible unconfirmed hold while no authoritative refresh confirmed it
+pass R2-b: the unrelated provider is not disabled by the conflict
+FAIL R2-b: the conflict is reported for reconciliation, never silently discarded
+pass R2-b: no automatic retry after the conflict
+pass R2-b: the authoritative refresh reconciles the unconfirmed hold
+pass R3 setup: operation A in flight (held)
+pass R3 setup: view reopened (A's late result must still be ownership-fenced)
+pass R3 setup: the superseding cancel operation completed
+pass R3 setup: C issued its own cancel
+pass R3-a: superseded late result never cancels (ownership fence; newer staging preserved)
+pass S setup: alpha pending
+pass S-a: sign-out clears the abandonment state
+pass S-a: sign-out clears pending and uncertain sets
+pass S-a: sign-out clears the committed selection mirror
+
+27/33 assertions passed; failures: 6
+exit=1

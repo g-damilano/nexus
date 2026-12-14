@@ -1,0 +1,8 @@
+Command: Get-FileHash src/nexus/management/static/app.js + nexus mirror + frozen pre-patch copy + new harness
+Exit code: 0
+Captured: 2026-12-14T03:19:46.363Z (UTF-8, no BOM)
+------------------------------------------------------------------------
+src/nexus/management/static/app.js  SHA-256: 523C59553CF7BD1AD51061522C26F0DA60C8516310C5E470F51F07AB85E31C36  (206163 B)
+nexus/management/static/app.js  SHA-256: 523C59553CF7BD1AD51061522C26F0DA60C8516310C5E470F51F07AB85E31C36  (byte-equal mirror)
+docs/web-control-centre/evidence/option-b-providers-eventf-g-20261214/pre-patch-app-frozen.js  SHA-256: 180AB3413E3CC2EFCACAB57EF67E54FC9632ACC12A68A88239E7A496AABC35DA  (204909 B) - pre-Map-patch source, RED-run target for this slice; do not delete
+docs/web-control-centre/option-b-providers-marker-owner-harness-20261214.js  SHA-256: B8C7D884E2000468DC079666555F45AFCEF0214C833B2B6E539B33EEBB93CB0E  (30765 B)

@@ -1,0 +1,9 @@
+Command: python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin tests/test_management_option_b_providers.py tests/test_management_option_b_workspace.py
+Population: 17-file population subset: the two Option B contract files (standalone)
+Exit code: 0
+Captured: 2026-12-14T02:56:01.485Z (UTF-8, no BOM)
+------------------------------------------------------------------------
+Packaged imports: <repo>/src/nexus; offline guard active
+..................................................                       [100%]
+50 passed in 0.21s
+Offline guard blocked events: []

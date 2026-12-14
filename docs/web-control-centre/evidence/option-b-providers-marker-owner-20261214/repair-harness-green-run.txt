@@ -1,0 +1,61 @@
+Command: node docs/web-control-centre/option-b-providers-repair-harness-20261214.js
+Exit code: 0
+Mode: current (post-repair)
+Captured: 2026-12-14T03:19:44.774Z (UTF-8, no BOM)
+------------------------------------------------------------------------
+pass P1 setup: providers workspace open
+pass P1 setup: alpha chip rendered
+pass P1 setup: focused chip holds focus before re-render
+pass P1-a setup: list rebuilt (old chip detached)
+pass P1-a: focus restored to the rebuilt chip by stable provider key, not <body>
+pass P1-b: focus outside the list is never stolen by re-render
+pass P1 setup: beta chip focused before removal
+pass P1-c: removed focused identity never leaves focus on <body>
+pass P1-c: removed identity falls back to the enabled provider select
+pass P1 setup: alpha chip focused before ambiguity
+pass P1-d: ambiguous focused identity never leaves focus on <body>
+pass P1-d: disabled ambiguous entry falls back to the provider select
+pass P2 setup: first load is held
+pass P2 setup: newer successful load rendered
+pass P2-a: superseded failed load never erases the newer successful projection
+pass P2-a: chips survive the superseded failure
+pass P2-a: newer success scope text survives, no false 'unavailable'
+pass P2-b: same-view failure still degrades (fence not over-broad)
+pass P2-b: honest 'evidence unavailable' shown for the same-view failure
+pass P3 setup: removed selection cleared (never auto-replaced)
+pass P3 setup: setup panel hidden after removal
+pass P3-a: removed selection clears credential secrets (no hidden residue)
+pass P3 setup: ambiguous selection cleared
+pass P3-b: ambiguous selection clears credential secrets
+pass P3-c: unavailable projection clears credential secrets
+pass P4 setup: alpha staged and cancellable in the current projection
+pass P4-a: switching issues exactly one CAS cancel for the previous row at its revision
+pass P4-a: the switch still selects the new provider
+pass P4-a: local input secrets cleared on switch (no transfer)
+pass P4-b: the conflicting switch issued exactly one cancel (no silent discard)
+pass P4-b: CAS conflict leaves a visible unconfirmed hold on the affected provider
+pass P4-b: unrelated provider is not disabled by the conflict
+pass P4-b: conflict is reported for reconciliation, never silently discarded
+pass P4-b: no automatic retry after the conflict
+pass P4-c setup: alpha sample request in flight (held)
+pass P4-c: in-flight provider is skipped by the switch compensation (pending fence)
+pass P5 setup: sample request held in flight
+pass P5 setup: leaving issued no cancel (row not cancellable then)
+pass P5 setup: view reopened (late result must still reconcile)
+pass P5-a: late result after leave->reopen reconciles once with its own CAS revision
+pass P5-a: successful late compensation leaves no unconfirmed hold
+pass P5-b setup: the superseding cancel operation completed
+pass P5-b setup: leave compensation issued for the cancellable row
+pass P5-b: superseded late result never cancels (ownership fence; newer staging preserved)
+pass P5-c: failed late compensation leaves a visible unconfirmed hold
+pass P5-c: failure reported for reconciliation, no automatic retry claimed
+pass P5-c: no automatic retry after the failed compensation
+pass S-a: sign-out clears the operation ownership map
+pass S-a: sign-out clears the committed selection mirror
+pass S-a: sign-out clears pending and uncertain sets
+pass S-a: sign-out clears credential inputs
+pass S-b: sign-out hides the providers workspace
+pass S-b: re-entry without a session stays closed (guarded)
+
+53/53 assertions passed; failures: 0
+MODE: current (post-repair)

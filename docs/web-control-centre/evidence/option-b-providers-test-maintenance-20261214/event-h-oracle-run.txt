@@ -1,0 +1,22 @@
+Command: node docs/web-control-centre/evidence/option-b-providers-final-independent-marker-retest-20261214/event-local-oracle-event-h-20261214.js
+Exit code: 0
+Mode: current (post-patch source); NEW independent Event H oracle unmodified (actual harness, default live-src path)
+Captured: 2026-12-14T03:30:08.441Z (UTF-8, no BOM)
+------------------------------------------------------------------------
+pass H setup: operation A in flight (pending)
+pass H setup: the abandoned pending row is marked (owner A)
+pass H setup: the mark survives the round trip (still owner A)
+pass H setup: the superseding cancel operation C issued its own cancel
+pass H setup: issue-time supersession removed A's mark when C was issued
+pass H-1: the old failed operation did not clear the newer operation's pending state
+pass H-1: the old failed operation did not clear the newer operation's owner entry
+pass H-2: the old failed operation issued no cancel (ownership fence; newer staging preserved)
+pass H-3: the old failed operation leaves a visible conservative unconfirmed hold
+pass H-3: the old failure is reported explicitly, never silent
+pass H-4: exactly one cancel issued in total ÔÇö the superseding operation's own
+pass H-4: the authoritative refresh reconciles the conservative hold
+pass H-5: no abandonment mark lingers after the sequence
+pass H-5: a further new operation after the sequence issues no stale reconcile cancel
+pass H-5: no abandonment mark is created by the later operation
+pass H-5: the later operation completes cleanly (no hold)
+16/16 assertions passed; failures: 0

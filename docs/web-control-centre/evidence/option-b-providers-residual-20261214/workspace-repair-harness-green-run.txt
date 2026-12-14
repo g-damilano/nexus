@@ -1,0 +1,38 @@
+Command: node docs/web-control-centre/option-b-workspace-repair-harness-20261214.js
+Exit code: 0
+Mode: current (post-repair)
+Captured: 2026-12-14T02:56:00.942Z (UTF-8, no BOM)
+------------------------------------------------------------------------
+pass F1 setup: svc-alpha selected
+pass F1: still in editor mode after stale refresh
+pass F1-a: scoped section hidden in editor mode with stale selection (guard first)
+pass F1-b: stale selection retained, nothing re-selected automatically
+pass F1-c: no removal warning body content while the guard hides the section
+pass F1-d: editor-back returns to overview
+pass F1-e: removal note returns on overview re-entry with stale key retained
+pass F1-f: explicit removal warning present on overview
+pass F1-g: no-auto-reselection stated
+pass F1-h: library mode hides the scoped section with stale selection
+pass F1-i: library mode stays hidden after stale refresh (guard first)
+pass F1-j: status mode hides #control and the scoped section (no stale state)
+pass F2 setup: svc-beta chip present
+pass F2 setup: chip holds keyboard focus
+pass F2-a: rail rebuilt (old chip detached)
+pass F2-b: keyboard focus restored to the rebuilt chip (presentationKey), not <body>
+pass F2-c: focus outside the rail is never stolen by re-render
+pass F2 setup: alpha chip focused
+pass F2-d: removed rail identity falls back to Overview focus, never <body>
+pass F2-e: rail hidden after signed-out
+pass F2-f: no stale rail focus after signed-out
+pass F3 setup: two svc-dup chips rendered
+pass F3-a: duplicate saved ids render disabled (no first-match binding)
+pass F3-b: disabled chips carry an explicit ambiguity reason
+pass F3-d: clicking a disabled duplicate chip never selects (no first-match binding)
+pass F3-c: no duplicated aria-current after the click; only Overview is current
+pass F3-e: runtime duplicate ids also fail closed (null keys)
+pass F3-f: legacy duplicate-port ambiguity rule preserved (disabled, labelled)
+pass F3-g: unique saved id selection unchanged
+pass F3-h: unique selection renders the scoped section
+
+30/30 gate assertions passed; failures: 0
+MODE: current (post-repair)

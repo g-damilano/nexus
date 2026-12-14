@@ -1,0 +1,12 @@
+Command: Get-FileHash (test file pre/post edit, source+index both trees, harnesses)
+Exit code: 0
+Captured: 2026-12-14T03:30:09.937Z (UTF-8, no BOM)
+------------------------------------------------------------------------
+tests/test_management_option_b_providers.py PRE-edit  SHA-256: FEA52734B8363FA8D6C98C33EB7F5AD4B357A51D6B4CA254A2841536DCBF5D20  (24461 B, LF)
+tests/test_management_option_b_providers.py POST-edit SHA-256: 0C2F8CFC3D7C7D37938E7321494DCB37B8B88DAC1F775354A5D18926292D7E59  (24589 B, LF) - untracked slice test; 4 stale pins replaced, nothing else
+src/nexus/management/static/app.js  SHA-256: 523C59553CF7BD1AD51061522C26F0DA60C8516310C5E470F51F07AB85E31C36  - UNCHANGED (matches re-test pin 523C5955...)
+nexus/management/static/app.js  SHA-256: 523C59553CF7BD1AD51061522C26F0DA60C8516310C5E470F51F07AB85E31C36  - byte-equal mirror, UNCHANGED
+src/nexus/management/static/index.html  SHA-256: 3AC2DBB55A9A3A927BF2D80B19F8E85E4472F0AB36347B27E0E5DA7B0A2F86B9  - UNCHANGED (matches re-test pin 3AC2DBB5...)
+nexus/management/static/index.html  SHA-256: 3AC2DBB55A9A3A927BF2D80B19F8E85E4472F0AB36347B27E0E5DA7B0A2F86B9  - byte-equal mirror, UNCHANGED
+marker-owner harness  SHA-256: B8C7D884E2000468DC079666555F45AFCEF0214C833B2B6E539B33EEBB93CB0E  - unmodified (matches producer custody B8C7D884...)
+Event H oracle  SHA-256: 3C61698A1BADB5BE3C99BC7E37664F148732F0C9F97FE34C32AE0E9A91D98F47  - unmodified (independent re-test evidence file)

@@ -1,0 +1,41 @@
+pass A setup: providers view open with evidence
+pass A setup: alpha selected
+pass A setup: alpha sample in flight (pending)
+pass A: the switch issues no mid-flight cancel for the pending row
+pass A: the switched-away pending row is marked abandoned
+pass A: the switch still selects beta
+pass A: the abandoned row reconciles exactly once at its own response revision (the frozen harness's extra cancel)
+pass A: the marker is consumed exactly once by that result
+pass A: no stranded pending and no unconfirmed hold after a successful reconciliation
+pass A: beta was never cancelled by this event
+pass B setup: alpha selected for leave compensation
+pass B: leaving the view issues exactly one cancel for the selected provider at its revision
+pass B: the refused compensation leaves a visible unconfirmed hold
+pass B: the refusal is reported for reconciliation
+pass B: the failed compensation is never retried
+pass C: event A portion issues exactly one abandoned-row cancel (alpha-rev-2)
+pass C: cumulative cancels across the sequence = 2 (1 abandoned reconcile + 1 leave compensation)
+pass C: the extra cancel is the earlier explicitly abandoned alpha operation; the leave event still issues exactly one at a9
+pass C: no abandonment marker survives into the leave event; no newer operation cancels it
+pass D: the conflicted reconciliation issued exactly one cancel, no silent discard
+pass D: the CAS conflict holds alpha only; beta is unaffected
+pass D: the marker was consumed once even though the cancel conflicted
+pass D: the conflict is reported for reconciliation, never silently discarded
+pass D: no automatic retry after the conflict
+pass D: the visible hold survives a view close (navigation)
+pass D: the hold survives a re-entry whose refresh cannot confirm it
+pass D: a later authoritative successful refresh reconciles the hold (never silently discarded, never retried)
+pass E setup: alpha marked abandoned while pending
+pass E: sign-out clears the abandonment marker and all provider operation state
+pass E setup: a new session is established
+pass E: the old session's late result never cancels in the new session
+pass E: no marker leak across the session boundary
+pass F setup: the failed abandoned operation holds alpha uncertain
+FAIL F-1 (DEFECT PRESENCE): the failed request never consumes the abandonment marker — it leaks past the failure
+pass F setup: a fresh view clears the prior uncertain hold
+FAIL F-2 (DEFECT PRESENCE): a reload/refresh does not clear the stale abandonment marker
+FAIL F-3 (DEFECT PRESENCE): a NEW successful operation over the stale marker issues a mistaken cancel of the newer staging
+pass F-3: the stale marker is consumed by the newer operation's result (at-most-once holds)
+pass G (control): with no stale marker, the same new operation issues no cancel
+
+36/39 assertions passed

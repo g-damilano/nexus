@@ -152,9 +152,10 @@ def test_removal_is_explicit_and_never_auto_selects():
 def test_rail_global_entries_reuse_existing_renderers():
     js = _src("app.js")
     rail = _between(js, "function renderObjectRail(", "\nfunction renderScopedService(")
-    # Providers reuses the real settings renderer; library and status reuse
-    # the existing openers; no parallel architecture is introduced.
-    assert 'railButton("Providers", openSettings,' in rail
+    # Providers is a first-class workspace opener (approved behavior change:
+    # the settings dialog is now global-only); library and status reuse the
+    # existing openers; no parallel architecture is introduced.
+    assert 'railButton("Providers", openProviders,' in rail
     assert "openLibrary()" in rail
     assert 'showMode("status", true)' in rail
     assert "openEditor()" in rail

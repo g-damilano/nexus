@@ -1,0 +1,43 @@
+Command: git diff --no-index --no-color "C:\Users\giaco\AppData\Local\Temp\opencode\test-providers-pre-edit.py" "tests/test_management_option_b_providers.py"
+Exit code: 1
+Population: exact test diff - pre-edit snapshot vs post-edit tests/test_management_option_b_providers.py (untracked slice test); exit 1 = differences present, expected
+Captured: 2026-12-14T03:30:07.133Z (UTF-8, no BOM)
+------------------------------------------------------------------------
+warning: in the working copy of 'C:\Users\giaco\AppData\Local\Temp\opencode\test-providers-pre-edit.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_management_option_b_providers.py', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\test-providers-pre-edit.py" b/tests/test_management_option_b_providers.py
+index c550d474..f8d43d75 100644
+--- "a/C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\test-providers-pre-edit.py"
++++ b/tests/test_management_option_b_providers.py
+@@ -201,8 +201,9 @@ def test_provider_operation_guards_pending_uncertain_and_closed_view():
+     # response's own CAS revision; a stale response never cancels credentials
+     # staged by a newer operation, and a failed cancel is a visible hold. A row
+     # abandoned by an explicit switch while an operation was in flight also
+-    # reconciles through this branch (the marker is consumed once by that result).
+-    assert ("if ((view !== providerViewEpoch || providerOperationAbandoned.has(row.id)) && capability === session\n"
++    # reconciles through this branch (the owner-scoped mark is consumed once by
++    # that result, and only while this operation still owns the row).
++    assert ("if ((view !== providerViewEpoch || providerOperationAbandoned.get(row.id) === owner) && capability === session\n"
+             "        && providerOperationOwner.get(row.id) === owner) {") in operation
+     assert "expected_revision: closed.revision" in operation
+     assert ("Provider cancellation is unconfirmed. Reopen the providers view to "
+@@ -419,16 +420,16 @@ def test_residual_r2_pending_switch_marks_abandonment_and_reconciles_once():
+     branch consumes the marker once; sign-out clears the marker state.
+     """
+     js = _src("app.js")
+-    assert "const providerOperationAbandoned = new Set();" in js
++    assert "const providerOperationAbandoned = new Map();" in js
+     select = _between(js, "function selectProvider(", "\nfunction openSettings(")
+     # Mutually exclusive marking: a pending previous row is marked, never
+     # cancelled mid-flight (the pending fence keeps blocking that cancel).
+     assert "if (previous && previous.id !== id && providerPending.has(previous.id)) {" in select
+-    assert "providerOperationAbandoned.add(previous.id);" in select
++    assert "providerOperationAbandoned.set(previous.id, providerOperationOwner.get(previous.id));" in select
+     operation = _between(js, "async function providerOperation(", "\nfunction settingsLibrary(")
+     # The late branch fires on the marker as well as the epoch change, under
+     # the same session/ownership fences, and consumes the marker once.
+-    assert "providerOperationAbandoned.has(row.id)" in operation
++    assert "providerOperationAbandoned.get(row.id) === owner" in operation
+     assert "providerOperationAbandoned.delete(row.id);" in operation
+     signed_out = _between(js, "function signedOut(", "\nasync function api(")
+     assert "providerOperationAbandoned.clear();" in signed_out
