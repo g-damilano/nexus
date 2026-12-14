@@ -77,6 +77,16 @@ let controlView = "overview";
 // on sign-out. Runtime-only objects keep their own identity; nothing is
 // auto-selected when a selection stops being available.
 let workspaceSelection = null;
+// V10 nav presentation destination (slice 1): which rail destination the
+// operator is on — "control" (the overview and the services collection),
+// "services" (the saved/runtime collection, or the scoped context of the
+// remembered selection when one is active), with the providers workspace and
+// status mode read from the existing view state. The destination is the
+// presentation authority: the visible surfaces (renderScopedService) and the
+// current entry (renderObjectRail, renderWorkspaceNav) follow it, never the
+// selection alone. It is set only by explicit nav/selection actions, never
+// re-derived from the selection at render time, and resets with the session.
+let navDestination = "control";
 let providersViewActive = false; // Option B providers workspace: session-bound view state.
 let libraryOrigin = "overview";
 let libraryTask = "overview";
@@ -196,6 +206,10 @@ function signedOut(reason = "expired") {
   $("return-to-selection").hidden = true;
   controlView = "overview";
   workspaceSelection = null;
+  // V10 nav presentation state is session-bound too: no stale destination or
+  // dialog origin survives sign-out.
+  navDestination = "control";
+  settingsNavOrigin = null;
   libraryOrigin = "overview";
   snapshot = null;
   endpoints = [];
@@ -264,7 +278,8 @@ function signedOut(reason = "expired") {
   // session-derived entries after sign-out.
   renderObjectRail();
   renderScopedService();
-  for (const id of ["workspace", "mode-nav", "advanced-toggle", "settings-open"]) $(id).hidden = true;
+  for (const id of ["workspace", "mode-nav", "advanced-toggle", "settings-open", "workspace-nav", "nav-menu-toggle"]) $(id).hidden = true;
+  resetWorkspaceNav();
   message(authorizationNotice, true);
   $("token").focus();
 }
@@ -351,6 +366,7 @@ function renderWorkspace() {
   showAdvanced();
   renderObjectRail();
   renderScopedService();
+  renderWorkspaceNav();
 }
 // Option B: the object rail is generated only from real joined configuration/
 // runtime/status objects (servicePresentations). Selection keys bind the exact
@@ -391,6 +407,11 @@ function railButton(label, action, iconName, current) {
 function selectWorkspaceObject(key) {
   if (busy || !session) return;
   workspaceSelection = key;
+  // Choosing an object is a Services-destination action: the scoped view (or,
+  // when cleared, the collection) is presented under Services, and the rail
+  // active state follows the presentation destination — never the selection
+  // alone. Clearing keeps the old overview semantics exactly.
+  navDestination = key ? "services" : "control";
   controlView = "overview";
   showMode("control");
   if (key) $("control-service-title").focus();
@@ -407,8 +428,11 @@ function renderObjectRail() {
   rail.replaceChildren();
   rail.hidden = !session;
   if (!session) return;
+  // Current entries follow the display destination, never the remembered key:
+  // Overview is current on the Control destination regardless of any retained
+  // selection; a service chip is current only on the Services destination.
   const overview = railButton("Overview", () => selectWorkspaceObject(null), "globe",
-    mode === "control" && controlView === "overview" && !workspaceSelection);
+    mode === "control" && controlView === "overview" && navDestination === "control");
   overview.dataset.presentationKey = "overview";
   rail.append(overview);
   const presentations = servicePresentations();
@@ -437,7 +461,8 @@ function renderObjectRail() {
     }
     const chip = railButton(service.service_id || `Legacy listener ${service.port}`,
       () => selectWorkspaceObject(key), "globe",
-      mode === "control" && controlView === "overview" && workspaceSelection === key);
+      mode === "control" && controlView === "overview" && navDestination === "services"
+        && workspaceSelection === key);
     chip.dataset.presentationKey = key;
     rail.append(chip);
   }
@@ -473,17 +498,36 @@ function renderScopedService() {
   const keys = selectionKeys(presentations);
   const selected = workspaceSelection
     ? presentations.find((presentation, index) => keys[index] === workspaceSelection) : null;
-  $("services").hidden = Boolean(selected);
+  // The presentation destination is the visibility authority; the selection is
+  // the remembered identity, never the display key. The scoped selected-service
+  // body is a Services-destination surface: on the Control destination the
+  // collection and grid stay visible even while a key is remembered, so a
+  // remembered (possibly stale) service can never hide the Control collection.
+  const scopedView = navDestination === "services";
+  $("services").hidden = Boolean(selected) && scopedView;
   // One display unit: the whole collection (heading + library/Add + grid) is
-  // hidden whenever any selection is active, so no orphaned global list can
-  // appear under the scoped selected-service view. The grid's own flag above
-  // keeps the existing hidden-grid semantics used by editor focus restore.
-  $("services-collection").hidden = workspaceSelection !== null;
+  // hidden only under the Services destination while a selection is active, so
+  // no orphaned global list can appear under the scoped selected-service view.
+  // Under the Control destination the collection is the visible surface. The
+  // grid's own flag above keeps the existing hidden-grid semantics used by
+  // editor focus restore.
+  $("services-collection").hidden = workspaceSelection !== null && scopedView;
   if (controlView !== "overview" || mode !== "control") {
     // Guard first: the scoped section belongs only to the control overview.
     // In editor/library mode the section stays hidden even when the selection
     // went stale; the stale key is retained so the removal note returns with
     // the overview, and nothing is re-selected automatically.
+    section.hidden = true;
+    body.replaceChildren();
+    $("control-service-context").textContent = "";
+    return;
+  }
+  if (!scopedView) {
+    // Control destination: the collection and grid above are the visible
+    // surface; the scoped section stays hidden and its body is cleared. The
+    // remembered key is retained untouched — returning to Services restores
+    // the exact key, or states the removal note here, and never selects
+    // anything else.
     section.hidden = true;
     body.replaceChildren();
     $("control-service-context").textContent = "";
@@ -629,11 +673,23 @@ function closeLibrary() {
     if (libraryOrigin === "settings") {
       showMode(settingsReturnMode);
       openSettings();
-    } else if (workspaceSelection) {
-      // The collection (and its library button) is display-hidden while a
-      // selection is active; focus the scoped title instead of a hidden node.
+    } else if (workspaceSelection && !$("control-service").hidden) {
+      // The identity is retained AND the scoped section is actually visible
+      // after renderWorkspace (the Services destination — including the stale
+      // or ambiguous removal note): scoped focus on its heading, the same
+      // visibility guard as restoreEditorOrigin. Never a display-hidden node.
       $("control-service-title").focus();
-    } else $("library-open").focus();
+    } else {
+      // Control destination (or no remembered identity): the collection is the
+      // visible surface, so focus its library button. If it is not usable —
+      // hidden, disabled, or its collection container hidden — fall back to
+      // the existing visible appbar control, never a hidden panel.
+      const libraryButton = $("library-open");
+      const collection = $("services-collection");
+      const usable = collection && !collection.hidden
+        && !libraryButton.hidden && !libraryButton.disabled;
+      (usable ? libraryButton : $("refresh")).focus();
+    }
   }
 }
 // Option B providers workspace: the provider list/details view is a
@@ -2528,7 +2584,12 @@ async function refresh() {
 }
 async function openWorkspace() {
   $("login").hidden = true;
-  for (const id of ["workspace", "mode-nav", "advanced-toggle", "settings-open"]) $(id).hidden = false;
+  for (const id of ["workspace", "mode-nav", "advanced-toggle", "settings-open", "workspace-nav", "nav-menu-toggle"]) $(id).hidden = false;
+  // The public status link targets the real login-free /status route (server
+  // content negotiation returns HTML for browser navigation). It is assigned
+  // here, not in markup, because the static asset contract only allows #… or
+  // packaged asset paths in index.html hrefs.
+  $("nav-public-status").href = "/status";
   $("advanced").checked = advancedPreference();
   showAdvanced();
   showMode(mode);
@@ -2570,6 +2631,106 @@ function setBusy(value) {
 }
 $("control-tab").addEventListener("click", (event) => { event.preventDefault(); showMode("control", true); });
 $("status-tab").addEventListener("click", (event) => { event.preventDefault(); showMode("status", true); });
+// V10 production navigation: presentation state only. The rail reuses the
+// existing view functions (showMode, openProviders, openSettings) and never
+// becomes a second configuration owner: no draft, session, CAS or selection
+// machinery is touched here. Nav interactions issue no unintended HTTP
+// MUTATION of their own; the only requests they can cause are the reused
+// views' existing GET evidence loads (openProviders -> loadProviderSetup)
+// and the providers view's existing single cancellation compensation on
+// leave — both pre-existing semantics, never a new mutation and never
+// retried.
+let workspaceNavOpen = false;
+// Visible origin of the settings dialog for the close-focus contract: a
+// dialog opened from the rail must restore focus to a control that is still
+// visible, never into the hidden rail. Set only by the nav Settings trigger.
+let settingsNavOrigin = null;
+function resetWorkspaceNav() {
+  workspaceNavOpen = false;
+  $("workspace-nav").classList.remove("open");
+  $("nav-menu-toggle").setAttribute("aria-expanded", "false");
+}
+function renderWorkspaceNav() {
+  // Active state mirrors the presentation destination, not the selection:
+  // Control is the overview destination; Services is the collection/scoped
+  // destination and is current even without a selection. Providers and
+  // Activity keep their existing view state. The Settings item is a dialog
+  // trigger, never a page, so it never carries aria-current.
+  const current = {
+    "nav-control": mode === "control" && controlView === "overview" && navDestination === "control",
+    "nav-services": mode === "control" && controlView === "overview" && navDestination === "services",
+    "nav-providers": mode === "control" && controlView === "providers",
+    "nav-activity": mode === "status",
+  };
+  for (const [id, active] of Object.entries(current)) {
+    if (active) $(id).setAttribute("aria-current", "page");
+    else $(id).removeAttribute("aria-current");
+  }
+}
+$("nav-menu-toggle").addEventListener("click", () => {
+  if (!session) return;
+  if (workspaceNavOpen) { resetWorkspaceNav(); return; }
+  workspaceNavOpen = true;
+  $("workspace-nav").classList.add("open");
+  $("nav-menu-toggle").setAttribute("aria-expanded", "true");
+  $("nav-control").focus();
+});
+$("nav-menu-close").addEventListener("click", () => {
+  // Closing the disclosure is not a page change: it stays available while
+  // busy so an operator can always dismiss the narrow-viewport rail.
+  resetWorkspaceNav();
+  $("nav-menu-toggle").focus();
+});
+window.addEventListener("keydown", (event) => {
+  // Escape closes the narrow-viewport disclosure and returns focus to the
+  // Menu button. On narrow viewports the closed rail is display:none (CSS),
+  // so nothing inside it is reachable by tab while closed.
+  if (event.key === "Escape" && workspaceNavOpen && session) {
+    resetWorkspaceNav();
+    $("nav-menu-toggle").focus();
+  }
+});
+$("nav-control").addEventListener("click", () => {
+  // Page-change guards: a busy operation owns the view; the rail must not
+  // navigate underneath it.
+  if (busy || !session) return;
+  resetWorkspaceNav();
+  navDestination = "control";
+  showMode("control", true); // same semantics as the existing #control-tab
+});
+$("nav-services").addEventListener("click", () => {
+  if (busy || !session) return;
+  resetWorkspaceNav();
+  navDestination = "services";
+  showMode("control", true);
+  // Saved/runtime collection, or the existing selected-service context when
+  // a selection is active. Selection keys and the draft are untouched, and
+  // nothing is auto-selected when the selection stopped being available.
+  const collection = $("services-collection");
+  const scoped = $("control-service");
+  if (!scoped.hidden) $("control-service-title").focus();
+  else if (collection && !collection.hidden) $("services-collection-title").focus();
+  else $("control-title").focus(); // defensive: selection stale outside overview
+});
+$("nav-providers").addEventListener("click", () => {
+  if (busy || !session) return;
+  resetWorkspaceNav();
+  openProviders(); // retains its own cancellation compensation and secret erasure
+});
+$("nav-activity").addEventListener("click", () => {
+  if (busy || !session) return;
+  resetWorkspaceNav();
+  showMode("status", true); // same semantics as the existing #status-tab
+});
+$("nav-settings").addEventListener("click", () => {
+  if (busy || !session) return;
+  // Record the visible origin before closing the disclosure: on a narrow
+  // viewport the rail is a Menu disclosure (the rail item is hidden once
+  // closed), on a wide viewport the rail item itself is visible.
+  settingsNavOrigin = workspaceNavOpen ? $("nav-menu-toggle") : $("nav-settings");
+  resetWorkspaceNav();
+  openSettings(); // existing settings dialog; no new page, no new owner
+});
 function historyResult(text, error = false) {
   $("history-capacity-action").hidden = true;
   $("history-result").textContent = text;
@@ -3191,7 +3352,16 @@ $("settings-sessions").addEventListener("click", () => {
 $("settings-dialog").addEventListener("close", () => {
   // Provider state is owned by the providers workspace, not by this dialog;
   // closing settings only restores focus to the entry point it came from.
-  if (session && $("settings-dialog").returnValue !== "navigate") $("settings-open").focus();
+  if (session && $("settings-dialog").returnValue !== "navigate") {
+    // Never restore focus into a hidden element: a dialog opened from the
+    // rail records its visible origin (the Menu button on a narrow viewport,
+    // the rail item on a wide one). Any other origin — or an origin that is
+    // hidden now — falls back to the always-visible appbar entry point.
+    const origin = settingsNavOrigin;
+    settingsNavOrigin = null;
+    if (origin && !origin.hidden) origin.focus();
+    else $("settings-open").focus();
+  }
 });
 $("provider-select").addEventListener("change", () => {
   // The select is the same explicit provider switch as the rail chips: an

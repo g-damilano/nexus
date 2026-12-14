@@ -1,0 +1,57 @@
+{
+  "packet": "v10-interface-integration-20261214",
+  "purpose": "Public sanitized derivatives of independent-review machine captures for the V10 shell + public status foundation staging checkpoint. Raw originals remain in the local machine TEMP capture directories, byte-intact, and are NOT staged or published.",
+  "aliases": {
+    "<PYTHON312>": "local Python 3.12 installation directory (user path withheld)",
+    "<REPO>": "repository working directory (this checkout)",
+    "<TEMP>": "local machine temporary capture directory (user path withheld)"
+  },
+  "derivatives": {
+    "campaign-nav-run.json": {
+      "original": "<TEMP>\\v10-nav-independent-20261214\\campaign-run.json",
+      "orig_sha256": "71290d05fbe6e187873e4d8fe6f92ae1d1dad99c839e3eec5638aa9f12496591",
+      "orig_bytes": 2180,
+      "sha256": "92d3a928a879186f20e78379c4da0656aa9bf801d7a6bd4707c89185c7d6f1f3",
+      "bytes": 1995
+    },
+    "campaign-nav-collect.json": {
+      "original": "<TEMP>\\v10-nav-independent-20261214\\campaign-collect.json",
+      "orig_sha256": "4a5c195e5614c62f939e507dbb227c96b424c615570fcf2edbc5e155821e694e",
+      "orig_bytes": 2378,
+      "sha256": "274b17c9c8cc3ecaaa4cc24dad3ccb03e5ae86f83efde449cf00b2dea888596c",
+      "bytes": 2192
+    },
+    "campaign-public-status-exit.txt": {
+      "original": "<TEMP>\\v10-public-status-independent-20261214\\campaign-exitcode.txt",
+      "orig_sha256": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061",
+      "orig_bytes": 7,
+      "sha256": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061",
+      "bytes": 7,
+      "transform": "byte-identical copy (no user paths, no trailing whitespace)"
+    },
+    "campaign-public-status-run.txt": {
+      "original": "<TEMP>\\v10-public-status-independent-20261214\\campaign-run.txt",
+      "orig_sha256": "6b5e213f9d6905839fac7987de421938b4dd4b0a77ce3b079ee7543617c44af3",
+      "orig_bytes": 1581,
+      "sha256": "2cf1c1111df97b37e98564e08264cd414c62d54fa346f4450acd22ee973541a3",
+      "bytes": 1511,
+      "transform": "utf-8 decode; user paths aliased; CRLF->LF; per-line trailing whitespace trimmed"
+    },
+    "source-pins-review-time.txt": {
+      "original": "<TEMP>\\v10-public-status-independent-20261214\\source-pins.txt",
+      "orig_sha256": "ff5349c99997c40b75546e4bc8e420ac6e083ea01a1b8b85b11cbb7d7a3001a9",
+      "orig_bytes": 171,
+      "sha256": "ff5349c99997c40b75546e4bc8e420ac6e083ea01a1b8b85b11cbb7d7a3001a9",
+      "bytes": 171,
+      "transform": "byte-identical copy (blob ids only, no user paths)"
+    },
+    "campaign-style-exit-gap-disclosure.txt": {
+      "original": "<TEMP>\\v10-public-style-independent-20261214\\run-exitcode.txt",
+      "orig_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "orig_bytes": 0,
+      "sha256": "87e0a76fb60f3c138f26ceec5d9ee8026cb7d0cdb93e703d72ae20403974cc74",
+      "bytes": 640,
+      "transform": "authored disclosure; empty original NOT copied (0 bytes preserved locally)"
+    }
+  }
+}

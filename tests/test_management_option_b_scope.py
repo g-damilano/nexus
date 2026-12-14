@@ -145,26 +145,100 @@ def test_collection_classes_exist_in_the_design_system_stylesheets():
         assert f".{name}" in styles, f"undefined class .{name} in the collection region"
 
 
-def test_region_hidden_tracks_selection_inside_render_scoped_service():
+def test_region_hidden_tracks_destination_and_identity_conjunction():
+    """Intentional V10 oracle update (coordinator-authorized, 2026-12-14).
+
+    The pre-V10 predicate ("collection hidden iff workspaceSelection !== null")
+    is REPLACED, not relaxed: the presentation destination is the visibility
+    authority and the selection is the remembered identity. On the Control
+    destination the collection and grid stay visible even while a key is
+    remembered (possibly stale), so a remembered service can never hide the
+    Control collection; the scoped selected-service body is a Services-
+    destination surface only. The prior RED run of the old pin (1 failed,
+    6 passed, exit 1) is preserved as
+    evidence/v10-interface-slice1-20261214/scope-conflict-evidence.txt; this
+    function is the authorized STRONGER conjunction oracle.
+    """
     app = _app()
-    region = '  $("services-collection").hidden = workspaceSelection !== null;'
-    assert app.count(region) == 1, "exactly one region-hidden binding, reusing workspaceSelection"
     scoped = _between(app, "function renderScopedService(", "\nfunction restoreEditorOrigin(")
-    assert region.strip() in scoped, "the binding lives in renderScopedService"
-    # Preserved grid semantics: the grid's own hidden flag stays Boolean(selected)
-    # (existing hidden-grid semantics used by the editor focus restore).
-    assert app.count('$("services").hidden = Boolean(selected);') == 1
-    assert '$("services").hidden = Boolean(selected);' in scoped
+    # Unique scopedView: derived exactly once from navDestination, never
+    # rebound anywhere in the renderer or elsewhere in the app.
+    declaration = 'const scopedView = navDestination === "services";'
+    assert app.count(declaration) == 1, "exactly one scopedView derivation, from navDestination"
+    assert declaration in scoped, "the derivation lives in the canonical renderer"
+    assert scoped.count("scopedView =") == 1, "scopedView is never rebound inside the renderer"
+    # Grid hidden is exactly the conjunction Boolean(selected) && scopedView:
+    # the grid's own flag keeps the existing hidden-grid semantics used by the
+    # editor focus restore, now gated by the destination.
+    grid = '$("services").hidden = Boolean(selected) && scopedView;'
+    assert app.count(grid) == 1, "exactly one grid-hidden binding"
+    assert grid in scoped, "the grid binding lives in the canonical renderer"
+    # Collection hidden is exactly the conjunction workspaceSelection !== null
+    # && scopedView: one display unit, hidden only under the Services
+    # destination while a selection is active.
+    region = '  $("services-collection").hidden = workspaceSelection !== null && scopedView;'
+    assert app.count(region) == 1, "exactly one region-hidden binding"
+    assert region in scoped, "the region binding lives in the canonical renderer"
+    # The destination guard hides the scoped section and clears its body
+    # BEFORE the stale-removal branch, so the removal note is a
+    # Services-destination surface only and the Control collection stays
+    # visible with a stale remembered key.
+    guard = scoped.index("if (!scopedView) {")
+    removal = scoped.index("if (workspaceSelection && !selected) {")
+    assert guard < removal, "the destination guard must precede the removal branch"
+    guard_block = scoped[guard:removal]
+    assert "section.hidden = true;" in guard_block, "the guard hides the scoped section"
+    assert "body.replaceChildren();" in guard_block, "the guard clears the scoped body"
+    # The renderer never assigns the selection: precise assignment detector
+    # (a single '=' not followed by another '='), not a broad pattern.
+    assert not re.search(r"workspaceSelection\s*=(?!=)", scoped), \
+        "renderScopedService must not assign workspaceSelection"
 
 
-def test_library_close_never_focuses_a_display_hidden_collection_button():
+def test_library_close_focuses_only_a_visible_surface():
+    """Independent review #2 (REVIEW-REPORT-2.md, probe F): the old pin keyed
+    the scoped-title focus on workspaceSelection ALONE and checked source order
+    only, so it PASSED on the buggy code and enshrined the wrong premise (on
+    the Control destination the scoped title is the display-hidden one and the
+    collection library button is the visible one). This replacement asserts the
+    restoreEditorOrigin visibility guard and the visible fallback ordering.
+    The prior RED of the old pin against the fixed source (1 failed, 6 passed,
+    exit 1, guard []) is preserved historically in
+    evidence/v10-interface-slice1-20261214/scope-library-close-red.txt.
+    """
     app = _app()
     closing = _between(app, "function closeLibrary(", "\n// Option B")
-    assert "else if (workspaceSelection)" in closing
+    # Scoped-heading focus requires BOTH the retained identity AND the scoped
+    # section actually visible after renderWorkspace — never a display-hidden
+    # node (the restoreEditorOrigin guard pattern).
+    guard = 'else if (workspaceSelection && !$("control-service").hidden) {'
+    assert closing.count(guard) == 1, "exactly one visibility-guarded scoped-focus branch"
     scoped_focus = closing.index('$("control-service-title").focus()')
-    library_focus = closing.index('$("library-open").focus()')
-    assert scoped_focus < library_focus, \
-        "with a selection active the scoped title is focused instead of library-open"
+    assert closing.index(guard) < scoped_focus, "the scoped focus sits inside the guarded branch"
+    # The selection-alone premise is gone from the branch.
+    assert "else if (workspaceSelection) {" not in closing, \
+        "no selection-only focus branch remains"
+    # Otherwise the visible collection library button is the fallback surface,
+    # gated on actual usability (self hidden, container hidden, disabled); if
+    # it is not usable the existing visible appbar control takes over — never
+    # a hidden panel.
+    assert 'const libraryButton = $("library-open");' in closing
+    assert 'const usable = collection && !collection.hidden' in closing
+    assert '&& !libraryButton.hidden && !libraryButton.disabled;' in closing
+    assert '(usable ? libraryButton : $("refresh")).focus();' in closing
+    library_tier = closing.index('(usable ? libraryButton : $("refresh"))')
+    assert scoped_focus < library_tier, \
+        "the guarded scoped focus precedes the library-open fallback"
+    # The stale collection-hidden premise comment is corrected, the unguarded
+    # library-open focus shape is gone, and exactly three focus targets remain:
+    # the editor-origin fallback, the guarded scoped heading, and the usable
+    # library-or-appbar fallback. No focus may reach a hidden panel.
+    assert "is display-hidden while a" not in closing, \
+        "the stale collection-hidden comment is corrected"
+    assert '$("library-open").focus()' not in closing, \
+        "the unguarded library-open focus shape is gone"
+    assert closing.count(".focus()") == 3, \
+        "no focus target beyond the three guarded surfaces"
 
 
 def test_edited_assets_are_byte_equal_to_the_nexus_mirror():

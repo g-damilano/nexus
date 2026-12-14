@@ -1,0 +1,27 @@
+{
+  "command": [
+    "<PYTHON312>\\python.exe",
+    "-B",
+    "-P",
+    "scripts/safe_pytest.py",
+    "--collect-only",
+    "-q",
+    "tests/test_management_option_b_workspace.py",
+    "tests/test_management_workspace.py",
+    "tests/test_management_status_workspace.py",
+    "tests/test_management_library_workspace.py",
+    "tests/test_management_endpoint_workspace.py",
+    "tests/test_management_conflict_workspace.py",
+    "tests/test_management_visual_contract.py",
+    "tests/test_management_v10_navigation.py",
+    "tests/test_management_option_b_scope.py",
+    "tests/test_management_option_b_providers.py",
+    "tests/test_public_status_style.py"
+  ],
+  "cwd": "<REPO>",
+  "python": "<PYTHON312>\\python.exe",
+  "native_exit_code": 0,
+  "stdout_utf8": "Packaged imports: <repo>/src/nexus; offline guard active\r\ntests/test_management_conflict_workspace.py: 32\r\ntests/test_management_endpoint_workspace.py: 34\r\ntests/test_management_library_workspace.py: 16\r\ntests/test_management_option_b_providers.py: 29\r\ntests/test_management_option_b_scope.py: 7\r\ntests/test_management_option_b_workspace.py: 21\r\ntests/test_management_status_workspace.py: 12\r\ntests/test_management_v10_navigation.py: 15\r\ntests/test_management_visual_contract.py: 16\r\ntests/test_management_workspace.py: 75\r\ntests/test_public_status_style.py: 15\r\n\r\nOffline guard blocked events: []\r\n",
+  "stderr_utf8": "<PYTHON312>\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\r\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\r\n\r\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\r\n",
+  "capture": "subprocess.run returncode captured directly; no shell redirect"
+}

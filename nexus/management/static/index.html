@@ -11,8 +11,26 @@
 </head>
 <body class="nx">
   <a class="nx-skip" href="#main">Skip to content</a>
-  <header class="nx-top">
-    <div class="nx-brand"><img src="/nexus-mark.svg" alt="" width="40" height="40">Nexus</div>
+  <div class="nx-v10-shell">
+    <nav id="workspace-nav" class="nx-v10-rail" aria-label="Main navigation" hidden>
+      <div class="nx-brand nx-v10-brand"><img src="/nexus-mark.svg" alt="" width="40" height="40">Nexus<button id="nav-menu-close" class="nx-btn nx-btn-quiet nx-v10-close" type="button">Close</button></div>
+      <div class="nx-v10-group">
+        <p class="nx-v10-label" id="workspace-nav-label">Workspace</p>
+        <button id="nav-control" class="nx-v10-item" type="button" aria-current="page"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-power"></use></svg><span>Control</span></button>
+        <button id="nav-services" class="nx-v10-item" type="button"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-server"></use></svg><span>Services</span></button>
+        <button id="nav-providers" class="nx-v10-item" type="button"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-globe"></use></svg><span>Providers</span></button>
+        <button id="nav-activity" class="nx-v10-item" type="button"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-activity"></use></svg><span>Activity</span></button>
+        <button id="nav-settings" class="nx-v10-item" type="button"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-settings"></use></svg><span>Settings</span></button>
+      </div>
+      <div class="nx-v10-group">
+        <p class="nx-v10-label">Public</p>
+        <a id="nav-public-status" class="nx-v10-item" target="_blank" rel="noopener"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-monitor"></use></svg><span>Service status (public)</span></a>
+      </div>
+    </nav>
+    <div class="nx-v10-main">
+    <header class="nx-top">
+    <div class="nx-brand nx-v10-brand-appbar"><img src="/nexus-mark.svg" alt="" width="40" height="40">Nexus</div>
+    <button id="nav-menu-toggle" class="nx-btn nx-btn-quiet nx-v10-menu" type="button" aria-expanded="false" aria-controls="workspace-nav" hidden>Menu</button>
     <nav id="mode-nav" class="nx-mode" aria-label="Management views" hidden>
       <a href="#control" id="control-tab" aria-current="page">Control</a>
       <a href="#status" id="status-tab">Service status</a>
@@ -292,6 +310,8 @@
       </section>
     </div>
   </main>
+    </div>
+  </div>
   <dialog id="settings-dialog" class="nx-panel nx-stack nx-control-review" aria-labelledby="settings-title" aria-describedby="settings-help">
     <h2 id="settings-title">Settings</h2>
     <p id="settings-help" class="nx-muted">Global settings: VPN provider connection files and saved service credentials. These are separate from your Nexus administrator password. Provider library setup is a workspace view, not a setting here.</p>

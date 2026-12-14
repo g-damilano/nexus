@@ -8,7 +8,8 @@ import hashlib
 import hmac
 import ipaddress
 import json
-from datetime import datetime
+from datetime import datetime, timezone
+from html import escape as _html_escape
 from pathlib import Path
 import re
 import time
@@ -50,6 +51,333 @@ ASSETS = {
     "nexus-mark.svg": "image/svg+xml",
     "icons.svg": "image/svg+xml",
 }
+
+
+# V10 public-status HTML slice: bounded Accept negotiation plus pure escaped
+# server rendering of the closed public projection. No new route, asset,
+# module, session, store, configuration or probe access; the JSON
+# representation and its body stay byte-identical.
+MAX_ACCEPT_CHARS = 8192
+MAX_ACCEPT_RANGES = 32
+
+# Bounded Accept grammar only (not a general HTTP negotiation library).
+# RFC 7231 token characters for media ranges, including the "*" wildcard;
+# qvalue grammar ("0"|"1") ["." 0*3DIGIT] with the [0,1] value range applied
+# after parsing. Signs, exponents, leading-dot decimals and >3 decimal places
+# are malformed and fall closed to JSON.
+_MEDIA_TOKEN_RE = re.compile(r"[\w!#$%&'*+.^_`|~-]+/[\w!#$%&'*+.^_`|~-]+")
+_QVALUE_RE = re.compile(r"[01](\.[0-9]{0,3})?")
+
+_STATUS_COMPONENT_LABELS = {
+    "management": ("Management", "Serving process"),
+    "routing_ingress": ("Routing ingress", "Public routing evidence"),
+    "routing_egress": ("Routing egress", "Public routing evidence"),
+    "dns": ("DNS", "Name resolution"),
+}
+
+# Closed display vocabulary: text and semantic tone class per component state.
+_STATUS_STATE_DISPLAY = {
+    "operational": ("Operational", "ok"),
+    "degraded": ("Degraded", "warn"),
+    "outage": ("Outage", "bad"),
+    "maintenance": ("Maintenance", "maintenance"),
+    "unconfigured": ("Not configured", "unknown"),
+    "unknown": ("Unknown — no observation", "unknown"),
+}
+
+_STATUS_EVIDENCE_LABELS = {
+    "observed": "Observed by the serving process.",
+    "unavailable": "No observation has been collected.",
+    "stale": "The most recent observation is stale.",
+}
+
+_STATUS_FRESHNESS_LABELS = {
+    "unavailable": "No observations are available.",
+    "unknown": "Observation freshness is unknown.",
+    "unverified": "Observation recency is unverified.",
+    "stale": "The most recent observation is stale.",
+    "historical": "Only historical observations are available.",
+}
+
+# Truthful per-component expanded text; keys are (component, state) pairs from
+# the closed projection vocabulary. Anything else falls back to the generic
+# unknown statement. No demo services, dates, samples or latencies.
+_STATUS_EXPANDED_TEXT = {
+    ("management", "operational"): (
+        "The management serving process is responding to this request. This is "
+        "the only component observed here, and it does not measure VPN routing "
+        "health."),
+    ("routing_ingress", "unknown"): (
+        "No routing ingress observations are collected on this public surface. "
+        "The state remains unknown; absent evidence never appears as healthy."),
+    ("routing_egress", "unknown"): (
+        "No routing egress observations are collected on this public surface. "
+        "The state remains unknown; absent evidence never appears as healthy."),
+    ("dns", "unconfigured"): (
+        "DNS is not configured for this installation, so no name-resolution "
+        "component is published."),
+    ("dns", "unknown"): (
+        "No DNS observations are collected on this public surface. The state "
+        "remains unknown; absent evidence never appears as healthy."),
+}
+_STATUS_DEFAULT_EXPANDED = (
+    "No public observation is available for this component. Its state remains "
+    "unknown; absent evidence never appears as healthy.")
+
+_STATUS_MONTHS = (
+    "January", "February", "March", "April", "May", "June", "July", "August",
+    "September", "October", "November", "December")
+
+_STATUS_CHEVRON = (
+    '<svg class="ps-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" '
+    'aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>')
+
+_STATUS_HERO_ICON = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 3 3v2m0 3h.01"/></svg>')
+
+
+def _accept_prefers_html(accept):
+    """Bounded fail-closed Accept negotiation for /status content selection.
+
+    Default stays JSON for a missing header, wildcards, malformed or oversized
+    headers (>8192 chars) and more than 32 comma ranges. HTML is selected only
+    for an explicit ``text/html`` range with q>0 that is not outweighed by an
+    explicit ``application/json`` range (listed JSON without q means q=1);
+    an unlisted JSON is not explicit. Equal q values choose HTML.
+    ``application/xhtml+xml`` alone is never HTML (no XML output). Any segment
+    that does not parse strictly makes the whole header fall back to JSON:
+    empty segment, media token outside the RFC token grammar, q outside
+    ("0"|"1") ["." 0*3DIGIT] or outside [0,1], duplicate q, unknown
+    parameter, or a repeated media type carrying contradictory q values
+    (deterministic: identical repeats are tolerated, conflicts are malformed).
+    """
+    if not accept or len(accept) > MAX_ACCEPT_CHARS:
+        return False
+    ranges = accept.split(",")
+    if len(ranges) > MAX_ACCEPT_RANGES:
+        return False
+    seen = {}
+    for segment in ranges:
+        parts = [part.strip() for part in segment.split(";")]
+        if not parts[0] or not _MEDIA_TOKEN_RE.fullmatch(parts[0]):
+            return False
+        media = parts[0].lower()
+        quality = 1.0
+        seen_quality = False
+        for parameter in parts[1:]:
+            if not parameter or "=" not in parameter:
+                return False
+            key, _, value = parameter.partition("=")
+            if key.strip().lower() != "q" or seen_quality or not value.strip():
+                return False
+            value = value.strip()
+            if not _QVALUE_RE.fullmatch(value):
+                return False
+            quality = float(value)
+            if not 0.0 <= quality <= 1.0:
+                return False
+            seen_quality = True
+        if media in seen and seen[media] != quality:
+            return False  # Duplicate explicit range with contradictory q.
+        seen[media] = quality
+    html_q = seen.get("text/html")
+    json_q = seen.get("application/json")
+    if html_q is None or html_q <= 0.0:
+        return False
+    return json_q is None or html_q >= json_q
+
+
+def _status_minute_label(stamp):
+    """UTC minute label for a valid projection minute, else None.
+
+    Mirrors the projection's own bound (int, 0..10**12, minute-aligned) and
+    adds the datetime range check so an out-of-range minute is never formatted.
+    """
+    if type(stamp) is not int or not 0 <= stamp <= 10**12 or stamp % 60 != 0:
+        return None
+    try:
+        moment = datetime.fromtimestamp(stamp, tz=timezone.utc)
+    except (OverflowError, OSError, ValueError):
+        return None
+    return (f"{moment.day} {_STATUS_MONTHS[moment.month - 1]} {moment.year}"
+            f" · {moment.hour:02d}:{moment.minute:02d} UTC")
+
+
+def render_public_status_html(payload):
+    """Pure escaped rendering of one closed public projection payload.
+
+    Reads only the payload produced by ``project_public_status`` for this
+    request: no diagnostics, store, session, configuration, probes, history or
+    fallback sources. Zero JavaScript, zero inline CSS; the page links the
+    existing canonical assets and uses native <details>/<summary> disclosure.
+    Only the four closed component names are published; unknown or non-string
+    component entries are ignored without echoing, and unknown/non-string
+    state or evidence map to the fixed unknown/unavailable statements without
+    raising. Escaping is defense-in-depth, never authorization to publish an
+    unexpected label. The overall state stays unknown per the current public
+    contract; the management component means the serving process only, never
+    VPN or routing health.
+    """
+    if not isinstance(payload, dict):
+        payload = {}
+    request_path = payload.get("request_path")
+    if not isinstance(request_path, dict):
+        request_path = {}
+    components = payload.get("components")
+    if not isinstance(components, list):
+        components = []
+
+    freshness = request_path.get("freshness")
+    freshness_label = (_STATUS_FRESHNESS_LABELS.get(freshness)
+                       if isinstance(freshness, str) else None)
+    if freshness_label is None:
+        freshness_label = _STATUS_FRESHNESS_LABELS["unknown"]
+    minute_label = _status_minute_label(request_path.get("last_observed_minute"))
+    snapshot_label = (f"Last observation · {minute_label}" if minute_label
+                      else "Observation time unavailable")
+
+    previous = request_path.get("incidents")
+    previous = previous.get("previous") if isinstance(previous, dict) else None
+    if previous == "request_issue_observed":
+        previous_state = ("Passive request issue observed", "warn")
+        previous_text = ("A passive request issue was observed in this process's "
+                         "request history. This is not a confirmed outage, and no "
+                         "scope, cause or duration is established.")
+    else:
+        # Includes "unknown" and every unexpected value: never echoed.
+        previous_state = ("No information", "unknown")
+        previous_text = ("No previous incident information is published. Absence "
+                         "of a notice does not establish availability.")
+
+    rows = []
+    counts = {}
+    published = set()
+    for entry in components:
+        if not isinstance(entry, dict):
+            continue
+        name = entry.get("component")
+        # Closed allowlist: exactly the component vocabulary project_public_status
+        # publishes. Unknown or non-string names are ignored WITHOUT echoing
+        # (escaping is not authorization to publish a label). A repeated name is
+        # ignored after its first valid occurrence, so counts never inflate.
+        if type(name) is not str or name not in _STATUS_COMPONENT_LABELS:
+            continue
+        if name in published:
+            continue
+        published.add(name)
+        label, role = _STATUS_COMPONENT_LABELS[name]
+        state = entry.get("state")
+        evidence = entry.get("evidence")
+        # Unknown/non-string state and evidence map to the fixed unknown /
+        # unavailable statements. Type guards run before any dict lookup so
+        # unhashable values (list/dict) can never raise.
+        if type(state) is str and state in _STATUS_STATE_DISPLAY:
+            state_text, tone = _STATUS_STATE_DISPLAY[state]
+            counts[state] = counts.get(state, 0) + 1
+        else:
+            state_text, tone = _STATUS_STATE_DISPLAY["unknown"]
+        expanded = _STATUS_DEFAULT_EXPANDED
+        if type(state) is str:
+            expanded = _STATUS_EXPANDED_TEXT.get((name, state),
+                                                _STATUS_DEFAULT_EXPANDED)
+        if type(evidence) is str and evidence in _STATUS_EVIDENCE_LABELS:
+            evidence_label = _STATUS_EVIDENCE_LABELS[evidence]
+        else:
+            evidence_label = _STATUS_EVIDENCE_LABELS["unavailable"]
+        rows.append(
+            '<details class="ps-component">'
+            f'<summary><span class="ps-comp-name"><strong>{_html_escape(label)}'
+            f'</strong><small>{_html_escape(role)}</small></span>'
+            f'<span class="ps-state {_html_escape(tone)}">'
+            f'<i class="ps-dot" aria-hidden="true"></i>{_html_escape(state_text)}</span>'
+            f'{_STATUS_CHEVRON}</summary>'
+            f'<div class="ps-expanded"><p>{_html_escape(expanded)}</p>'
+            f'<p class="ps-disclaimer">Evidence: {_html_escape(evidence_label)}</p>'
+            '</div></details>')
+
+    count_labels = {"operational": "operational", "degraded": "degraded",
+                    "outage": "outage", "maintenance": "maintenance",
+                    "unconfigured": "not configured", "unknown": "unknown"}
+    count_tones = {"operational": "ok", "degraded": "warn", "outage": "bad",
+                   "maintenance": "maintenance", "unconfigured": "unknown",
+                   "unknown": "unknown"}
+    overview = "".join(
+        f'<span class="ps-count {count_tones[state]}">'
+        f'<i class="ps-dot" aria-hidden="true"></i>{counts[state]} '
+        f'{count_labels[state]}</span>'
+        for state in count_labels if state in counts)
+
+    body = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus — Service status</title>
+<link rel="icon" href="/nexus-mark.svg">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/components.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="ps10">
+<a href="#ps10Main" class="ps-skip">Skip to service status</a>
+<header class="ps-nav">
+<div class="ps-wrap">
+<div class="ps-brand"><span class="ps-mark"><img src="/nexus-mark.svg" alt="" width="38" height="38"></span><span>Nexus</span><span class="ps-brand-status">Status</span></div>
+<a class="ps-admin" href="/">Management</a>
+</div>
+</header>
+<main class="ps-wrap ps-main" id="ps10Main" tabindex="-1">
+<div class="ps-intro">
+<div>
+<h1>Nexus service status</h1>
+<p>Public service status and incident notices. No sign-in required.</p>
+</div>
+<div class="ps-snapshot"><strong>{_html_escape(snapshot_label)}</strong>{_html_escape(freshness_label)}</div>
+</div>
+<section class="ps-hero unknown" role="status" aria-live="polite">
+<span class="ps-hero-icon">{_STATUS_HERO_ICON}</span>
+<div class="ps-hero-content">
+<h2>Service status unknown</h2>
+<p>This public surface publishes sanitized, memory-only request metadata. VPN and routing availability is unknown: no passive request establishes routing health. The management component is operational because this serving process answered this HTTP request; that is a delivery fact, not a VPN or routing health claim.</p>
+{f'<div class="ps-overview">{overview}</div>' if overview else ''}
+</div>
+</section>
+<section class="ps-section" aria-labelledby="ps10Components">
+<div class="ps-heading">
+<div><h2 id="ps10Components">Service components</h2><p>Public component evidence · expand each component for details</p></div>
+<span class="ps-disclaimer">Passive observations only</span>
+</div>
+<div class="ps-components">
+{''.join(rows) if rows else '<p class="ps-empty">No public components are published.</p>'}
+</div>
+<p class="ps-disclaimer">Component states describe this public surface only. Absence of observations never appears as a healthy result, and the management component reflects only the serving process, not VPN health.</p>
+</section>
+<section class="ps-section" aria-labelledby="ps10Incidents">
+<div class="ps-heading">
+<div><h2 id="ps10Incidents">Incidents</h2><p>Current and previous public notices</p></div>
+</div>
+<div class="ps-history">
+<article class="ps-incident">
+<div class="ps-incident-head"><h3>Current incidents</h3><span class="ps-state unknown"><i class="ps-dot" aria-hidden="true"></i>Unknown</span></div>
+<p>No verified current incident information is published. Current service availability is unknown.</p>
+</article>
+<article class="ps-incident">
+<div class="ps-incident-head"><h3>Previous request history</h3><span class="ps-state {_html_escape(previous_state[1])}"><i class="ps-dot" aria-hidden="true"></i>{_html_escape(previous_state[0])}</span></div>
+<p>{_html_escape(previous_text)}</p>
+</article>
+</div>
+</section>
+<footer class="ps-footer">
+<span><strong>Nexus</strong> · Service status</span>
+<p>Public route: <code>/status</code> · No panel login required. Only intentionally published labels, observation categories and incident notices appear here. Network exposure is an installation decision.</p>
+</footer>
+</main>
+</body>
+</html>"""
+    return body
 
 
 def _log_query_fields(value, fields):
@@ -579,7 +907,16 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
                 wall=diagnostics.clock(), monotonic=diagnostics.monotonic())
         except Exception:
             pass  # No config/binding/history fallback, probes or private errors.
-        return web.json_response(project_public_status(observation, dns_configured=None))
+        payload = project_public_status(observation, dns_configured=None)
+        # Content negotiation selects the representation only; both stay on the
+        # one projected payload, so availability and privacy are identical.
+        # Vary: Accept applies to both representations.
+        if _accept_prefers_html(request.headers.get("Accept")):
+            return web.Response(
+                text=render_public_status_html(payload),
+                content_type="text/html", charset="utf-8",
+                headers={"Vary": "Accept"})
+        return web.json_response(payload, headers={"Vary": "Accept"})
 
     async def login(request):
         if time.time() < manager.login_blocked_until:

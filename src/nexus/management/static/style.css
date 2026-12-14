@@ -38,9 +38,182 @@
 .nx-object-rail .nx-object-item {display:inline-flex;align-items:center;gap:var(--nx-space-2);min-height:var(--nx-control);padding-inline:var(--nx-space-3);max-width:100%;scroll-margin-inline:var(--nx-space-2)}
 .nx-object-rail .nx-object-item[aria-current="true"] {background:var(--nx-navy);border-color:var(--nx-navy);color:var(--nx-surface);font-weight:650}
 .nx-object-rail .nx-object-item[aria-current="true"] .nx-icon {color:var(--nx-surface)}
+/* V10 production navigation shell (slice 1, 2026-12-14): 212px navy rail,
+   white appbar, accessible narrow-viewport disclosure. Canonical tokens only;
+   the rail width is a composition-local literal because tokens.css is a pinned
+   blob and out of slice scope (no token redefinition here). */
+.nx-v10-shell {display:grid;grid-template-columns:212px minmax(0,1fr);align-items:start}
+.nx-v10-main {display:flex;flex-direction:column;min-width:0}
+.nx-v10-rail {display:flex;flex-direction:column;gap:var(--nx-space-5);position:sticky;top:0;min-height:100dvh;background:var(--nx-navy);color:var(--nx-surface);padding:var(--nx-space-4)}
+.nx .nx-v10-brand {display:flex;align-items:center;justify-content:space-between;gap:var(--nx-space-2);color:var(--nx-surface);font-weight:650}
+.nx-v10-group {display:flex;flex-direction:column;gap:var(--nx-space-1)}
+.nx .nx-v10-label {color:var(--nx-surface);opacity:.8;font-size:var(--nx-type-xs);font-weight:650;text-transform:uppercase;letter-spacing:.06em;padding-inline:var(--nx-space-3)}
+.nx .nx-v10-item {display:flex;align-items:center;gap:var(--nx-space-3);min-height:var(--nx-control);padding-inline:var(--nx-space-3);border:0;border-radius:var(--nx-radius-sm);background:none;color:var(--nx-surface);font-weight:500;text-align:start;text-decoration:none;cursor:pointer}
+.nx .nx-v10-item:hover {opacity:.85}
+.nx .nx-v10-item[aria-current="page"] {background:var(--nx-action);font-weight:650;box-shadow:inset 3px 0 var(--nx-selected)}
+.nx .nx-v10-item[aria-current="page"]:hover {opacity:1}
+.nx-v10-rail :focus-visible {outline-color:var(--nx-surface)}
+.nx-v10-menu {display:none}
+.nx-v10-close {display:none}
+/* Signed-out shell: the rail — with its brand — is hidden with the session,
+   so the shell collapses to one column keyed on the real [hidden] state
+   (never a JS class or a separate mode), and the appbar brand carries the
+   identity on the login screen. Reuses the canonical .nx-brand component;
+   only visibility is composed here. */
+.nx .nx-v10-brand-appbar {display:none}
+.nx-v10-shell:has(> .nx-v10-rail[hidden]) {grid-template-columns:minmax(0,1fr)}
+.nx-v10-shell:has(> .nx-v10-rail[hidden]) .nx-v10-brand-appbar {display:flex}
+/* The legacy mode-nav tabs are consolidated into the rail: the element, its
+   id/aria contracts and the #control/#status anchors remain in the DOM, but
+   the rail is the single visible navigation. */
+.nx #mode-nav {display:none}
 @media (max-width:720px) {
   /* Collapse to a single scrollable strip: DOM/keyboard order and the current
      selection are preserved; the page itself never overflows horizontally. */
   .nx-object-rail {flex-wrap:nowrap;overflow-x:auto;scrollbar-gutter:stable;padding-block:var(--nx-space-1)}
   .nx-object-rail .nx-object-item {flex:0 0 auto;max-width:none;white-space:nowrap}
+  /* V10 narrow viewport: single column; the rail becomes the Menu disclosure. */
+  .nx-v10-shell {grid-template-columns:minmax(0,1fr)}
+  .nx-v10-rail {position:static;min-height:0}
+  /* Closed disclosure: removed from layout, so nothing inside is focusable. */
+  .nx-v10-rail:not(.open) {display:none!important}
+  .nx-v10-menu:not([hidden]) {display:inline-flex}
+  .nx-v10-close {display:inline-flex}
+}
+/* V10 public /status styling packet (2026-12-14): every rule below is
+   PREFIX-SCOPED to the renderer's body.ps10 class contract; the management
+   application shell is never targeted here. Canonical /tokens.css variables
+   only — no palette or token redefinition, and no preview-only classes
+   (they are not part of the served DOM). Composition literals below are
+   layout-only (content width, grid tracks, preview-faithful type scale);
+   every colour resolves through an existing canonical token. Semantic tone
+   never stands alone: the renderer always prints the textual state next to
+   the colour dot. */
+.ps10 {min-height:100vh;background:var(--nx-canvas);color:var(--nx-text);font:400 var(--nx-type-body)/1.55 var(--nx-font);margin:0;min-width:0;overflow-wrap:anywhere}
+.ps10 *,.ps10 *::before,.ps10 *::after {box-sizing:border-box}
+.ps10 h1,.ps10 h2,.ps10 h3,.ps10 p {margin:0}
+.ps10 a {color:var(--nx-action);text-underline-offset:3px}
+.ps10 [hidden] {display:none!important}
+.ps10 :focus-visible {outline:3px solid var(--nx-focus);outline-offset:3px}
+/* Skip link: offscreen until focused; keyboard focus lands on the main region. */
+.ps10 .ps-skip {position:absolute;top:-100px;left:var(--nx-space-4);background:var(--nx-surface);border:1px solid var(--nx-navy);border-radius:var(--nx-radius-sm);display:inline-flex;align-items:center;min-height:var(--nx-control);padding:var(--nx-space-2) var(--nx-space-3);color:var(--nx-navy);font-weight:650;z-index:10}
+.ps10 .ps-skip:focus {top:var(--nx-space-4)}
+/* Brand bar: white surface on light canvas, quiet line, 1080px centred content. */
+.ps10 .ps-nav {background:var(--nx-surface);border-bottom:1px solid var(--nx-line)}
+.ps10 .ps-wrap {max-width:1080px;margin-inline:auto;padding-inline:var(--nx-space-6);min-width:0}
+.ps10 .ps-nav .ps-wrap {display:flex;align-items:center;justify-content:space-between;gap:var(--nx-space-4);flex-wrap:wrap;min-height:64px;padding-block:var(--nx-space-3)}
+.ps10 .ps-brand {display:flex;align-items:center;gap:var(--nx-space-3);color:var(--nx-navy);font-size:1.3125rem;font-weight:700;line-height:1.2;min-width:0}
+/* Canonical mark: the served nexus-mark.svg carries its own navy field, white
+   strokes and teal node; the renderer's 38px attributes size it — no re-draw,
+   no recolour, no container override here. */
+.ps10 .ps-mark {display:grid;place-items:center;flex:none}
+.ps10 .ps-mark img {display:block}
+.ps10 .ps-brand-status {font-size:var(--nx-type-sm);font-weight:550;color:var(--nx-muted);border-left:1px solid var(--nx-line);padding-left:var(--nx-space-3);margin-left:var(--nx-space-1)}
+.ps10 .ps-admin {display:inline-flex;align-items:center;min-height:var(--nx-control);color:var(--nx-action);font-size:var(--nx-type-sm);font-weight:650;text-decoration:none}
+.ps10 .ps-admin:hover {text-decoration:underline}
+.ps10 .ps-main {padding-block:var(--nx-space-8) 40px}
+/* Intro row: heading left, observation snapshot right; wraps on narrow. */
+.ps10 .ps-intro {display:flex;align-items:flex-end;justify-content:space-between;gap:var(--nx-space-5);flex-wrap:wrap;margin-bottom:var(--nx-space-5)}
+.ps10 .ps-intro h1 {font-size:1.9375rem;font-weight:750;line-height:1.18;letter-spacing:-.03em;color:var(--nx-navy)}
+.ps10 .ps-intro p {margin-top:var(--nx-space-1);color:var(--nx-muted);font-size:var(--nx-type-sm)}
+.ps10 .ps-snapshot {font-size:var(--nx-type-xs);color:var(--nx-muted);text-align:right;line-height:1.55;font-variant-numeric:tabular-nums;min-width:0}
+.ps10 .ps-snapshot strong {display:block;font-weight:650;color:var(--nx-text)}
+/* Hero: tone rail + tinted icon, always paired with the real heading text.
+   The served hero is the unknown state today; every projected tone maps to a
+   canonical pair below. */
+.ps10 .ps-hero {display:flex;align-items:flex-start;gap:var(--nx-space-4);background:var(--nx-surface);border:1px solid var(--nx-line);border-left:4px solid var(--nx-neutral);border-radius:var(--nx-radius);padding:var(--nx-space-5) var(--nx-space-6);margin-bottom:28px}
+.ps10 .ps-hero-icon {width:48px;height:48px;display:grid;place-items:center;border-radius:50%;color:var(--nx-neutral);background:var(--nx-neutral-bg);flex:none}
+.ps10 .ps-hero-icon svg {width:25px;height:25px}
+.ps10 .ps-hero-content {flex:1;min-width:0}
+.ps10 .ps-hero h2 {font-size:1.4375rem;font-weight:700;line-height:1.3;letter-spacing:-.02em;color:var(--nx-navy)}
+.ps10 .ps-hero p {margin-top:var(--nx-space-1);color:var(--nx-muted);font-size:var(--nx-type-sm);max-width:760px}
+.ps10 .ps-overview {display:flex;align-items:center;gap:var(--nx-space-3) 14px;flex-wrap:wrap;margin-top:var(--nx-space-3);font-size:var(--nx-type-xs);font-weight:600;color:var(--nx-muted)}
+.ps10 .ps-count {display:inline-flex;align-items:center;gap:6px;min-width:0}
+.ps10 .ps-dot {display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.ps10 .ps-state {display:inline-flex;align-items:center;gap:var(--nx-space-2);font-size:var(--nx-type-sm);font-weight:700;color:var(--nx-neutral);min-width:0}
+/* Semantic tones — canonical colour pairs only. */
+.ps10 .ps-state.ok,.ps10 .ps-count.ok {color:var(--nx-success)}
+.ps10 .ps-state.warn,.ps10 .ps-count.warn {color:var(--nx-warning)}
+.ps10 .ps-state.bad,.ps10 .ps-count.bad {color:var(--nx-danger)}
+.ps10 .ps-state.maintenance,.ps10 .ps-count.maintenance {color:var(--nx-info)}
+.ps10 .ps-state.unknown,.ps10 .ps-count.unknown {color:var(--nx-neutral)}
+.ps10 .ps-hero.ok {border-left-color:var(--nx-success)}
+.ps10 .ps-hero.ok .ps-hero-icon {color:var(--nx-success);background:var(--nx-success-bg)}
+.ps10 .ps-hero.warn {border-left-color:var(--nx-warning)}
+.ps10 .ps-hero.warn .ps-hero-icon {color:var(--nx-warning);background:var(--nx-warning-bg)}
+.ps10 .ps-hero.bad {border-left-color:var(--nx-danger)}
+.ps10 .ps-hero.bad .ps-hero-icon {color:var(--nx-danger);background:var(--nx-danger-bg)}
+.ps10 .ps-hero.maintenance {border-left-color:var(--nx-info)}
+.ps10 .ps-hero.maintenance .ps-hero-icon {color:var(--nx-info);background:var(--nx-info-bg)}
+.ps10 .ps-hero.unknown {border-left-color:var(--nx-neutral)}
+.ps10 .ps-hero.unknown .ps-hero-icon {color:var(--nx-neutral);background:var(--nx-neutral-bg)}
+/* Section headings and quiet disclaimers. */
+.ps10 .ps-section {margin-bottom:28px}
+.ps10 .ps-heading {display:flex;align-items:flex-end;justify-content:space-between;gap:var(--nx-space-3);flex-wrap:wrap;margin-bottom:var(--nx-space-3)}
+.ps10 .ps-heading h2 {font-size:1.1875rem;font-weight:700;letter-spacing:-.02em;color:var(--nx-navy)}
+.ps10 .ps-heading p {font-size:var(--nx-type-xs);color:var(--nx-muted);margin-top:2px}
+.ps10 .ps-disclaimer {font-size:var(--nx-type-xs);color:var(--nx-muted);line-height:1.6}
+/* Component rows: native details disclosure. The served summary has exactly
+   three children (name, state, chevron) — three desktop tracks, no preview
+   waveform track. Long strings wrap; nothing forces page overflow. */
+.ps10 .ps-components {background:var(--nx-surface);border:1px solid var(--nx-line);border-radius:var(--nx-radius);overflow:hidden}
+.ps10 .ps-component {border-bottom:1px solid var(--nx-line)}
+.ps10 .ps-component:last-child {border-bottom:0}
+.ps10 .ps-component summary {display:grid;grid-template-columns:minmax(175px,1fr) minmax(160px,1fr) 20px;align-items:center;gap:var(--nx-space-5);padding:var(--nx-space-4) var(--nx-space-5);min-height:64px;cursor:pointer;list-style:none}
+.ps10 .ps-component summary::-webkit-details-marker {display:none}
+.ps10 .ps-component summary:hover {background:var(--nx-canvas)}
+.ps10 .ps-component summary:focus-visible {outline-offset:-4px}
+.ps10 .ps-component[open] summary {background:var(--nx-canvas)}
+.ps10 .ps-comp-name {display:grid;gap:2px;min-width:0}
+.ps10 .ps-comp-name strong {font-size:var(--nx-type-sm);font-weight:650;color:var(--nx-navy)}
+.ps10 .ps-comp-name small {font-size:var(--nx-type-xs);color:var(--nx-muted)}
+.ps10 .ps-chevron {width:18px;height:18px;color:var(--nx-muted);transition:transform var(--nx-motion)}
+.ps10 .ps-component[open] .ps-chevron {transform:rotate(90deg)}
+.ps10 .ps-expanded {border-top:1px solid var(--nx-line);background:var(--nx-canvas);padding:var(--nx-space-4) var(--nx-space-5)}
+.ps10 .ps-expanded p {font-size:var(--nx-type-sm);color:var(--nx-muted);line-height:1.6}
+.ps10 .ps-empty {padding:var(--nx-space-5);color:var(--nx-muted);font-size:var(--nx-type-sm)}
+/* Incident notices: same quiet panel language; no invented dates or history. */
+.ps10 .ps-history {background:var(--nx-surface);border:1px solid var(--nx-line);border-radius:var(--nx-radius);overflow:hidden}
+.ps10 .ps-incident {padding:var(--nx-space-4) var(--nx-space-5);border-bottom:1px solid var(--nx-line)}
+.ps10 .ps-incident:last-child {border-bottom:0}
+.ps10 .ps-incident-head {display:flex;align-items:flex-start;justify-content:space-between;gap:var(--nx-space-3);flex-wrap:wrap}
+.ps10 .ps-incident h3 {font-size:var(--nx-type-sm);font-weight:700;color:var(--nx-navy)}
+.ps10 .ps-incident p {font-size:var(--nx-type-sm);color:var(--nx-muted);margin-top:var(--nx-space-2);max-width:840px}
+/* Footer. */
+.ps10 .ps-footer {border-top:1px solid var(--nx-line);display:flex;align-items:flex-start;justify-content:space-between;gap:var(--nx-space-4);flex-wrap:wrap;padding-top:var(--nx-space-4);color:var(--nx-muted);font-size:var(--nx-type-xs);line-height:1.6}
+.ps10 .ps-footer strong {color:var(--nx-text)}
+.ps10 .ps-footer p {max-width:720px}
+/* Narrow layouts: 760px reflows the summary to name/state on one row with
+   the chevron trailing; 400px tightens type and gaps. Intent: the page
+   wraps without horizontal overflow down to 320px; not render-verified
+   (H9 held). */
+@media (max-width:760px) {
+  .ps10 .ps-wrap {padding-inline:var(--nx-space-5)}
+  .ps10 .ps-main {padding-top:24px}
+  .ps10 .ps-intro {align-items:flex-start}
+  .ps10 .ps-intro h1 {font-size:1.6875rem}
+  .ps10 .ps-snapshot {text-align:left}
+  .ps10 .ps-hero {padding:var(--nx-space-4);gap:var(--nx-space-3)}
+  .ps10 .ps-hero-icon {width:40px;height:40px}
+  .ps10 .ps-hero h2 {font-size:1.25rem}
+  .ps10 .ps-component summary {grid-template-columns:minmax(0,1fr) minmax(0,1fr) 18px;gap:var(--nx-space-2) var(--nx-space-3);padding:var(--nx-space-3) var(--nx-space-4)}
+  .ps10 .ps-comp-name {grid-column:1/2;grid-row:1}
+  .ps10 .ps-state {grid-column:2/3;grid-row:1;justify-self:end;text-align:right}
+  .ps10 .ps-chevron {grid-column:3/4;grid-row:1}
+  .ps10 .ps-expanded {padding:var(--nx-space-3) var(--nx-space-4)}
+  .ps10 .ps-incident {padding:var(--nx-space-3) var(--nx-space-4)}
+}
+@media (max-width:400px) {
+  .ps10 .ps-nav .ps-wrap {gap:var(--nx-space-2)}
+  .ps10 .ps-brand {gap:var(--nx-space-2);font-size:1.1875rem}
+  .ps10 .ps-brand-status {font-size:var(--nx-type-xs);padding-left:var(--nx-space-2)}
+  .ps10 .ps-admin {font-size:var(--nx-type-xs)}
+  .ps10 .ps-hero p {font-size:var(--nx-type-xs)}
+  .ps10 .ps-component summary {gap:var(--nx-space-2);padding:var(--nx-space-3)}
+  .ps10 .ps-component .ps-state {font-size:var(--nx-type-xs)}
+  .ps10 .ps-comp-name strong {font-size:var(--nx-type-xs)}
+  .ps10 .ps-overview {gap:6px var(--nx-space-3)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .ps10 .ps-chevron {transition:none}
 }

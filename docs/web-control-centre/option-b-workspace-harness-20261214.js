@@ -112,7 +112,14 @@ function makeElement(tag) {
     querySelectorAll(selector) { return queryAll(this, selector); },
     getClientRects() { return [{}]; },
     showModal() { this.open = true; },
-    close(value) { this.open = false; if (value !== undefined) this.returnValue = value; },
+    close(value) {
+      this.open = false;
+      if (value !== undefined) this.returnValue = value;
+      // Faithful to the DOM: close() fires the dialog's "close" event, so the
+      // app's focus-restoration listener runs here too. The settings dialog is
+      // the only close listener in the app, so no existing assertion changes.
+      for (const handler of this.listeners.get("close") || []) handler({ target: this });
+    },
     reset() { this.value = ""; },
     click() {
       const list = this.listeners.get("click") || [];
@@ -234,11 +241,18 @@ const sessionStorageStub = {
 const localStorageStub = { ...sessionStorageStub };
 
 const timers = [];
+// Window listeners are recorded so tests can fire them (V10 nav Escape key).
+// Recording instead of dropping does not change any existing assertion: the
+// only pre-existing window listener is beforeunload, which no test fires.
+const windowListeners = new Map();
 const context = vm.createContext({
   document,
   window: {
     confirm: () => true,
-    addEventListener() {},
+    addEventListener(type, handler) {
+      if (!windowListeners.has(type)) windowListeners.set(type, []);
+      windowListeners.get(type).push(handler);
+    },
     scrollX: 0,
     scrollY: 0,
   },
@@ -343,6 +357,12 @@ function railByText(label) {
 function scopedCards() { return queryAll(document.getElementById("control-service-body"), "article"); }
 function overviewCards() { return queryAll(document.getElementById("services"), "article"); }
 function controlService() { return document.getElementById("control-service"); }
+function fireWindowKey(key) {
+  for (const handler of windowListeners.get("keydown") || []) handler({ key, preventDefault() {} });
+}
+function navWrites() {
+  return apiCalls.filter((entry) => entry.options.method && entry.options.method !== "GET").length;
+}
 
 (async () => {
   await flush(); // boot: /api/auth -> /api/session -> openWorkspace -> refresh
@@ -502,12 +522,255 @@ function controlService() { return document.getElementById("control-service"); }
   ok(g("workspaceSelection") === null, "busy blocks rail selection");
   call("setBusy(false)");
 
+  // -- 9b. V10 production nav (slice 1): presentation-only wiring onto the
+  //       existing views; no HTTP mutation, no selection/draft/CAS changes.
+  const nav = (id) => document.getElementById(id);
+  nav("nav-control").click();
+  ok(g("mode") === "control" && g("controlView") === "overview", "nav Control opens the control overview");
+  ok(nav("nav-control").getAttribute("aria-current") === "page", "nav Control is current on the overview");
+  ok(nav("nav-services").getAttribute("aria-current") === null, "nav Services is not current without a selection");
+  nav("nav-services").click();
+  ok(g("mode") === "control", "nav Services stays inside the control workspace");
+  ok(nav("services-collection-title") === document.activeElement, "nav Services focuses the saved/runtime collection");
+  railByText("svc-alpha").click();
+  ok(g("workspaceSelection") === "saved|svc-alpha", "nav Services test: selection untouched by nav clicks");
+  nav("nav-services").click();
+  ok(nav("control-service-title") === document.activeElement, "nav Services focuses the selected-service context when scoped");
+  ok(g("workspaceSelection") === "saved|svc-alpha", "nav Services never clears or rebinds the selection");
+  ok(nav("nav-services").getAttribute("aria-current") === "page", "nav Services is current with a selection");
+  nav("control-service-clear").click();
+  ok(g("workspaceSelection") === null, "scoped context cleared before the providers/nav check");
+  nav("nav-providers").click();
+  ok(g("controlView") === "providers" && nav("providers").hidden === false, "nav Providers invokes the existing openProviders view");
+  ok(nav("nav-providers").getAttribute("aria-current") === "page", "nav Providers is current in the providers view");
+  ok(nav("settings-dialog").open === false, "nav Providers does not open the settings dialog");
+  nav("nav-activity").click();
+  ok(g("mode") === "status" && nav("status").hidden === false, "nav Activity opens the authenticated status/history section");
+  ok(nav("nav-activity").getAttribute("aria-current") === "page", "nav Activity is current in status mode");
+  nav("nav-settings").click();
+  ok(nav("settings-dialog").open === true, "nav Settings opens the existing settings dialog");
+  ok(nav("nav-control").getAttribute("aria-current") === null, "no rail item is current for the settings dialog");
+  nav("settings-close").click();
+  ok(nav("settings-dialog").open === false, "settings dialog closes through the existing control");
+  ok(navWrites() === 0, "no nav interaction has sent any non-GET request");
+  // Narrow-viewport disclosure: Menu toggles, Escape and Close return focus.
+  nav("nav-menu-toggle").click();
+  ok(nav("nav-menu-toggle").getAttribute("aria-expanded") === "true", "Menu opens the disclosure");
+  ok(nav("workspace-nav").classList.contains("open"), "rail carries the open class while disclosed");
+  ok(nav("nav-control") === document.activeElement, "opening the disclosure focuses the first nav item");
+  fireWindowKey("Escape");
+  ok(nav("nav-menu-toggle").getAttribute("aria-expanded") === "false", "Escape closes the disclosure");
+  ok(!nav("workspace-nav").classList.contains("open"), "rail loses the open class on Escape");
+  ok(nav("nav-menu-toggle") === document.activeElement, "Escape returns focus to the Menu button");
+  nav("nav-menu-toggle").click();
+  nav("nav-menu-close").click();
+  ok(nav("nav-menu-toggle").getAttribute("aria-expanded") === "false", "Close button closes the disclosure");
+  ok(nav("nav-menu-toggle") === document.activeElement, "Close button returns focus to the Menu button");
+  nav("nav-menu-toggle").click();
+  nav("nav-activity").click();
+  ok(!nav("workspace-nav").classList.contains("open"), "choosing a nav item closes the disclosure");
+  ok(g("mode") === "status", "nav item still performs its navigation after closing the disclosure");
+
+  // -- 9c. Coordinator-review repairs: destination routing independent of
+  //       selection, busy guards, the honest mutation claim, and the
+  //       settings-dialog visible-origin focus contract.
+  // Destination routing is presentation-only: Control shows the overview and
+  // keeps any selection; Services is current as a destination even without a
+  // selection; clearing the selection returns the Control destination.
+  railByText("svc-alpha").click();
+  ok(g("navDestination") === "services", "choosing a service routes to the Services destination");
+  ok(g("workspaceSelection") === "saved|svc-alpha", "rail selection still binds the exact identity");
+  nav("nav-control").click();
+  ok(g("navDestination") === "control", "nav Control routes to the Control destination");
+  ok(g("workspaceSelection") === "saved|svc-alpha", "Control destination does not clear the selection");
+  ok(nav("nav-control").getAttribute("aria-current") === "page", "Control is current as the destination");
+  ok(nav("nav-services").getAttribute("aria-current") === null,
+    "Services is not current while Control is the destination");
+  nav("nav-services").click();
+  ok(nav("nav-services").getAttribute("aria-current") === "page", "Services is current as the destination");
+  ok(nav("control-service-title") === document.activeElement, "Services destination focuses the scoped context");
+  nav("control-service-clear").click();
+  ok(g("navDestination") === "control", "clearing the selection returns the Control destination");
+  ok(nav("nav-services").getAttribute("aria-current") === null,
+    "Services stops being current after the clear");
+  // Busy guards: page-change nav handlers refuse while an operation owns the
+  // view; the disclosure Close stays available because it is not a page change.
+  nav("nav-menu-toggle").click();
+  call("setBusy(true)");
+  nav("nav-control").click();
+  nav("nav-services").click();
+  nav("nav-providers").click();
+  nav("nav-activity").click();
+  nav("nav-settings").click();
+  ok(g("mode") === "control", "busy blocks the Activity page change (mode unchanged)");
+  ok(g("controlView") === "overview", "busy blocks the Providers page change (view unchanged)");
+  ok(nav("settings-dialog").open === false, "busy blocks the settings dialog from opening");
+  ok(nav("workspace-nav").classList.contains("open"), "busy nav clicks leave the disclosure untouched");
+  ok(navWrites() === 0, "blocked nav clicks send no requests at all");
+  nav("nav-menu-close").click();
+  ok(!nav("workspace-nav").classList.contains("open"), "disclosure Close stays available while busy");
+  call("setBusy(false)");
+  // Settings-dialog focus origin: a rail origin is restored only when visible;
+  // a hidden origin falls back to the always-visible appbar entry point.
+  nav("nav-settings").click(); // wide viewport: origin is the rail item
+  ok(nav("settings-dialog").open === true, "settings dialog opens from the rail");
+  nav("settings-close").click();
+  ok(nav("nav-settings") === document.activeElement, "close restores focus to the visible rail origin");
+  nav("nav-menu-toggle").click(); // narrow viewport: origin is the Menu button
+  nav("nav-settings").click();
+  ok(nav("settings-dialog").open === true, "settings dialog opens from the narrow-viewport disclosure");
+  nav("settings-close").click();
+  ok(nav("nav-menu-toggle") === document.activeElement, "close restores focus to the Menu button origin");
+  nav("nav-settings").hidden = true; // synthetic hidden origin (a real hidden rail
+  nav("nav-settings").click();       // item cannot be clicked; probes the fallback)
+  ok(nav("settings-dialog").open === true, "settings dialog opens with a hidden recorded origin");
+  nav("settings-close").click();
+  ok(nav("settings-open") === document.activeElement, "hidden origin falls back to the appbar entry point");
+  nav("nav-settings").hidden = false;
+  // The honest mutation claim: nav interactions caused the reused views'
+  // intended GET evidence load and zero MUTATING requests of their own.
+  ok(apiCalls.some((entry) => entry.url === "/api/provider-setup" && entry.options.method === "GET"),
+    "the reused providers view issued its intended GET evidence load");
+  ok(navWrites() === 0, "no nav interaction has sent any unintended MUTATING request");
+
+  // -- 9d. Independent-review probes (visible Control/Services context).
+  //       navDestination is the PRESENTATION authority; workspaceSelection is
+  //       the REMEMBERED identity. The three confirmed visible failures — the
+  //       Control destination hid the collection/grid, kept the scoped body,
+  //       and the two rails disagreed on current — are asserted here as real
+  //       hidden state, not merely aria-current or function calls.
+  // Probe A: baseline scoped semantics under the Services destination.
+  railByText("svc-alpha").click();
+  ok(g("navDestination") === "services", "probe A: rail selection routes to the Services destination");
+  ok(g("workspaceSelection") === "saved|svc-alpha", "probe A: selection binds the exact identity");
+  ok(controlService().hidden === false, "probe A: scoped body visible while scoped");
+  ok(nav("services-collection").hidden === true, "probe A: collection hidden while scoped");
+  ok(document.getElementById("services").hidden === true, "probe A: grid hidden while scoped");
+  ok(railByText("svc-alpha").getAttribute("aria-current") === "true",
+    "probe A: selected chip current under Services");
+  ok(railByText("Overview").getAttribute("aria-current") === null,
+    "probe A: Overview not current under Services");
+  // Probe B: the Control destination shows the collection and grid, hides the
+  // scoped body, and retains the remembered key (never cleared to fix Control).
+  nav("nav-control").click();
+  ok(g("navDestination") === "control", "probe B: Control destination set");
+  ok(g("workspaceSelection") === "saved|svc-alpha",
+    "probe B: remembered selection key retained, not cleared");
+  ok(nav("services-collection").hidden === false,
+    "probe B: Control destination shows the services collection");
+  ok(document.getElementById("services").hidden === false,
+    "probe B: overview service grid visible on the Control destination");
+  ok(controlService().hidden === true, "probe B: Control destination hides the scoped service body");
+  ok(scopedCards().length === 0, "probe B: scoped body cleared on the Control destination");
+  ok(overviewCards().length >= 1, "probe B: overview grid still holds the service cards");
+  ok(nav("control").hidden === false && nav("control-overview").hidden === false,
+    "probe B: control section and overview ancestors visible");
+  ok(nav("control-title") === document.activeElement,
+    "probe B: focus lands on the visible control title");
+  ok(document.activeElement.hidden === false,
+    "probe B: focused heading is not itself hidden");
+  // Probe E: both rails agree — V10 Control current AND object-rail Overview
+  // current; the remembered service chip is not current on the Control
+  // destination (no cross-surface contradiction).
+  ok(nav("nav-control").getAttribute("aria-current") === "page", "probe E: V10 Control is current");
+  ok(nav("nav-services").getAttribute("aria-current") === null, "probe E: V10 Services is not current");
+  ok(railByText("Overview").getAttribute("aria-current") === "true",
+    "probe E: object rail Overview current on the Control destination");
+  ok(railByText("svc-alpha").getAttribute("aria-current") === null,
+    "probe E: selected chip not current on the Control destination");
+  // Probe C: Services returns the EXACT remembered key — never cleared, never
+  // rebound to another object; the scoped surface returns and the collection
+  // hides again under the scoped Services view.
+  nav("nav-services").click();
+  ok(g("workspaceSelection") === "saved|svc-alpha", "probe C: Services restores the exact selection key");
+  ok(controlService().hidden === false, "probe C: scoped body visible again under Services");
+  ok(scopedCards().length === 1 && textOf(scopedCards()[0]).includes("svc-alpha"),
+    "probe C: scoped body shows the exact remembered service");
+  ok(nav("services-collection").hidden === true, "probe C: collection hidden under scoped Services");
+  ok(document.getElementById("services").hidden === true, "probe C: grid hidden under scoped Services");
+  ok(railByText("svc-alpha").getAttribute("aria-current") === "true",
+    "probe C: selected chip current under Services");
+  ok(railByText("Overview").getAttribute("aria-current") === null,
+    "probe C: Overview not current under Services");
+  ok(nav("control-service-title") === document.activeElement,
+    "probe C: focus on the visible scoped title");
+  // Probe D: Services without a selection shows the visible collection and
+  // focuses the collection title; the explicit clear keeps its legacy
+  // selection-clearing contract; no chip is current anywhere.
+  nav("control-service-clear").click();
+  ok(g("workspaceSelection") === null,
+    "probe D: explicit clear retains the legacy selection-clearing contract");
+  ok(g("navDestination") === "control", "probe D: explicit clear returns the Control destination");
+  ok(nav("services-collection").hidden === false && document.getElementById("services").hidden === false,
+    "probe D: collection and grid visible after the clear");
+  ok(controlService().hidden === true, "probe D: scoped body hidden after the clear");
+  nav("nav-services").click();
+  ok(g("navDestination") === "services", "probe D: Services destination without a selection");
+  ok(g("workspaceSelection") === null, "probe D: nothing auto-selected for Services without a selection");
+  ok(nav("services-collection").hidden === false,
+    "probe D: Services shows the visible collection without a selection");
+  ok(document.getElementById("services").hidden === false, "probe D: grid visible without a selection");
+  ok(controlService().hidden === true, "probe D: scoped body hidden without a selection");
+  ok(nav("services-collection-title") === document.activeElement,
+    "probe D: focus on the visible collection title");
+  ok(railButtons().every((node) => node.getAttribute("aria-current") !== "true"),
+    "probe D: no object-rail entry is current for the bare Services destination");
+  // Stale remembered key: the Control destination keeps the collection visible
+  // (a remembered stale service never hides it), and Services states the
+  // removal note without ever selecting another object.
+  railByText("svc-alpha").click();
+  ok(g("workspaceSelection") === "saved|svc-alpha", "stale probe: key remembered before the evidence change");
+  const savedConfigRoute = routes.get("/api/configuration");
+  const savedControlRoute = routes.get("/api/service-control");
+  routes.set("/api/configuration", () => ({
+    revision: "rev-3",
+    services: [],
+  }));
+  routes.set("/api/service-control", () => ({
+    configuration_revision: "rev-3", runtime_binding: "configured",
+    qualification_acquisition: "none", services: [],
+  }));
+  await call("refresh()");
+  ok(g("workspaceSelection") === "saved|svc-alpha", "stale probe: refresh never clears or rebinds the key");
+  // Services destination with the stale key: the explicit removal note shows,
+  // and no other object is ever selected.
+  ok(controlService().hidden === false, "stale probe: Services states the removal state");
+  ok(textOf(document.getElementById("control-service-body")).includes("no longer available"),
+    "stale probe: Services note states the removal");
+  ok(textOf(document.getElementById("control-service-body")).includes("Nothing was selected automatically")
+    || textOf(document.getElementById("control-service-body")).includes("nothing was selected automatically"),
+    "stale probe: note states no automatic selection");
+  ok(scopedCards().length === 0, "stale probe: no other service is auto-selected under Services");
+  ok(g("workspaceSelection") === "saved|svc-alpha", "stale probe: stale key retained, never rebound");
+  // Control destination with the SAME stale key: the collection and grid stay
+  // visible — a remembered stale service never hides the Control surface.
+  nav("nav-control").click();
+  ok(nav("services-collection").hidden === false,
+    "stale probe: Control destination keeps the collection visible with a stale key");
+  ok(document.getElementById("services").hidden === false,
+    "stale probe: Control grid visible with a stale key");
+  ok(controlService().hidden === true, "stale probe: scoped body hidden on the Control destination");
+  ok(g("workspaceSelection") === "saved|svc-alpha", "stale probe: Control never clears the remembered key");
+  ok(railByText("Overview").getAttribute("aria-current") === "true",
+    "stale probe: Overview current on Control despite the stale remembered chip");
+  // Restore the evidence routes so later sections see the real rail again;
+  // the stale probe must not leak its empty configuration forward.
+  routes.set("/api/configuration", savedConfigRoute);
+  routes.set("/api/service-control", savedControlRoute);
+  await call("refresh()");
+  ok(g("workspaceSelection") === "saved|svc-alpha",
+    "restored evidence: the remembered key survives the route restoration");
+  ok(Boolean(railByText("svc-alpha")), "restored evidence: svc-alpha chip is back in the rail");
+  ok(navWrites() === 0, "visible-context probes sent no MUTATING requests of their own");
+
   // -- 10. Sign-out clears the selection (session-bound semantics).
   railByText("svc-alpha").click();
   ok(g("workspaceSelection") === "saved|svc-alpha", "selection set before sign-out");
   call('signedOut("logout")');
   ok(g("workspaceSelection") === null, "signedOut clears workspace selection");
   ok(document.getElementById("object-rail").hidden === true, "rail hidden after sign-out");
+  ok(g("navDestination") === "control", "signedOut resets the nav presentation destination");
+  ok(g("settingsNavOrigin") === null, "signedOut clears the settings dialog origin");
 
   // -- 11. Session-bound 401 semantics preserved (api() untouched): a 401
   //       whose request was sent under an older session must not sign out the
@@ -526,6 +789,124 @@ function controlService() { return document.getElementById("control-service"); }
   const fresh = vm.runInContext("(async () => { session = 'sess-current'; try { await api('/api/stale-probe'); } catch (_) {} })()", context);
   await fresh.catch(() => {});
   ok(g("session") === "", "401 under the current session still signs out (unchanged semantics)");
+
+  // -- 12. Review-2 closeLibrary visibility oracles (independent review #2,
+  //       REVIEW-REPORT-2.md; probes F/G/H imported meaningfully): sections
+  //       10-11 left the session signed out, so this section signs in through
+  //       the REAL login-form submit wiring first — the same operator journey
+  //       after a sign-out. closeLibrary may only focus a surface that is
+  //       actually visible after renderWorkspace: the display-hidden scoped
+  //       heading (the probe F repro) must never take focus on the Control
+  //       destination, the visible scoped heading does under Services
+  //       (probe G), restoreEditorOrigin keeps its guard (probe H), and a
+  //       stale/ambiguous key under Services still scopes focus to the heading
+  //       without silently selecting another service.
+  const loginSubmit = nav("login-form").listeners.get("submit") || [];
+  ok(loginSubmit.length === 1, "12: login-form has exactly one submit listener");
+  route("/api/login", () => ({ csrf: "csrf-restore", session: "sess-restore" }));
+  nav("token").value = "restored-admin-password";
+  await loginSubmit[0]({ preventDefault() {} });
+  ok(g("session") === "sess-restore", "12: sign-in restores the session through the real form path");
+  ok(g("csrf") === "csrf-restore", "12: sign-in restores the CSRF token");
+  ok(nav("login").hidden === true && nav("workspace").hidden === false,
+    "12: login hidden and workspace visible after sign-in");
+  ok(nav("object-rail").hidden === false, "12: the object rail is visible again after sign-in");
+  ok(g("workspaceSelection") === null && g("navDestination") === "control",
+    "12: a fresh sign-in starts on the Control destination with no selection");
+  const writesAfterSignIn = navWrites(); // POST /api/login is counted; the probes must add none
+
+  // 12a. Probe F (the Review-2 repro): Control destination with a retained
+  // key — openLibrary then closeLibrary must focus the visible collection
+  // library button, never the display-hidden scoped heading; the key stays.
+  railByText("svc-alpha").click(); // Services destination, scoped visible
+  nav("nav-control").click();      // Control destination, key retained
+  ok(g("navDestination") === "control", "12a: Control destination with the retained key");
+  ok(g("workspaceSelection") === "saved|svc-alpha", "12a: selected key retained");
+  ok(controlService().hidden === true, "12a: scoped section display-hidden on the Control destination");
+  ok(nav("services-collection").hidden === false, "12a: collection visible on the Control destination");
+  ok(nav("library-open").hidden === false && nav("library-open").disabled === false,
+    "12a: library-open visible and usable on the Control destination");
+  railByText("VPN library").click(); // openLibrary(), default origin "overview"
+  ok(g("controlView") === "library", "12a: library opened from the Control destination");
+  nav("library-close").click();      // closeLibrary -> visible-surface fallback
+  ok(g("controlView") === "overview", "12a: library closed back to overview");
+  ok(controlService().hidden === true, "12a: scoped section still hidden after close");
+  ok(nav("control-service-title") !== document.activeElement,
+    "12a: close does NOT focus the display-hidden scoped heading");
+  ok(nav("library-open") === document.activeElement,
+    "12a: close focuses the visible collection library button");
+  ok(document.activeElement.hidden === false && nav("services-collection").hidden === false,
+    "12a: the focused library button is visible with its collection ancestor visible");
+  ok(g("workspaceSelection") === "saved|svc-alpha",
+    "12a: the key survives the library round trip untouched");
+  ok(scopedCards().length === 0, "12a: scoped body cleared, nothing silently re-selected");
+  ok(navWrites() === writesAfterSignIn, "12a: the library round trip sent no MUTATING requests");
+
+  // 12b. Probe G: Services destination with a selection — the scoped section
+  // IS visible, so the guarded scoped-heading focus is the correct target.
+  railByText("svc-alpha").click();
+  ok(g("navDestination") === "services", "12b: choosing a service is a Services-destination action");
+  ok(controlService().hidden === false, "12b: scoped section visible under Services");
+  railByText("VPN library").click();
+  ok(g("controlView") === "library", "12b: library opened under Services");
+  nav("library-close").click();
+  ok(g("controlView") === "overview", "12b: library closed under Services");
+  ok(controlService().hidden === false, "12b: scoped section still visible after close");
+  ok(nav("control-service-title") === document.activeElement,
+    "12b: close focuses the visible scoped heading under Services");
+  ok(document.activeElement.hidden === false && controlService().hidden === false,
+    "12b: the focused scoped heading is visible with its section ancestor visible");
+  ok(g("workspaceSelection") === "saved|svc-alpha", "12b: key retained under Services");
+  ok(scopedCards().length === 1 && textOf(scopedCards()[0]).includes("svc-alpha"),
+    "12b: scoped body still shows the exact remembered service");
+
+  // 12c. Stale/ambiguous key under Services: the scoped section stays visible
+  // with the removal note; close scopes focus to that heading and no other
+  // service is ever selected. The evidence routes are restored afterwards.
+  const configRoute12 = routes.get("/api/configuration");
+  const controlRoute12 = routes.get("/api/service-control");
+  routes.set("/api/configuration", () => ({ revision: "rev-12", services: [] }));
+  routes.set("/api/service-control", () => ({
+    configuration_revision: "rev-12", runtime_binding: "configured",
+    qualification_acquisition: "none", services: [],
+  }));
+  await call("refresh()");
+  ok(g("workspaceSelection") === "saved|svc-alpha", "12c: stale key retained, never rebound");
+  ok(controlService().hidden === false, "12c: scoped section visible under Services with the stale key");
+  ok(textOf(document.getElementById("control-service-body")).includes("no longer available"),
+    "12c: the removal note is stated");
+  railByText("VPN library").click();
+  ok(g("controlView") === "library", "12c: library opened with the stale key");
+  nav("library-close").click();
+  ok(g("controlView") === "overview", "12c: library closed with the stale key");
+  ok(nav("control-service-title") === document.activeElement,
+    "12c: close scopes focus to the visible scoped heading for the stale key");
+  ok(document.activeElement.hidden === false && controlService().hidden === false,
+    "12c: the focused heading is visible with its section ancestor visible");
+  ok(scopedCards().length === 0, "12c: no other service silently selected for the stale key");
+  routes.set("/api/configuration", configRoute12);
+  routes.set("/api/service-control", controlRoute12);
+  await call("refresh()");
+  ok(g("workspaceSelection") === "saved|svc-alpha",
+    "12c: the remembered key survives the evidence restoration");
+  ok(Boolean(railByText("svc-alpha")), "12c: svc-alpha chip is back in the rail");
+
+  // 12d. Probe H: restoreEditorOrigin on the Control destination with the
+  // retained key — the same visibility guard; it must NOT focus the hidden
+  // scoped heading and falls through to the visible collection control
+  // (add-service, or the appbar refresh if add-service is blocked).
+  nav("nav-control").click();
+  ok(controlService().hidden === true, "12d: scoped section hidden on the Control destination");
+  call("restoreEditorOrigin(null)");
+  ok(nav("control-service-title") !== document.activeElement,
+    "12d: restoreEditorOrigin does NOT focus the hidden scoped heading");
+  ok(document.activeElement.hidden === false && nav("services-collection").hidden === false,
+    "12d: the restored focus target is visible with its collection ancestor visible");
+  ok(nav("add-service") === document.activeElement,
+    "12d: restoreEditorOrigin falls through to the visible add-service control");
+  ok(navWrites() === writesAfterSignIn, "12: section 12 sent no MUTATING requests of its own");
+  nav("control-service-clear").click();
+  ok(g("workspaceSelection") === null, "12: cleanup clears the selection");
 
   console.log(`\n${checks - failures}/${checks} assertions passed`);
   process.exit(failures === 0 ? 0 : 1);
