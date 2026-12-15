@@ -256,13 +256,28 @@ function call(expr) { return vm.runInContext(expr, context); }
 function railByText(label) {
   return queryAll(document.getElementById("object-rail"), "button").find((n) => textOf(n).trim() === label);
 }
-function providerChips() { return document.getElementById("provider-list").childNodes; }
+// V10 providers STAGE A (real rows, 2026-12-15): #provider-list now renders one
+// row wrapper per real DTO (plus a heading and notes), each keyed by
+// dataset.providerKey; the actionable node is the row's "Review setup" button.
+// providerChips() keeps exactly one entry per DTO (rows); chipByText returns the
+// row's action button so every existing .click()/.focus() site selects exactly
+// as before. Counts, identity and caps semantics are preserved; the ambiguity
+// text stays on the row's visible state, and disabled state lives on the button.
+function providerRows() {
+  return document.getElementById("provider-list").childNodes
+    .filter((n) => n.dataset && n.dataset.providerKey);
+}
+function providerChips() { return providerRows(); }
+function providerActionOf(row) {
+  return queryAll(row, "button").find((n) => n.dataset.providerKey);
+}
 function providerPosts() {
   return apiCalls.filter((c) => c.url === "/api/provider-setup" && c.options.method === "POST")
     .map((c) => JSON.parse(c.options.body));
 }
 function chipByText(prefix) {
-  return providerChips().find((n) => textOf(n).startsWith(prefix));
+  const row = providerRows().find((n) => textOf(n).startsWith(prefix));
+  return row ? providerActionOf(row) : undefined;
 }
 function submitCredentials() {
   const form = document.getElementById("provider-credentials-form");
@@ -398,7 +413,9 @@ function submitCredentials() {
   ]);
   document.getElementById("provider-refresh").click();
   await flush();
-  ok(providerChips().length === 2 && providerChips().every((n) => n.disabled === true),
+  // STAGE A: rows carry the visible ambiguity state; the actionable Review setup
+  // button carries disabled. Same oracle: every duplicate entry is disabled.
+  ok(providerChips().length === 2 && providerChips().every((n) => providerActionOf(n).disabled === true),
     "duplicate provider ids render every matching entry disabled");
   ok(providerChips().every((n) => textOf(n).includes("identity ambiguous")),
     "duplicate entries carry the explicit ambiguity label");
@@ -450,19 +467,37 @@ function submitCredentials() {
   ok(document.activeElement === focusBefore, "refresh does not steal focus from the providers pane");
 
   // -- 10. Leave compensation: cancel is issued once; failed compensation is reported, never retried.
+  // Delta-based repair (2026-12-15, authorized narrow): providerPosts() is cumulative
+  // across the whole run, and section 4's abandonment reconcile already issued one
+  // cancel for alpha@alpha-rev-2 (a distinct, legitimate operation). A cumulative
+  // "exactly one cancel" count therefore conflates the two. The leave compensation is
+  // measured as the POSTs issued AFTER the leave click; every prior section's checks
+  // are untouched and the full unfiltered inventory still records section 4's earlier
+  // cancel. Independent pre-edit proof: TEMP v10-provider-baseline-independent-20261215
+  // (24/24 probes, VERDICT.txt).
   chipByText("Alpha VPN").click();
   ok(document.getElementById("provider-select").value === "alpha", "alpha selected for leave compensation");
   cancelResponder = () => ({ status: 500, error: "cancel refused" });
+  const postsBeforeLeave = providerPosts().length;
   railByText("Overview").click();
   await flush();
-  const cancels = providerPosts().filter((b) => b.operation === "cancel");
-  ok(cancels.length === 1 && cancels[0].provider_id === "alpha" && cancels[0].expected_revision === "a9",
-    "leaving the view issues exactly one cancel for the selected provider at its revision");
+  const newPosts = providerPosts().slice(postsBeforeLeave);
+  ok(newPosts.length === 1 && newPosts[0].operation === "cancel"
+      && newPosts[0].provider_id === "alpha" && newPosts[0].expected_revision === "a9",
+    "leaving the view issues exactly one new cancel for the selected provider at its revision");
   ok(textOf(document.getElementById("message")).includes("Provider cancellation is unconfirmed"),
     "failed leave compensation is reported for reconciliation");
   ok(providerChips().length === 0 && g("providerProjection") === null && document.getElementById("providers").hidden === true,
     "provider evidence and list clear on leave (session-bound hygiene)");
-  ok(providerPosts().filter((b) => b.operation === "cancel").length === 1, "failed compensation is never retried");
+  // Full unfiltered inventory (not a waiver, not filtered away): section 4's
+  // abandonment reconcile cancel for alpha@alpha-rev-2 is still present, the failed
+  // a9 cancel appears exactly once, and no further cancel materializes — never retried.
+  const cancels = providerPosts().filter((b) => b.operation === "cancel");
+  ok(cancels.some((b) => b.provider_id === "alpha" && b.expected_revision === "alpha-rev-2")
+      && cancels.filter((b) => b.expected_revision === "a9").length === 1,
+    "full inventory keeps section 4's alpha-rev-2 reconcile plus exactly one unretried a9 cancel");
+  await flush();
+  ok(providerPosts().length === postsBeforeLeave + 1, "failed compensation is never retried (delta stable across an extra flush)");
   cancelResponder = null;
 
   // -- 11. Sign-out clears the whole providers view state.
@@ -474,6 +509,248 @@ function submitCredentials() {
   ok(providerChips().length === 0 && document.getElementById("provider-select").value === ""
     && g("providerProjection") === null && g("providersViewActive") === false,
     "sign-out clears provider list, projection and view state");
+
+  // -- 12. V10 providers layout unit STAGE A (2026-12-15): the two inert
+  //   namespace hooks land in the REAL markup and app.js stays keyed on none of
+  //   them. The harness stub DOM does not parse index.html, so the hook contract
+  //   is verified against the shipped file directly. No CSS is landed in STAGE
+  //   A; row/identity/state/action styling is a later STAGE B slice.
+  const markup = fs.readFileSync(path.resolve(repo, "src", "nexus", "management", "static", "index.html"), "utf8");
+  const providersMarkup = markup.slice(markup.indexOf('<section id="providers"'), markup.indexOf('<section id="editor"'));
+  ok(providersMarkup.includes('class="nx-panel nx-stack nx-v10-service-providers"'),
+    "12: the providers pane root carries nx-v10-service-providers");
+  ok(providersMarkup.includes('id="provider-list" class="nx-stack nx-v10-providers"'),
+    "12: the provider-list container carries nx-v10-providers");
+  ok(providersMarkup.split("nx-v10-service-providers").length === 2 && providersMarkup.split("nx-v10-providers").length === 2,
+    "12: each V10 hook appears exactly once in the providers pane");
+  ok(!fs.readFileSync(path.resolve(repo, "src", "nexus", "management", "static", "app.js"), "utf8").includes("nx-v10-providers")
+    && !fs.readFileSync(path.resolve(repo, "src", "nexus", "management", "static", "app.js"), "utf8").includes("nx-v10-service-providers"),
+    "12: app.js carries no logic keyed on the inert hooks");
+
+  // -- 13. Late 401 under the providers view: a provider operation refused with
+  //   401 signs out through the real api() session binding and clears the whole
+  //   providers surface. Section 11 left the session signed out, so this section
+  //   re-establishes it through the REAL login-form submit wiring first.
+  route("/api/login", () => ({ csrf: "csrf-v10", session: "sess-v10" }));
+  const loginSubmit = document.getElementById("login-form").listeners.get("submit") || [];
+  ok(loginSubmit.length === 1, "13: login-form has exactly one submit listener");
+  document.getElementById("token").value = "v10-password";
+  await loginSubmit[0]({ preventDefault() {} });
+  ok(g("session") === "sess-v10", "13: sign-in restores the session through the real form path");
+  call("openProviders()");
+  await flush();
+  chipByText("Alpha VPN").click();
+  ok(document.getElementById("provider-select").value === "alpha", "13: alpha selected before the late-401 operation");
+  route("/api/provider-setup", () => ({ status: 401, error: "session expired" }));
+  await call('providerOperation("cancel")').catch(() => {});
+  ok(g("session") === "", "13: a 401 under the current session signs out (unchanged semantics)");
+  ok(g("providersViewActive") === false && document.getElementById("providers").hidden === true,
+    "13: the late 401 hides the providers workspace");
+  ok(providerChips().length === 0 && g("providerProjection") === null && document.getElementById("provider-select").value === "",
+    "13: the late 401 clears the provider list, projection and selection");
+
+  // -- 14. Account library not present: when /api/accounts is unreadable the
+  //   providers/library surface reports the unavailable evidence and stays
+  //   usable; the failure is contained and never crashes the workspace. Section
+  //   13's 401 signed out again, so the session is re-established here.
+  route("/api/login", () => ({ csrf: "csrf-v10b", session: "sess-v10b" }));
+  const loginSubmit2 = document.getElementById("login-form").listeners.get("submit") || [];
+  document.getElementById("token").value = "v10-password-b";
+  await loginSubmit2[0]({ preventDefault() {} });
+  ok(g("session") === "sess-v10b", "14: sign-in restores the session for the account-library probe");
+  route("/api/accounts", () => ({ status: 500, error: "account library unavailable" }));
+  await call("refresh()").catch(() => {});
+  ok(textOf(document.getElementById("account-summary")).includes("Account metadata unavailable"),
+    "14: an unreadable account library reports unavailable evidence, not a crash");
+  ok(g("accountProjection") === null, "14: the unreadable account library leaves the projection null");
+  route("/api/accounts", { state: "managed", accounts: [] });
+
+  // -- 15. V10 providers STAGE A real rows (2026-12-15): renderProviderList
+  //   emits one row wrapper per real DTO under a neutral heading. Rows carry
+  //   the five dynamic Stage-B styling hooks, the stable dataset.providerKey,
+  //   the library identity (version + profile count, never a connectivity
+  //   claim), the phase text via providerPhaseText and a "Review setup"
+  //   action wired to selectProvider(row.id). Rendering the list issues no
+  //   POST: listing is presentation-only. Section 13's 401 responder is
+  //   replaced here with the snapshot-serving route.
+  route("/api/provider-setup", () => providerSnapshot);
+  providerSnapshot = snapshot([
+    providerRow("alpha", "Alpha VPN", { can_test: true }),
+    providerRow("dup", "Dup VPN", { revision: "d1" }),
+    providerRow("dup", "Dup VPN", { revision: "d2" }),
+  ]);
+  const postsBeforeRender = providerPosts().length;
+  call("openProviders()");
+  await flush();
+  const v10List = document.getElementById("provider-list");
+  ok(v10List.childNodes[0].tagName === "H3" && textOf(v10List.childNodes[0]) === "Provider libraries",
+    "15: the list heads with the neutral 'Provider libraries' heading");
+  ok(providerChips().length === 3, "15: one row wrapper per real DTO");
+  ok(providerChips().every((n) => n.className.includes("nx-v10-provider-row")),
+    "15: every row wrapper carries the dynamic nx-v10-provider-row hook");
+  const alphaRow = providerChips().find((n) => n.dataset.providerKey === "alpha");
+  ok(!!alphaRow, "15: rows are keyed by the stable dataset.providerKey");
+  const identity = queryAll(alphaRow, "div").find((n) => n.className.includes("nx-v10-provider-identity"));
+  ok(!!identity && textOf(identity).includes("Alpha VPN"),
+    "15: the row identity carries the library name under its dynamic hook");
+  const library = queryAll(alphaRow, "p").find((n) => n.className.includes("nx-v10-provider-library"));
+  ok(library && textOf(library).includes("Library 1.0.0 · 2 profiles")
+      && textOf(library).includes("connectivity is not established by this count"),
+    "15: the row reports version and profile count and disclaims connectivity");
+  const phase = queryAll(alphaRow, "p").find((n) => n.className.includes("nx-v10-provider-state"));
+  ok(phase && textOf(phase) === "Enter this provider's service login.",
+    "15: the row state is the providerPhaseText phase label");
+  const actionWrap = queryAll(alphaRow, "div").find((n) => n.className.includes("nx-v10-provider-action"));
+  const alphaAction = providerActionOf(alphaRow);
+  ok(!!actionWrap && alphaAction.tagName === "BUTTON" && textOf(alphaAction) === "Review setup"
+      && alphaAction.dataset.providerKey === "alpha",
+    "15: the row action is a 'Review setup' button keyed by the row's provider key");
+  const dupRows = providerChips().filter((n) => n.dataset.providerKey === "dup");
+  ok(dupRows.length === 2 && dupRows.every((n) => providerActionOf(n).disabled === true
+      && providerActionOf(n).title.includes("ambiguous")),
+    "15: duplicate rows are disabled with an explicit ambiguity reason");
+  ok(dupRows.every((n) => textOf(n).includes("Provider identity ambiguous — duplicate provider id; disabled")),
+    "15: duplicate rows carry the visible ambiguity state");
+  alphaAction.click();
+  await flush();
+  ok(document.getElementById("provider-select").value === "alpha"
+      && document.getElementById("provider-setup-panel").hidden === false,
+    "15: Review setup selects the provider through the existing selectProvider path");
+  // Increment 3 adjudication: the row-action contract moved the single
+  // aria-current indicator from the row wrapper to the actionable node itself
+  // (the prior rail-button contract). This assertion follows the contract —
+  // it is not removed or weakened: it now pins BOTH that exactly one indicator
+  // exists, on the selected row's action node, AND that no row wrapper carries
+  // aria-current (no duplicate parent/child indicator).
+  ok(providerChips().filter((n) => providerActionOf(n).getAttribute("aria-current") === "true").length === 1
+      && providerActionOf(providerChips().find((n) => n.dataset.providerKey === "alpha")).getAttribute("aria-current") === "true"
+      && providerChips().every((n) => n.getAttribute("aria-current") === null),
+    "15: exactly one aria-current indicator, on the selected row's action node (never on the wrapper)");
+  ok(providerPosts().length === postsBeforeRender,
+    "15: rendering and selecting issue no provider POST (listing is presentation-only)");
+
+  // Empty catalogue state is distinct from the unavailable state: the real
+  // refresh flow renders the empty note; the unavailable branch is reached by
+  // the renderer's null-projection contract.
+  providerSnapshot = snapshot([]);
+  document.getElementById("provider-refresh").click();
+  await flush();
+  ok(providerChips().length === 0
+      && textOf(v10List).includes("no libraries are offered yet")
+      && !textOf(v10List).includes("Provider setup evidence is unavailable"),
+    "15: the empty catalogue state is distinct from the unavailable state");
+  call("providerProjection = null");
+  call("renderProviderList()");
+  ok(providerChips().length === 0
+      && textOf(v10List).includes("Provider setup evidence is unavailable")
+      && textOf(v10List).includes("Refresh to reconcile"),
+    "15: the unavailable state reports truthfully with zero rows");
+  ok(providerPosts().length === postsBeforeRender,
+    "15: neither evidence state issues a provider POST");
+
+  // -- 16. V10 providers STAGE A INCREMENT 3 (2026-12-15): the real Manual
+  //   import header entry, the provider-specific row accessible names and the
+  //   single selected-current indicator on the actionable node. The stub DOM
+  //   does not parse index.html, so the header button's static markup contract
+  //   is pinned by tests/test_management_v10_providers.py; here the REAL
+  //   listener wiring is replayed: the existing gated
+  //   openLibrary("providers", true) path — no new workflow, no new endpoint,
+  //   no new POST site — plus its Close returning to the providers view and
+  //   the unchanged leave-time CAS cancel compensation.
+  providerSnapshot = snapshot([
+    providerRow("alpha", "Alpha VPN", { can_cancel: true, revision: "a3-rev-1" }),
+    providerRow("beta", "Beta VPN", { revision: "b3-rev-1" }),
+  ]);
+  document.getElementById("provider-refresh").click();
+  await flush();
+  ok(g("controlView") === "providers" && document.getElementById("providers").hidden === false,
+    "16: the providers view is the replay origin for the Manual import entry");
+
+  // Provider-specific accessible names: every row action carries this row's
+  // library identity as DOM text (setAttribute), never an account or
+  // connectivity claim.
+  const namedActions = providerChips().map((n) => providerActionOf(n).getAttribute("aria-label"));
+  ok(namedActions[0] === "Review setup for Alpha VPN" && namedActions[1] === "Review setup for Beta VPN",
+    "16: every row action carries a provider-specific accessible name");
+  ok(providerChips().every((n) => !textOf(providerActionOf(n)).includes("account")
+      && !textOf(providerActionOf(n)).includes("connect")),
+    "16: the row action labels claim no account and no connectivity");
+
+  // Single selected-current indicator on the actionable node. Selecting alpha
+  // from no selection issues no cancel: there is no previous provider.
+  chipByText("Alpha VPN").click();
+  await flush();
+  const currentActions = providerChips().map((n) => providerActionOf(n))
+    .filter((n) => n.getAttribute("aria-current") === "true");
+  ok(currentActions.length === 1 && currentActions[0].dataset.providerKey === "alpha",
+    "16: exactly one aria-current indicator, on the selected row's action node");
+  ok(providerChips().every((n) => n.getAttribute("aria-current") === null),
+    "16: no row wrapper carries aria-current (one indicator, not parent+child)");
+
+  // Manual import round trip: library credential fields are cleared on entry,
+  // the import task opens and focus lands on #import-region. The leave-time
+  // cancel compensation is issued by the click's OWN leave path (closeProvider
+  // View inside openLibrary), so the cancel delta is measured across the whole
+  // round trip (manual click + Close), not just around the Close click.
+  const cancelBefore = providerPosts().filter((b) => b.operation === "cancel").length;
+  document.getElementById("account-username").value = "leftover-user";
+  document.getElementById("account-password").value = "leftover-pass";
+  document.getElementById("import-file").value = "leftover-file";
+  document.getElementById("provider-manual-import").click();
+  await flush();
+  ok(g("controlView") === "library" && g("libraryTask") === "import" && g("libraryOrigin") === "providers",
+    "16: Manual import opens the existing library import task from the providers origin");
+  ok(document.getElementById("library-tasks").open === true && document.getElementById("profile-import").open === true,
+    "16: the library tasks and the profile-import disclosure open");
+  ok(document.activeElement === document.getElementById("import-region"),
+    "16: focus lands on the import region");
+  ok(document.getElementById("account-username").value === ""
+      && document.getElementById("account-password").value === ""
+      && document.getElementById("import-file").value === "",
+    "16: entering the library clears the credential fields (no secret retention)");
+
+  // Leaving the providers view issues the unchanged leave compensation:
+  // exactly ONE additional cancel for the selected can_cancel row at its exact
+  // CAS revision, issued by the click's own leave path; Close then returns to
+  // the providers view through the existing origin branch without a second
+  // cancel (the selection was cleared by the leave).
+  document.getElementById("library-close").click();
+  await flush();
+  ok(g("controlView") === "providers" && document.getElementById("providers").hidden === false,
+    "16: the library Close returns to the providers view through the existing origin path");
+  const cancelAfter = providerPosts().filter((b) => b.operation === "cancel").length;
+  ok(cancelAfter === cancelBefore + 1,
+    "16: the round trip issues exactly one additional cancel (selected row is cancellable)");
+  const leaveCancel = providerPosts().filter((b) => b.operation === "cancel").at(-1);
+  ok(Boolean(leaveCancel) && leaveCancel.provider_id === "alpha" && leaveCancel.expected_revision === "a3-rev-1",
+    "16: the leave cancel targets the selected provider at its exact CAS revision");
+
+  // Zero-POST guard: closeProviderView cleared the selection on the first
+  // leave, so the second round trip leaves with NOTHING selected and issues
+  // zero additional provider POSTs (cancelProviderDraft guards on row?.can_cancel).
+  const cancelBeforeSecond = providerPosts().filter((b) => b.operation === "cancel").length;
+  document.getElementById("provider-manual-import").click();
+  await flush();
+  ok(g("controlView") === "library" && g("libraryOrigin") === "providers",
+    "16: the second Manual import round trip reopens the library import task");
+  document.getElementById("library-close").click();
+  await flush();
+  ok(g("controlView") === "providers" && document.getElementById("providers").hidden === false,
+    "16: the second round trip returns to the providers view");
+  ok(providerPosts().filter((b) => b.operation === "cancel").length === cancelBeforeSecond,
+    "16: leaving with nothing selected issues zero additional provider POSTs");
+
+  // Busy guard: while the app is busy the Manual import click is refused by
+  // the existing openLibrary fence — no state change, no POST.
+  const postsBeforeBusy = providerPosts().length;
+  call("busy = true");
+  document.getElementById("provider-manual-import").click();
+  await flush();
+  ok(g("controlView") === "providers" && document.getElementById("library-tasks").open === false,
+    "16: the busy guard refuses the Manual import click (view and library state unchanged)");
+  call("busy = false");
+  ok(providerPosts().length === postsBeforeBusy,
+    "16: the refused Manual import click issues no POST");
 
   console.log(`\n${checks - failures}/${checks} assertions passed`);
   process.exit(failures === 0 ? 0 : 1);

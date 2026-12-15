@@ -1,0 +1,107 @@
+{
+  "captured": "2026-12-15, staging session; all SHA-256 values computed fresh from disk bytes in this run",
+  "head": "c4c142ee8b469725568a1aab49074e677d034a22",
+  "branch": "feature/web-control-centre-v01",
+  "machine_pins": {
+    "nexus/management/static/app.js": {
+      "bytes": 243983,
+      "sha256": "9169E04A21739D0D51E6C244F7106573547F564141A8F6A57DA9A8F86617480E"
+    },
+    "nexus/management/static/index.html": {
+      "bytes": 41644,
+      "sha256": "AC2F0D824FAFCE52185A0B0F9628A90C0469946E6BF84E92EE7EC95FBF314E42"
+    },
+    "nexus/management/static/style.css": {
+      "bytes": 31033,
+      "sha256": "25DC0A8105D7D79DD8B11E406218E62E39D4699797A69AAFEDC98EFD3DD2C4A0"
+    },
+    "src/nexus/management/static/app.js": {
+      "bytes": 243983,
+      "sha256": "9169E04A21739D0D51E6C244F7106573547F564141A8F6A57DA9A8F86617480E"
+    },
+    "src/nexus/management/static/index.html": {
+      "bytes": 41644,
+      "sha256": "AC2F0D824FAFCE52185A0B0F9628A90C0469946E6BF84E92EE7EC95FBF314E42"
+    },
+    "src/nexus/management/static/style.css": {
+      "bytes": 31033,
+      "sha256": "25DC0A8105D7D79DD8B11E406218E62E39D4699797A69AAFEDC98EFD3DD2C4A0"
+    },
+    "tests/test_management_v10_providers.py": {
+      "bytes": 31271,
+      "sha256": "3BDBAA454DE0095DBE9E7E008F84F6BA8AC3BDD0B7A5C27588AE4CEC7B8F7DCC"
+    },
+    "tests/test_management_option_b_providers.py": {
+      "bytes": 24916,
+      "sha256": "6AFF82BC205C24B0C3F979E0EE2D9E3E6459E050E2D2B7B532FDA7E65EAB3DE8"
+    },
+    "tests/test_public_status_style.py": {
+      "bytes": 54920,
+      "sha256": "267D70EFAECE79C21F04DD8AFED338407AE62AEF8CB17C2E358823DD35A7A506"
+    },
+    "tests/test_management_v10_endpoint_editor.py": {
+      "bytes": 23663,
+      "sha256": "DE6E581E14A25595CC6771D0697AE8A9EC13BC8D2DFA11FDE15521C62FB5A7F4"
+    },
+    "docs/web-control-centre/option-b-providers-harness-20261214.js": {
+      "bytes": 42693,
+      "sha256": "67DA4C833A200176A8A939E65E8C33BF911DBC4B85C8DE80B15F4D444A38B656"
+    },
+    "docs/web-control-centre/option-b-providers-repair-harness-20261214.js": {
+      "bytes": 41598,
+      "sha256": "5568CD498DD6CEC5180FA9210C4213E676623F348F3015C544DBA28EFF77FF69"
+    },
+    "docs/web-control-centre/option-b-providers-residual-harness-20261214.js": {
+      "bytes": 27375,
+      "sha256": "C0F8BC4B0EC1FAC484EC1BDE3F8B026368F6D81D33BEBE0F107845DDCCE5F263"
+    },
+    "docs/web-control-centre/option-b-providers-marker-owner-harness-20261214.js": {
+      "bytes": 33782,
+      "sha256": "C6D7A5C3D4944E9465DC6B82DE46CA6C8254F0337B87E87D029253E22AC6C314"
+    },
+    "docs/web-control-centre/v10-providers-20261215.md": {
+      "bytes": 61690,
+      "sha256": "18D9F94644B583A4C123C27890F212D39CDC94174704A5C86C42F6B161752F57"
+    },
+    "docs/web-control-centre/CURRENT-STATUS.md": {
+      "bytes": 387338,
+      "sha256": "C1351317BCBDB6BDD86F028EC2433ED505B1C5F3AC06268C9CA481582AA810DB"
+    }
+  },
+  "mirror_equality": "src/nexus and nexus static mirrors byte-equal (verified this run)",
+  "verdict_cross_check": "every source/test disk pin appears in the independent VERDICT-DONE-REVIEW machine-pin set (mechanical set check, 0 mismatches)",
+  "campaign": {
+    "files": 15,
+    "result": "365 passed in 1.44s",
+    "native_exit": 0,
+    "guard": "Offline guard blocked events: []",
+    "interpreter": "Python 3.12.10 (canonical interpreter; path aliased in campaign-argv.json)",
+    "raw_capture": "stdout/stderr captured as raw bytes before any piping; UTF-8 decode guard passed on raw bytes"
+  },
+  "harness_runs": {
+    "main_providers": "107/107 exit 0 (fresh, normal mode)",
+    "workspace": "429/429 exit 0 (fresh, normal mode)",
+    "cited_unchanged_not_rerun": {
+      "repair": "59/59",
+      "residual": "39/39",
+      "marker_owner": "46/46",
+      "negative_probe": "40/40"
+    },
+    "validity_basis": "harness diffs byte-identical to Stage A captures; app.js/index.html pins re-verified unchanged",
+    "note": "harness and pytest results are reported separately; never summed"
+  },
+  "provenance_not_retro_approved": [
+    "fixture-worker '93' run: stdout redirect failed, count/guard UNVERIFIED; superseded by the fresh 365 campaign capture",
+    "200-comment-variant / py-reconstruction that lost uncommitted comments: not sanctioned; no byte-exact diff required from lost intermediates; current-tree pins authoritative",
+    "carried forward unapproved: 128-passed baseline capture with unverifiable four-file argv, unapproved 78-file broad test run (10 failed/2398 passed/1 skipped; 2409 tests), stale --prefix execution mode",
+    "pre-existing management-population hash-pin REDs (test_management_a02_projection.py x3, test_management_batch_composition.py x7) outside the 15-file population remain unfixed/unclaimed"
+  ],
+  "observations": [
+    "O-1: chat-transcribed pins are malformed/merged strings; only machine-computed hashes are authoritative",
+    "O-2: 'visual 16' claim vs 13 mechanical defs in test_management_visual_contract.py (unchanged vs HEAD); claim discrepancy only",
+    "O-3: stub getClientRects() returns constant [{}]; no DOM-render proof; real-browser qualification open (H9-class)",
+    "O-4: pytest-asyncio deprecation warnings in stderr are pre-existing environment noise"
+  ],
+  "holds_unchanged": "H9 render/real-browser qualification, H12, H02, asset-503, native-prefix, Linux, runtime/live, GUI, full design acceptance, deploy; no G17 or human acceptance by inference",
+  "outcome": "STAGED_AWAITING_COORDINATOR; commit requires separate explicit authorization after coordinator review of the staged diff and pins"
+}

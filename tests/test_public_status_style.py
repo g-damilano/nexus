@@ -68,6 +68,22 @@ prefix of the new file (``25d5a184...`` at 22592 bytes), and the HEAD LF blob
 (``2efdb4f6...`` at 22323 bytes) is the exact CR-removed derivation of that
 prefix. This extends the test's own ownership of the append ledger; it is not
 an H12 refreeze and no live/browser acceptance is claimed.
+
+Provider-append adjudication (2026-12-15, append-only; V10 providers STAGE B):
+the registered-segment registry becomes an explicit ORDERED tuple --
+collection (required), editor (optional), providers (optional, marker at a
+line start strictly after the editor marker, root ``.nx .nx-v10-service-
+providers``). An optional marker may never appear without its predecessor
+(providers-without-editor is rejected); duplicate markers, unregistered
+markers, root lookalikes, cross-feature rules, ``.ps10``, unscoped selectors,
+trailing junk and mixed bare CR are rejected. Each segment now ends at the
+NEXT registered marker instead of at EOF, so a later segment can never borrow
+an earlier root. The pre-provider file (26587 CRLF bytes, ``0e445174...``) is
+the exact byte prefix of the new file (30903 CRLF bytes, ``32ddbb2d...``),
+and the HEAD LF blob (26275 bytes, ``3cedecb0...``) is the exact prefix of
+the new canonical LF derivation (30539 bytes, ``f7c5e4d8...``). The 19362/
+19127 base pins and every prior semantic assertion are UNCHANGED; this is
+source custody only, not render acceptance (H9 held).
 """
 import hashlib
 import re
@@ -93,6 +109,21 @@ PUBLIC_MARK = "/* V10 public /status styling packet"
 TAIL_MARKER = b"/* V10 selected-service workspace styles */"
 COLLECTION_MARKER = b"/* V10 control collection styles */"
 EDITOR_MARKER = b"/* V10 service editor layout styles */"
+PROVIDERS_MARKER = b"/* V10 provider workspace styles */"
+
+# Explicit ORDERED registry of the adjudicated append segments (marker, root,
+# label). Collection is REQUIRED exactly at the protected-base boundary; the
+# editor and providers segments are OPTIONAL but strictly ordered after their
+# predecessor -- a later registered marker may never appear without its
+# predecessor present (providers-without-editor is rejected), and every marker
+# must be unique and at a line start. Each segment ends where the NEXT
+# registered marker begins (never at EOF), so a later segment can never borrow
+# an earlier root.
+REGISTERED_SEGMENTS = (
+    (COLLECTION_MARKER, ".nx .nx-v10-service-collection", "control-collection"),
+    (EDITOR_MARKER, ".nx .nx-v10-service-editor", "service-editor"),
+    (PROVIDERS_MARKER, ".nx .nx-v10-service-providers", "provider-workspace"),
+)
 
 # ---------------------------------------------------------------------------
 # Two exact EOL custody contracts (2026-12-15 portability correction,
@@ -255,35 +286,45 @@ def _validate_segment(segment: bytes, root: str, check, what: str) -> None:
 def _validate_registered_appends(data: bytes, spec: dict, check) -> None:
     """Validate the registered append segments after the protected base.
 
-    Registered-segment model (STAGE B extension, 2026-12-15): the bytes after
-    ``base_len`` are segment 1 (control collection, REQUIRED — marker exactly
-    at the base boundary, root ``.nx .nx-v10-service-collection``) and
-    optionally segment 2 (service editor — marker unique in the file, at a line
-    start, strictly after the collection marker, root
-    ``.nx .nx-v10-service-editor``). Each segment is validated separately
-    against its OWN root; the old "everything after the base starts with the
-    collection marker" single-segment view is replaced, and no old collection
-    byte is reinterpreted. Marker order and uniqueness are checked before any
-    segment scan.
+    Ordered-registry model (providers extension, 2026-12-15): the bytes after
+    ``base_len`` are walked through REGISTERED_SEGMENTS in order -- collection
+    (REQUIRED, marker exactly at the base boundary, root
+    ``.nx .nx-v10-service-collection``), then editor (OPTIONAL, root
+    ``.nx .nx-v10-service-editor``) and providers (OPTIONAL, root
+    ``.nx .nx-v10-service-providers``). Every optional marker must be unique
+    in the file, sit at a line start, and follow its predecessor; an absent
+    predecessor forbids every later registered marker (providers-without-
+    editor is rejected). Each present segment is validated separately against
+    its OWN root with the existing ``_rules`` scanner and ENDS WHERE THE NEXT
+    REGISTERED MARKER BEGINS -- never at EOF -- so no later segment can borrow
+    an earlier root, and no old segment byte is reinterpreted. Marker order
+    and uniqueness are checked before any segment scan.
     """
     appended = data[spec["base_len"]:]
     check(appended.startswith(COLLECTION_MARKER),
           "control-collection append does not begin with its marker at the base boundary")
     check(data.count(COLLECTION_MARKER) == 1, "collection marker not unique")
-    editor_off = appended.find(EDITOR_MARKER)
-    if editor_off == -1:
-        _validate_segment(appended, ".nx .nx-v10-service-collection", check,
-                          "control-collection append")
-        return
-    check(appended.count(EDITOR_MARKER) == 1, "editor marker not unique")
-    check(editor_off >= len(COLLECTION_MARKER),
-          "editor marker must follow the collection marker")
-    check(appended[editor_off - 1:editor_off] == b"\n",
-          "editor marker must sit at a line start")
-    _validate_segment(appended[:editor_off], ".nx .nx-v10-service-collection", check,
-                      "control-collection append")
-    _validate_segment(appended[editor_off:], ".nx .nx-v10-service-editor", check,
-                      "service-editor append")
+    offsets = []
+    prev_off = len(COLLECTION_MARKER)
+    for i, (marker, _root, label) in enumerate(REGISTERED_SEGMENTS):
+        if i == 0:
+            continue  # collection is REQUIRED and already checked at the boundary
+        check(data.count(marker) <= 1, "%s marker duplicated" % label)
+        off = appended.find(marker)
+        if off == -1:
+            # Absent optional segment: no later registered marker may exist
+            # (the registry is strictly ordered).
+            for later, _later_root, later_label in REGISTERED_SEGMENTS[i + 1:]:
+                check(later not in appended,
+                      "%s marker present without its predecessor segment" % later_label)
+            break
+        check(off > prev_off, "%s marker must follow its predecessor marker" % label)
+        check(appended[off - 1:off] == b"\n", "%s marker must sit at a line start" % label)
+        offsets.append(off)
+        prev_off = off
+    bounds = [spec["base_len"]] + [spec["base_len"] + off for off in offsets] + [len(data)]
+    for (marker, root, label), lo, hi in zip(REGISTERED_SEGMENTS, bounds, bounds[1:]):
+        _validate_segment(data[lo:hi], root, check, "%s append" % label)
 
 # Canonical tokens the public segment must resolve colours/layout through.
 CANONICAL_TOKENS = (
@@ -824,3 +865,184 @@ def test_collection_append_negatives_are_rejected():
     public_editor = (crlf[:editor_off] + EDITOR_MARKER +
                      b"\r\n.ps10 .ps-x {color:red}\r\n")
     rejected(public_editor)
+
+
+def test_providers_append_both_formats_authorized_positive():
+    """POSITIVE fixture (2026-12-15, V10 providers STAGE B): both exact
+    representations -- the CRLF working-tree file and its CR-removed LF
+    derivation -- each carry the third registered append. The unique
+    providers marker sits at a line start strictly after the editor marker;
+    the EXACT segment slice is taken through the file's own
+    ``REGISTERED_SEGMENTS`` registry (marker start to the next registered
+    boundary) and judged STRUCTURALLY against its OWN root in both raw
+    whole-file EOL forms: namespace scoping with no cross-root borrowing,
+    canonical tokens only, no ``.ps10``, no raw hex, no token redefinition,
+    no external resources, no id selectors, balanced non-empty rules, no
+    trailing junk. The immutable prefix proofs are retained with their
+    values UNCHANGED: the HEAD LF blob (26275 bytes, ``3cedecb0...``) is the
+    exact prefix of the canonical LF derivation, and the whole pre-provider
+    file (26587 CRLF bytes, ``0e445174...``) is the exact byte prefix of the
+    working-tree file. Source custody only; no render acceptance is claimed
+    (H9 held).
+
+    Fixture re-scope (2026-12-15, post-typography adjudication): this fixture
+    originally ALSO pinned the whole current file at its Stage-B EOF
+    (30903 CRLF / ``32ddbb2d...``; 30539 LF / ``f7c5e4d8...``). That was an
+    accidental whole-file snapshot freeze, not a protected contract: the
+    coordinator-authorized typography fidelity repair correctly changed the
+    providers segment's font/hierarchy while every byte before the providers
+    segment stayed unchanged, so a whole-file EOF pin can only go stale at
+    the next authorized append or force an unjustified literal rewrite. The
+    EOF length/hash assertions are RETRACTED as policy; the current
+    whole-file totals are recorded as OBSERVATIONS in the receipt appendix
+    (v10-providers-20261215.md, fixture-fix section), never asserted here.
+    The replacement is stronger where it matters -- every providers-segment
+    byte is judged by its own registered root -- and locks no current
+    composition: a bounded legal whitespace variation INSIDE the providers
+    segment still passes the same guards, while a single mutated byte in the
+    old public head is still rejected."""
+    lf, crlf = _fixture_pair()
+    head_blob_len = 26275
+    head_blob_sha256 = "3cedecb0526795d4ea66b106bf4ac2ab391f977839e52a01be53f86ad64e9126"
+    pre_provider_len = 26587
+    pre_provider_sha256 = "0e445174308fa7c5e26893beff0a7e1cc8b54d69a103c72ad54bdab1c903191b"
+
+    def require(ok, msg):
+        if not ok:
+            raise AssertionError(msg)
+
+    # The providers entry (marker, root, label) is taken from the file's own
+    # registry -- never re-declared here -- so the judgment stays bound to
+    # the registered namespace contract.
+    p_marker, p_root, p_label = next(
+        entry for entry in REGISTERED_SEGMENTS if entry[0] == PROVIDERS_MARKER)
+
+    for data, spec in ((lf, CUSTODY_LF), (crlf, CUSTODY_CRLF)):
+        assert _custody_spec(data) is spec, "whole-file EOL form must select its contract"
+        _validate_custody(data, spec)
+        assert data.count(p_marker) == 1, "providers marker must be unique"
+        p_off = data.index(p_marker)
+        assert data[p_off - 1:p_off] == b"\n", "providers marker must sit at a line start"
+        e_off = data.index(EDITOR_MARKER)
+        assert p_off > e_off, "providers marker must follow the editor marker"
+        assert data[spec["base_len"]:e_off].startswith(COLLECTION_MARKER), \
+            "the collection segment must precede the editor marker"
+        # EXACT segment slice through the registry: marker start to the next
+        # registered-marker boundary after it (EOF is the boundary of the
+        # LAST entry -- computed, never assumed), so no segment can extend
+        # past its own boundary and borrow or extend into a neighbour.
+        later = [data.find(m) for m, _r, _l in REGISTERED_SEGMENTS
+                 if data.find(m) > p_off]
+        segment = data[p_off:min(later) if later else len(data)]
+        assert segment.strip(), "providers append must be non-empty"
+        # Structural/root/property judgment of the exact slice: scoped to its
+        # OWN root, canonical tokens only, no .ps10, no raw hex, no token
+        # redefinition, no external resources, no id selectors, balanced
+        # non-empty rules, no trailing junk.
+        _validate_segment(segment, p_root, require, p_label)
+    # HEAD blob is the exact prefix of the new canonical LF derivation.
+    assert len(lf) > head_blob_len
+    assert hashlib.sha256(lf[:head_blob_len]).hexdigest() == head_blob_sha256
+    # The whole pre-provider file is the exact byte prefix of the new file.
+    assert hashlib.sha256(crlf[:pre_provider_len]).hexdigest() == pre_provider_sha256
+    # Whole-file EOF totals are deliberately NOT asserted here (retracted
+    # freeze; receipt observations only). The two bounded checks below prove
+    # the re-scope is sound in both directions.
+    # (i) Bounded LEGAL variation inside the providers segment: one extra
+    # blank CRLF line right after the marker. Composition/whitespace-only,
+    # inside the registered segment, whole-file EOL form untouched -- the
+    # same guards accept it, so no current composition is locked.
+    p_line_end = crlf.index(b"\r\n", crlf.index(PROVIDERS_MARKER)) + 2
+    varied = crlf[:p_line_end] + b"\r\n" + crlf[p_line_end:]
+    assert _custody_spec(varied) is CUSTODY_CRLF, "variation must not change the EOL form"
+    _validate_custody(varied, CUSTODY_CRLF)
+    # (ii) A single mutated byte in the OLD PUBLIC HEAD (below the prefix
+    # boundary) still fails that representation's exact custody -- the
+    # protected prefix is judged byte-exactly, unchanged by this re-scope.
+    off = _mutable_offset(crlf, 0, CUSTODY_CRLF["prefix_len"])
+    mutated = bytearray(crlf)
+    mutated[off] ^= 0x01
+    mutated = bytes(mutated)
+    assert _custody_spec(mutated) is CUSTODY_CRLF, "mutation must not change the EOL form"
+    try:
+        _validate_custody(mutated, CUSTODY_CRLF)
+    except CustodyError:
+        pass
+    else:
+        raise AssertionError("single-byte mutation in the old public head must be rejected")
+
+
+def test_providers_append_negatives_are_rejected():
+    """NEGATIVE fixtures (2026-12-15, V10 providers STAGE B): the ordered
+    registry rejects -- providers-without-editor (a later marker may never
+    appear without its predecessor), a duplicated providers marker, an
+    unregistered marker (rules beneath it are judged against the preceding
+    registered root, never a new root), a root lookalike (prefix coincidence
+    without the space boundary), cross-feature rules, ``.ps10``, an unscoped
+    selector, trailing junk, and a mixed bare-CR EOL form. None is normalized
+    into a passing representation."""
+    lf, crlf = _fixture_pair()
+    spec = CUSTODY_CRLF
+
+    def rejected(mutated, target_spec=spec):
+        try:
+            _validate_custody(mutated, target_spec)
+        except CustodyError:
+            return
+        raise AssertionError("negative fixture was wrongly accepted")
+
+    editor_off = crlf.index(EDITOR_MARKER)
+    providers_off = crlf.index(PROVIDERS_MARKER)
+
+    # (l) providers marker without its predecessor: the editor segment is
+    # absent, so the strictly ordered registry rejects the providers marker.
+    no_editor = crlf[:editor_off] + crlf[providers_off:]
+    assert EDITOR_MARKER not in no_editor, "fixture must not carry the editor marker"
+    rejected(no_editor)
+
+    # (m) providers marker duplicated (marker-count oracle).
+    rejected(crlf + b"\r\n" + PROVIDERS_MARKER + b"\r\n")
+
+    # (n) unregistered marker: its rules are judged against the preceding
+    # registered root (provider-workspace) and rejected -- an unregistered
+    # marker can never introduce a new root.
+    unregistered = (crlf[:providers_off] + PROVIDERS_MARKER +
+                    b"\r\n/* V10 unregistered probe */\r\n"
+                    b".nx .nx-v10-probe .x {display:block}\r\n")
+    rejected(unregistered)
+
+    # (o) root lookalike: ``-extra`` continuation is prefix coincidence, not
+    # the space boundary -- rejected.
+    lookalike = (crlf[:providers_off] + PROVIDERS_MARKER +
+                 b"\r\n.nx .nx-v10-service-providers-extra .x {display:block}\r\n")
+    rejected(lookalike)
+
+    # (p) cross-feature leak: an editor-rooted rule inside the providers
+    # segment -- each segment is scoped to its OWN root, never borrowed.
+    cross = (crlf[:providers_off] + PROVIDERS_MARKER +
+             b"\r\n.nx .nx-v10-service-editor .x {display:block}\r\n")
+    rejected(cross)
+
+    # (q) public-body selector inside the providers segment.
+    public = (crlf[:providers_off] + PROVIDERS_MARKER +
+              b"\r\n.ps10 .x {color:red}\r\n")
+    rejected(public)
+
+    # (r) unscoped selector inside the providers segment (no root at all).
+    unscoped = (crlf[:providers_off] + PROVIDERS_MARKER +
+                b"\r\n.nx-v10-provider-row {display:grid}\r\n")
+    rejected(unscoped)
+
+    # (s) trailing junk after the final providers rule.
+    rejected(crlf + b"junk tail\r\n")
+
+    # (t) mixed bare-CR EOL form inside the providers segment: no contract
+    # exists and it is rejected before any base pin is consulted.
+    mixed = (crlf[:providers_off] + PROVIDERS_MARKER +
+             b"\r\n.nx .nx-v10-service-providers .x {display:block}\n")
+    try:
+        _custody_spec(mixed)
+    except CustodyError:
+        pass
+    else:
+        raise AssertionError("mixed whole-file EOL form must have no contract")

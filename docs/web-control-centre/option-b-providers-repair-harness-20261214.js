@@ -449,9 +449,22 @@ document.getElementById("provider-credentials-form").append(
 function railByText(label) {
   return queryAll(document.getElementById("object-rail"), "button").find((n) => textOf(n).trim() === label);
 }
-function providerChips() { return document.getElementById("provider-list").childNodes; }
+// V10 providers STAGE A (real rows, 2026-12-15): #provider-list renders one row
+// wrapper per real DTO (plus a heading and notes) keyed by dataset.providerKey;
+// the actionable node is the row's "Review setup" button. providerChips() keeps
+// one entry per DTO (rows); chipByPrefix returns the row's action button so every
+// existing .click()/.focus() site selects exactly as before.
+function providerRows() {
+  return document.getElementById("provider-list").childNodes
+    .filter((n) => n.dataset && n.dataset.providerKey);
+}
+function providerChips() { return providerRows(); }
+function providerActionOf(row) {
+  return queryAll(row, "button").find((n) => n.dataset.providerKey);
+}
 function chipByPrefix(prefix) {
-  return providerChips().find((n) => textOf(n).startsWith(prefix));
+  const row = providerRows().find((n) => textOf(n).startsWith(prefix));
+  return row ? providerActionOf(row) : undefined;
 }
 function providerPosts() {
   return apiCalls.filter((c) => c.url === "/api/provider-setup" && c.options.method === "POST")
@@ -783,6 +796,42 @@ function ok(condition, label) {
   await flush();
   ok(document.getElementById("providers").hidden === true && g("providersViewActive") === false,
     "S-b: re-entry without a session stays closed (guarded)");
+
+  // -- V10 providers layout unit STAGE A (2026-12-15): the two inert namespace
+  //   hooks land in the REAL shipped markup and app.js stays keyed on none of
+  //   them. This harness's stub DOM does not parse index.html, so the hook
+  //   contract is verified against the shipped files directly. The check is a
+  //   static markup contract, so it holds in both --prefix and current modes.
+  //   No CSS is landed in STAGE A; row/identity/state/action styling is a later
+  //   STAGE B slice.
+  const v10Markup = fs.readFileSync(path.resolve(repo, "src", "nexus", "management", "static", "index.html"), "utf8");
+  const v10Providers = v10Markup.slice(v10Markup.indexOf('<section id="providers"'), v10Markup.indexOf('<section id="editor"'));
+  ok(v10Providers.includes('class="nx-panel nx-stack nx-v10-service-providers"'),
+    "V10-A: the providers pane root carries nx-v10-service-providers");
+  ok(v10Providers.includes('id="provider-list" class="nx-stack nx-v10-providers"'),
+    "V10-A: the provider-list container carries nx-v10-providers");
+  ok(v10Providers.split("nx-v10-service-providers").length === 2 && v10Providers.split("nx-v10-providers").length === 2,
+    "V10-A: each V10 hook appears exactly once in the providers pane");
+  ok(!fs.readFileSync(path.resolve(repo, "src", "nexus", "management", "static", "app.js"), "utf8").includes("nx-v10-service-providers")
+    && !fs.readFileSync(path.resolve(repo, "src", "nexus", "management", "static", "app.js"), "utf8").includes("nx-v10-providers"),
+    "V10-A: app.js carries no logic keyed on the inert hooks");
+
+  // -- V10 providers STAGE A real rows (2026-12-15): the shipped renderer
+  //   contract, verified against the shipped app.js exactly like the V10-A
+  //   markup checks above (holds in both modes; the behavioural row coverage
+  //   lives in the main harness §15 and the P1 focus/key coverage above).
+  const v10App = fs.readFileSync(path.resolve(repo, "src", "nexus", "management", "static", "app.js"), "utf8");
+  const v10Renderer = v10App.slice(v10App.indexOf("function renderProviderList("), v10App.indexOf("\nfunction cancelProviderDraft("));
+  ok(v10Renderer.includes('element("h3", "Provider libraries"')
+      && v10Renderer.includes("rowNode.dataset.providerKey = row.id;")
+      && v10Renderer.includes("node.dataset.providerKey = row.id;")
+      && v10Renderer.includes('button("Review setup", () => selectProvider(row.id))'),
+    "V10-B: the renderer emits keyed real rows under the neutral heading with the Review setup action");
+  ok(["nx-v10-provider-row", "nx-v10-provider-identity", "nx-v10-provider-library",
+      "nx-v10-provider-state", "nx-v10-provider-action"].every((hook) => v10Renderer.includes(hook))
+      && v10Renderer.includes("connectivity is not established by this count.")
+      && !v10Providers.includes("nx-v10-provider-row"),
+    "V10-B: the five dynamic Stage-B hooks are renderer-emitted, the count text disclaims connectivity, and the static markup carries no row hook");
 
   console.log(`\n${checks - failures}/${checks} assertions passed; failures: ${failures}`);
   console.log(prefixMode ? "MODE: --prefix (pre-repair reconstruction)" : "MODE: current (post-repair)");

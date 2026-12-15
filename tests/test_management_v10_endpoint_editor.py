@@ -33,6 +33,10 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 
+import pytest
+
+from tests.test_public_status_style import REGISTERED_SEGMENTS
+
 ROOT = Path(__file__).resolve().parents[1]
 STATIC = ROOT / "src/nexus/management/static"
 MIRROR = ROOT / "nexus/management/static"
@@ -340,12 +344,21 @@ def _declared_rules(css: str, media: str = ""):
 
 
 def _editor_segment(text: str) -> str:
-    """The append-only service-editor segment: from its unique marker to EOF,
-    comments stripped. The marker must be unique; the segment must end with a
-    rule (no junk tail)."""
+    """The append-only service-editor segment: from its unique marker to the
+    NEXT registered segment marker in the shared custody registry (or EOF when
+    no registered marker follows), comments stripped. The marker must be
+    unique. Only trailing whitespace is trimmed for the rule-termination
+    check; a non-whitespace junk tail still fails. Raw bytes are never
+    normalized."""
     assert text.count(EDITOR_CSS_MARKER) == 1, "editor segment marker must be unique"
-    stripped = re.sub(r"/\*.*?\*/", "", text[text.index(EDITOR_CSS_MARKER):], flags=re.S)
-    assert stripped.endswith("}"), "editor segment must end with a rule, not junk"
+    start = text.index(EDITOR_CSS_MARKER)
+    end = len(text)
+    for marker, _root, _label in REGISTERED_SEGMENTS:
+        pos = text.find(marker.decode("ascii"), start + len(EDITOR_CSS_MARKER))
+        if pos != -1:
+            end = min(end, pos)
+    stripped = re.sub(r"/\*.*?\*/", "", text[start:end], flags=re.S)
+    assert stripped.rstrip().endswith("}"), "editor segment must end with a rule, not junk"
     return stripped
 
 
@@ -438,3 +451,54 @@ def test_new_hooks_are_styled_by_the_scoped_editor_segment():
     # Reduced motion: the editor's own transitions are honoured.
     reduced = "@media (prefers-reduced-motion:reduce)"
     assert "transition:none" in rule(f"{EDITOR_ROOT} .nx-btn", reduced)
+
+
+def test_editor_segment_boundary_is_the_next_registered_marker_not_eof():
+    """Boundary fixture (2026-12-15): the editor segment ends at the NEXT
+    REGISTERED marker (or EOF when none follows), never at EOF. Pure
+    in-memory fixtures — no production read or rewrite, no xfail/skip. The
+    boundary registry is the shared custody registry from
+    tests.test_public_status_style, not a duplicated literal list."""
+    providers_marker = next(
+        marker.decode("ascii")
+        for marker, _root, label in REGISTERED_SEGMENTS
+        if label == "provider-workspace"
+    )
+    editor_body = (
+        f"{EDITOR_CSS_MARKER}\r\n"
+        f"{EDITOR_ROOT} {{width:100%;max-width:none}}\r\n"
+        f"{EDITOR_ROOT} .nx-v10-editor-columns {{display:grid}}\r\n"
+    )
+    providers_body = (
+        f"{providers_marker}\r\n"
+        f".nx .nx-v10-service-providers {{display:block}}\r\n"
+    )
+
+    # Editor-only: the segment runs to EOF.
+    solo = _editor_segment(editor_body)
+    # Editor + registered providers append across a CRLF/trailing-whitespace
+    # boundary: the SAME editor rules are extracted — the providers marker and
+    # its rules are not part of the editor segment.
+    appended = _editor_segment(editor_body + "\r\n\r\n" + providers_body)
+    assert _declared_rules(appended) == _declared_rules(solo), \
+        "a registered providers append must not change the editor rules"
+    assert "nx-v10-service-providers" not in appended, \
+        "provider selector leaked into the editor segment"
+
+    # An UNREGISTERED marker comment does NOT truncate: the body after it
+    # stays in the segment (its rules remain part of the editor segment).
+    continued = _editor_segment(
+        editor_body + "/* not-a-registered-marker */\r\n"
+        + f"{EDITOR_ROOT} .nx-btn {{min-height:var(--nx-control)}}\r\n"
+    )
+    selectors = [sel for sel, _body, _media in _declared_rules(continued)]
+    assert f"{EDITOR_ROOT} .nx-btn" in selectors, \
+        "an unregistered marker must not truncate the editor body"
+
+    # Negative: arbitrary non-whitespace junk before the registered providers
+    # marker still FAILS the rule-termination check.
+    with pytest.raises(AssertionError):
+        _editor_segment(editor_body + "\r\njunk\r\n" + providers_marker + "\r\n")
+    # Negative: junk at EOF (no registered successor) still FAILS.
+    with pytest.raises(AssertionError):
+        _editor_segment(editor_body + "\r\nJUNK")

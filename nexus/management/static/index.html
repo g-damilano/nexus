@@ -89,13 +89,13 @@
           <p class="nx-note">Service context only. Installation-wide facts and controls remain in the overview above. Nothing here starts, stops or applies anything automatically.</p>
           <div id="control-service-body" class="nx-stack"></div>
         </section>
-        <section id="providers" class="nx-panel nx-stack" aria-labelledby="providers-title" hidden>
+        <section id="providers" class="nx-panel nx-stack nx-v10-service-providers" aria-labelledby="providers-title" hidden>
           <div class="nx-row nx-between">
             <div class="nx-tight"><h2 id="providers-title" tabindex="-1">VPN providers</h2><p class="nx-muted">Provider libraries for this installation. Global settings stay in Settings; nothing here starts, applies or verifies a VPN automatically.</p></div>
-            <div class="nx-row"><button id="providers-library" class="nx-btn nx-btn-quiet" type="button">VPN library</button><button id="provider-refresh" class="nx-btn nx-btn-quiet" type="button">Refresh provider setup</button></div>
+            <div class="nx-row"><button id="providers-library" class="nx-btn nx-btn-quiet" type="button">VPN library</button><button id="provider-manual-import" class="nx-btn" type="button">Manual import</button><button id="provider-refresh" class="nx-btn nx-btn-quiet" type="button">Refresh provider setup</button></div>
           </div>
           <p id="provider-scope" class="nx-note" role="status">Loading provider setup availability…</p>
-          <div id="provider-list" class="nx-stack" aria-label="Provider libraries"></div>
+          <div id="provider-list" class="nx-stack nx-v10-providers" aria-label="Provider libraries"></div>
           <div class="nx-field"><label for="provider-select">Provider</label><select id="provider-select" class="nx-input" disabled><option value="">No provider selected</option></select></div>
           <section id="provider-setup-panel" class="nx-stack" hidden aria-labelledby="provider-setup-title">
             <h4 id="provider-setup-title">Provider setup</h4>
@@ -114,6 +114,7 @@
           </section>
           <p id="provider-result" class="nx-note" role="status" aria-live="polite" hidden></p>
           <p class="nx-muted">Use your provider's VPN/service credentials, which may differ from its website login. Saved credentials are encrypted for this installation and reused for the profiles you select.</p>
+          <details><summary>About provider libraries</summary><p class="nx-muted nx-tight">Catalogue library counts and per-row profile counts are catalogue facts about offered libraries, not connectivity. Sample verification covers one approved sample endpoint, not every endpoint. Staged credentials are a session draft for this setup session, not a persistent provider account.</p></details>
         </section>
         <section id="editor" class="nx-panel nx-form nx-stack nx-v10-service-editor" aria-labelledby="editor-title" hidden>
           <div><button id="editor-back" class="nx-btn nx-btn-quiet" type="button">Back to Control</button></div>

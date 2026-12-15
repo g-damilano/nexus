@@ -1036,22 +1036,66 @@ function renderProviderList() {
   list.replaceChildren();
   const rows = providerProjection?.providers || [];
   const counts = providerIdentityCounts();
-  for (const row of rows) {
-    const ambiguous = counts.get(row.id) > 1;
-    const pending = providerPending.has(row.id), uncertain = providerUncertain.has(row.id);
-    const selected = !ambiguous && $("provider-select").value === row.id;
-    const label = ambiguous ? `${row.name} — identity ambiguous; disabled`
-      : `${row.name} — ${providerPhaseText(row, pending, uncertain, false)}`;
-    const node = railButton(label, () => selectProvider(row.id), "globe", selected);
-    node.dataset.providerKey = row.id;
-    if (ambiguous) {
-      node.disabled = true;
-      node.title = "Provider identity ambiguous — duplicate provider id; disabled";
-    } else if (pending || uncertain) {
-      node.title = uncertain ? "Provider request outcome unconfirmed" : "Provider request in progress";
+  // V10 providers STAGE A (real rows, 2026-12-15): one row wrapper per real DTO
+  // under a neutral heading. The row carries the library identity (name,
+  // version/profile_count — a count, never a connectivity claim), the phase
+  // text (only via providerPhaseText) and a "Review setup" action wired to the
+  // existing selectProvider(row.id). The action carries a provider-specific
+  // accessible name and — when its row is selected — the single aria-current
+  // indicator of the row-action contract, on the action node itself (never on
+  // both wrapper and child). The five nx-v10-provider-* classes are
+  // DYNAMIC Stage-B styling hooks emitted here at render time; they are not in
+  // the static markup and carry no CSS until STAGE B. The renderer sends no
+  // POST, retry or evidence flags: listing is presentation-only.
+  list.append(element("h3", "Provider libraries", "nx-tight"));
+  if (providerProjection === null) {
+    // Truthful unavailable state: no evidence, nothing offered, nothing sent.
+    list.append(element("p", "Provider setup evidence is unavailable. Refresh to reconcile; no provider action was sent from this view.",
+      "nx-muted nx-tight"));
+  } else if (!rows.length) {
+    // Truthful empty-catalogue state: distinct from unavailable.
+    list.append(element("p", "The provider catalogue is empty — no libraries are offered yet. Provider setup needs a compatible library and a qualified sample verifier.",
+      "nx-muted nx-tight"));
+  } else {
+    list.append(element("p", "Each row reports the offered library version and profile count — not connectivity. Sample verification covers one approved sample endpoint, not every endpoint. Staged credentials are a session draft, not a persistent provider account.",
+      "nx-muted nx-tight"));
+    for (const row of rows) {
+      const ambiguous = counts.get(row.id) > 1;
+      const pending = providerPending.has(row.id), uncertain = providerUncertain.has(row.id);
+      const selected = !ambiguous && $("provider-select").value === row.id;
+      const rowNode = element("div", undefined, "nx-row nx-between nx-tight nx-v10-provider-row");
+      rowNode.dataset.providerKey = row.id;
+      const identity = element("div", undefined, "nx-grow nx-tight nx-v10-provider-identity");
+      identity.append(
+        element("span", row.name, "nx-tight"),
+        element("p", `Library ${row.version} · ${row.profile_count} profiles; connectivity is not established by this count.`,
+          "nx-muted nx-tight nx-v10-provider-library"));
+      const state = element("p", ambiguous ? "Provider identity ambiguous — duplicate provider id; disabled"
+        : providerPhaseText(row, pending, uncertain, false), "nx-muted nx-tight nx-v10-provider-state");
+      const action = element("div", undefined, "nx-v10-provider-action");
+      const node = button("Review setup", () => selectProvider(row.id));
+      node.dataset.providerKey = row.id;
+      // Provider-specific accessible name: the visible "Review setup" label
+      // repeats across rows, so the name carries this row's library identity
+      // as DOM text via setAttribute — never HTML injection, never an account
+      // or connection claim.
+      node.setAttribute("aria-label", `Review setup for ${row.name}`);
+      // One selected-current indicator per the row-action contract: it sits on
+      // the actionable node itself (the prior rail-button contract), never on
+      // both the row wrapper and its child. The wrapper keeps the stable
+      // provider key and the focus restoration below is unchanged.
+      if (selected) node.setAttribute("aria-current", "true");
+      if (ambiguous) {
+        // Duplicates are disabled with an explicit reason; nothing is auto-replaced.
+        node.disabled = true;
+        node.title = "Provider identity ambiguous — duplicate provider id; disabled";
+      } else if (pending || uncertain) {
+        node.title = uncertain ? "Provider request outcome unconfirmed" : "Provider request in progress";
+      }
+      action.append(node);
+      rowNode.append(identity, state, action);
+      list.append(rowNode);
     }
-    node.setAttribute("aria-label", label);
-    list.append(node);
   }
   if (focusKey) {
     const restored = [...list.querySelectorAll("button")].find((node) =>
@@ -3761,6 +3805,11 @@ $("provider-select").addEventListener("change", () => {
 });
 $("provider-refresh").addEventListener("click", loadProviderSetup);
 $("providers-library").addEventListener("click", () => openLibrary("providers"));
+// V10 providers STAGE A: the real Manual import header entry. It opens the
+// existing library import task from this pane through the same gated
+// openLibrary path the library's own Import button uses — no new workflow, no
+// new endpoint, no new POST. Its Close returns to the providers view.
+$("provider-manual-import").addEventListener("click", () => openLibrary("providers", true));
 $("provider-credentials-form").addEventListener("submit", (event) => {
   event.preventDefault();
   if ($("provider-credential-fields").disabled) return;

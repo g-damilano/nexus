@@ -1,0 +1,23 @@
+{
+  "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "argv": [
+    "<CANONICAL_PY312>\\python.exe",
+    "scripts/safe_pytest.py",
+    "tests/test_management_endpoint_workspace.py",
+    "tests/test_management_workspace.py",
+    "tests/test_management_conflict_workspace.py",
+    "tests/test_management_option_b_workspace.py",
+    "tests/test_management_v10_service_workspace.py",
+    "tests/test_management_v10_navigation.py",
+    "tests/test_public_status_style.py",
+    "tests/test_management_visual_contract.py",
+    "tests/test_management_composition.py",
+    "tests/test_management_v10_endpoint_editor.py",
+    "tests/test_management_option_b_scope.py",
+    "tests/test_management_library_workspace.py",
+    "tests/test_management_option_b_providers.py",
+    "tests/test_management_v10_control_collection.py",
+    "tests/test_management_v10_providers.py"
+  ],
+  "note": "Interpreter and repo-root literals replaced by public aliases; the literal-to-alias map is kept in session-local temp only. Test files are in the mandated 15-file canonical campaign order."
+}

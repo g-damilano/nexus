@@ -57,7 +57,7 @@ def _settings_dialog(html: str) -> str:
 def test_providers_pane_section_contract():
     html = _src("index.html")
     section = _providers_section(html)
-    assert '<section id="providers" class="nx-panel nx-stack" aria-labelledby="providers-title" hidden>' in section
+    assert '<section id="providers" class="nx-panel nx-stack nx-v10-service-providers" aria-labelledby="providers-title" hidden>' in section
     assert '<h2 id="providers-title" tabindex="-1">VPN providers</h2>' in section
     # The pane states its own boundary: global settings stay in Settings, and
     # nothing here starts, applies or verifies a VPN automatically.
@@ -287,7 +287,11 @@ def test_providers_pane_uses_canonical_classes_only():
     classes = set(re.findall(r'class="([^"]+)"', section))
     allowed = {"nx-panel", "nx-stack", "nx-row", "nx-between", "nx-tight",
                "nx-muted", "nx-btn", "nx-btn-quiet", "nx-btn-primary",
-               "nx-note", "nx-field", "nx-input"}
+               "nx-note", "nx-field", "nx-input",
+               # V10 providers STAGE A inert structural hooks (2026-12-15): the
+               # pane root and the provider-list container. Styled only by the
+               # later STAGE B CSS slice; inert until then. No other new token.
+               "nx-v10-service-providers", "nx-v10-providers"}
     for entry in classes:
         for token in entry.split():
             assert token in allowed, token

@@ -311,3 +311,55 @@
 .nx .nx-v10-service-editor .nx-v10-selection-tray {position:static}
 }
 @media (prefers-reduced-motion:reduce) {.nx .nx-v10-service-editor .nx-btn {transition:none}}
+/* V10 provider workspace styles */
+/* Fourth adjudicated append (2026-12-15, V10 providers STAGE B): lands
+   after the service-editor segment; every byte above -- protected base,
+   public /status segment, adjudicated workspace tail, collection append
+   and editor append -- is untouched under both EOL custody contracts.
+   Real hooks only: root .nx-v10-service-providers, list .nx-v10-providers
+   and the five renderer-emitted row hooks .nx-v10-provider-row,
+   .nx-v10-provider-identity, .nx-v10-provider-library,
+   .nx-v10-provider-state, .nx-v10-provider-action. Intent: quiet header;
+   ONE neutral "Provider libraries" group (renderer-owned heading, no
+   fake My/Available groups); white list with quiet row dividers; desktop
+   three-track row (identity min-width:0, readable phase state, action);
+   <=900px stacks the row; <=520px keeps labels wrapping with no
+   horizontal-overflow intent. The root removes the pane's outer padding
+   and border ONLY within the provider root (permitted single-panel
+   collapse; no global override). Selected-row aria-current="true" sits
+   on the action node: dark action text plus the selected background --
+   never a wrapper indicator. Phase state is neutral (no green-connected
+   CSS policy; tone stays with the existing state text tokens). Metadata
+   keeps the existing muted font and line height; the About disclosure
+   stays quiet native details; the Manual import header button keeps the
+   canonical nx-btn treatment. No sprite, fake brand, metrics, catalogue
+   or account claims. Canonical tokens only: no redefinitions, no raw
+   hex, no external resources, no id selectors. Geometry, wrapping and
+   the 44px targets are source intent, not render acceptance (H9 held). */
+.nx .nx-v10-service-providers {padding:0;border:0;background:none;min-width:0}
+.nx .nx-v10-service-providers > .nx-row {flex-wrap:wrap;min-width:0}
+.nx .nx-v10-service-providers > .nx-row .nx-btn {min-width:0;min-height:var(--nx-control);white-space:normal}
+.nx .nx-v10-service-providers > .nx-row .nx-btn:focus-visible {outline:3px solid var(--nx-focus);outline-offset:3px}
+.nx .nx-v10-service-providers > .nx-note {min-width:0}
+.nx .nx-v10-service-providers .nx-v10-providers {display:grid;gap:var(--nx-space-4);min-width:0;background:var(--nx-surface);border:1px solid var(--nx-line);border-radius:var(--nx-radius-lg);padding:var(--nx-space-4)}
+.nx .nx-v10-service-providers .nx-v10-providers h3 {font-size:var(--nx-type-body);font-weight:650;color:var(--nx-text);min-width:0}
+.nx .nx-v10-service-providers .nx-v10-provider-row {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:start;gap:var(--nx-space-3);min-width:0;padding-block:var(--nx-space-3);border-top:1px solid var(--nx-line)}
+.nx .nx-v10-service-providers .nx-v10-provider-row:first-of-type {border-top:0;padding-block-start:0}
+.nx .nx-v10-service-providers .nx-v10-provider-identity {min-width:0;overflow-wrap:anywhere}
+.nx .nx-v10-service-providers .nx-v10-provider-identity > span {font-weight:650;color:var(--nx-navy);min-width:0}
+.nx .nx-v10-service-providers .nx-v10-provider-library {font-size:var(--nx-type-sm);line-height:1.5;min-width:0;overflow-wrap:anywhere}
+.nx .nx-v10-service-providers .nx-v10-provider-state {min-width:0;overflow-wrap:anywhere}
+.nx .nx-v10-service-providers .nx-v10-provider-action {min-width:0;justify-self:end}
+.nx .nx-v10-service-providers .nx-v10-provider-action .nx-btn {min-width:0;min-height:var(--nx-control);white-space:normal}
+.nx .nx-v10-service-providers .nx-v10-provider-action .nx-btn[aria-current="true"] {color:var(--nx-action);background:var(--nx-selected);font-weight:650}
+.nx .nx-v10-service-providers .nx-v10-provider-action .nx-btn:focus-visible {outline:3px solid var(--nx-focus);outline-offset:3px}
+.nx .nx-v10-service-providers .nx-field {max-width:var(--nx-form-max);min-width:0}
+.nx .nx-v10-service-providers > details summary {min-height:var(--nx-control)}
+.nx .nx-v10-service-providers > details > p {font-size:var(--nx-type-sm);color:var(--nx-muted);min-width:0}
+@media (max-width:900px) {
+.nx .nx-v10-service-providers .nx-v10-provider-row {grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px) {
+.nx .nx-v10-service-providers > .nx-row .nx-btn {flex:1 1 auto;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce) {.nx .nx-v10-service-providers .nx-btn {transition:none}}
