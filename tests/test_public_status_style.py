@@ -37,6 +37,21 @@ data to make a hash pass. The contract is chosen from the file's consistent
 whole-file EOL form; raw bytes are validated against it BEFORE any decode;
 bare-CR or mixed forms have no contract and are rejected. Windows-qualified
 static proof only — not Linux runtime approval.
+
+Control-collection adjudication (2026-12-15, append-only): the second
+adjudicated append (``/* V10 control collection styles */``) lands after the
+protected base. The ``total_len``/``total_sha256`` literals above are
+RE-SCOPED — UNCHANGED values, new meaning — as the PROTECTED_BASE prefix pin
+(bytes ``[0:base_len]``), not the new file EOF: ``_validate_custody``
+verifies the raw base prefix against those literals and the old
+prefix/head/public/service-workspace-tail pins exactly within it. The bytes
+appended after ``base_len`` are verified separately: the unique collection
+marker must sit exactly at the boundary, rules strictly scoped under
+``.nx .nx-v10-service-collection``, no token redefinition, no raw hex, no
+external resources, no empty junk tail. Both exact EOL representations carry
+the authorized append (POSITIVE fixtures); changed base, changed public
+segment, unscoped selectors, junk and mixed EOL forms are rejected
+(NEGATIVE fixtures). No blind normalization or hash update was performed.
 """
 import hashlib
 import re
@@ -60,14 +75,24 @@ AUTH_RULE_NEW = (b'.nx .nx-v10-item[aria-current="page"] '
 
 PUBLIC_MARK = "/* V10 public /status styling packet"
 TAIL_MARKER = b"/* V10 selected-service workspace styles */"
+COLLECTION_MARKER = b"/* V10 control collection styles */"
 
 # ---------------------------------------------------------------------------
-# Two exact EOL custody contracts (2026-12-15 portability correction).
+# Two exact EOL custody contracts (2026-12-15 portability correction,
+# re-scoped by the 2026-12-15 control-collection adjudication).
 #
 # LF   = git representation: index blob 3c9b625c..., 19127 bytes; the
 #        HEAD-committed head is 17398 bytes, an exact prefix of it.
 # CRLF = Windows working-tree representation: 19362 bytes on disk (both
 #        copies byte-identical); committed head 17616 bytes.
+#
+# base_len/base_sha256 are the PROTECTED_BASE prefix pin — the literals that
+# formerly described the whole file (total_len/total_sha256), with their
+# values UNCHANGED and their meaning re-scoped to bytes [0:base_len] so the
+# authorized control-collection append can land after the base without any
+# hash rewrite. All other literals (prefix, prefix-history, committed head,
+# public segment, adjudicated service-workspace tail) keep their exact
+# committed values and are validated within the base.
 #
 # Every literal below was computed programmatically from the ACTUAL binaries
 # (pin_gen.py, TEMP v10-service-eol-probe-20261215) — never hand-typed, never
@@ -77,8 +102,8 @@ TAIL_MARKER = b"/* V10 selected-service workspace styles */"
 
 CUSTODY_LF = {
     "name": "LF",
-    "total_len": 19127,
-    "total_sha256": "891de166a32ac5a8ac2624ac5e448d39cc7a8c6bfd0ad0970bc0b54f81bf2ac4",
+    "base_len": 19127,
+    "base_sha256": "891de166a32ac5a8ac2624ac5e448d39cc7a8c6bfd0ad0970bc0b54f81bf2ac4",
     "prefix_len": 6207,
     "prefix_sha256": "ff1a791fad685212915f8e549cbc977a98e45622820fff630a7f48c591007423",
     "hist_prefix_len": 6205,
@@ -92,8 +117,8 @@ CUSTODY_LF = {
 
 CUSTODY_CRLF = {
     "name": "CRLF",
-    "total_len": 19362,
-    "total_sha256": "19d8ad91910f441fdcc0d825a5d1a16129036aee22c0b200bc166b39b6047ccf",
+    "base_len": 19362,
+    "base_sha256": "19d8ad91910f441fdcc0d825a5d1a16129036aee22c0b200bc166b39b6047ccf",
     "prefix_len": 6289,
     "prefix_sha256": "54056d820c79c566de4e5e981d520a6fd7e3b2bcb2a8551b2d917773b8aebe6c",
     "hist_prefix_len": 6287,
@@ -134,22 +159,27 @@ def _custody_spec(data: bytes) -> dict:
 def _validate_custody(data: bytes, spec: dict) -> None:
     """Validate RAW bytes against the chosen contract — before any decode.
 
-    Exact byte checks only: total length/SHA, prefix, prefix-history boundary
-    and hash (the authorized rule reversed — the documented history
-    reconstruction, checked against its own exact pin), committed head,
-    public segment, append-only tail, and tail-marker uniqueness. No
-    data.replace is ever used to make a hash pass.
+    Exact byte checks only: the protected-base prefix (the former whole-file
+    total length/SHA pins, re-scoped — bytes [0:base_len] must equal the old
+    totals exactly), prefix, prefix-history boundary and hash (the authorized
+    rule reversed — the documented history reconstruction, checked against
+    its own exact pin), committed head, public segment, the adjudicated
+    service-workspace tail WITHIN the base, tail-marker uniqueness, and the
+    control-collection append AFTER the base (marker at the boundary, strict
+    scoped rules, no junk). No data.replace is ever used to make a hash pass.
     """
     def check(ok: bool, what: str) -> None:
         if not ok:
             raise CustodyError("%s custody mismatch: %s" % (spec["name"], what))
 
-    check(len(data) == spec["total_len"], "total length %d" % len(data))
-    check(hashlib.sha256(data).hexdigest() == spec["total_sha256"], "total SHA-256")
+    check(len(data) >= spec["base_len"], "file shorter than protected base (%d)" % len(data))
+    check(hashlib.sha256(data[:spec["base_len"]]).hexdigest() == spec["base_sha256"],
+          "protected-base SHA-256")
     check(len(data) >= spec["prefix_len"], "file shorter than prefix boundary")
     check(hashlib.sha256(data[:spec["prefix_len"]]).hexdigest() == spec["prefix_sha256"],
           "prefix SHA-256")
-    rebuilt = data.replace(AUTH_RULE_NEW, AUTH_RULE_OLD, 1)
+    base = data[:spec["base_len"]]
+    rebuilt = base.replace(AUTH_RULE_NEW, AUTH_RULE_OLD, 1)
     mark = PUBLIC_MARK.encode("utf-8")
     check(rebuilt.count(mark) == 1 and rebuilt.index(mark) == spec["hist_prefix_len"],
           "prefix-history boundary")
@@ -160,10 +190,50 @@ def _validate_custody(data: bytes, spec: dict) -> None:
           "committed-head SHA-256")
     check(hashlib.sha256(data[spec["prefix_len"]:spec["public_segment_end"]]).hexdigest()
           == spec["public_segment_sha256"], "public-segment SHA-256")
-    tail = data[spec["public_segment_end"]:]
+    tail = data[spec["public_segment_end"]:spec["base_len"]]
     check(len(tail) == spec["tail_len"], "tail length %d" % len(tail))
     check(hashlib.sha256(tail).hexdigest() == spec["tail_sha256"], "tail SHA-256")
     check(data.count(TAIL_MARKER) == 1, "tail marker not unique")
+    _validate_collection_append(data, spec, check)
+
+
+def _validate_collection_append(data: bytes, spec: dict, check) -> None:
+    """Validate the control-collection append after the protected base.
+
+    The append must start exactly at base_len with the unique collection
+    marker; rules are strictly scoped under ``.nx .nx-v10-service-`` (the
+    collection ancestor, ``.nx`` app-scope only), with no .ps10, no id
+    selectors, no token redefinitions, no raw hex, no external resources, no
+    empty selectors and no junk after the final rule. Uses the existing
+    _rules parser; failures raise CustodyError through check().
+    """
+    appended = data[spec["base_len"]:]
+    check(appended.startswith(COLLECTION_MARKER),
+          "control-collection append does not begin with its marker at the base boundary")
+    check(data.count(COLLECTION_MARKER) == 1, "collection marker not unique")
+    try:
+        text = appended.decode("utf-8")
+    except UnicodeDecodeError:
+        check(False, "control-collection append is not valid UTF-8")
+        return
+    check(".ps10" not in text, "public-segment selector leaked into the collection append")
+    stripped = _strip_comments(text)
+    check(not re.search(r"--[\w-]+\s*:", stripped), "custom-property definition in collection append")
+    check(not re.search(r"#[0-9a-fA-F]{3,8}\b", stripped), "raw hex in collection append")
+    for token in EXTERNAL_RESOURCES:
+        check(token not in text, "external resource in collection append: %s" % token)
+    check(stripped.count("{") == stripped.count("}"), "unbalanced braces in collection append")
+    rules = _rules(stripped)
+    check(rules, "collection append declares no rules")
+    for sel, _body in rules:
+        check(sel, "empty selector in collection append")
+        for part in sel.split(","):
+            part = part.strip()
+            check(part.startswith(".nx .nx-v10-service-"),
+                  "unscoped selector in collection append: %r" % part)
+            check("#" not in part, "id selector in collection append: %r" % part)
+    check(not stripped[stripped.rindex("}") + 1:].strip(),
+          "junk after the final rule in collection append")
 
 # Canonical tokens the public segment must resolve colours/layout through.
 CANONICAL_TOKENS = (
@@ -221,10 +291,17 @@ def _segment(data: bytes) -> str:
 
 
 def _fixture_pair():
+    """Both exact representations OF THE AUTHORIZED APPEND state: the CRLF
+    working-tree file and its CR-removed LF derivation, each validated against
+    its own contract (protected base + control-collection append). The LF
+    derivation is proven byte-exact against the LF contract's base literals
+    (computed from the actual git index blob), so no runtime git dependency
+    is needed; production assertions always validate raw exact bytes."""
     crlf = SRC_CSS.read_bytes()
     assert MIRROR_CSS.read_bytes() == crlf, "disk copies must be byte-identical"
     lf = crlf.replace(b"\r\n", b"\n")
     _validate_custody(lf, CUSTODY_LF)
+    _validate_custody(crlf, CUSTODY_CRLF)
     return lf, crlf
 
 
@@ -587,3 +664,71 @@ def test_adjudicated_tail_byte_identity():
     for token in EXTERNAL_RESOURCES:
         assert token not in text, f"external resource in tail: {token!r}"
     assert MIRROR_CSS.read_bytes() == data, "mirror must carry the identical tail"
+
+
+def test_collection_append_both_formats_authorized_positive():
+    """POSITIVE fixture (2026-12-15 control-collection adjudication): both
+    exact representations — the CRLF working-tree file and its CR-removed LF
+    derivation — each select their own contract by the whole-file EOL form,
+    validate against it, and carry the authorized append: the unique
+    collection marker sits exactly at the protected-base boundary and the
+    appended bytes pass the strict scoped-rule validation."""
+    lf, crlf = _fixture_pair()
+    for data, spec in ((lf, CUSTODY_LF), (crlf, CUSTODY_CRLF)):
+        assert _custody_spec(data) is spec, "whole-file EOL form must select its contract"
+        _validate_custody(data, spec)
+        assert len(data) > spec["base_len"], "the authorized append must be present"
+        assert data.count(COLLECTION_MARKER) == 1, "collection marker must be unique"
+        assert data[spec["base_len"]:].startswith(COLLECTION_MARKER), \
+            "collection marker must sit exactly at the protected-base boundary"
+
+
+def test_collection_append_negatives_are_rejected():
+    """NEGATIVE fixtures (2026-12-15 control-collection adjudication): a
+    changed protected base, a changed public segment inside it, an unscoped
+    selector in the append, trailing junk after the final rule, an empty
+    collection append, and a mixed whole-file EOL form are all rejected —
+    never normalized into a passing representation."""
+    lf, crlf = _fixture_pair()
+    spec = CUSTODY_CRLF
+
+    def rejected(mutated, target_spec=spec):
+        try:
+            _validate_custody(mutated, target_spec)
+        except CustodyError:
+            return
+        raise AssertionError("negative fixture was wrongly accepted")
+
+    # (a) changed base byte inside the prefix (below the collection marker).
+    off = _mutable_offset(crlf, 0, spec["prefix_len"])
+    mutated = bytearray(crlf)
+    mutated[off] ^= 0x01
+    assert _custody_spec(bytes(mutated)) is spec, "mutation must not change the EOL form"
+    rejected(bytes(mutated))
+
+    # (b) changed public-segment byte inside the protected base.
+    off = _mutable_offset(crlf, spec["prefix_len"], spec["public_segment_end"])
+    mutated = bytearray(crlf)
+    mutated[off] ^= 0x01
+    assert _custody_spec(bytes(mutated)) is spec, "mutation must not change the EOL form"
+    rejected(bytes(mutated))
+
+    # (c) unscoped selector in the collection append (public-body class).
+    junk = COLLECTION_MARKER + b"\r\n.ps10 .x {color:red}\r\n"
+    rejected(crlf[:spec["base_len"]] + junk)
+
+    # (d) trailing junk after the final rule in the append.
+    rejected(crlf[:spec["base_len"]] + crlf[spec["base_len"]:] + b"junk tail\r\n")
+
+    # (e) empty collection append: marker only, no rules.
+    rejected(crlf[:spec["base_len"]] + COLLECTION_MARKER + b"\r\n")
+
+    # (f) mixed whole-file EOL: one bare-LF line inside the CRLF append has
+    # no contract and is rejected before any base pin is consulted.
+    mixed = crlf + b"/* V10 control collection styles */\r\n.nx .nx-v10-service-x {display:block}\n"
+    try:
+        _custody_spec(mixed)
+    except CustodyError:
+        pass
+    else:
+        raise AssertionError("mixed whole-file EOL form must have no contract")

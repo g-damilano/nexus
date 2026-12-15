@@ -1,0 +1,80 @@
+{
+  "receipt": "docs/web-control-centre/v10-control-collection-20261215.md",
+  "evidence_dir": "docs/web-control-centre/evidence/v10-control-integration-20261215/",
+  "captured_utc": "2026-12-15",
+  "head": "85e1fefc048573df670630af652cd765d4cf5b19",
+  "branch": "feature/web-control-centre-v01",
+  "sha_encoding": "sha256, lowercase hex, over raw bytes; originals hashed pre-transform, derivatives hashed post-transform; length deltas in bytes",
+  "aliases": {
+    "<canonical-py312>": "canonical supported Python 3.12 install root (user path withheld; private Temp originals retain it)",
+    "<independent-session-temp>": "private Temp directory of the independent-review session; user path withheld; originals byte-intact, unstaged"
+  },
+  "files": [
+    {
+      "name": "canonical-124-run.txt",
+      "bytes": 967,
+      "sha256": "cc955456bed490faabd8f3db33342c6aeb12f907055cacbaa0966643b5bbe6f9",
+      "eol": "9 CRLF + 2 bare LF (preserved from original)",
+      "transform": "single occurrence of the literal install root replaced by <canonical-py312> (54 chars -> 17 chars; -37 B: 1004 -> 967); no content normalization",
+      "source": {
+        "path": "<independent-session-temp>/pytest-out-postfix.txt",
+        "sha256": "a686894237fea93b715ed046f19be733b2cd3547c9d7bf42ffdb37339bf447fc",
+        "bytes": 1004
+      }
+    },
+    {
+      "name": "canonical-124-native-exit.json",
+      "bytes": 863,
+      "sha256": "0375fa3615588c5a5803a17c8b08da85f676df30be21066d05a87c9da0c9ca68",
+      "eol": "23 CRLF, 0 bare LF",
+      "transform": "two occurrences of the JSON-escaped install root replaced by <canonical-py312> (61 chars -> 17 chars each; -88 B: 951 -> 863); no content normalization",
+      "source": {
+        "path": "<independent-session-temp>/pytest-native-exit-postfix.json",
+        "sha256": "f7f36ad4a454627f13fcd434ee6b7ff7499986dcaa515ac99dce048ee7c606fc",
+        "bytes": 951
+      }
+    },
+    {
+      "name": "harness-378-postfix.json",
+      "bytes": 280,
+      "sha256": "03254a822480a2dcb9de3f154b70d92ecf7f8faff137bf3efa6deba3f723ecba",
+      "eol": "9 CRLF, 0 bare LF",
+      "transform": "none; byte-exact copy (verified zero user-path matches)",
+      "source": {
+        "path": "<independent-session-temp>/harness-378-postfix.json",
+        "sha256": "03254a822480a2dcb9de3f154b70d92ecf7f8faff137bf3efa6deba3f723ecba",
+        "bytes": 280
+      }
+    },
+    {
+      "name": "harness-378-postfix-out-summary.txt",
+      "bytes": 1144,
+      "sha256": "7deb55fed1f672f475cebf07bf39ac5ff5a522ca05d77d10bee5d74b4c7d38f3",
+      "eol": "0 CRLF, 22 bare LF",
+      "transform": "selection/summarization only; the three quoted content lines are verbatim; no normalization",
+      "source": {
+        "path": "<independent-session-temp>/harness-378-postfix-out.txt",
+        "sha256": "038836a15ebc2716c9103eeb018cb062c386c0deca5d9ab9959ff3e4f0b5c7b6",
+        "bytes": 22335
+      }
+    },
+    {
+      "name": "relocation-fail-history-summary.txt",
+      "bytes": 5233,
+      "sha256": "c85bc9f4790fcabbc19b5fab63d0886e4dcca2bd5b30ee0ce8dbedc1e2de2fd4",
+      "eol": "0 CRLF, 83 bare LF",
+      "transform": "selection/summarization of the enumerated originals; the four FAIL lines are verbatim; no normalization",
+      "source": {
+        "path": "<independent-session-temp> (enumerated in-file: pytest-out.txt, pytest-native-exit.json, composition-diagnosis-out.txt, harness-378-out.txt, VERDICT.md, v10-neg-probe-before-fix.txt, pytest-out-postfix.txt, pytest-native-exit-postfix.json, composition-diagnosis-postfix-out.txt, harness-378-postfix-out.txt, harness-378-postfix.json, v10-postfix-315.txt, relocation-proof.py)",
+        "note": "all originals byte-intact, unstaged"
+      }
+    },
+    {
+      "name": "provenance.json",
+      "bytes": null,
+      "sha256": null,
+      "note": "this file; self-hash recorded in the pre-stage manifest, not self-referential"
+    }
+  ],
+  "exclusions": "No whole-TEMP or raw capture tree copied; producer raw evidence dirs (evidence/v10-control-collection-20261215/, evidence/v10-control-independent-20261215/) remain unstaged; logs, stash and parked native-replace files untouched."
+}

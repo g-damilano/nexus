@@ -29,18 +29,32 @@ function ok(condition, label) {
 }
 
 // ---------------------------------------------------------------- stub DOM
+// Stub fidelity fix (2026-12-15, V10 control-collection slice): the real DOM
+// keeps className and classList synchronized in BOTH directions, so a class
+// assigned directly to node.className (the app's element() helper) is visible
+// to later classList operations. This stub previously kept only the classList
+// set, so classList.add() silently dropped classes set via className (e.g. a
+// button built with "nx-btn" that then adds "nx-v10-service-name" would lose
+// "nx-btn"). refresh() re-parses className before every operation; sync() still
+// writes the merged set back. This makes the stub MORE faithful — no existing
+// assertion is weakened, and the pre-fix 315/315 run is re-verified below with
+// the same oracle.
 function makeClassList(node) {
   const set = new Set();
+  function refresh() {
+    for (const name of String(node.className || "").split(/\s+/).filter(Boolean)) set.add(name);
+  }
   return {
-    add(...names) { for (const n of names) set.add(n); sync(); },
-    remove(...names) { for (const n of names) set.delete(n); sync(); },
+    add(...names) { refresh(); for (const n of names) set.add(n); sync(); },
+    remove(...names) { refresh(); for (const n of names) set.delete(n); sync(); },
     toggle(name, force) {
+      refresh();
       const on = force === undefined ? !set.has(name) : Boolean(force);
       if (on) set.add(name); else set.delete(name);
       sync();
       return on;
     },
-    contains(name) { return set.has(name); },
+    contains(name) { refresh(); return set.has(name); },
   };
   function sync() { node.className = [...set].join(" "); }
 }
@@ -1247,6 +1261,227 @@ function navWrites() {
   ok(g("workspaceSelection") === "saved|svc-alpha",
     "14f: the selection survives the fixture restoration");
   ok(navWrites() === writes14, "14: section 14 sent no MUTATING requests of its own");
+
+  // -- 15. V10 control-collection behaviour slice (2026-12-15). Everything
+  //       below measures the ACTUAL mounted stub DOM: track order, mounted
+  //       health/cleanup/runtime labels, real name-button bindings, and the
+  //       pure-display search filter. No call spies: visibility means a real
+  //       child of the card, and text means the mounted text content. The
+  //       section ends signed out (like section 13g) so the harness leaves no
+  //       session behind.
+  ok(g("workspaceSelection") === "saved|svc-alpha", "15: entering from the 14f state with the saved selection");
+  const writes15 = navWrites();
+  railByText("Overview").click();
+  ok(g("workspaceSelection") === null && document.getElementById("services").hidden === false,
+    "15: the rail Overview entry clears the selection and shows the collection");
+  ok(document.activeElement === document.getElementById("control-title"),
+    "15: clearing the selection focuses the global control title");
+
+  // 15a. The status track is ACTUALLY mounted: every card carries the fixed
+  //      identity/status/address/rule/actions/details order as direct children,
+  //      and the health, cleanup and runtime labels live inside the mounted
+  //      status track — never a detached build product.
+  const trackOf = (card, name) => card.childNodes.find((node) =>
+    node.nodeType === 1 && (node.className || "").split(/\s+/).includes(name));
+  const cardByLabel = (label) => overviewCards().find((card) => textOf(card).includes(label));
+  for (const card of overviewCards()) {
+    const shapes = card.childNodes.filter((node) => node.nodeType === 1).map((node) => {
+      const classes = (node.className || "").split(/\s+/);
+      if (node.tagName === "HR" && classes.includes("nx-rule")) return "rule";
+      return ["nx-v10-service-identity", "nx-v10-service-status", "nx-v10-service-address",
+        "nx-v10-service-actions", "nx-v10-service-details"].find((name) => classes.includes(name))
+        || `?${node.tagName}`;
+    });
+    ok(shapes.join(",") === "nx-v10-service-identity,nx-v10-service-status,nx-v10-service-address,"
+      + "rule,nx-v10-service-actions,nx-v10-service-details",
+    `15a: card "${textOf(card).slice(0, 24)}" mounts the six tracks in the fixed order`);
+  }
+  const alphaStatus = trackOf(cardByLabel("svc-alpha"), "nx-v10-service-status");
+  ok(Boolean(alphaStatus), "15a: the svc-alpha status track exists as a mounted child");
+  ok(Boolean(trackOf(cardByLabel("svc-alpha"), "nx-v10-service-address"))
+    && Boolean(trackOf(cardByLabel("svc-beta"), "nx-v10-service-address"))
+    && Boolean(trackOf(cardByLabel("svc-orphan"), "nx-v10-service-address"))
+    && Boolean(trackOf(cardByLabel("svc-alpha"), "nx-v10-service-actions"))
+    && Boolean(trackOf(cardByLabel("svc-beta"), "nx-v10-service-actions"))
+    && Boolean(trackOf(cardByLabel("svc-orphan"), "nx-v10-service-actions"))
+    && Boolean(trackOf(cardByLabel("svc-alpha"), "nx-v10-service-details"))
+    && Boolean(trackOf(cardByLabel("svc-beta"), "nx-v10-service-details"))
+    && Boolean(trackOf(cardByLabel("svc-orphan"), "nx-v10-service-details")),
+    "15a: identity, status, address, actions and details tracks are all mounted on real cards");
+  const alphaBadge = queryAll(alphaStatus, ".nx-state").find((node) => node.className.includes("nx-operational"));
+  ok(Boolean(alphaBadge) && alphaBadge.parentNode === alphaStatus,
+    "15a: the operational health badge is mounted inside the status track");
+  ok(Boolean(alphaBadge) && alphaBadge.dataset.healthPort === "9001",
+    "15a: the mounted badge carries the real health port");
+  ok(Boolean(alphaBadge) && textOf(alphaBadge).includes("Available · last observed request"),
+    "15a: the mounted badge states the real observed availability, not a green guess");
+  ok(textOf(alphaStatus).includes("Last request successful"),
+    "15a: the observed-success summary is mounted in the status track");
+  const betaStatus = trackOf(cardByLabel("svc-beta"), "nx-v10-service-status");
+  ok(queryAll(betaStatus, ".nx-state").some((node) => node.className.includes("nx-degraded")
+    && textOf(node).includes("Degraded · request incident")),
+    "15a: svc-beta mounts the degraded health badge from incident evidence");
+  ok(textOf(betaStatus).includes("Request incident"),
+    "15a: the degraded summary is explicit in the mounted status track, never green");
+  const orphanCard = cardByLabel("svc-orphan");
+  const orphanStatus = trackOf(orphanCard, "nx-v10-service-status");
+  ok(queryAll(orphanStatus, ".nx-state").some((node) => node.className.includes("nx-unknown")
+    && textOf(node).includes("Availability unknown · no fresh bound request")),
+    "15a: the runtime-only record mounts an unknown-state badge, never an invented health");
+  ok(textOf(orphanStatus).includes("No saved desired service. Process-local runtime record retained for review and cleanup."),
+    "15a: the runtime-only note is mounted inside the status track");
+  ok(textOf(cardByLabel("Legacy listener 9003")).includes("Availability unknown"),
+    "15a: the anonymous legacy card keeps its truthful unknown-availability summary");
+  // The cleanup label is mounted in the status track only while the control
+  // projection actually requires cleanup — and it disappears with the evidence.
+  route("/api/service-control", () => ({
+    ...controlFixture,
+    services: controlFixture.services.map((row) => row.service_id === "svc-beta"
+      ? { ...row, cleanup_required: true } : row),
+  }));
+  await call("refresh()");
+  const cleanupStatus = trackOf(cardByLabel("svc-beta"), "nx-v10-service-status");
+  ok(queryAll(cleanupStatus, ".nx-state").some((node) => textOf(node).includes("Cleanup required · retained intent must be reviewed")),
+    "15a: the cleanup label is mounted inside the status track when cleanup is required");
+  ok(textOf(cleanupStatus).includes("Cleanup required — review retained Stop"),
+    "15a: the cleanup summary is mounted beside the health evidence, not instead of it");
+  routes.set("/api/service-control", controlFixture);
+  await call("refresh()");
+  ok(!queryAll(trackOf(cardByLabel("svc-beta"), "nx-v10-service-status"), ".nx-state")
+    .some((node) => textOf(node).includes("Cleanup required")),
+    "15a: the cleanup label disappears when the restored evidence no longer requires cleanup");
+  // No fictitious metrics: the status track carries only the truthful summary,
+  // badge, conditional labels and notes — never latency, provider or KPI rows.
+  for (const card of overviewCards()) {
+    const status = trackOf(card, "nx-v10-service-status");
+    ok(!/latency|provider|KPI|throughput|mbps/i.test(textOf(status)),
+      "15a: the status track invents no latency, provider, throughput or KPI rows");
+  }
+
+  // 15b. Identity name is a control ONLY through the exact selectionKeys
+  //      binding the caller passed; ambiguous keys render plain headings.
+  const alphaName = queryAll(trackOf(cardByLabel("svc-alpha"), "nx-v10-service-identity"), "button")
+    .find((node) => node.classList.contains("nx-v10-service-name"));
+  ok(Boolean(alphaName) && textOf(alphaName).trim() === "svc-alpha",
+    "15b: the svc-alpha name is a mounted name button, not a plain heading");
+  ok(Boolean(alphaName) && alphaName.dataset.presentationKey === JSON.stringify(["svc-alpha", 9001, "identity"]),
+    "15b: the name button carries its real identity presentation key");
+  alphaName.click();
+  ok(g("workspaceSelection") === "saved|svc-alpha" && g("navDestination") === "services",
+    "15b: clicking the name selects exactly the key the caller bound");
+  ok(document.activeElement === document.getElementById("control-service-title"),
+    "15b: name selection focuses the scoped service title");
+  const scopedStatus = trackOf(scopedCards()[0], "nx-v10-service-status");
+  ok(Boolean(scopedStatus) && queryAll(scopedStatus, ".nx-state").some((node) => node.className.includes("nx-operational")),
+    "15b: the scoped card is the SAME builder — the status track is mounted there too");
+  railByText("Overview").click();
+  ok(document.getElementById("services").hidden === false, "15b: returning to the collection keeps the grid mounted");
+  const orphanName = queryAll(trackOf(cardByLabel("svc-orphan"), "nx-v10-service-identity"), "button")
+    .find((node) => node.classList.contains("nx-v10-service-name"));
+  ok(Boolean(orphanName) && orphanName.dataset.presentationKey === JSON.stringify(["svc-orphan", 9004, "identity"]),
+    "15b: the runtime-only name button binds its runtime key");
+  orphanName.click();
+  ok(g("workspaceSelection") === "runtime|svc-orphan", "15b: the runtime-only name selects the runtime key");
+  railByText("Overview").click();
+  const legacyCard = cardByLabel("Legacy listener 9003");
+  const legacyName = queryAll(trackOf(legacyCard, "nx-v10-service-identity"), "button")
+    .find((node) => node.classList.contains("nx-v10-service-name"));
+  ok(Boolean(legacyName) && legacyName.dataset.presentationKey === JSON.stringify([null, 9003, "identity"]),
+    "15b: the unique anonymous legacy name button binds its legacy key");
+  legacyName.click();
+  ok(g("workspaceSelection") === "legacy|9003", "15b: the legacy name selects the legacy key");
+  railByText("Overview").click();
+  const ambiguousCards = overviewCards().filter((card) => textOf(card).includes("Legacy listener 9005"));
+  ok(ambiguousCards.length === 2, "15b: both duplicate-port cards are present in the collection");
+  // The stub tag selector only matches purely alphabetic names, so the plain
+  // heading is inspected directly instead of queried as "h3".
+  ok(ambiguousCards.every((card) => {
+    const identity = trackOf(card, "nx-v10-service-identity");
+    const titleBox = identity ? identity.childNodes.find((node) => node.tagName === "DIV") : null;
+    const headings = titleBox ? titleBox.childNodes.filter((node) => node.nodeType === 1 && node.tagName === "H3") : [];
+    return queryAll(identity, "button").length === 0
+      && headings.length === 1 && textOf(headings[0]).trim() === "Legacy listener 9005";
+  }), "15b: ambiguous identity renders a plain heading — no button, no other-object selection");
+  // The busy guard: while busy, the name button never changes the selection.
+  call("setBusy(true)");
+  alphaName.click();
+  ok(g("workspaceSelection") === null, "15b: a name click while busy never changes the selection");
+  call("setBusy(false)");
+
+  // 15c. Search is a pure display filter: service-id substring, port substring
+  //      and exact endpoint id — and it mutates NOTHING underneath.
+  const searchInput = document.getElementById("service-search");
+  ok((searchInput.listeners.get("input") || []).length === 1,
+    "15c: exactly one search input listener is wired");
+  const railCount = railButtons().length;
+  const snapshotBefore = JSON.stringify(g("snapshot"));
+  const controlBefore = JSON.stringify(g("controlProjection"));
+  const selectionBefore = g("workspaceSelection");
+  const callsBefore = apiCalls.length;
+  const typeSearch = (value) => {
+    searchInput.value = value;
+    for (const handler of searchInput.listeners.get("input") || []) handler({ target: searchInput });
+  };
+  typeSearch("svc-beta");
+  ok(overviewCards().length === 1 && textOf(overviewCards()[0]).includes("svc-beta"),
+    "15c: the id substring narrows the grid to the matching service only");
+  ok(!textOf(document.getElementById("services")).includes("svc-alpha"),
+    "15c: non-matching services leave the visible grid");
+  ok(document.getElementById("service-count").hidden === false
+    && textOf(document.getElementById("service-count")) === "Showing 1 of 6 service records. Search changes only what is displayed; selection, eligibility, drafts and retained runtime records are unchanged.",
+    "15c: the count states the visible/total truth for an id-substring search");
+  typeSearch("9002");
+  ok(overviewCards().length === 1 && textOf(overviewCards()[0]).includes("svc-beta"),
+    "15c: the port substring matches the configured port");
+  typeSearch("NL-AMS-01");
+  ok(overviewCards().length === 1 && textOf(overviewCards()[0]).includes("svc-beta"),
+    "15c: an exact endpoint id matches case-insensitively");
+  typeSearch("de-fra-01");
+  ok(overviewCards().length === 2
+    && overviewCards().some((card) => textOf(card).includes("svc-alpha"))
+    && overviewCards().some((card) => textOf(card).includes("svc-orphan")),
+    "15c: an exact endpoint id matches every record bound to it — saved and runtime-only");
+  typeSearch("de-fra");
+  ok(overviewCards().length === 0, "15c: an endpoint SUBSTRING does not match — only exact endpoint ids");
+  ok(textOf(document.getElementById("services")).includes("No records match this search")
+    && textOf(document.getElementById("services")).includes("The saved configuration and retained runtime records are unchanged."),
+    "15c: an empty result states the filter, not an availability or configuration claim");
+  ok(!textOf(document.getElementById("services")).includes("No services configured")
+    && !textOf(document.getElementById("services")).includes("Saved configuration unavailable"),
+    "15c: a filtered-empty grid is never rendered as configuration-empty or unavailable");
+  ok(document.getElementById("service-count").hidden === false
+    && textOf(document.getElementById("service-count")) === "Showing 0 of 6 service records. Search changes only what is displayed; selection, eligibility, drafts and retained runtime records are unchanged.",
+    "15c: the empty-result count is truthful about visible versus total");
+  typeSearch("");
+  ok(overviewCards().length === 6 && document.getElementById("service-count").hidden === true
+    && textOf(document.getElementById("service-count")) === "",
+    "15c: clearing the search restores every card and hides the count");
+  ok(apiCalls.length === callsBefore, "15c: search renders from local state — zero HTTP of any kind");
+  ok(railButtons().length === railCount, "15c: the object rail is untouched by the search");
+  ok(g("workspaceSelection") === selectionBefore, "15c: the selection is untouched by the search");
+  ok(JSON.stringify(g("snapshot")) === snapshotBefore && JSON.stringify(g("controlProjection")) === controlBefore,
+    "15c: snapshot and control projection are untouched by the search");
+  // Search never widens eligibility: the ambiguous cards stay headings.
+  typeSearch("9005");
+  ok(overviewCards().length === 2 && overviewCards().every((card) =>
+    queryAll(trackOf(card, "nx-v10-service-identity"), "button").length === 0),
+    "15c: filtering to the ambiguous port never turns ambiguous identities into controls");
+  typeSearch("");
+
+  // 15d. The scoped Overview reuses the same builder: selecting from the rail
+  //       shows one card whose content equals the collection card's content.
+  railByText("svc-alpha").click();
+  ok(scopedCards().length === 1 && textOf(scopedCards()[0]) === textOf(cardByLabel("svc-alpha")),
+    "15d: the scoped card is the same builder output as the collection card");
+  ok(Boolean(trackOf(scopedCards()[0], "nx-v10-service-status"))
+    && queryAll(trackOf(scopedCards()[0], "nx-v10-service-status"), ".nx-state").length >= 1,
+    "15d: the scoped card mounts the same status track with its health badge");
+
+  // 15e. Sign-out clears the session-bound search state completely.
+  call('signedOut("logout")');
+  ok(g("servicesSearchQuery") === "" && searchInput.value === "",
+    "15e: sign-out clears both the search state and the visible input value");
+  ok(navWrites() === writes15, "15: section 15 sent no MUTATING requests of its own");
 
   console.log(`\n${checks - failures}/${checks} assertions passed`);
   process.exit(failures === 0 ? 0 : 1);

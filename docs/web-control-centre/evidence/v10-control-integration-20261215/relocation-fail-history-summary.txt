@@ -1,0 +1,84 @@
+Relocation proof and fail-history summary - V10 control collection (2026-12-15)
+================================================================================
+
+All originals live in the private Temp of the independent-review session; they
+are NOT staged. User paths are aliased; see provenance.json for byte SHAs.
+
+## 1. The fail (preserved as history, not overwritten)
+
+Canonical 8-file safe_pytest run over the combined pre-fix working tree:
+  1 failed, 123 passed, native exit 1, "Offline guard blocked events: []".
+Single failure:
+  tests/test_management_composition.py::test_stage02_preserves_baseline_authority_function[servicePresentations-9d0c314b...]
+Mechanism (verified, not inferred): the frozen oracle pins the region from the
+start of servicePresentations to the start of the NEXT top-level function. The
+increment inserted serviceMatchesQuery between them, so the region hashed to
+  49ad0e41008834f1ff2f7c68aeda9e244c66efef0d8bd8661b914e1a791035ee
+instead of the pin
+  9d0c314b2cc36ee601aa6d58946cfb064527c8c1e1548f352ff11582bad393c1.
+The frozen function BODIES were byte-identical HEAD vs worktree
+(53ec8eb44ebb43f3 / 08b6ebbc99439e83 / f6706f5c87a2803f) and the other two
+regions (controlBlocker e87ab713..., requestControl 72c3de18...) were equal:
+a placement break only, not a body change. Pre-fix diagnosis: region length
+5112, contains serviceMatchesQuery: True.
+
+Also preserved: repo-harness negative probe before the DOM fix,
+  311/315 assertions passed, 4 FAIL, exit 1 (health-from-observation,
+  summary-reflects-observed-success and dependent cases).
+FAIL lines (verbatim):
+  FAIL svc-alpha scoped card shows operational health from fresh bound observation
+  FAIL scoped summary reflects observed success, not a green guess
+  FAIL svc-beta scoped card shows degraded health from fresh bound incident evidence
+  FAIL degraded summary is explicit, never green
+
+Originals (private Temp, byte-intact, NOT staged):
+  pytest-out.txt                  sha256 811d71b0c172e8326529809a490898bb1e46a04b71ba7b9d780c52c8b657390e  3344 B
+  pytest-native-exit.json         sha256 de69969a6b33b3b5ab04e8db673f2854666ba62aa62daf70b15a76d48c32e29d  1834 B
+  composition-diagnosis-out.txt   sha256 24316575e81334e4f924ea71a735b1ee2411ba29bed5cbdd9e83f09ee1a30684   683 B
+  harness-378-out.txt             sha256 c89985a542f9917b7faa2cb458af104f4211568dd1c54eccd6680ca3085afceb 45432 B
+  VERDICT.md (FAIL)               sha256 0dcdfe374c573d06bc39f4b3d087eaad1cd34d0c7e7a1e921f074ce0dc927046  8067 B
+  v10-neg-probe-before-fix.txt    sha256 2aa9087450a7c54f9397e60c01c43ce7c249e9422b04077da2db7e772e9742b5 36008 B
+
+## 2. The fix: relocation-only, byte-proven
+
+The fix moved the contiguous block (4 comment lines + serviceMatchesQuery;
+11 lines, exactly 688 bytes, pure CRLF, unique marker) out of the pinned
+region, placing it after renderServices and before serviceCard.
+Reverse-move reconstruction (relocation-proof.py,
+sha256 0697f40b06c49fabc2333b43c38f19eeda56375ed56c5415da44c218b89202d1):
+removing the block at its post-fix position and reinserting it immediately
+before renderServices reproduces the pre-fix pin
+  4474895890dd2b122689f768ae656449a0113a173717678dea2381eeb4e417ff
+exactly - proving relocation-only, no other production edit.
+
+Post-fix state: app.js sha256
+  424978127b50a3c732bb2aac5d8ebf5aac2133f8d0bd968d10d732163296aa1c
+  (238771 B; src/nexus and nexus mirrors byte-identical).
+Post-fix diagnosis: region servicePresentations..renderServices length 4437,
+contains serviceMatchesQuery: False; all three region hashes equal HEAD
+(9d0c314b... / e87ab713... / 72c3de18...), bodies unchanged.
+
+## 3. Post-fix verification (cited; run in the separate independent session)
+
+  canonical 8-file run: 124 passed, native exit 0, guard "[]"
+    pytest-out-postfix.txt        sha256 a686894237fea93b715ed046f19be733b2cd3547c9d7bf42ffdb37339bf447fc 1004 B
+    pytest-native-exit-postfix.json sha256 f7f36ad4a454627f13fcd434ee6b7ff7499986dcaa515ac99dce048ee7c606fc 951 B
+    composition-diagnosis-postfix-out.txt sha256 a6e815d8af25b7c88607cf18cf563211cbf80b6ab84d43e967cefb8c7273765f 683 B
+  repo harness: 378/378 assertions passed, exit 0
+    harness-378-postfix-out.txt   sha256 038836a15ebc2716c9103eeb018cb062c386c0deca5d9ab9959ff3e4f0b5c7b6 22335 B
+    harness-378-postfix.json      sha256 03254a822480a2dcb9de3f154b70d92ecf7f8faff137bf3efa6deba3f723ecba  280 B
+  post-fix 315-assertion population: 315/315 passed, exit 0
+    v10-postfix-315.txt           sha256 6b5ed3adac2c1702d4a5d2d179585bf60ced06a6b135fee509c62efbb2443b03 36008 B
+
+## 4. Cohorts NOT re-run (pin-bound to the pre-relocation app hash)
+
+  409/409 independent probe run (exit 0) and 30/30 repair harness
+  (exit 0, MODE: current): cited, NOT re-run, NOT summed - their pins bind to
+  pre-fix app hash 4474895890...; the fix is placement-only and proven
+  byte-exact, so re-running is not claimed here.
+  52/68 portability checkpoint: not re-run, not summed.
+  Historical full-suite record (11 failed / 4979 passed / 8 skipped /
+  4 deselected at b5d39897) unchanged; no full-suite run in this slice.
+
+Transform: none beyond selection/summarization of the above; no content
+normalization; originals stay byte-intact in private Temp, unstaged.

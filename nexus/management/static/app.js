@@ -77,6 +77,12 @@ let controlView = "overview";
 // on sign-out. Runtime-only objects keep their own identity; nothing is
 // auto-selected when a selection stops being available.
 let workspaceSelection = null;
+// V10 control-collection search (slice 3, 2026-12-15): session-bound,
+// display-only state. It filters which records the collection grid displays —
+// never membership, action eligibility, the control projection, the workspace
+// selection, the draft or the read model (runtime cleanup records stay in it
+// and in the rail regardless of the query). It resets with the session.
+let servicesSearchQuery = "";
 // V10 nav presentation destination (slice 1): which rail destination the
 // operator is on — "control" (the overview and the services collection),
 // "services" (the saved/runtime collection, or the scoped context of the
@@ -218,6 +224,10 @@ function signedOut(reason = "expired") {
   $("return-to-selection").hidden = true;
   controlView = "overview";
   workspaceSelection = null;
+  // V10 collection search is session-bound too: no stale query survives the
+  // session, and the input is cleared with it.
+  servicesSearchQuery = "";
+  $("service-search").value = "";
   // V10 selected-service section state is session-bound too: no stale section
   // survives sign-out.
   workspaceTab = "overview";
@@ -1794,6 +1804,10 @@ function servicePresentations() {
 }
 function renderServices() {
   const root = $("services");
+  // The search input is display state only; keep it in sync with the
+  // session-bound query (sign-out clears both).
+  const searchInput = $("service-search");
+  if (searchInput.value !== servicesSearchQuery) searchInput.value = servicesSearchQuery;
   const active = root.contains(document.activeElement) ? document.activeElement : null;
   const focusKey = active?.dataset.presentationKey;
   const openDetails = new Set([...root.querySelectorAll("details[open][data-service-details-key]")]
@@ -1813,13 +1827,34 @@ function renderServices() {
   $("runtime-label").textContent = controlFresh && controlProjection.runtime_binding === "configured" ? "Lifecycle and passive request evidence" : "Runtime control unavailable";
   if (snapshot.unavailable) $("runtime-summary").append(element("p",
     "Saved configuration is unavailable, not empty. Retained runtime intent remains available for cleanup."));
+  // Display-only filtering: the query changes what this grid shows and
+  // nothing else. presentations/keys/rail/selection/draft/projection above and
+  // below are all computed from the unfiltered read model.
+  const query = servicesSearchQuery.trim().toLocaleLowerCase();
+  const keys = selectionKeys(presentations);
+  const visible = presentations.map((presentation, index) => ({presentation, index, key: keys[index]}))
+    .filter((entry) => serviceMatchesQuery(entry.presentation.service, query));
+  const count = $("service-count");
+  if (query) {
+    count.textContent = `Showing ${visible.length} of ${presentations.length} service records. Search changes only what is displayed; selection, eligibility, drafts and retained runtime records are unchanged.`;
+    count.hidden = false;
+  } else {
+    count.textContent = "";
+    count.hidden = true;
+  }
   if (!presentations.length) {
     const empty = element("div", undefined, "nx-panel nx-empty nx-tight");
     empty.append(element("h3", snapshot.unavailable ? "Saved configuration unavailable" : "No services configured"), element("p", snapshot.unavailable ? "Refresh evidence to recover desired services. An unavailable configuration is not proof that no runtime resources exist." : "Add a service to choose explicit endpoints and save a desired local listener. No VPN is started.", "nx-muted"));
     root.append(empty);
-  }
-  for (const [index, presentation] of presentations.entries()) {
-    root.append(serviceCard(presentation, index, openDetails, installationReasons, ""));
+  } else if (!visible.length) {
+    // An empty search result is not an availability or configuration claim.
+    const empty = element("div", undefined, "nx-panel nx-empty nx-tight");
+    empty.append(element("h3", "No records match this search"), element("p", "The saved configuration and retained runtime records are unchanged. Clear the search to see every record.", "nx-muted"));
+    root.append(empty);
+  } else {
+    for (const {presentation, index, key} of visible) {
+      root.append(serviceCard(presentation, index, openDetails, installationReasons, "", key));
+    }
   }
   renderAdvanced();
   renderObjectRail();
@@ -1831,28 +1866,62 @@ function renderServices() {
     else $("refresh").focus({preventScroll: true});
   }
 }
+// Display-only search matcher for the collection grid: service identity
+// (substring), port (substring) or an exact endpoint id. It never widens
+// eligibility and never re-derives identity — selection keys come from the
+// existing selectionKeys(presentations) binding, and the read model, rail,
+// draft and control projection are untouched by the query.
+function serviceMatchesQuery(service, query) {
+  if (!query) return true;
+  if (service.service_id && service.service_id.toLocaleLowerCase().includes(query)) return true;
+  if (String(service.port).includes(query)) return true;
+  return (service.endpoint_ids || []).some((id) => id.toLocaleLowerCase() === query);
+}
 // One service renderer, reused by the overview grid and the selected-service
 // scope. It owns the exact same evidence, blockers and actions; nothing is
 // duplicated or re-derived for the scoped view. idPrefix keeps DOM ids unique
 // between the hidden overview grid and the visible scoped body.
-function serviceCard(presentation, index, openDetails, installationReasons, idPrefix) {
+function serviceCard(presentation, index, openDetails, installationReasons, idPrefix, selectionKey = null) {
   const {service, control, observation} = presentation;
   const card = element("article", undefined, "nx-service");
-  const header = element("div", undefined, "nx-row");
-  const title = element("div", undefined, "nx-grow nx-tight");
-  title.append(element("h3", service.service_id || `Legacy listener ${service.port}`), element("p", service.region === "*" ? "Explicit endpoint set" : service.region, "nx-muted"));
-  header.append(icon("globe"), title);
-  card.append(header);
+  // Identity track. The name is a control only through the existing workspace
+  // selection path — selectWorkspaceObject with the exact selectionKeys
+  // binding passed by the caller. An ambiguous or unbound key is never a
+  // control, so it renders as a plain heading; no second eligibility
+  // algorithm exists here.
+  const identity = element("div", undefined, "nx-v10-service-identity");
+  const titleBox = element("div", undefined, "nx-grow nx-tight");
+  const name = service.service_id || `Legacy listener ${service.port}`;
+  if (selectionKey) {
+    const title = button(name, () => selectWorkspaceObject(selectionKey), undefined);
+    title.classList.add("nx-v10-service-name");
+    title.dataset.presentationKey = JSON.stringify([service.service_id || null, service.port, "identity"]);
+    titleBox.append(title);
+  } else {
+    titleBox.append(element("h3", name));
+  }
+  titleBox.append(element("p", service.region === "*" ? "Explicit endpoint set" : service.region, "nx-muted"));
+  identity.append(icon("globe"), titleBox);
+  card.append(identity);
+  // Connection-evidence track: the same badge, summaries and notes the card
+  // has always carried — nothing re-derived, nothing widened.
+  const status = element("div", undefined, "nx-v10-service-status");
   const conciseSummary = presentation.summary.replace(/ · availability unknown$/, "");
-  if (conciseSummary !== "Availability unknown") card.append(element("p", conciseSummary));
-  card.append(healthBadge(observation));
-  if (control?.cleanup_required) card.append(stateLabel("Cleanup required · retained intent must be reviewed", true));
-  if (!control) card.append(element("p", "Saved desired configuration · runtime lifecycle unknown", "nx-muted"));
-  if (service.runtimeOnly) card.append(element("p", "No saved desired service. Process-local runtime record retained for review and cleanup.", "nx-note"));
-  // The desired snapshot owns configured addresses, never a delayed status row.
-  // It does not establish an observed listener or request availability.
+  if (conciseSummary !== "Availability unknown") status.append(element("p", conciseSummary));
+  status.append(healthBadge(observation));
+  if (control?.cleanup_required) status.append(stateLabel("Cleanup required · retained intent must be reviewed", true));
+  if (!control) status.append(element("p", "Saved desired configuration · runtime lifecycle unknown", "nx-muted"));
+  if (service.runtimeOnly) status.append(element("p", "No saved desired service. Process-local runtime record retained for review and cleanup.", "nx-note"));
+  // The status track is mounted in the fixed identity/status/address/actions/
+  // details order: the health badge, cleanup label and runtime notes the track
+  // owns are part of the card, never a detached build product.
+  card.append(status);
+  // Configured-address track. The desired snapshot owns configured addresses,
+  // never a delayed status row; it does not establish an observed listener or
+  // request availability.
   const address = presentation.configuredAddress;
   const addressRow = element("div", undefined, "nx-row");
+  const addressTrack = element("div", undefined, "nx-v10-service-address");
   if (typeof address === "string" && address) {
     addressRow.append(element("p", address, "nx-mono nx-address"));
     addressRow.append(button("Copy configured address", async () => {
@@ -1861,12 +1930,13 @@ function serviceCard(presentation, index, openDetails, installationReasons, idPr
         message("Configured address copied. This does not test listener reachability.");
       } catch (_) { message("Copy unavailable. Select and copy the displayed configured address.", true); }
     }, "copy"));
-    card.append(addressRow);
-    card.append(element("p", "Configured address only — not an observed running listener", "nx-muted"));
-  } else card.append(element("p", `Configured port ${service.port} · address unavailable without bind-host evidence`, "nx-muted"));
-  card.append(element("p", service.endpoint_ids ? `${service.endpoint_ids.length} explicit endpoint${service.endpoint_ids.length === 1 ? "" : "s"} · connectivity unverified` : "Legacy regional membership · explicit migration not available here", "nx-muted"));
+    addressTrack.append(addressRow);
+    addressTrack.append(element("p", "Configured address only — not an observed running listener", "nx-muted"));
+  } else addressTrack.append(element("p", `Configured port ${service.port} · address unavailable without bind-host evidence`, "nx-muted"));
+  addressTrack.append(element("p", service.endpoint_ids ? `${service.endpoint_ids.length} explicit endpoint${service.endpoint_ids.length === 1 ? "" : "s"} · connectivity unverified` : "Legacy regional membership · explicit migration not available here", "nx-muted"));
+  card.append(addressTrack);
   card.append(element("hr", undefined, "nx-rule"));
-  const actions = element("div", undefined, "nx-row");
+  const actions = element("div", undefined, "nx-row nx-v10-service-actions");
   if (service.service_id && !service.runtimeOnly) {
     const configure = button("Configure", () => openEditor(service), "settings",
       presentation.summary === "Settings saved — not applied");
@@ -1902,14 +1972,14 @@ function serviceCard(presentation, index, openDetails, installationReasons, idPr
     for (const [reason, group] of localReasons) {
       const explanation = element("p", `${group.labels.join(" / ")}: ${reason}`, "nx-muted");
       explanation.id = group.id;
-      card.append(explanation);
+      actions.append(explanation);
     }
   }
   if (presentation.availability === "degraded") actions.append(button("Inspect service status", () => showMode("status", true)));
   for (const node of [...addressRow.querySelectorAll("button"), ...actions.querySelectorAll("button")]) node.dataset.presentationKey =
     JSON.stringify([service.service_id || null, service.port, node.dataset.controlAction || node.textContent]);
   card.append(actions);
-  const details = element("details");
+  const details = element("details", undefined, "nx-v10-service-details");
   const detailsKey = JSON.stringify([service.service_id || null,
     service.service_id ? null : service.port, "service-details"]);
   details.dataset.serviceDetailsKey = detailsKey;
@@ -3616,6 +3686,12 @@ $("resume-edit").addEventListener("click", () => resumeEditor());
 $("editor-library").addEventListener("click", () => openLibrary("editor"));
 $("editor-import").addEventListener("click", () => openLibrary("editor", true));
 $("library-open").addEventListener("click", () => openLibrary());
+// V10 collection search: display-only input. It re-renders the collection
+// grid from the session-bound query; nothing else changes.
+$("service-search").addEventListener("input", () => {
+  servicesSearchQuery = $("service-search").value;
+  renderServices();
+});
 $("settings-open").addEventListener("click", openSettings);
 $("settings-close").addEventListener("click", () => $("settings-dialog").close());
 $("settings-import").addEventListener("click", () => settingsLibrary("import"));

@@ -1,0 +1,23 @@
+Harness 378-assertion proof — sanitized summary derivative
+==========================================================
+
+Source (private Temp, NOT staged, byte-intact):
+  independent-review session output file "harness-378-postfix-out.txt"
+  sha256 038836a15ebc2716c9103eeb018cb062c386c0deca5d9ab9959ff3e4f0b5c7b6, 22335 bytes
+  (user path aliased; see provenance.json)
+
+Command: node docs/web-control-centre/option-b-workspace-harness-20261214.js
+Run at HEAD 85e1fefc048573df670630af652cd765d4cf5b19 with the post-fix working tree
+(app.js sha256 424978127b50a3c732bb2aac5d8ebf5aac2133f8d0bd968d10d732163296aa1c).
+
+Facts derived from the raw output:
+  FAIL lines:            0
+  Final summary line:    378/378 assertions passed
+  Native exit code:      0 (machine record: harness-378-postfix.json)
+
+Last three content lines of the raw output (verbatim):
+  pass 15d: the scoped card mounts the same status track with its health badge
+  pass 15e: sign-out clears both the search state and the visible input value
+  pass 15: section 15 sent no MUTATING requests of its own
+
+Transform: none beyond selection/summarization; no content normalization.

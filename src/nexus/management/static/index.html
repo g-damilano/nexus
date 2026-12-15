@@ -70,9 +70,15 @@
            <span class="nx-state nx-unknown"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-unknown"></use></svg><span id="runtime-label">Runtime control unavailable</span></span>
         </div>
         <div id="runtime-summary" class="nx-note">Saved configuration is desired intent only. Loading runtime binding evidence; service availability is unknown.</div>
-        <section id="services-collection" aria-labelledby="services-collection-title" hidden>
+        <section id="services-collection" class="nx-v10-service-collection" aria-labelledby="services-collection-title" hidden>
         <div class="nx-row nx-between"><div class="nx-tight"><h2 id="services-collection-title">Your services</h2><p class="nx-muted">Saved service configuration and retained runtime records for this installation. Select a service in the rail for its scoped context.</p></div><div class="nx-row"><button id="library-open" class="nx-btn nx-btn-quiet" type="button">VPN library</button><button id="add-service" class="nx-btn nx-btn-primary" type="button"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-plus"></use></svg>Add service</button></div></div>
-        <div id="services" class="nx-columns"></div>
+        <div class="nx-v10-service-toolbar">
+          <label class="nx-v10-service-search-label" for="service-search">Search services</label>
+          <input id="service-search" class="nx-input nx-v10-service-search" type="search" autocomplete="off" aria-describedby="service-count">
+          <span id="service-count" class="nx-muted" aria-live="polite" hidden></span>
+        </div>
+        <div class="nx-v10-service-header" aria-hidden="true"><span>Service</span><span>Connection evidence</span><span>Configured address</span><span>Actions</span></div>
+        <div id="services" class="nx-columns nx-v10-service-grid"></div>
         </section>
         </div>
         <section id="control-service" class="nx-stack" aria-labelledby="control-service-title" hidden>

@@ -233,3 +233,38 @@
 .nx .nx-v10-service-tabs .nx-btn:focus-visible {outline:3px solid var(--nx-focus);outline-offset:3px}
 .nx .nx-v10-service-panel {min-width:0}
 @media (prefers-reduced-motion:reduce) {.nx .nx-v10-service-tabs .nx-btn {transition:none}}
+/* V10 control collection styles */
+/* Second adjudicated append after the protected base (design tokens, V10
+   navigation shell, public /status packet, selected-service workspace tail -
+   bytes above are untouched; the base is 19362 CRLF / 19127 LF under the two
+   EOL custody contracts). Every selector here is scoped under
+   .nx-v10-service-collection (the services-collection ancestor) and carries
+   the .nx-v10-service namespace; .nx appears only as the app-scope ancestor.
+   Canonical tokens only: no redefinitions, no raw hex, no external resources,
+   no tab-strip overrides. The four-track row grid applies ONLY inside the
+   collection ancestor, so the selected-service Overview card keeps its
+   default stacked context. Track geometry, label wrapping and the 44px
+   control targets are source intent, not render acceptance (H9 held). */
+.nx .nx-v10-service-collection .nx-v10-service-toolbar {display:flex;flex-wrap:wrap;align-items:center;gap:var(--nx-space-2);min-width:0;margin-bottom:var(--nx-space-3)}
+.nx .nx-v10-service-collection .nx-v10-service-search-label {font-size:var(--nx-type-sm);font-weight:650;color:var(--nx-text);min-width:0;white-space:normal}
+.nx .nx-v10-service-collection .nx-v10-service-search {flex:1 1 160px;min-width:0;max-width:340px}
+.nx .nx-v10-service-collection .nx-v10-service-toolbar > .nx-muted {flex:1 0 100%;min-width:0}
+.nx .nx-v10-service-collection .nx-v10-service-header {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--nx-space-3);padding-inline:var(--nx-space-4);margin-bottom:var(--nx-space-2);font-size:var(--nx-type-xs);font-weight:650;color:var(--nx-muted);min-width:0}
+.nx .nx-v10-service-collection .nx-v10-service-grid {grid-template-columns:minmax(0,1fr)}
+.nx .nx-v10-service-collection .nx-service {grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
+.nx .nx-v10-service-collection .nx-service > .nx-rule {display:none}
+.nx .nx-v10-service-collection .nx-service > .nx-v10-service-details {grid-column:1/-1;min-width:0}
+.nx .nx-v10-service-collection .nx-v10-service-identity {display:flex;align-items:flex-start;gap:var(--nx-space-2);min-width:0;overflow-wrap:anywhere}
+.nx .nx-v10-service-collection .nx-v10-service-status {min-width:0;overflow-wrap:anywhere}
+.nx .nx-v10-service-collection .nx-v10-service-address {min-width:0;overflow-wrap:anywhere}
+.nx .nx-v10-service-collection .nx-v10-service-actions {min-width:0;overflow-wrap:anywhere}
+.nx .nx-v10-service-collection .nx-v10-service-name {justify-content:flex-start;min-width:0;white-space:normal;overflow-wrap:anywhere;font-weight:650;background:transparent;border-color:transparent;padding-inline:var(--nx-space-1)}
+.nx .nx-v10-service-collection .nx-v10-service-name:hover {background:var(--nx-canvas);border-color:var(--nx-line)}
+@media (max-width:900px) {
+.nx .nx-v10-service-collection .nx-v10-service-header {display:none}
+.nx .nx-v10-service-collection .nx-service {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px) {
+.nx .nx-v10-service-collection .nx-service {grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce) {.nx .nx-v10-service-collection .nx-btn {transition:none}}
