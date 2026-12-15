@@ -1,0 +1,153 @@
+{
+  "written_before_any_repo_write": true,
+  "head": "bd5fd2bf2a8a7e479b590f8ae9607809ea7721bd",
+  "branch": "feature/web-control-centre-v01",
+  "expected_head": "bd5fd2bf2a8a7e479b590f8ae9607809ea7721bd",
+  "expected_branch": "feature/web-control-centre-v01",
+  "whitelist": {
+    "src/nexus/management/static/app.js": {
+      "sha256": "34e3a56c02b36fcf7b42894cf59e111fcb6c6734aa21b0756899309f87fdd4dc",
+      "size": 240282,
+      "git_tracked_now": true,
+      "head_blob": "4a3ec89ff10dd056e251cfbbae4841f02875a704"
+    },
+    "src/nexus/management/static/index.html": {
+      "sha256": "500b00ad68fd0536e464a947beaadfae71dbebe35bc75517e2c639b18cacc546",
+      "size": 41119,
+      "git_tracked_now": true,
+      "head_blob": "b2e77563b1208724edf32e2a42f099c2c3cc94b1"
+    },
+    "src/nexus/management/static/style.css": {
+      "sha256": "0e445174308fa7c5e26893beff0a7e1cc8b54d69a103c72ad54bdab1c903191b",
+      "size": 26587,
+      "git_tracked_now": true,
+      "head_blob": "9db0b54b5ec2e52299714ec2c357d415a2997b26"
+    },
+    "nexus/management/static/app.js": {
+      "sha256": "34e3a56c02b36fcf7b42894cf59e111fcb6c6734aa21b0756899309f87fdd4dc",
+      "size": 240282,
+      "git_tracked_now": true,
+      "head_blob": "4a3ec89ff10dd056e251cfbbae4841f02875a704"
+    },
+    "nexus/management/static/index.html": {
+      "sha256": "500b00ad68fd0536e464a947beaadfae71dbebe35bc75517e2c639b18cacc546",
+      "size": 41119,
+      "git_tracked_now": true,
+      "head_blob": "b2e77563b1208724edf32e2a42f099c2c3cc94b1"
+    },
+    "nexus/management/static/style.css": {
+      "sha256": "0e445174308fa7c5e26893beff0a7e1cc8b54d69a103c72ad54bdab1c903191b",
+      "size": 26587,
+      "git_tracked_now": true,
+      "head_blob": "9db0b54b5ec2e52299714ec2c357d415a2997b26"
+    },
+    "tests/test_management_v10_endpoint_editor.py": {
+      "sha256": "59f6e782b21cae2e639767e5896686bf85dff0d712b66efe1b934bf4e7cfd58b",
+      "size": 20690,
+      "git_tracked_now": false,
+      "head_blob": ""
+    },
+    "tests/test_public_status_style.py": {
+      "sha256": "313d7396a5d9c406adc402badc6b4fa50e64f6c33500737254c69e39bd7aef89",
+      "size": 42628,
+      "git_tracked_now": true,
+      "head_blob": "efb94d959435d5262305e74e4fc7f3214a2f6144"
+    },
+    "docs/web-control-centre/option-b-workspace-harness-20261214.js": {
+      "sha256": "aac0b20943508e50e773880b294617790f8d2736502e6748c10b27a2488d53aa",
+      "size": 106876,
+      "git_tracked_now": true,
+      "head_blob": "6c20250b90e4ef1f6ae03ae3c7a2526194f34381"
+    },
+    "docs/web-control-centre/v10-endpoint-editor-20261215.md": {
+      "sha256": "e1c5d4296fdb3f33a92cd9f99ad7ea92af0cc570796eb755e70f95ab3626faef",
+      "size": 10383,
+      "git_tracked_now": false,
+      "head_blob": ""
+    },
+    "docs/web-control-centre/CURRENT-STATUS.md": {
+      "sha256": "a17dfb0762165aaa32a030358f929e1aed4c48a260870bba652915737c10865d",
+      "size": 379122,
+      "git_tracked_now": true,
+      "head_blob": "4236cef9e9e4bc34e0b9cd80417db7117930a7c1"
+    }
+  },
+  "evidence_dir": "docs/web-control-centre/evidence/v10-endpoint-integration-20261215",
+  "evidence_files": {
+    "docs/web-control-centre/evidence/v10-endpoint-integration-20261215/README.md": {
+      "sha256": "cb1039bdde948e5743f96c7c661363c422cc9bed16d53e756ace0cb1ee5c89a4",
+      "size": 4568
+    },
+    "docs/web-control-centre/evidence/v10-endpoint-integration-20261215/disk-verification.txt": {
+      "sha256": "39aba686f7704b907ae65f1338bb97ec168ceddda21d358abf480f7ec38d1bae",
+      "size": 3881
+    },
+    "docs/web-control-centre/evidence/v10-endpoint-integration-20261215/qualification-results.json": {
+      "sha256": "e4029ce1ff03c12aec2bd86fa6bbc49bbe79b52e0976c443f9d6d6088d6cb8c5",
+      "size": 2908
+    }
+  },
+  "note": "staging-plan.json itself is enumerated in the staged set but self-excluded from this hash list; staged-report.txt is generated after staging and kept in session-local temp (not staged) to avoid dirtying a staged file",
+  "explicitly_not_staged": [
+    "docs/web-control-centre/v10-endpoint-editor-stageb-20261215.md",
+    "nexus_debug.log",
+    "nexus_info.log",
+    "evidence dirs: native-replace*, v10-control-collection*",
+    "scripts/management_native_replace_transaction.py",
+    "any other untracked items outside whitelist"
+  ],
+  "refresh_20261215": {
+    "note": "written BEFORE the stage refresh; disk SHA-256 measured from disk at this moment",
+    "changed_owned_docs_restage": [
+      {
+        "path": "docs/web-control-centre/v10-endpoint-editor-20261215.md",
+        "sha256": "2fb944b101d16cd01475c7bbb6c4556b75e5bf23e20dc8b924ae3a8ac39a6056",
+        "size": 13880
+      },
+      {
+        "path": "docs/web-control-centre/CURRENT-STATUS.md",
+        "sha256": "728ded0c06d9c6800e747a85cb59c75e1a2144bd429a451fc296eb34a06a4476",
+        "size": 384335
+      },
+      {
+        "path": "docs/web-control-centre/evidence/v10-endpoint-integration-20261215/README.md",
+        "sha256": "e32d22cf1f402200c34ef1c543e4e3f165479db03e2c6bb31c1962ffec710abb",
+        "size": 6583
+      },
+      {
+        "path": "docs/web-control-centre/evidence/v10-endpoint-integration-20261215/qualification-results.json",
+        "sha256": "281099b3c02c5e172c5ba786c6f381a499b03d45ca7c6f6d0fac268f8f29831a",
+        "size": 7684
+      }
+    ],
+    "new_traces_restage": [
+      {
+        "path": "docs/web-control-centre/evidence/v10-endpoint-integration-20261215/canonical-329-trace.txt",
+        "sha256": "2ecbd33c157304acc9e59e3f55aadb37d78b76d37c799f9f48518abf2d0ec262",
+        "size": 2351
+      },
+      {
+        "path": "docs/web-control-centre/evidence/v10-endpoint-integration-20261215/canonical-native-command.json",
+        "sha256": "fd4c8a00651fa2a112c64fae54111aa1f1d97a68cdcf5c19df1ece7873041677",
+        "size": 2314
+      },
+      {
+        "path": "docs/web-control-centre/evidence/v10-endpoint-integration-20261215/repair-30-trace.txt",
+        "sha256": "7e27b9023ec2e3239b802804472bf84659e2814d9e0c1463f0cf6b14f4bf9d96",
+        "size": 2548
+      }
+    ],
+    "unchanged_retained": [
+      "docs/web-control-centre/evidence/v10-endpoint-integration-20261215/disk-verification.txt",
+      "docs/web-control-centre/option-b-workspace-harness-20261214.js",
+      "nexus/management/static/app.js",
+      "nexus/management/static/index.html",
+      "nexus/management/static/style.css",
+      "src/nexus/management/static/app.js",
+      "src/nexus/management/static/index.html",
+      "src/nexus/management/static/style.css",
+      "tests/test_management_v10_endpoint_editor.py",
+      "tests/test_public_status_style.py"
+    ]
+  }
+}

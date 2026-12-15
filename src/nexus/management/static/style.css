@@ -268,3 +268,46 @@
 .nx .nx-v10-service-collection .nx-service {grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce) {.nx .nx-v10-service-collection .nx-btn {transition:none}}
+/* V10 service editor layout styles */
+/* Third adjudicated append (2026-12-15, V10 endpoint-editor STAGE B): lands
+   after the control-collection segment; every byte above — protected base,
+   public /status segment, adjudicated service-workspace tail and the
+   collection append — is untouched under both EOL custody contracts. Layout
+   adapted from the provided design review reference (nexus-design-review-
+   v10.html): wide browse column + right selection tray, min-width:0 children,
+   sticky selection side on wide viewports, wrapping section navigation. Real
+   hooks only: root .nx-v10-service-editor, .nx-v10-editor-columns,
+   .nx-v10-editor-browse, .nx-v10-selection-tray, .nx-v10-section-nav. The
+   editor root overrides the .nx-form 680px measure (width:100%;
+   max-width:none) so the first fieldset is wide; the settings fieldset and
+   the review section keep a readable --nx-form-max measure. The section nav
+   is three real focus-jump buttons — aria-current="location" carries dark
+   action text with an underline; no step circles, no wizard chrome, no fake
+   progress. DOM order is preserved (endpoints before selected); no rule
+   hides fieldsets, selected members or disabled controls; the tray is
+   non-sticky when the layout stacks; no overlay and no sticky footer is
+   added. Canonical tokens only: no redefinitions, no raw hex, no external
+   resources, no sprite changes. Geometry, wrapping and the 44px targets are
+   source intent, not render acceptance (H9 held). */
+.nx .nx-v10-service-editor {width:100%;max-width:none;min-width:0}
+.nx .nx-v10-service-editor .nx-v10-section-nav {display:flex;flex-wrap:wrap;align-items:center;gap:var(--nx-space-2);min-width:0}
+.nx .nx-v10-service-editor .nx-v10-section-nav .nx-btn {min-width:0;min-height:var(--nx-control);white-space:normal;color:var(--nx-muted)}
+.nx .nx-v10-service-editor .nx-v10-section-nav .nx-btn:hover {background:var(--nx-canvas);color:var(--nx-text)}
+.nx .nx-v10-service-editor .nx-v10-section-nav .nx-btn[aria-current="location"] {color:var(--nx-action);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.nx .nx-v10-service-editor .nx-v10-section-nav .nx-btn:focus-visible {outline:3px solid var(--nx-focus);outline-offset:3px}
+.nx .nx-v10-service-editor .nx-v10-editor-columns {display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,30%);gap:var(--nx-space-5);align-items:start;min-width:0}
+.nx .nx-v10-service-editor .nx-v10-editor-columns > * {min-width:0}
+.nx .nx-v10-service-editor .nx-v10-editor-browse {display:grid;gap:var(--nx-space-3);align-content:start;min-width:0}
+.nx .nx-v10-service-editor .nx-v10-selection-tray {position:sticky;top:var(--nx-space-4);display:grid;gap:var(--nx-space-3);align-content:start;min-width:0;background:var(--nx-canvas);border:1px solid var(--nx-line);border-radius:var(--nx-radius);padding:var(--nx-space-4)}
+.nx .nx-v10-service-editor .nx-v10-selection-tray h3 {font-size:var(--nx-type-sm);font-weight:650;color:var(--nx-text)}
+.nx .nx-v10-service-editor .nx-v10-selection-tray .nx-review {display:grid;gap:var(--nx-space-2);min-width:0}
+.nx .nx-v10-service-editor .nx-v10-selection-tray .nx-review li {min-width:0;overflow-wrap:anywhere}
+.nx .nx-v10-service-editor .nx-v10-selection-tray .nx-btn {min-width:0;min-height:var(--nx-control);white-space:normal}
+.nx .nx-v10-service-editor .nx-v10-selection-tray .nx-btn:focus-visible {outline:3px solid var(--nx-focus);outline-offset:3px}
+.nx .nx-v10-service-editor > form {min-width:0}
+.nx .nx-v10-service-editor > form > fieldset:not(:first-of-type),.nx .nx-v10-service-editor > form > div[tabindex] {max-width:var(--nx-form-max);min-width:0}
+@media (max-width:900px) {
+.nx .nx-v10-service-editor .nx-v10-editor-columns {grid-template-columns:minmax(0,1fr)}
+.nx .nx-v10-service-editor .nx-v10-selection-tray {position:static}
+}
+@media (prefers-reduced-motion:reduce) {.nx .nx-v10-service-editor .nx-btn {transition:none}}

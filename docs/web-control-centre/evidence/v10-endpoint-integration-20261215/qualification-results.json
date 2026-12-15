@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-15",
+  "head": "bd5fd2bf2a8a7e479b590f8ae9607809ea7721bd",
+  "branch": "feature/web-control-centre-v01",
+  "scope": "docs-only staging fold for the combined endpoint-editor increment; no tests rerun, no source edits, no commit",
+  "disk_verification": {
+    "checks": 52,
+    "failures": 0,
+    "method": "read-only Python script; no test execution; results in disk-verification.txt"
+  },
+  "qualification_numbers_separate_never_merged": {
+    "canonical_14_file_population": {
+      "passed": 329,
+      "exit": 0,
+      "guard": []
+    },
+    "repo_harness_post_stage_b": {
+      "assertions_passed": "429/429",
+      "exit": 0
+    },
+    "legacy_repair_gate": {
+      "passed": 30,
+      "total": 30,
+      "exit": 0
+    },
+    "cited_not_rerun": {
+      "count": 495,
+      "source": "prior session-local temp evidence",
+      "rerun_here": false
+    },
+    "stage_a_receipt_figures_cited_unchanged": {
+      "baseline_6_file": 173,
+      "population_7_file": 192,
+      "new_file_alone": 19,
+      "composition_alone": 9,
+      "all_exit": 0,
+      "all_guard": []
+    }
+  },
+  "preserved_failures": {
+    "count": 10,
+    "families": [
+      "a02 projection",
+      "94-member package pins"
+    ],
+    "disposition": "preserved individually; retirement requires separate explicit authorization; no refreeze, no weakening, no waiver"
+  },
+  "finding_verdict_token_corruption": {
+    "artifact": "session-local combined independent verdict (temp, not staged)",
+    "defect": "two 62-character SHA tokens are invalid-length transcriptions (2 characters short each)",
+    "index_html": "middle window differs from disk pin (dfae71dbeb vs adfae71dbebe region)",
+    "editor_test": "clean 2-character deletion at offset 57 (7c) reproduces the token from the full-form disk pin",
+    "root_cause": "transcription defects in the temp review document, not disk drift",
+    "disk_corroboration": [
+      "Stage A independent verdict line 15 full 64-char index.html pin",
+      "Stage A receipt line 12 full-form pin",
+      "behavior evidence results.json post_sha256",
+      "two independent hash computations (PowerShell Get-FileHash and Python hashlib)"
+    ],
+    "authority": "the corrupted tokens carry no authority; the verdict substance (DONE source-only, H9 hold) is unchanged",
+    "retro_approval": false
+  },
+  "holds_stand": [
+    "H9 render",
+    "H12",
+    "H02",
+    "asset-503",
+    "native-prefix",
+    "Linux/runtime/live/GUI",
+    "full UI design acceptance"
+  ],
+  "producer_deviations_recorded_not_retro_approved": [
+    "broad-scope test run during stage B",
+    "git ls-remote executed under NO_NETWORK",
+    "extra stageb receipt document (untracked; deliberately not staged in this fold)"
+  ],
+  "privacy": "no user paths, no credentials, no raw captures in derivatives; user-path warning lines stripped from independent captures; originals remain in session-local temp, untracked",
+  "coordinator_refresh_20261215": {
+    "scope": "docs/evidence refresh only; source/test/CSS/harness NOT changed, NOT retested; no commit",
+    "privacy_ruling": {
+      "scope": "NEW UNCOMMITTED main receipt only (authored producer receipt); NOT old committed CURRENT prefix, NOT raw captures, NOT frozen/raw source",
+      "replacement_map": [
+        {
+          "literal_alias": "<DESIGN_ATTACHMENT>/",
+          "occurrences": 1,
+          "retained": "nexus-design-review-v10.html + full SHA-256 03ec8d94b485fff053719b834652e98be692fb48826ade078d26ca4d00f3475b + 539158 bytes"
+        }
+      ],
+      "before_sha256": "8d9b68838aa0f4c98c889c1f9829cdd3671df57c112ba16a6585dae86129b7de",
+      "after_sha256": "2fb944b101d16cd01475c7bbb6c4556b75e5bf23e20dc8b924ae3a8ac39a6056",
+      "authorization": "coordinator privacy ruling 2026-12-15 (narrow; substantive history, failures, deviations, provenance retained)"
+    },
+    "custody_copy": {
+      "file": "<SESSION_TEMP>/v10-endpoint-stage-20261215/receipt-pre-redaction-custody.bin",
+      "sha256": "8d9b68838aa0f4c98c889c1f9829cdd3671df57c112ba16a6585dae86129b7de",
+      "size": 13885
+    },
+    "canonical_trace": {
+      "derivative": "docs/web-control-centre/evidence/v10-endpoint-integration-20261215/canonical-329-trace.txt",
+      "sha256": "2ecbd33c157304acc9e59e3f55aadb37d78b76d37c799f9f48518abf2d0ec262",
+      "size": 2351,
+      "source_original_sha256": "f5c2771e50896244826772ec407fd56b248b8e5bed3356d42a0e20e2e061ad4f",
+      "source_size": 1231,
+      "source_encoding": "utf-8",
+      "transforms": [
+        "utf-8 decode",
+        "regex alias: operator python-installation prefix -> <PYTHON312>",
+        "utf-8 encode LF"
+      ],
+      "lines_retained": 12,
+      "argv_raw_captured": false
+    },
+    "native_command_receipt": {
+      "derivative_sha256": "fd4c8a00651fa2a112c64fae54111aa1f1d97a68cdcf5c19df1ece7873041677",
+      "size": 2314
+    },
+    "repair30_trace": {
+      "derivative_sha256": "7e27b9023ec2e3239b802804472bf84659e2814d9e0c1463f0cf6b14f4bf9d96",
+      "size": 2548,
+      "source_original_sha256": "b298f029c72c3c7b28fc6ff55c04aae3f40a6065f147eb7c52da8af3cda47e9a",
+      "source_size": 3808,
+      "source_encoding": "utf-16le",
+      "alias_hits": 0,
+      "exit": "0"
+    },
+    "harness429_provenance_only": {
+      "decision": "full raw NOT included (52082 bytes UTF-16LE, 431 lines - not 'small'); provenance recorded; originals byte-intact in session-local temp",
+      "capture": {
+        "file": "indep-harness-429.txt",
+        "sha256": "df83a13b365961747e9cbb6452da06f051f5b54f6e12dc3887e5b17bdd2f2f8c",
+        "size": 52082,
+        "encoding": "utf-16le"
+      },
+      "exit": {
+        "file": "indep-harness-429-exit.txt",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "value": "0"
+      },
+      "result_line": "429/429 assertions passed (final line of capture)"
+    },
+    "source_test_current_map_machine_measured": {
+      "src/nexus/management/static/app.js": {
+        "sha256": "34e3a56c02b36fcf7b42894cf59e111fcb6c6734aa21b0756899309f87fdd4dc",
+        "size": 240282
+      },
+      "src/nexus/management/static/index.html": {
+        "sha256": "500b00ad68fd0536e464a947beaadfae71dbebe35bc75517e2c639b18cacc546",
+        "size": 41119
+      },
+      "src/nexus/management/static/style.css": {
+        "sha256": "0e445174308fa7c5e26893beff0a7e1cc8b54d69a103c72ad54bdab1c903191b",
+        "size": 26587
+      },
+      "nexus/management/static/app.js": {
+        "sha256": "34e3a56c02b36fcf7b42894cf59e111fcb6c6734aa21b0756899309f87fdd4dc",
+        "size": 240282
+      },
+      "nexus/management/static/index.html": {
+        "sha256": "500b00ad68fd0536e464a947beaadfae71dbebe35bc75517e2c639b18cacc546",
+        "size": 41119
+      },
+      "nexus/management/static/style.css": {
+        "sha256": "0e445174308fa7c5e26893beff0a7e1cc8b54d69a103c72ad54bdab1c903191b",
+        "size": 26587
+      },
+      "tests/test_management_v10_endpoint_editor.py": {
+        "sha256": "59f6e782b21cae2e639767e5896686bf85dff0d712b66efe1b934bf4e7cfd58b",
+        "size": 20690
+      },
+      "tests/test_public_status_style.py": {
+        "sha256": "313d7396a5d9c406adc402badc6b4fa50e64f6c33500737254c69e39bd7aef89",
+        "size": 42628
+      },
+      "docs/web-control-centre/option-b-workspace-harness-20261214.js": {
+        "sha256": "aac0b20943508e50e773880b294617790f8d2736502e6748c10b27a2488d53aa",
+        "size": 106876
+      }
+    },
+    "malformed_verdict_tokens": "correctly unsupported; machine full-source proof (52 checks) stands; no blanket self-qualification",
+    "no_retro_approval": "pin-discrepancy finding and process deviations preserved without retro-approval"
+  }
+}

@@ -1560,6 +1560,7 @@ function endpointFocusKey() {
   const active = document.activeElement;
   if (active === $("endpoint-search")) return "search";
   return $("endpoints").contains(active) || $("selection-problems").contains(active)
+    || $("selection-review").contains(active)
     ? active.dataset.selectionKey : null;
 }
 function restoreEndpointFocus(key, reveal = false) {
@@ -1601,11 +1602,24 @@ function updateReview() {
     problemList.append(row);
   }
   $("selected-count").textContent = `${selected.length} endpoint${selected.length === 1 ? "" : "s"} selected`;
+  // The tray lists every exact draft member — including search-hidden,
+  // missing, stale and blocked ids — with the existing qualification text.
+  // Removal is per-id and explicit; nothing here is replaced or filtered.
   $("selection-review").replaceChildren();
   if (!selected.length) $("selection-review").append(element("li", "No endpoints selected."));
   for (const id of selected) {
-    const item = element("li", undefined, "nx-tight");
-    item.append(element("span", id), element("span", qualification(records.get(id)), "nx-muted"));
+    const item = element("li", undefined, "nx-row nx-between nx-tight");
+    const description = element("div", undefined, "nx-grow nx-tight");
+    description.append(element("span", id), element("span", qualification(records.get(id)), "nx-muted"));
+    const remove = button("Remove from draft", () => {
+      if (!draft) return;
+      draft.selected.delete(id);
+      draft.dirty = true;
+      renderEndpoints();
+    });
+    remove.dataset.selectionKey = `tray-remove:${id}`;
+    remove.setAttribute("aria-label", `Remove ${id} from selection tray`);
+    item.append(description, remove);
     $("selection-review").append(item);
   }
   const port = $("port").value;
@@ -3303,6 +3317,22 @@ $("editor-review-open").addEventListener("click", () => {
   $("editor-review").focus();
   $("editor-review").scrollIntoView({block: "start"});
 });
+// V10 editor section navigation: presentation-only focus/scroll targets.
+// Zero HTTP, no draft/selection/recovery writes. aria-current="location"
+// here is the only writer; the rail keeps its own aria-current="page".
+for (const id of ["editor-section-endpoints", "editor-section-settings", "editor-section-review"]) {
+  $(id).addEventListener("click", () => {
+    const target = $($(id).dataset.editorSectionTarget);
+    for (const sibling of ["editor-section-endpoints", "editor-section-settings", "editor-section-review"]) {
+      if (sibling === id) $(sibling).setAttribute("aria-current", "location");
+      else $(sibling).removeAttribute("aria-current");
+    }
+    if (target) {
+      target.focus();
+      target.scrollIntoView({block: "start"});
+    }
+  });
+}
 $("endpoint-search").addEventListener("input", renderEndpoints);
 // Batch state is confined to the existing Import task. No inventory-based
 // reconciliation, automatic retries, or second service/account writer.

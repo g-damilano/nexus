@@ -52,6 +52,22 @@ external resources, no empty junk tail. Both exact EOL representations carry
 the authorized append (POSITIVE fixtures); changed base, changed public
 segment, unscoped selectors, junk and mixed EOL forms are rejected
 (NEGATIVE fixtures). No blind normalization or hash update was performed.
+
+Editor-append adjudication (2026-12-15, append-only; V10 endpoint-editor
+STAGE B): the custody model extends from "EOF = protected base + collection
+append" to EXPLICIT REGISTERED SEGMENTS — the collection segment (required,
+marker exactly at the base boundary, root ``.nx .nx-v10-service-collection``)
+and the editor segment (optional, marker at a line start after the collection
+marker, root ``.nx .nx-v10-service-editor``). Each segment is validated
+separately with the existing ``_rules`` scanner: exact marker count and order,
+root scoping with no cross-root borrowing, no ``.ps10``, no id selectors, no
+token redefinition, no raw hex, no external resources, no trailing junk. The
+old collection bytes are untouched: ``[19362:22592]`` CRLF is preserved
+byte-exact (``4d78258f...``), the whole pre-append file is the exact CRLF
+prefix of the new file (``25d5a184...`` at 22592 bytes), and the HEAD LF blob
+(``2efdb4f6...`` at 22323 bytes) is the exact CR-removed derivation of that
+prefix. This extends the test's own ownership of the append ledger; it is not
+an H12 refreeze and no live/browser acceptance is claimed.
 """
 import hashlib
 import re
@@ -76,6 +92,7 @@ AUTH_RULE_NEW = (b'.nx .nx-v10-item[aria-current="page"] '
 PUBLIC_MARK = "/* V10 public /status styling packet"
 TAIL_MARKER = b"/* V10 selected-service workspace styles */"
 COLLECTION_MARKER = b"/* V10 control collection styles */"
+EDITOR_MARKER = b"/* V10 service editor layout styles */"
 
 # ---------------------------------------------------------------------------
 # Two exact EOL custody contracts (2026-12-15 portability correction,
@@ -165,8 +182,9 @@ def _validate_custody(data: bytes, spec: dict) -> None:
     rule reversed — the documented history reconstruction, checked against
     its own exact pin), committed head, public segment, the adjudicated
     service-workspace tail WITHIN the base, tail-marker uniqueness, and the
-    control-collection append AFTER the base (marker at the boundary, strict
-    scoped rules, no junk). No data.replace is ever used to make a hash pass.
+    registered append segments AFTER the base (collection required at the
+    boundary, editor optional at a line start, each strictly scoped to its own
+    root, no junk). No data.replace is ever used to make a hash pass.
     """
     def check(ok: bool, what: str) -> None:
         if not ok:
@@ -194,46 +212,78 @@ def _validate_custody(data: bytes, spec: dict) -> None:
     check(len(tail) == spec["tail_len"], "tail length %d" % len(tail))
     check(hashlib.sha256(tail).hexdigest() == spec["tail_sha256"], "tail SHA-256")
     check(data.count(TAIL_MARKER) == 1, "tail marker not unique")
-    _validate_collection_append(data, spec, check)
+    _validate_registered_appends(data, spec, check)
 
 
-def _validate_collection_append(data: bytes, spec: dict, check) -> None:
-    """Validate the control-collection append after the protected base.
+def _validate_segment(segment: bytes, root: str, check, what: str) -> None:
+    """Validate ONE registered append segment with the existing scanner.
 
-    The append must start exactly at base_len with the unique collection
-    marker; rules are strictly scoped under ``.nx .nx-v10-service-`` (the
-    collection ancestor, ``.nx`` app-scope only), with no .ps10, no id
-    selectors, no token redefinitions, no raw hex, no external resources, no
-    empty selectors and no junk after the final rule. Uses the existing
-    _rules parser; failures raise CustodyError through check().
+    ``root`` is the segment's exact selector root (``.nx .nx-v10-service-...``):
+    every rule selector must BE the root or be a strict descendant of it —
+    root-plus-space. A sibling hook of another registered segment is never
+    accepted by prefix coincidence. Also enforces: valid UTF-8, no ``.ps10``,
+    no custom-property definitions, no raw hex, no external resources,
+    balanced braces, at least one rule, no empty selectors, no id selectors,
+    and no junk after the final rule. Failures raise CustodyError via check().
+    """
+    try:
+        text = segment.decode("utf-8")
+    except UnicodeDecodeError:
+        check(False, "%s is not valid UTF-8" % what)
+        return
+    check(".ps10" not in text, "public-segment selector leaked into %s" % what)
+    stripped = _strip_comments(text)
+    check(not re.search(r"--[\w-]+\s*:", stripped),
+          "custom-property definition in %s" % what)
+    check(not re.search(r"#[0-9a-fA-F]{3,8}\b", stripped), "raw hex in %s" % what)
+    for token in EXTERNAL_RESOURCES:
+        check(token not in text, "external resource in %s: %s" % (what, token))
+    check(stripped.count("{") == stripped.count("}"), "unbalanced braces in %s" % what)
+    rules = _rules(stripped)
+    check(rules, "%s declares no rules" % what)
+    for sel, _body in rules:
+        check(sel, "empty selector in %s" % what)
+        for part in sel.split(","):
+            part = part.strip()
+            check(part == root or part.startswith(root + " "),
+                  "unscoped selector in %s: %r" % (what, part))
+            check("#" not in part, "id selector in %s: %r" % (what, part))
+    check(not stripped[stripped.rindex("}") + 1:].strip(),
+          "junk after the final rule in %s" % what)
+
+
+def _validate_registered_appends(data: bytes, spec: dict, check) -> None:
+    """Validate the registered append segments after the protected base.
+
+    Registered-segment model (STAGE B extension, 2026-12-15): the bytes after
+    ``base_len`` are segment 1 (control collection, REQUIRED — marker exactly
+    at the base boundary, root ``.nx .nx-v10-service-collection``) and
+    optionally segment 2 (service editor — marker unique in the file, at a line
+    start, strictly after the collection marker, root
+    ``.nx .nx-v10-service-editor``). Each segment is validated separately
+    against its OWN root; the old "everything after the base starts with the
+    collection marker" single-segment view is replaced, and no old collection
+    byte is reinterpreted. Marker order and uniqueness are checked before any
+    segment scan.
     """
     appended = data[spec["base_len"]:]
     check(appended.startswith(COLLECTION_MARKER),
           "control-collection append does not begin with its marker at the base boundary")
     check(data.count(COLLECTION_MARKER) == 1, "collection marker not unique")
-    try:
-        text = appended.decode("utf-8")
-    except UnicodeDecodeError:
-        check(False, "control-collection append is not valid UTF-8")
+    editor_off = appended.find(EDITOR_MARKER)
+    if editor_off == -1:
+        _validate_segment(appended, ".nx .nx-v10-service-collection", check,
+                          "control-collection append")
         return
-    check(".ps10" not in text, "public-segment selector leaked into the collection append")
-    stripped = _strip_comments(text)
-    check(not re.search(r"--[\w-]+\s*:", stripped), "custom-property definition in collection append")
-    check(not re.search(r"#[0-9a-fA-F]{3,8}\b", stripped), "raw hex in collection append")
-    for token in EXTERNAL_RESOURCES:
-        check(token not in text, "external resource in collection append: %s" % token)
-    check(stripped.count("{") == stripped.count("}"), "unbalanced braces in collection append")
-    rules = _rules(stripped)
-    check(rules, "collection append declares no rules")
-    for sel, _body in rules:
-        check(sel, "empty selector in collection append")
-        for part in sel.split(","):
-            part = part.strip()
-            check(part.startswith(".nx .nx-v10-service-"),
-                  "unscoped selector in collection append: %r" % part)
-            check("#" not in part, "id selector in collection append: %r" % part)
-    check(not stripped[stripped.rindex("}") + 1:].strip(),
-          "junk after the final rule in collection append")
+    check(appended.count(EDITOR_MARKER) == 1, "editor marker not unique")
+    check(editor_off >= len(COLLECTION_MARKER),
+          "editor marker must follow the collection marker")
+    check(appended[editor_off - 1:editor_off] == b"\n",
+          "editor marker must sit at a line start")
+    _validate_segment(appended[:editor_off], ".nx .nx-v10-service-collection", check,
+                      "control-collection append")
+    _validate_segment(appended[editor_off:], ".nx .nx-v10-service-editor", check,
+                      "service-editor append")
 
 # Canonical tokens the public segment must resolve colours/layout through.
 CANONICAL_TOKENS = (
@@ -667,12 +717,15 @@ def test_adjudicated_tail_byte_identity():
 
 
 def test_collection_append_both_formats_authorized_positive():
-    """POSITIVE fixture (2026-12-15 control-collection adjudication): both
-    exact representations — the CRLF working-tree file and its CR-removed LF
-    derivation — each select their own contract by the whole-file EOL form,
-    validate against it, and carry the authorized append: the unique
-    collection marker sits exactly at the protected-base boundary and the
-    appended bytes pass the strict scoped-rule validation."""
+    """POSITIVE fixture (2026-12-15 control-collection adjudication, extended
+    2026-12-15 for the STAGE B editor segment): both exact representations —
+    the CRLF working-tree file and its CR-removed LF derivation — each select
+    their own contract by the whole-file EOL form, validate against it, and
+    carry the authorized appends: the unique collection marker sits exactly at
+    the protected-base boundary, the unique editor marker sits at a line start
+    after it, and both segments pass their own strict scoped-rule validation.
+    The pre-STAGE-B state (collection segment only, no editor marker) remains
+    valid — the editor segment is optional in the ledger."""
     lf, crlf = _fixture_pair()
     for data, spec in ((lf, CUSTODY_LF), (crlf, CUSTODY_CRLF)):
         assert _custody_spec(data) is spec, "whole-file EOL form must select its contract"
@@ -681,6 +734,19 @@ def test_collection_append_both_formats_authorized_positive():
         assert data.count(COLLECTION_MARKER) == 1, "collection marker must be unique"
         assert data[spec["base_len"]:].startswith(COLLECTION_MARKER), \
             "collection marker must sit exactly at the protected-base boundary"
+        assert data.count(EDITOR_MARKER) == 1, "editor marker must be unique"
+        editor_off = data.index(EDITOR_MARKER)
+        assert editor_off > spec["base_len"], "editor marker must follow the base boundary"
+        assert data[editor_off - 1:editor_off] == b"\n", "editor marker must sit at a line start"
+        assert data[spec["base_len"]:editor_off].startswith(COLLECTION_MARKER), \
+            "the collection segment must precede the editor marker"
+    # The collection-only state (editor marker absent) still validates in both
+    # representations: the registered editor segment is optional.
+    collection_only = crlf[:crlf.index(EDITOR_MARKER)].rstrip()
+    assert EDITOR_MARKER not in collection_only, "collection-only state must carry no editor marker"
+    for data, spec in ((collection_only.replace(b"\r\n", b"\n"), CUSTODY_LF),
+                       (collection_only, CUSTODY_CRLF)):
+        _validate_custody(data, spec)
 
 
 def test_collection_append_negatives_are_rejected():
@@ -732,3 +798,29 @@ def test_collection_append_negatives_are_rejected():
         pass
     else:
         raise AssertionError("mixed whole-file EOL form must have no contract")
+
+    # --- STAGE B editor-segment negatives (2026-12-15) ---
+    editor_off = crlf.index(EDITOR_MARKER)
+
+    # (g) cross-root leak: the editor segment carries a collection-rooted
+    # rule — each segment is scoped to its OWN root, never borrowed.
+    wrong_root = (crlf[:editor_off] + EDITOR_MARKER +
+                  b"\r\n.nx .nx-v10-service-collection .nx-x {display:block}\r\n")
+    rejected(wrong_root)
+
+    # (h) editor marker duplicated (marker-count oracle).
+    rejected(crlf + b"\r\n" + EDITOR_MARKER + b"\r\n")
+
+    # (i) editor marker embedded mid-line (not at a line start).
+    embedded = crlf[:editor_off - 2] + EDITOR_MARKER + crlf[editor_off + len(EDITOR_MARKER):]
+    rejected(embedded)
+
+    # (j) unscoped selector inside the editor segment (no root at all).
+    unscoped_editor = (crlf[:editor_off] + EDITOR_MARKER +
+                       b"\r\n.nx-v10-editor-columns {display:grid}\r\n")
+    rejected(unscoped_editor)
+
+    # (k) public-body selector inside the editor segment.
+    public_editor = (crlf[:editor_off] + EDITOR_MARKER +
+                     b"\r\n.ps10 .ps-x {color:red}\r\n")
+    rejected(public_editor)

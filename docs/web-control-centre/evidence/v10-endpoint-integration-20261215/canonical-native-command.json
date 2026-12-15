@@ -1,0 +1,62 @@
+{
+  "kind": "native-command-receipt",
+  "run": "canonical safe_pytest, explicit 14 files",
+  "result": "329 passed in 1.51s",
+  "runner": "scripts/safe_pytest.py",
+  "interpreter": "<PYTHON312>/python.exe (Python 3.12.10)",
+  "pytest": "9.2.0",
+  "pytest_asyncio": "strict",
+  "venv": "none (direct interpreter invocation; safe_pytest usage line names .venv/Scripts/python)",
+  "offline_guard": "active",
+  "explicit_14_files": [
+    "tests/test_management_endpoint_workspace.py",
+    "tests/test_management_workspace.py",
+    "tests/test_management_conflict_workspace.py",
+    "tests/test_management_option_b_workspace.py",
+    "tests/test_management_v10_service_workspace.py",
+    "tests/test_management_v10_navigation.py",
+    "tests/test_public_status_style.py",
+    "tests/test_management_visual_contract.py",
+    "tests/test_management_composition.py",
+    "tests/test_management_v10_endpoint_editor.py",
+    "tests/test_management_option_b_scope.py",
+    "tests/test_management_library_workspace.py",
+    "tests/test_management_option_b_providers.py",
+    "tests/test_management_v10_control_collection.py"
+  ],
+  "file_count": 14,
+  "native_exit": 0,
+  "exit_source": {
+    "file": "indep-canonical-14-exit.txt",
+    "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "size": 3
+  },
+  "guard_blocked_events": [],
+  "guard_source_line": "Offline guard blocked events: [] (final line of indep-canonical-14.txt)",
+  "glyph_census": {
+    "lines": [
+      72,
+      72,
+      72,
+      72,
+      41
+    ],
+    "dots": 329,
+    "F": 0,
+    "FAILED_or_ERROR_lines": 0,
+    "source": "independent verdict section 5"
+  },
+  "capture": {
+    "file": "indep-canonical-14.txt",
+    "sha256": "f5c2771e50896244826772ec407fd56b248b8e5bed3356d42a0e20e2e061ad4f",
+    "size": 1231,
+    "encoding": "utf-8",
+    "byte_intact_original": true
+  },
+  "argv_raw_captured": false,
+  "argv_note": "raw argv NOT captured; command reconstructed from documented runner + explicit file list + interpreter (verdict section 5, receipt section 4). Labeled, not fabricated as a capture.",
+  "trace_derivative": {
+    "file": "docs/web-control-centre/evidence/v10-endpoint-integration-20261215/canonical-329-trace.txt",
+    "sha256": "2ecbd33c157304acc9e59e3f55aadb37d78b76d37c799f9f48518abf2d0ec262"
+  }
+}

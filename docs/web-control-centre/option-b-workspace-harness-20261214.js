@@ -59,6 +59,8 @@ function makeClassList(node) {
   function sync() { node.className = [...set].join(" "); }
 }
 
+// Records scrollIntoView calls from every stub element (additive, section 16).
+const scrollCalls = [];
 let elementCount = 0;
 function makeElement(tag) {
   const node = {
@@ -115,6 +117,12 @@ function makeElement(tag) {
       if (index >= 0) list.splice(index, 1);
     },
     focus() { document.activeElement = this; },
+    // Additive stub extension (2026-12-15, V10 endpoint-editor slice): the real
+    // DOM scrolls elements into view. Recording instead of dropping lets
+    // section 16 prove the editor section-nav targets are real scroll/focus
+    // destinations. No existing section clicks a scroll target, so no existing
+    // assertion changes.
+    scrollIntoView(options) { scrollCalls.push({ node: this, options }); },
     contains(target) {
       let current = target;
       while (current) {
@@ -1482,6 +1490,236 @@ function navWrites() {
   ok(g("servicesSearchQuery") === "" && searchInput.value === "",
     "15e: sign-out clears both the search state and the visible input value");
   ok(navWrites() === writes15, "15: section 15 sent no MUTATING requests of its own");
+
+  // -- 16. V10 endpoint-editor STAGE A behavior slice (2026-12-15). The real
+  //       editor markup (2-column browse + selection tray) and its
+  //       presentation-only section navigation are replayed through the mounted
+  //       stub DOM: the tray lists every exact draft member — including
+  //       search-hidden, missing and blocked ids — with the existing
+  //       qualification text, tray Remove deletes only that id, and the section
+  //       nav moves focus/aria-current with zero HTTP. Section 15 ended signed
+  //       out, so this section signs in through the REAL login-form submit
+  //       wiring first, and ends signed out again with the fixture routes
+  //       restored — the same state the harness would have ended in without
+  //       section 16. No existing assertion is weakened: every probe below is
+  //       new, and the pre-section-16 378/378 population is re-verified as-is.
+  const loginSubmit16 = nav("login-form").listeners.get("submit") || [];
+  ok(loginSubmit16.length === 1, "16: login-form has exactly one submit listener");
+  route("/api/login", () => ({ csrf: "csrf-section16", session: "sess-section16" }));
+  nav("token").value = "restored-admin-password";
+  await loginSubmit16[0]({ preventDefault() {} });
+  ok(g("session") === "sess-section16", "16: sign-in restores the session through the real form path");
+  const writes16 = navWrites(); // POST /api/login is counted; the probes must add none
+  railByText("svc-alpha").click();
+  ok(g("workspaceSelection") === "saved|svc-alpha", "16: svc-alpha is selected for the editor probes");
+  const body16 = document.getElementById("control-service-body");
+  const tab16 = (key) => [...body16.querySelectorAll('[role="tab"]')]
+    .find((node) => node.id === `workspace-tab-${key}`);
+  const panel16 = (key) => [...body16.querySelectorAll('[role="tabpanel"]')]
+    .find((node) => node.id === `workspace-panel-${key}`);
+  tab16("configuration").focus();
+  tab16("configuration").click();
+  ok(g("workspaceTab") === "configuration", "16: the configuration section is visible for the editor entry");
+  const edit16 = [...panel16("configuration").querySelectorAll("button")]
+    .find((node) => textOf(node).trim() === "Edit configuration");
+  ok(Boolean(edit16) && edit16.disabled === false, "16: the existing editor is offered for the saved service");
+  edit16.click();
+  ok(g("controlView") === "editor" && document.getElementById("editor").hidden === false,
+    "16: the real editor opens on the saved service");
+  ok(g("draft") && g("draft").values.service_id === "svc-alpha",
+    "16: the draft is bound to svc-alpha");
+  const calls16a = apiCalls.length;
+
+  // 16a. The tray lists the exact saved member with its existing qualification
+  //      text, a distinct selection key and its own aria-label.
+  const tray = document.getElementById("selection-review");
+  const trayItems = () => tray.childNodes.filter((node) => node.nodeType === 1);
+  ok(trayItems().length === 1 && textOf(trayItems()[0]).includes("de-fra-01")
+    && textOf(trayItems()[0]).includes("Profile valid — connectivity unverified"),
+    "16a: the tray shows the saved member with its existing qualification text");
+  ok(textOf(document.getElementById("selected-count")) === "1 endpoint selected",
+    "16a: the tray count states the exact member count");
+  const trayRemove = queryAll(tray, "button")
+    .find((node) => node.dataset.selectionKey === "tray-remove:de-fra-01");
+  ok(Boolean(trayRemove)
+    && trayRemove.getAttribute("aria-label") === "Remove de-fra-01 from selection tray",
+    "16a: the tray Remove carries its own selection key and aria-label");
+  ok(document.getElementById("selection-problems").hidden === true,
+    "16a: the problems section stays hidden for a clean valid draft");
+  ok(apiCalls.length === calls16a, "16a: the tray render issued zero HTTP of any kind");
+
+  // 16b. Browse selection grows the tray, and search-hidden members stay in the
+  //      tray: the browse list filters, the tray never does.
+  const browseKeys = () => new Set(queryAll(document.getElementById("endpoints"), "input")
+    .map((node) => node.dataset.selectionKey).filter(Boolean));
+  ok(browseKeys().has("endpoint:de-fra-01"), "16b: the saved member renders as a browse checkbox");
+  const expandNl = queryAll(document.getElementById("endpoints"), "button")
+    .find((node) => node.dataset.selectionKey === "expand:nl");
+  ok(Boolean(expandNl) && expandNl.disabled === false, "16b: the nl location can be expanded");
+  expandNl.click();
+  ok(browseKeys().has("endpoint:nl-ams-01"), "16b: the expanded location renders its endpoint checkbox");
+  const nlBox = queryAll(document.getElementById("endpoints"), "input")
+    .find((node) => node.dataset.selectionKey === "endpoint:nl-ams-01");
+  ok(Boolean(nlBox) && nlBox.disabled === false, "16b: the statically valid endpoint is selectable");
+  nlBox.checked = true;
+  for (const handler of nlBox.listeners.get("change") || []) handler({ target: nlBox });
+  ok(trayItems().length === 2
+    && textOf(document.getElementById("selected-count")) === "2 endpoints selected",
+    "16b: the tray and the count grow with the exact draft membership");
+  ok(trayItems().some((item) => textOf(item).includes("nl-ams-01")
+    && textOf(item).includes("Profile valid — connectivity unverified")),
+    "16b: the newly selected member appears in the tray with its qualification");
+  const endpointSearch = document.getElementById("endpoint-search");
+  ok((endpointSearch.listeners.get("input") || []).length === 1,
+    "16b: exactly one endpoint-search listener is wired");
+  const typeEndpointSearch = (value) => {
+    endpointSearch.value = value;
+    for (const handler of endpointSearch.listeners.get("input") || []) handler({ target: endpointSearch });
+  };
+  typeEndpointSearch("fra");
+  ok(browseKeys().has("endpoint:de-fra-01") && !browseKeys().has("endpoint:nl-ams-01"),
+    "16b: the search hides the non-matching endpoint from the browse list");
+  ok(trayItems().length === 2
+    && trayItems().some((item) => textOf(item).includes("nl-ams-01"))
+    && textOf(document.getElementById("selected-count")) === "2 endpoints selected",
+    "16b: the search-hidden member stays in the tray with its qualification");
+  ok(apiCalls.length === calls16a, "16b: the endpoint search rendered locally — zero HTTP");
+  typeEndpointSearch("");
+  ok(browseKeys().has("endpoint:de-fra-01") && browseKeys().has("endpoint:nl-ams-01"),
+    "16b: clearing the search restores both browse checkboxes");
+  ok(trayItems().length === 2, "16b: the tray is unchanged by clearing the search");
+
+  // 16c. Missing and blocked members: saved configuration and inventory are
+  //      overridden so the draft carries a missing id and a blocked id; the tray
+  //      keeps both with the existing qualification text, and tray Remove
+  //      deletes only that id — no auto replacement. Focus falls back to the
+  //      visible endpoint search when the removed tray control disappears.
+  route("/api/configuration", () => ({
+    revision: "rev-1",
+    services: [
+      { service_id: "svc-alpha", port: 9001, region: "*",
+        endpoint_ids: ["de-fra-01", "se-sto-99", "pl-waw-01"],
+        incarnation: "inc-a", desired_revision: 3, configured_address: "10.20.0.5:9001" },
+      { service_id: "svc-beta", port: 9002, region: "eu", endpoint_ids: ["nl-ams-01"],
+        incarnation: "inc-b", desired_revision: 1, configured_address: "10.20.0.6:9002" },
+      { port: 9003, region: "*", endpoint_ids: null },
+      { port: 9005, region: "*", endpoint_ids: null },
+      { port: 9005, region: "*", endpoint_ids: null },
+    ],
+  }));
+  route("/api/inventory", {
+    endpoints: [
+      { endpoint_id: "de-fra-01", region: "de", status: "static_valid", credential_requirement: "none" },
+      { endpoint_id: "nl-ams-01", region: "nl", status: "static_valid", credential_requirement: "none" },
+      { endpoint_id: "pl-waw-01", region: "pl", status: "blocked", credential_requirement: "none",
+        reasons: ["certificate expired"] },
+    ],
+  });
+  await call("refresh()");
+  const calls16c = apiCalls.length; // refresh() itself fetches the five fixtures
+  ok(g("draft") && g("draft").selected.has("de-fra-01") && g("draft").selected.has("nl-ams-01"),
+    "16c: refresh never replaces the draft membership");
+  document.getElementById("cancel-edit").click();
+  ok(g("draft") === null && g("controlView") === "overview",
+    "16c: cancel closes the dirty editor through the existing path");
+  const edit16c = [...panel16("configuration").querySelectorAll("button")]
+    .find((node) => textOf(node).trim() === "Edit configuration");
+  ok(Boolean(edit16c) && edit16c.disabled === false, "16c: the editor is offered again for the saved service");
+  edit16c.click();
+  ok(g("draft") && g("draft").selected.has("de-fra-01") && g("draft").selected.has("se-sto-99")
+    && g("draft").selected.has("pl-waw-01"),
+    "16c: the fresh draft carries the saved missing and blocked members");
+  ok(trayItems().length === 3
+    && trayItems().some((item) => textOf(item).includes("se-sto-99")
+      && textOf(item).includes("Missing profile — explicitly remove or replace this member"))
+    && trayItems().some((item) => textOf(item).includes("pl-waw-01")
+      && textOf(item).includes("Blocked — certificate expired")),
+    "16c: the tray keeps missing and blocked members with their existing qualification text");
+  ok(textOf(document.getElementById("selected-count")) === "3 endpoints selected",
+    "16c: the count includes every exact draft member");
+  ok(document.getElementById("selection-problems").hidden === false,
+    "16c: the problems section surfaces the missing and blocked members");
+  const trayRemoveSto = queryAll(tray, "button")
+    .find((node) => node.dataset.selectionKey === "tray-remove:se-sto-99");
+  ok(Boolean(trayRemoveSto)
+    && trayRemoveSto.getAttribute("aria-label") === "Remove se-sto-99 from selection tray",
+    "16c: the missing member's tray Remove has its own key and aria-label");
+  trayRemoveSto.focus();
+  ok(call("endpointFocusKey()") === "tray-remove:se-sto-99",
+    "16c: the focus-key registry recognises the selection tray");
+  trayRemoveSto.click();
+  ok(g("draft") && !g("draft").selected.has("se-sto-99")
+    && g("draft").selected.has("de-fra-01") && g("draft").selected.has("pl-waw-01"),
+    "16c: tray Remove deletes only that id — no automatic replacement");
+  ok(g("draft") && g("draft").dirty === true,
+    "16c: tray Remove marks the draft dirty through the existing semantics");
+  ok(trayItems().length === 2 && !trayItems().some((item) => textOf(item).includes("se-sto-99")),
+    "16c: the tray re-renders without the removed member");
+  ok(document.activeElement === endpointSearch,
+    "16c: focus falls back to the visible endpoint search after the tray control is gone");
+  ok(apiCalls.length === calls16c, "16c: the tray removal rendered locally — zero HTTP");
+
+  // 16d. Presentation-only section navigation: the three editor section buttons
+  //      move focus and aria-current="location" onto real in-editor targets,
+  //      scroll them into view, and touch nothing else. The stub does not parse
+  //      index.html, so the data-editor-section-target bindings and the initial
+  //      aria-current are set here exactly as the markup ships them.
+  const navButtons16 = ["editor-section-endpoints", "editor-section-settings", "editor-section-review"]
+    .map((id) => document.getElementById(id));
+  ok(navButtons16.every((node) => (node.listeners.get("click") || []).length === 1),
+    "16d: each section-nav button has exactly one click listener");
+  const navTargets16 = {
+    "editor-section-endpoints": "editor-section-endpoints-target",
+    "editor-section-settings": "editor-section-settings-target",
+    "editor-section-review": "editor-review",
+  };
+  for (const [id, target] of Object.entries(navTargets16)) {
+    document.getElementById(id).dataset.editorSectionTarget = target;
+  }
+  document.getElementById("editor-section-endpoints").setAttribute("aria-current", "location");
+  const draftBefore16d = g("draft");
+  const selectionBefore16d = g("workspaceSelection");
+  const controlViewBefore16d = g("controlView");
+  const scrollMark16d = scrollCalls.length;
+  const calls16d = apiCalls.length;
+  navButtons16[1].click();
+  ok(document.activeElement === document.getElementById("editor-section-settings-target"),
+    "16d: the Service settings nav focuses its real in-editor target");
+  ok(scrollCalls.length === scrollMark16d + 1
+    && scrollCalls[scrollCalls.length - 1].node === document.getElementById("editor-section-settings-target")
+    && scrollCalls[scrollCalls.length - 1].options.block === "start",
+    "16d: the Service settings nav scrolls its target into view");
+  ok(document.getElementById("editor-section-settings").getAttribute("aria-current") === "location"
+    && document.getElementById("editor-section-endpoints").getAttribute("aria-current") === null
+    && document.getElementById("editor-section-review").getAttribute("aria-current") === null,
+    "16d: aria-current=\"location\" moves to exactly the clicked section button");
+  ok(g("draft") === draftBefore16d && g("workspaceSelection") === selectionBefore16d
+    && g("controlView") === controlViewBefore16d,
+    "16d: the draft, selection and view are untouched by the section nav");
+  ok(apiCalls.length === calls16d, "16d: the section nav issued zero HTTP");
+  navButtons16[2].click();
+  ok(document.activeElement === document.getElementById("editor-review"),
+    "16d: the Review nav focuses the existing review section");
+  ok(document.getElementById("editor-section-review").getAttribute("aria-current") === "location"
+    && document.getElementById("editor-section-settings").getAttribute("aria-current") === null,
+    "16d: aria-current=\"location\" follows the clicked section button");
+  navButtons16[0].click();
+  ok(document.activeElement === document.getElementById("editor-section-endpoints-target"),
+    "16d: the Endpoints nav focuses the endpoints fieldset target");
+  ok(document.getElementById("editor-section-endpoints").getAttribute("aria-current") === "location"
+    && document.getElementById("editor-section-review").getAttribute("aria-current") === null,
+    "16d: aria-current=\"location\" returns to the Endpoints button");
+  ok(railButtons().every((node) => node.getAttribute("aria-current") !== "location"),
+    "16d: the rail never carries aria-current=\"location\" — page-level marking is untouched");
+
+  // 16e. Restore the fixture routes and end signed out — the same state the
+  //      harness would have ended in without section 16.
+  route("/api/configuration", () => configurationFixture());
+  route("/api/inventory", inventoryFixture);
+  route("/api/login", () => ({ csrf: "csrf-restore", session: "sess-restore" }));
+  call('signedOut("logout")');
+  ok(g("session") === "", "16e: sign-out clears the session again");
+  ok(navWrites() === writes16, "16: section 16 sent no MUTATING requests of its own");
 
   console.log(`\n${checks - failures}/${checks} assertions passed`);
   process.exit(failures === 0 ? 0 : 1);

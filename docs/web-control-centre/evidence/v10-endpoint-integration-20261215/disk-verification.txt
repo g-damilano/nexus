@@ -1,0 +1,55 @@
+verdict: PASS
+HEAD: bd5fd2bf2a8a7e479b590f8ae9607809ea7721bd
+branch: feature/web-control-centre-v01
+PASS HEAD matches expected :: bd5fd2bf2a8a7e479b590f8ae9607809ea7721bd
+PASS branch is feature/web-control-centre-v01 :: feature/web-control-centre-v01
+PASS index empty before staging
+PASS src/nexus/management/static/style.css size :: 26587
+PASS src/nexus/management/static/style.css sha256 :: 0e445174308fa7c5e26893beff0a7e1cc8b54d69a103c72ad54bdab1c903191b
+PASS nexus/management/static/style.css size :: 26587
+PASS nexus/management/static/style.css sha256 :: 0e445174308fa7c5e26893beff0a7e1cc8b54d69a103c72ad54bdab1c903191b
+PASS src/nexus/management/static/app.js size :: 240282
+PASS src/nexus/management/static/app.js sha256 :: 34e3a56c02b36fcf7b42894cf59e111fcb6c6734aa21b0756899309f87fdd4dc
+PASS nexus/management/static/app.js size :: 240282
+PASS nexus/management/static/app.js sha256 :: 34e3a56c02b36fcf7b42894cf59e111fcb6c6734aa21b0756899309f87fdd4dc
+PASS src/nexus/management/static/index.html size :: 41119
+PASS src/nexus/management/static/index.html sha256 :: 500b00ad68fd0536e464a947beaadfae71dbebe35bc75517e2c639b18cacc546
+PASS nexus/management/static/index.html size :: 41119
+PASS nexus/management/static/index.html sha256 :: 500b00ad68fd0536e464a947beaadfae71dbebe35bc75517e2c639b18cacc546
+PASS tests/test_public_status_style.py size :: 42628
+PASS tests/test_public_status_style.py sha256 :: 313d7396a5d9c406adc402badc6b4fa50e64f6c33500737254c69e39bd7aef89
+PASS tests/test_management_v10_endpoint_editor.py size :: 20690
+PASS tests/test_management_v10_endpoint_editor.py sha256 :: 59f6e782b21cae2e639767e5896686bf85dff0d712b66efe1b934bf4e7cfd58b
+PASS mirror byte-equal style.css
+PASS mirror byte-equal app.js
+PASS mirror byte-equal index.html
+PASS harness git hash matches 62e4a1d4 (raw or path-aware) :: 62e4a1d4d7f2f648eb2f27b9f47eedd4cf5756e9 / 62e4a1d4d7f2f648eb2f27b9f47eedd4cf5756e9
+PASS style.css EOL census 312/0/0 :: {'bytes': 26587, 'crlf': 312, 'lf_total': 312, 'bare_lf': 0, 'bare_cr': 0, 'cr_removed': 26275}
+PASS style prefix [0:22592] sha :: 25d5a1847d5341802b8cab7ecf75da062bd850b63584bf1394a54827f8ee5242
+PASS style base [0:19362] sha :: 19d8ad91910f441fdcc0d825a5d1a16129036aee22c0b200bc166b39b6047ccf
+PASS style CR-removed 26275 :: 26275
+PASS style prefix CR-removed 22323 :: 22323
+PASS style prefix CR-removed sha :: 2efdb4f63d6133444641224a933810f7d0d7487c8c0ac57089264a9d7c9e4069
+PASS HEAD style blob == prefix CR-removed :: 22323
+PASS style append [22592:26587] 3995 :: 3995
+PASS style append CR-removed 3952 :: 3952
+PASS style ends with } no trailing CRLF
+PASS marker tail starts with /* at offset 17616
+PASS marker tail unique :: count=1
+PASS marker collection starts with /* at offset 19362
+PASS marker collection unique :: count=1
+PASS marker editor starts with /* at offset 22594
+PASS marker editor unique :: count=1
+PASS region servicePresentations same as HEAD
+PASS region servicePresentations pin match :: 9d0c314b2cc36ee601aa6d58946cfb064527c8c1e1548f352ff11582bad393c1
+PASS region controlBlocker same as HEAD
+PASS region controlBlocker pin match :: e87ab7132570d82a56b3aa4ced3833d0cd72b9bf9d1181c1a918fe1fa9326978
+PASS region requestControl same as HEAD
+PASS region requestControl pin match :: 72c3de18bb46cc9880b6e3eab363cd6f1a821cffe95897c9565f051bc9319fb0
+PASS public style test IDs identical HEAD vs current (22) :: cur=22 head=22
+PASS endpoint editor test count 19 :: 19
+PASS no hunk intersects semantic band [410,634] :: []
+PASS harness numstat +238/-0 :: 238	0	docs/web-control-centre/option-b-workspace-harness-20261214.js
+PASS untracked preserved: docs/web-control-centre/v10-endpoint-editor-stageb-20261215.md
+PASS untracked preserved: docs/web-control-centre/evidence/v10-endpoint-editor-20261215/
+PASS untracked preserved: tests/test_management_v10_endpoint_editor.py

@@ -1,0 +1,24 @@
+CANONICAL 329-FILE SANITIZED TRACE (coordinator refresh 2026-12-15)
+Source: session-local independent temp capture <SESSION_TEMP>/v10-endpoint-independent-20261215/indep-canonical-14.txt
+Original: SHA-256 f5c2771e50896244826772ec407fd56b248b8e5bed3356d42a0e20e2e061ad4f, 1231 bytes, UTF-8, CRLF, 12 lines, BYTE-INTACT original
+Exit capture: indep-canonical-14-exit.txt, SHA-256 13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354, 3 bytes, value '0'
+Transform: UTF-8 decode -> operator python-installation prefix aliased to <PYTHON312> -> UTF-8 encode (LF). ALL warning, glyph-count and count lines retained verbatim; no line deleted.
+Run context (from independent verdict section 5 + receipt section 4; raw argv NOT captured - reconstructed, labeled):
+  runner: scripts/safe_pytest.py (explicit 14 files); interpreter <PYTHON312>/python.exe (Python 3.12.10, pytest 9.2.0, pytest-asyncio strict); no .venv; offline guard active.
+  glyph census (verdict): 72+72+72+72+41 = 329 dots, 0 F, zero FAILED/ERROR lines.
+--- BEGIN CAPTURE BODY (aliased) ---
+<PYTHON312>\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+........................................................................ [ 21%]
+........................................................................ [ 43%]
+........................................................................ [ 65%]
+........................................................................ [ 87%]
+.........................................                                [100%]
+329 passed in 1.51s
+Offline guard blocked events: []
+
+--- END CAPTURE BODY ---
+Native exit: 0 (capture above). Offline guard blocked events: [] (final capture line).
