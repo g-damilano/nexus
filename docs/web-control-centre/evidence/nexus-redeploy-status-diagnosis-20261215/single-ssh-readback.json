@@ -1,0 +1,123 @@
+﻿{
+ "backup_op_dir_basename": null,
+ "backup_roots": [],
+ "checks": {
+  "backup_op_dir_present": false,
+  "dropin_dir_exists": true,
+  "installed_matches_local_blob_all": true,
+  "installed_matches_wheel_all": true,
+  "package_identity_e777": false,
+  "port_8766_free": true,
+  "skipped_start_code_checks_failed": true,
+  "state_dir_exists": true,
+  "state_dir_uid_983": true,
+  "target_release_found": true,
+  "wheel_all_members_present": true,
+  "wheel_bytes_match_manifest_sha": true,
+  "wheel_sha_prefix_d5af": true,
+  "wheel_source_commit_exact": true
+ },
+ "dpkg": {
+  "status": "install ok installed",
+  "version": "0.1.0+candidate.b0d809e652e3"
+ },
+ "dropin_files": [
+  "lan-http-v1.conf"
+ ],
+ "installed_hashes": {
+  "nexus/management/bootstrap.py": "9b28dc544ad13c9508c0d7d5837dffe351a410256d4e46316943c54ae4657532",
+  "nexus/management/server.py": "ee3d5e2303fcaee9786d300c4727088e29f1f20e20ddf8a280f1eaee1e5104f8",
+  "nexus/management/static/app.js": "7feede708126e3e71441c01b80a2311be6696a7d9b9c4f6da74b74acf23cde7a",
+  "nexus/management/static/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+  "nexus/management/static/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+  "nexus/management/static/index.html": "c2206d4d4cba0c743f2af91474426c4e53693dccc4346dba4c28311d163319de",
+  "nexus/management/static/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+  "nexus/management/static/style.css": "0a7ec838c72e9b24ac70b226caeb98c85f7b98fb6cf4e369c8981ecd6be4da94",
+  "nexus/management/static/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+  "nexus/management/status_projection.py": "5655e53600a1ca537de66927b32641f9910649129775765e2a5ed02247480f38"
+ },
+ "installed_vs_local_blob": {
+  "nexus/management/bootstrap.py": true,
+  "nexus/management/server.py": true,
+  "nexus/management/static/app.js": true,
+  "nexus/management/static/components.css": true,
+  "nexus/management/static/icons.svg": true,
+  "nexus/management/static/index.html": true,
+  "nexus/management/static/nexus-mark.svg": true,
+  "nexus/management/static/style.css": true,
+  "nexus/management/static/tokens.css": true,
+  "nexus/management/status_projection.py": true
+ },
+ "installed_vs_wheel": {
+  "nexus/management/bootstrap.py": true,
+  "nexus/management/server.py": true,
+  "nexus/management/static/app.js": true,
+  "nexus/management/static/components.css": true,
+  "nexus/management/static/icons.svg": true,
+  "nexus/management/static/index.html": true,
+  "nexus/management/static/nexus-mark.svg": true,
+  "nexus/management/static/style.css": true,
+  "nexus/management/static/tokens.css": true,
+  "nexus/management/status_projection.py": true
+ },
+ "manifests": {
+  "d5afdd1087c8ace6a8661e2d35316bcfdb4cc3b65c72bd03bb493676d83c3987": {
+   "keys": [
+    "builder_base_commit",
+    "builder_files",
+    "files",
+    "management_port",
+    "management_url",
+    "package_count",
+    "proof_scope",
+    "proof_sha256",
+    "publisher_authenticated",
+    "purpose",
+    "runtime_target",
+    "target",
+    "upgrades_qualified",
+    "version",
+    "vpn_started",
+    "wheel_filename",
+    "wheel_sha256",
+    "wheel_source_commit"
+   ],
+   "package_sha256": null,
+   "wheel_filename": "nexus_router-0.1.0-py3-none-any.whl",
+   "wheel_sha256": "d5afdd1087c8ace6a8661e2d35316bcfdb4cc3b65c72bd03bb493676d83c3987",
+   "wheel_source_commit": "decee4ac32bb4596bd26e1b6044e80218da3b03c"
+  }
+ },
+ "package_identity_field": null,
+ "port_8765_listening": true,
+ "releases": [
+  "d5afdd1087c8ace6a8661e2d35316bcfdb4cc3b65c72bd03bb493676d83c3987"
+ ],
+ "site_packages_dirs": [
+  "/opt/nexus/releases/d5afdd1087c8ace6a8661e2d35316bcfdb4cc3b65c72bd03bb493676d83c3987/venv/lib/python3.13/site-packages/nexus"
+ ],
+ "systemd": {
+  "ActiveState": "inactive",
+  "ExecStart": "{ path=/opt/nexus/releases/d5afdd1087c8ace6a8661e2d35316bcfdb4cc3b65c72bd03bb493676d83c3987/venv/bin/python ; argv[]=/opt/nexus/releases/d5afdd1087c8ace6a8661e2d35316bcfdb4cc3b65c72bd03bb493676d83c3987/venv/bin/python -I -B /opt/nexus-management-candidates/3c87d3304954d40b014a8e41196bfb8624b844d0532f54c0a7582fbaa28a054f/launch.py --state-dir /var/lib/nexus-management --port 8766 --insecure-lan-address 192.168.1.16 --insecure-lan-network 192.168.1.0/24 ; ignore_errors=no ; start_time=[Tue 2026-12-15 17:18:08 GMT] ; stop_time=[Tue 2026-12-15 17:18:09 GMT] ; pid=2677767 ; code=exited ; status=0 }",
+  "ExecStartSanitized": "exe=/opt/nexus/releases/d5afdd1087c8ace6a8661e2d35316bcfdb4cc3b65c72bd03bb493676d83c3987/venv/bin/python",
+  "FragmentPath": "/usr/lib/systemd/system/nexus-management.service",
+  "Group": "nexus-management",
+  "MainPID": "0",
+  "SubState": "dead",
+  "User": "nexus-management",
+  "WorkingDirectory": "/var/lib/nexus-management"
+ },
+ "unit_fragment": "/usr/lib/systemd/system/nexus-management.service",
+ "wheel_member_hashes": {
+  "nexus/management/bootstrap.py": "9b28dc544ad13c9508c0d7d5837dffe351a410256d4e46316943c54ae4657532",
+  "nexus/management/server.py": "ee3d5e2303fcaee9786d300c4727088e29f1f20e20ddf8a280f1eaee1e5104f8",
+  "nexus/management/static/app.js": "7feede708126e3e71441c01b80a2311be6696a7d9b9c4f6da74b74acf23cde7a",
+  "nexus/management/static/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+  "nexus/management/static/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+  "nexus/management/static/index.html": "c2206d4d4cba0c743f2af91474426c4e53693dccc4346dba4c28311d163319de",
+  "nexus/management/static/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+  "nexus/management/static/style.css": "0a7ec838c72e9b24ac70b226caeb98c85f7b98fb6cf4e369c8981ecd6be4da94",
+  "nexus/management/static/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+  "nexus/management/status_projection.py": "5655e53600a1ca537de66927b32641f9910649129775765e2a5ed02247480f38"
+ }
+}
