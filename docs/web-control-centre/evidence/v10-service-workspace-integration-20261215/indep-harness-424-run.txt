@@ -1,0 +1,426 @@
+pass boot hides login
+pass boot shows workspace
+pass rail visible after boot
+pass rail starts with Overview
+pass rail lists saved services by id
+pass rail lists unique anonymous legacy listener
+pass both duplicate-port anonymous entries are labelled ambiguous
+pass rail keeps global entries
+pass Overview is current at boot
+pass ambiguous duplicate-port entries are disabled
+pass clicking an ambiguous entry never selects anything
+pass rail lists runtime-only synthesized entry
+pass selecting svc-alpha sets saved selection key
+pass scoped section visible for selection
+pass overview grid hidden while scoped
+pass scoped body renders exactly one service card
+pass scoped context labels installation-wide separation
+pass selection focuses scoped title
+pass overview grid still holds the same service card (hidden, not removed)
+pass scoped card content equals overview card content (one builder)
+pass selected service entry is current in rail
+pass Overview loses current when scoped
+pass svc-alpha scoped card shows operational health from fresh bound observation
+pass scoped summary reflects observed success, not a green guess
+pass scoped Start action binds service id
+pass scoped Stop action carries control action
+pass Stop enabled for retained intent with fresh control
+pass scoped card separates saved intent from applied state
+pass runtime-only selection key used
+pass runtime-only scoped card rendered
+pass runtime-only card states no saved desired service
+pass runtime-only card references retained intent
+pass runtime-only card offers no Configure (no saved config to edit)
+pass runtime-only Start blocked without saved desired
+pass scoped and overview reason ids are distinct (no id collision)
+pass clear button resets selection
+pass scoped section hidden after clear
+pass overview grid visible after clear
+pass clear focuses control title
+pass Providers opens the provider workspace view
+pass providers pane visible
+pass Providers no longer opens the settings dialog
+pass Providers triggers real provider loading through api()
+pass leaving the providers view hides it (compensation path, no retry)
+pass VPN library switches to library view
+pass status entry switches to status mode
+pass Overview returns to control overview
+pass svc-beta selected
+pass selection survives refresh
+pass scoped card re-rendered after refresh
+pass svc-beta scoped card shows degraded health from fresh bound incident evidence
+pass degraded summary is explicit, never green
+pass degraded card offers the existing inspect-status action
+pass scoped section stays visible to explain removal
+pass explicit not-available note shown
+pass note states no automatic selection
+pass stale selection key retained for the explicit note
+pass overview grid visible when selection unmatched
+pass no rail entry is current while selection is unmatched
+pass busy blocks rail selection
+pass nav Control opens the control overview
+pass nav Control is current on the overview
+pass nav Services is not current without a selection
+pass nav Services stays inside the control workspace
+pass nav Services focuses the saved/runtime collection
+pass nav Services test: selection untouched by nav clicks
+pass nav Services focuses the selected-service context when scoped
+pass nav Services never clears or rebinds the selection
+pass nav Services is current with a selection
+pass scoped context cleared before the providers/nav check
+pass nav Providers invokes the existing openProviders view
+pass nav Providers is current in the providers view
+pass nav Providers does not open the settings dialog
+pass nav Activity opens the authenticated status/history section
+pass nav Activity is current in status mode
+pass nav Settings opens the existing settings dialog
+pass no rail item is current for the settings dialog
+pass settings dialog closes through the existing control
+pass no nav interaction has sent any non-GET request
+pass Menu opens the disclosure
+pass rail carries the open class while disclosed
+pass opening the disclosure focuses the first nav item
+pass Escape closes the disclosure
+pass rail loses the open class on Escape
+pass Escape returns focus to the Menu button
+pass Close button closes the disclosure
+pass Close button returns focus to the Menu button
+pass choosing a nav item closes the disclosure
+pass nav item still performs its navigation after closing the disclosure
+pass choosing a service routes to the Services destination
+pass rail selection still binds the exact identity
+pass nav Control routes to the Control destination
+pass Control destination does not clear the selection
+pass Control is current as the destination
+pass Services is not current while Control is the destination
+pass Services is current as the destination
+pass Services destination focuses the scoped context
+pass clearing the selection returns the Control destination
+pass Services stops being current after the clear
+pass busy blocks the Activity page change (mode unchanged)
+pass busy blocks the Providers page change (view unchanged)
+pass busy blocks the settings dialog from opening
+pass busy nav clicks leave the disclosure untouched
+pass blocked nav clicks send no requests at all
+pass disclosure Close stays available while busy
+pass settings dialog opens from the rail
+pass close restores focus to the visible rail origin
+pass settings dialog opens from the narrow-viewport disclosure
+pass close restores focus to the Menu button origin
+pass settings dialog opens with a hidden recorded origin
+pass hidden origin falls back to the appbar entry point
+pass the reused providers view issued its intended GET evidence load
+pass no nav interaction has sent any unintended MUTATING request
+pass probe A: rail selection routes to the Services destination
+pass probe A: selection binds the exact identity
+pass probe A: scoped body visible while scoped
+pass probe A: collection hidden while scoped
+pass probe A: grid hidden while scoped
+pass probe A: selected chip current under Services
+pass probe A: Overview not current under Services
+pass probe B: Control destination set
+pass probe B: remembered selection key retained, not cleared
+pass probe B: Control destination shows the services collection
+pass probe B: overview service grid visible on the Control destination
+pass probe B: Control destination hides the scoped service body
+pass probe B: scoped body cleared on the Control destination
+pass probe B: overview grid still holds the service cards
+pass probe B: control section and overview ancestors visible
+pass probe B: focus lands on the visible control title
+pass probe B: focused heading is not itself hidden
+pass probe E: V10 Control is current
+pass probe E: V10 Services is not current
+pass probe E: object rail Overview current on the Control destination
+pass probe E: selected chip not current on the Control destination
+pass probe C: Services restores the exact selection key
+pass probe C: scoped body visible again under Services
+pass probe C: scoped body shows the exact remembered service
+pass probe C: collection hidden under scoped Services
+pass probe C: grid hidden under scoped Services
+pass probe C: selected chip current under Services
+pass probe C: Overview not current under Services
+pass probe C: focus on the visible scoped title
+pass probe D: explicit clear retains the legacy selection-clearing contract
+pass probe D: explicit clear returns the Control destination
+pass probe D: collection and grid visible after the clear
+pass probe D: scoped body hidden after the clear
+pass probe D: Services destination without a selection
+pass probe D: nothing auto-selected for Services without a selection
+pass probe D: Services shows the visible collection without a selection
+pass probe D: grid visible without a selection
+pass probe D: scoped body hidden without a selection
+pass probe D: focus on the visible collection title
+pass probe D: no object-rail entry is current for the bare Services destination
+pass stale probe: key remembered before the evidence change
+pass stale probe: refresh never clears or rebinds the key
+pass stale probe: Services states the removal state
+pass stale probe: Services note states the removal
+pass stale probe: note states no automatic selection
+pass stale probe: no other service is auto-selected under Services
+pass stale probe: stale key retained, never rebound
+pass stale probe: Control destination keeps the collection visible with a stale key
+pass stale probe: Control grid visible with a stale key
+pass stale probe: scoped body hidden on the Control destination
+pass stale probe: Control never clears the remembered key
+pass stale probe: Overview current on Control despite the stale remembered chip
+pass restored evidence: the remembered key survives the route restoration
+pass restored evidence: svc-alpha chip is back in the rail
+pass visible-context probes sent no MUTATING requests of their own
+pass selection set before sign-out
+pass signedOut clears workspace selection
+pass rail hidden after sign-out
+pass signedOut resets the nav presentation destination
+pass signedOut clears the settings dialog origin
+pass stale 401 from an older session does not sign out the current session
+pass stale request carried its own session header
+pass 401 under the current session still signs out (unchanged semantics)
+pass 12: login-form has exactly one submit listener
+pass 12: sign-in restores the session through the real form path
+pass 12: sign-in restores the CSRF token
+pass 12: login hidden and workspace visible after sign-in
+pass 12: the object rail is visible again after sign-in
+pass 12: a fresh sign-in starts on the Control destination with no selection
+pass 12a: Control destination with the retained key
+pass 12a: selected key retained
+pass 12a: scoped section display-hidden on the Control destination
+pass 12a: collection visible on the Control destination
+pass 12a: library-open visible and usable on the Control destination
+pass 12a: library opened from the Control destination
+pass 12a: library closed back to overview
+pass 12a: scoped section still hidden after close
+pass 12a: close does NOT focus the display-hidden scoped heading
+pass 12a: close focuses the visible collection library button
+pass 12a: the focused library button is visible with its collection ancestor visible
+pass 12a: the key survives the library round trip untouched
+pass 12a: scoped body cleared, nothing silently re-selected
+pass 12a: the library round trip sent no MUTATING requests
+pass 12b: choosing a service is a Services-destination action
+pass 12b: scoped section visible under Services
+pass 12b: library opened under Services
+pass 12b: library closed under Services
+pass 12b: scoped section still visible after close
+pass 12b: close focuses the visible scoped heading under Services
+pass 12b: the focused scoped heading is visible with its section ancestor visible
+pass 12b: key retained under Services
+pass 12b: scoped body still shows the exact remembered service
+pass 12c: stale key retained, never rebound
+pass 12c: scoped section visible under Services with the stale key
+pass 12c: the removal note is stated
+pass 12c: library opened with the stale key
+pass 12c: library closed with the stale key
+pass 12c: close scopes focus to the visible scoped heading for the stale key
+pass 12c: the focused heading is visible with its section ancestor visible
+pass 12c: no other service silently selected for the stale key
+pass 12c: the remembered key survives the evidence restoration
+pass 12c: svc-alpha chip is back in the rail
+pass 12d: scoped section hidden on the Control destination
+pass 12d: restoreEditorOrigin does NOT focus the hidden scoped heading
+pass 12d: the restored focus target is visible with its collection ancestor visible
+pass 12d: restoreEditorOrigin falls through to the visible add-service control
+pass 12: section 12 sent no MUTATING requests of its own
+pass 12: cleanup clears the selection
+pass 13: selection re-established for the section probes
+pass 13: a new selection always starts at Overview
+pass 13: exactly one labeled tablist renders above the sections
+pass 13: the landed tab order renders in the declaration order
+pass 13: every tab controls its own panel id
+pass 13: exactly one selected tab ÔÇö Overview ÔÇö marked current for the existing selected styling
+pass 13: roving tabindex ÔÇö only the active tab is tabbable
+pass 13: four panels labelled by their tabs, each focusable
+pass 13: only the Overview panel is visible at selection
+pass 13: the Overview section still owns exactly the one existing scoped card
+pass 13a: clicking a section activates it
+pass 13a: section clicks issue zero HTTP of any method
+pass 13a: the selection and destination are untouched by a section switch
+pass 13a: focus stays on the activated section through the re-render
+pass 13a: exactly the Configuration panel is visible
+pass 13a: the scoped card survives, hidden inside the Overview panel
+pass 13a: read-only facts show identity, port, membership and configured address
+pass 13a: the existing guided editor is offered for the saved service, enabled by the card's policy
+pass 13a: Edit opens the existing editor ÔÇö no second editing surface
+pass 13a: the draft is bound to the selected service
+pass 13a: opening the editor issues zero HTTP
+pass 13a: the existing cancel path closes the editor cleanly
+pass 13a: the active section survives the editor round trip
+pass 13b: the evidence section activates
+pass 13b: no HTTP was issued by the section switch
+pass 13b: the evidence panel is the visible one
+pass 13b: bound availability, generation, revision and evidence kind render via the existing formatters
+pass 13b: the bound observation time renders, never a placeholder
+pass 13b: unobserved listener/exit facts are stated as absent, never fabricated
+pass 13c: the route section activates
+pass 13c: no HTTP was issued by the section switch
+pass 13c: membership and configured address render as facts
+pass 13c: the recorded blocker state is reported honestly
+pass 13c: no action is authorized from this section; lifecycle is not evidence
+pass 13d: the section and selection survive the refresh on the same key
+pass 13d: the refreshed strip shows exactly the same visible panel
+pass 13d: the refresh itself sent no MUTATING requests
+pass 13e: Home activates the first section and focuses it
+pass 13e: ArrowLeft wraps from the first to the last section
+pass 13e: ArrowDown wraps from the last to the first section
+pass 13e: ArrowRight moves to the next section
+pass 13e: End activates the last section
+pass 13e: an unhandled key changes nothing
+pass 13e: keyboard activation issues zero HTTP
+pass 13e: keyboard activation never changes the selection or destination
+pass 13f: selecting another service resets the section to Overview
+pass 13f: the new service's scoped card renders in the Overview section
+pass 13f: the hidden Configuration panel is rebuilt for the new selection, not stale
+pass 13g: sign-out clears the selection and resets the section state
+pass 13: section 13 sent no MUTATING requests of its own
+pass 14: login-form has exactly one submit listener
+pass 14: sign-in restores the session through the real form path
+pass 14: login hidden and workspace visible after sign-in
+pass 14a: svc-alpha selected for the remediation probes
+pass 14: the configuration section activates
+pass 14a: the saved desired revision fact is present for a saved service
+pass 14a: the saved member carries its existing inventory qualification
+pass 14a: the membership count fact states connectivity is unverified
+pass 14a: no missing-member note for a member present in the library
+pass 14a: the configuration probe issued zero HTTP
+pass 14b: the selection and section survive the configuration refresh
+pass 14b: the member missing from the library is retained-needs-review, never inferred valid
+pass 14b: the known member keeps its existing qualification alongside the missing one
+pass 14b: the membership count reflects both saved members
+pass 14b: the override refresh issued no MUTATING requests
+pass 14: the route section activates
+pass 14c: the saved desired membership fact is present
+pass 14c: the last applied membership fact is present
+pass 14c: the retained runtime membership fact is present
+pass 14c: applied membership is stated as a recorded claim, not observed routing
+pass 14c: the route scope is stated as this listener only
+pass 14c: device-wide protection is stated as not established
+pass 14c: DNS/domain/fallback scope is stated as not verified
+pass 14c: the route probe issued no HTTP
+pass 14d: the runtime-only entry is selected by its own key
+pass 14: the configuration section activates
+pass 14d: the retained intent is labelled as runtime membership
+pass 14d: a process-local intent is never labelled as saved membership
+pass 14d: the runtime-only state is stated honestly
+pass 14d: no saved desired revision is invented for a runtime-only record
+pass 14: the route section activates
+pass 14d: the saved desired fact states nothing is recorded for a runtime-only record
+pass 14d: no applied membership is claimed for a runtime-only record
+pass 14d: the retained runtime membership renders as its own fact
+pass 14d: no recorded-claim note without an applied record
+pass 14d: the runtime-only probe issued no HTTP
+pass 14: the evidence section activates
+pass 14e: the stale record states it is historical or stale, not current availability
+pass 14e: the fresh bound request claim never appears on a stale record
+pass 14e: the joined availability renders through the existing formatter
+pass 14e: unobserved listener/exit facts remain stated as absent
+pass 14e: the stale probe issued no HTTP
+pass 14f: the selection survives the fixture restoration
+pass 14: section 14 sent no MUTATING requests of its own
+pass 15a: svc-alpha selected and the section resets to Overview
+pass 15: the configuration tab exists
+pass 15a: the configuration tab activates
+pass 15a: the configuration tab click issued zero HTTP of any method
+pass 15a: focus stays on the activated configuration tab
+pass 15a: the focused configuration tab is not hidden
+pass 15a: focus is not inside any hidden panel while configuration is active
+pass 15a: exactly the configuration panel is visible
+pass 15a: selection and destination are untouched while configuration is active
+pass 15: the evidence tab exists
+pass 15a: the evidence tab activates
+pass 15a: the evidence tab click issued zero HTTP of any method
+pass 15a: focus stays on the activated evidence tab
+pass 15a: the focused evidence tab is not hidden
+pass 15a: focus is not inside any hidden panel while evidence is active
+pass 15a: exactly the evidence panel is visible
+pass 15a: selection and destination are untouched while evidence is active
+pass 15: the route tab exists
+pass 15a: the route tab activates
+pass 15a: the route tab click issued zero HTTP of any method
+pass 15a: focus stays on the activated route tab
+pass 15a: the focused route tab is not hidden
+pass 15a: focus is not inside any hidden panel while route is active
+pass 15a: exactly the route panel is visible
+pass 15a: selection and destination are untouched while route is active
+pass 15: the overview tab exists
+pass 15a: the overview tab activates
+pass 15a: the overview tab click issued zero HTTP of any method
+pass 15a: focus stays on the activated overview tab
+pass 15a: the focused overview tab is not hidden
+pass 15a: focus is not inside any hidden panel while overview is active
+pass 15a: exactly the overview panel is visible
+pass 15a: selection and destination are untouched while overview is active
+pass 15b: ArrowRight activates Configuration and focuses it
+pass 15b: End activates the last section and focuses it
+pass 15b: ArrowLeft moves to evidence and focuses it
+pass 15b: Home returns to the first section and focuses it
+pass 15b: keyboard section navigation issued zero HTTP of any method
+pass 15b: keyboard focus never lands inside a hidden panel
+pass 15: the configuration tab exists
+pass 15c: exactly four distinct workspace-tab keys exist in the scoped body
+pass 15c: every workspace-tab key belongs to a section tab
+pass 15c: no workspace-tab key lives inside a hidden panel
+pass 15c: the only duplicate keys are the stub's empty-textContent artifact; real-DOM labels differ
+pass 15c: non-tab keys are exactly the JSON-shaped scoped-card keys
+pass 15c: hidden panels do contain keyed card controls, but none carries a workspace-tab key
+pass 15c: the guarded restore for overview resolves to its own visible tab, never a panel control
+pass 15c: the guarded restore for configuration resolves to its own visible tab, never a panel control
+pass 15c: the guarded restore for evidence resolves to its own visible tab, never a panel control
+pass 15c: the guarded restore for route resolves to its own visible tab, never a panel control
+pass 15c: the route and evidence sections expose no control actions of their own
+pass 15d: unknown or empty keys are ignored without a re-render
+pass 15: the route tab exists
+pass 15d: busy blocks section changes and leaves the DOM untouched
+pass 15: the route tab exists
+pass 15d: the section activates again once not busy
+pass 15d: a same-key refresh preserves the section and restores focus to its tab
+pass 15d: the refresh itself did issue evidence HTTP (expected; only tab navigation is HTTP-free)
+pass 15e: the selection and section survive the capped-evidence refresh
+pass 15: the evidence tab exists
+pass 15e: a fresh bound record renders availability through the existing formatter
+pass 15e: the fresh claim appears only on a fresh bound record
+pass 15e: generation and configuration revision render from the bound record
+pass 15e: the history list shows exactly three samples
+pass 15e: the history count and truncation are stated honestly
+pass 15e: gaps are never presented as healthy intervals
+pass 15e: the incident list shows exactly eight incidents
+pass 15e: incident truncation is stated
+pass 15e: an open incident on a FRESH record stays 'Open at last observation', not coverage lost
+pass 15e: a generation mismatch is labelled, not silently merged
+pass 15e: before-restart incidents carry their label
+pass 15e: the gap count and truncation are stated
+pass 15e: known gap reasons map honestly and unmapped reasons stay coverage-unknown
+pass 15e: unavailable history storage is stated without claiming a reset
+pass 15e: no other-service evidence leaks into this service's panel
+pass 15: the evidence tab exists
+pass 15e2: an open incident on an unknown-availability record is coverage lost
+pass 15e2: the stale record replaces the fresh claim with the stale wording
+pass 15f: durable storage with retention renders its own honest label
+pass 15f: an empty history states unavailability, never a zero-uptime claim
+pass 15f: unreported storage stays unknown, never guessed
+pass 15: the route tab exists
+pass 15g: the stale key is retained, never cleared or rebound
+pass 15g: the explicit removal note is stated over the whole section body
+pass 15g: no stale tab strip survives the removal state
+pass 15g: restoration keeps the same key AND the same section (presentation state is session-bound)
+pass 15g: the restored section shows exactly the route panel visible again
+pass 15h: the unique anonymous legacy listener is selectable
+pass 15h: the legacy selection uses its own key and resets the section
+pass 15: the configuration tab exists
+pass 15h: the legacy state is stated honestly in the configuration section
+pass 15h: no guided editor is offered for a record with no saved identity
+pass 15h: legacy membership is stated as not established, never as zero endpoints
+pass 15h: the unbound configured address is stated as unavailable
+pass 15: the route tab exists
+pass 15h: the saved desired membership fact states the legacy record honestly
+pass 15h: applied and retained facts state nothing is recorded without a control record
+pass 15h: the legacy control blocker is stated, not hidden
+pass 15: the evidence tab exists
+pass 15h: legacy evidence states the honest unbound reason
+pass 15h: no availability claim of any kind is rendered for the legacy record
+pass 15h: unobserved listener/exit facts are stated as absent
+pass 15i: the runtime-only entry selects by its own key
+pass 15: the evidence tab exists
+pass 15i: the runtime-only record renders the honest unbound evidence note
+pass 15i: no availability claim is rendered for the runtime-only record
+pass 15: the configuration tab exists
+pass 15i: no guided editor is offered for a runtime-only record
+pass 15i: retained runtime membership is never labelled as saved membership
+
+424/424 assertions passed

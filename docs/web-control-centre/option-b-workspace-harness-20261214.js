@@ -275,8 +275,10 @@ const NOW = 999; // observed_at epoch seconds; performance.now() fixed at 1000 m
 
 const inventoryFixture = {
   endpoints: [
-    { endpoint_id: "de-fra-01", status: "static_valid", credential_requirement: "none" },
-    { endpoint_id: "nl-ams-01", status: "static_valid", credential_requirement: "none" },
+    // region matches the real inventory shape renderEndpoints groups by; the
+    // section-13 editor probe is the first harness pass that renders it.
+    { endpoint_id: "de-fra-01", region: "de", status: "static_valid", credential_requirement: "none" },
+    { endpoint_id: "nl-ams-01", region: "nl", status: "static_valid", credential_requirement: "none" },
   ],
 };
 
@@ -907,6 +909,344 @@ function navWrites() {
   ok(navWrites() === writesAfterSignIn, "12: section 12 sent no MUTATING requests of its own");
   nav("control-service-clear").click();
   ok(g("workspaceSelection") === null, "12: cleanup clears the selection");
+
+  // -- 13. V10 selected-service workspace (slice 2, 2026-12-14): four
+  //       presentation sections (Overview / Configuration / Connection evidence
+  //       / Route & impact) over the selected service. Presentation-only:
+  //       every section switch issues zero HTTP, never changes the selection,
+  //       destination or draft, and is session-bound. The Overview section
+  //       keeps owning the exact existing scoped card — no duplicated builder.
+  // Sections 8–12 left the reduced rev-2 routes in place (their own contracts
+  // depend on them); section 13 is last, so it restores the full fixture
+  // routes before probing. No earlier assertion runs after this point.
+  routes.set("/api/configuration", () => configurationFixture());
+  routes.set("/api/service-control", () => controlFixture);
+  await call("refresh()");
+  const writes13 = navWrites();
+  railByText("svc-alpha").click();
+  ok(g("workspaceSelection") === "saved|svc-alpha", "13: selection re-established for the section probes");
+  ok(g("workspaceTab") === "overview", "13: a new selection always starts at Overview");
+  const body13 = document.getElementById("control-service-body");
+  const tab13 = (key) => [...body13.querySelectorAll('[role="tab"]')]
+    .find((node) => node.id === `workspace-tab-${key}`);
+  const panel13 = (key) => [...body13.querySelectorAll('[role="tabpanel"]')]
+    .find((node) => node.id === `workspace-panel-${key}`);
+  function fireKey(node, key) {
+    for (const handler of node.listeners.get("keydown") || []) {
+      handler({ key, preventDefault() {} });
+    }
+  }
+  const lists13 = [...body13.querySelectorAll('[role="tablist"]')];
+  ok(lists13.length === 1 && lists13[0].getAttribute("aria-label") === "Service sections",
+    "13: exactly one labeled tablist renders above the sections");
+  const tabs13 = [...body13.querySelectorAll('[role="tab"]')];
+  ok(tabs13.map((node) => textOf(node).trim()).join("|")
+    === "Overview|Configuration|Connection evidence|Route & impact",
+    "13: the landed tab order renders in the declaration order");
+  ok(tabs13.length === 4 && tabs13.every((node) =>
+    node.getAttribute("aria-controls") === `workspace-panel-${node.id.slice("workspace-tab-".length)}`),
+    "13: every tab controls its own panel id");
+  ok(tabs13.filter((node) => node.getAttribute("aria-selected") === "true").length === 1
+    && tab13("overview").getAttribute("aria-selected") === "true"
+    && tab13("overview").getAttribute("aria-current") === "page",
+    "13: exactly one selected tab — Overview — marked current for the existing selected styling");
+  ok(tabs13.map((node) => node.tabIndex).join(",") === "0,-1,-1,-1",
+    "13: roving tabindex — only the active tab is tabbable");
+  const panels13 = [...body13.querySelectorAll('[role="tabpanel"]')];
+  ok(panels13.length === 4 && panels13.every((node) =>
+    node.getAttribute("aria-labelledby") === `workspace-tab-${node.id.slice("workspace-panel-".length)}`)
+    && panels13.every((node) => node.tabIndex === 0),
+    "13: four panels labelled by their tabs, each focusable");
+  ok(panels13.filter((node) => node.hidden === false).length === 1
+    && panel13("overview").hidden === false
+    && panels13.filter((node) => node !== panel13("overview")).every((node) => node.hidden === true),
+    "13: only the Overview panel is visible at selection");
+  ok(scopedCards().length === 1 && textOf(panel13("overview")).includes("svc-alpha"),
+    "13: the Overview section still owns exactly the one existing scoped card");
+
+  // 13a. Pointer activation of Configuration. The stub click() does not move
+  //      focus, so focus() first emulates the browser: the section key rides
+  //      the existing guarded focus restore, keeping focus on the new tab.
+  tab13("configuration").focus();
+  tab13("configuration").click();
+  ok(g("workspaceTab") === "configuration", "13a: clicking a section activates it");
+  ok(navWrites() === writes13, "13a: section clicks issue zero HTTP of any method");
+  ok(g("workspaceSelection") === "saved|svc-alpha" && g("navDestination") === "services",
+    "13a: the selection and destination are untouched by a section switch");
+  ok(document.activeElement === tab13("configuration"),
+    "13a: focus stays on the activated section through the re-render");
+  ok(panels13.filter((node) => node.hidden === false).length === 1
+    && panel13("configuration").hidden === false,
+    "13a: exactly the Configuration panel is visible");
+  ok(scopedCards().length === 1 && panel13("overview").hidden === true,
+    "13a: the scoped card survives, hidden inside the Overview panel");
+  ok(textOf(panel13("configuration")).includes("svc-alpha")
+    && textOf(panel13("configuration")).includes("9001")
+    && textOf(panel13("configuration")).includes("de-fra-01")
+    && textOf(panel13("configuration")).includes("10.20.0.5:9001")
+    && textOf(panel13("configuration")).includes("connectivity unverified"),
+    "13a: read-only facts show identity, port, membership and configured address");
+  const edit13 = [...panel13("configuration").querySelectorAll("button")]
+    .find((node) => textOf(node).trim() === "Edit configuration");
+  ok(Boolean(edit13) && edit13.disabled === false,
+    "13a: the existing guided editor is offered for the saved service, enabled by the card's policy");
+  edit13.click();
+  ok(g("controlView") === "editor" && document.getElementById("editor").hidden === false,
+    "13a: Edit opens the existing editor — no second editing surface");
+  ok(g("draft") && g("draft").values.service_id === "svc-alpha",
+    "13a: the draft is bound to the selected service");
+  ok(navWrites() === writes13, "13a: opening the editor issues zero HTTP");
+  document.getElementById("cancel-edit").click();
+  ok(g("controlView") === "overview" && g("draft") === null,
+    "13a: the existing cancel path closes the editor cleanly");
+  ok(g("workspaceTab") === "configuration" && panel13("configuration").hidden === false,
+    "13a: the active section survives the editor round trip");
+
+  // 13b. Connection evidence: bound observation fields only, through the
+  //      existing formatters, plus the honest unobserved-listener copy.
+  tab13("evidence").focus();
+  tab13("evidence").click();
+  ok(g("workspaceTab") === "evidence", "13b: the evidence section activates");
+  ok(navWrites() === writes13, "13b: no HTTP was issued by the section switch");
+  ok(panel13("evidence").hidden === false,
+    "13b: the evidence panel is the visible one");
+  ok(textOf(panel13("evidence")).includes("Available · last observed request")
+    && textOf(panel13("evidence")).includes("gen-a")
+    && textOf(panel13("evidence")).includes("rev-1")
+    && textOf(panel13("evidence")).includes("Passive runtime request"),
+    "13b: bound availability, generation, revision and evidence kind render via the existing formatters");
+  ok(!textOf(panel13("evidence")).includes("Time unknown"),
+    "13b: the bound observation time renders, never a placeholder");
+  ok(textOf(panel13("evidence")).includes("Observed listener identity and exit address are not part of the bound status evidence"),
+    "13b: unobserved listener/exit facts are stated as absent, never fabricated");
+
+  // 13c. Route & impact: membership, address, recorded blockers and the
+  //      explicit action-review boundary.
+  tab13("route").focus();
+  tab13("route").click();
+  ok(g("workspaceTab") === "route", "13c: the route section activates");
+  ok(navWrites() === writes13, "13c: no HTTP was issued by the section switch");
+  ok(textOf(panel13("route")).includes("de-fra-01")
+    && textOf(panel13("route")).includes("10.20.0.5:9001"),
+    "13c: membership and configured address render as facts");
+  ok(textOf(panel13("route")).includes("No control blocker is recorded for this service."),
+    "13c: the recorded blocker state is reported honestly");
+  ok(textOf(panel13("route")).includes("Route impact is estimated only during an explicit action review")
+    && textOf(panel13("route")).includes("Lifecycle state alone is not evidence of availability."),
+    "13c: no action is authorized from this section; lifecycle is not evidence");
+
+  // 13d. Refresh preserves the same section on the same key (presentation
+  //      state is session-bound, not refresh-bound).
+  await call("refresh()");
+  ok(g("workspaceTab") === "route" && g("workspaceSelection") === "saved|svc-alpha",
+    "13d: the section and selection survive the refresh on the same key");
+  ok(panel13("route").hidden === false
+    && [...body13.querySelectorAll('[role="tabpanel"]')].filter((node) => node.hidden === false).length === 1,
+    "13d: the refreshed strip shows exactly the same visible panel");
+  ok(navWrites() === writes13, "13d: the refresh itself sent no MUTATING requests");
+
+  // 13e. Keyboard activation: Arrow/Home/End with wrap-around, automatic
+  //      activation and focus on the new tab; unhandled keys do nothing.
+  fireKey(tab13("route"), "Home");
+  ok(g("workspaceTab") === "overview" && document.activeElement === tab13("overview"),
+    "13e: Home activates the first section and focuses it");
+  fireKey(tab13("overview"), "ArrowLeft");
+  ok(g("workspaceTab") === "route" && document.activeElement === tab13("route"),
+    "13e: ArrowLeft wraps from the first to the last section");
+  fireKey(tab13("route"), "ArrowDown");
+  ok(g("workspaceTab") === "overview" && document.activeElement === tab13("overview"),
+    "13e: ArrowDown wraps from the last to the first section");
+  fireKey(tab13("overview"), "ArrowRight");
+  ok(g("workspaceTab") === "configuration" && document.activeElement === tab13("configuration"),
+    "13e: ArrowRight moves to the next section");
+  fireKey(tab13("configuration"), "End");
+  ok(g("workspaceTab") === "route" && document.activeElement === tab13("route"),
+    "13e: End activates the last section");
+  fireKey(tab13("route"), "Enter");
+  ok(g("workspaceTab") === "route", "13e: an unhandled key changes nothing");
+  ok(navWrites() === writes13, "13e: keyboard activation issues zero HTTP");
+  ok(g("workspaceSelection") === "saved|svc-alpha" && g("navDestination") === "services",
+    "13e: keyboard activation never changes the selection or destination");
+
+  // 13f. A new selection resets the section to Overview — section state never
+  //      carries across objects.
+  railByText("svc-beta").click();
+  ok(g("workspaceTab") === "overview" && g("workspaceSelection") === "saved|svc-beta",
+    "13f: selecting another service resets the section to Overview");
+  ok(panel13("overview").hidden === false && textOf(panel13("overview")).includes("svc-beta")
+    && scopedCards().length === 1,
+    "13f: the new service's scoped card renders in the Overview section");
+  ok(textOf(panel13("configuration")).includes("svc-beta") && textOf(panel13("configuration")).includes("10.20.0.6:9002"),
+    "13f: the hidden Configuration panel is rebuilt for the new selection, not stale");
+
+  // 13g. Sign-out resets the session-bound section state.
+  call('signedOut("logout")');
+  ok(g("workspaceTab") === "overview" && g("workspaceSelection") === null,
+    "13g: sign-out clears the selection and resets the section state");
+  ok(navWrites() === writes13, "13: section 13 sent no MUTATING requests of its own");
+
+  // -- 14. Slice-2 remediation probes (2026-12-15): honest membership
+  //       qualification from the real inventory, retained-needs-review for a
+  //       member missing from the library, runtime-only labelling that never
+  //       claims a saved membership, the conditional freshness claim on stale
+  //       evidence, and the strictly separated route facts. Section 13g left
+  //       the session signed out, so this section signs in through the REAL
+  //       login-form submit wiring first — the same operator journey after a
+  //       sign-out. The fixture routes from section 13 are still in place, so
+  //       only the probe-specific overrides below are added and restored.
+  const loginSubmit14 = nav("login-form").listeners.get("submit") || [];
+  ok(loginSubmit14.length === 1, "14: login-form has exactly one submit listener");
+  route("/api/login", () => ({ csrf: "csrf-slice2", session: "sess-slice2" }));
+  nav("token").value = "restored-admin-password";
+  await loginSubmit14[0]({ preventDefault() {} });
+  ok(g("session") === "sess-slice2", "14: sign-in restores the session through the real form path");
+  ok(nav("login").hidden === true && nav("workspace").hidden === false,
+    "14: login hidden and workspace visible after sign-in");
+  const writes14 = navWrites(); // POST /api/login is counted; the probes must add none
+  const body14 = document.getElementById("control-service-body");
+  const tab14 = (key) => [...body14.querySelectorAll('[role="tab"]')]
+    .find((node) => node.id === `workspace-tab-${key}`);
+  const panel14 = (key) => [...body14.querySelectorAll('[role="tabpanel"]')]
+    .find((node) => node.id === `workspace-panel-${key}`);
+  function open14(key) {
+    tab14(key).focus();
+    tab14(key).click();
+    ok(g("workspaceTab") === key, `14: the ${key} section activates`);
+  }
+
+  // 14a. Saved membership qualification: the saved desired revision is bound
+  //      from the real record and every member carries its existing inventory
+  //      qualification — never a second, invented qualification path.
+  railByText("svc-alpha").click();
+  ok(g("workspaceSelection") === "saved|svc-alpha", "14a: svc-alpha selected for the remediation probes");
+  open14("configuration");
+  ok(textOf(panel14("configuration")).includes("Saved desired revision"),
+    "14a: the saved desired revision fact is present for a saved service");
+  ok(textOf(panel14("configuration")).includes("de-fra-01 · Profile valid — connectivity unverified"),
+    "14a: the saved member carries its existing inventory qualification");
+  ok(textOf(panel14("configuration")).includes("1 explicit endpoint · connectivity unverified"),
+    "14a: the membership count fact states connectivity is unverified");
+  ok(!textOf(panel14("configuration")).includes("missing from the current library"),
+    "14a: no missing-member note for a member present in the library");
+  ok(navWrites() === writes14, "14a: the configuration probe issued zero HTTP");
+
+  // 14b. A member missing from the current library is retained-needs-review,
+  //      never inferred statically valid. Override only the configuration route.
+  route("/api/configuration", () => ({
+    revision: "rev-1",
+    services: [
+      { service_id: "svc-alpha", port: 9001, region: "*", endpoint_ids: ["de-fra-01", "se-sto-99"],
+        incarnation: "inc-a", desired_revision: 3, configured_address: "10.20.0.5:9001" },
+      { service_id: "svc-beta", port: 9002, region: "eu", endpoint_ids: ["nl-ams-01"],
+        incarnation: "inc-b", desired_revision: 1, configured_address: "10.20.0.6:9002" },
+      { port: 9003, region: "*", endpoint_ids: null },
+      { port: 9005, region: "*", endpoint_ids: null },
+      { port: 9005, region: "*", endpoint_ids: null },
+    ],
+  }));
+  await call("refresh()");
+  ok(g("workspaceSelection") === "saved|svc-alpha" && g("workspaceTab") === "configuration",
+    "14b: the selection and section survive the configuration refresh");
+  ok(textOf(panel14("configuration")).includes("se-sto-99 · missing from the current library — retained, needs review"),
+    "14b: the member missing from the library is retained-needs-review, never inferred valid");
+  ok(textOf(panel14("configuration")).includes("de-fra-01 · Profile valid — connectivity unverified"),
+    "14b: the known member keeps its existing qualification alongside the missing one");
+  ok(textOf(panel14("configuration")).includes("2 explicit endpoints · connectivity unverified"),
+    "14b: the membership count reflects both saved members");
+  ok(navWrites() === writes14, "14b: the override refresh issued no MUTATING requests");
+
+  // 14c. Route & impact: the three membership facts stay strictly separate —
+  //      saved desired, last applied, retained runtime — and applied membership
+  //      is a recorded claim, never observed routing. Scope is stated as only
+  //      this service's configured listener.
+  routes.set("/api/configuration", () => configurationFixture());
+  await call("refresh()");
+  open14("route");
+  ok(textOf(panel14("route")).includes("Saved desired membership"),
+    "14c: the saved desired membership fact is present");
+  ok(textOf(panel14("route")).includes("Last applied membership"),
+    "14c: the last applied membership fact is present");
+  ok(textOf(panel14("route")).includes("Retained runtime membership"),
+    "14c: the retained runtime membership fact is present");
+  ok(textOf(panel14("route")).includes("Applied membership is a recorded claim, not observed routing."),
+    "14c: applied membership is stated as a recorded claim, not observed routing");
+  ok(textOf(panel14("route")).includes("Only traffic sent through this service's configured listener is in scope."),
+    "14c: the route scope is stated as this listener only");
+  ok(textOf(panel14("route")).includes("Device-wide traffic") && textOf(panel14("route")).includes("Not established."),
+    "14c: device-wide protection is stated as not established");
+  ok(textOf(panel14("route")).includes("DNS / domains / fallback") && textOf(panel14("route")).includes("No verified route policy evidence."),
+    "14c: DNS/domain/fallback scope is stated as not verified");
+  ok(navWrites() === writes14, "14c: the route probe issued no HTTP");
+
+  // 14d. Runtime-only record: the process-local retained intent is labelled as
+  //      retained runtime membership — never as a saved endpoint membership —
+  //      and the saved/applied facts state nothing is recorded.
+  railByText("svc-orphan").click();
+  ok(g("workspaceSelection") === "runtime|svc-orphan", "14d: the runtime-only entry is selected by its own key");
+  open14("configuration");
+  ok(textOf(panel14("configuration")).includes("Retained runtime membership"),
+    "14d: the retained intent is labelled as runtime membership");
+  ok(!textOf(panel14("configuration")).includes("Saved endpoint membership"),
+    "14d: a process-local intent is never labelled as saved membership");
+  ok(textOf(panel14("configuration")).includes("Runtime-only record"),
+    "14d: the runtime-only state is stated honestly");
+  ok(!textOf(panel14("configuration")).includes("Saved desired revision"),
+    "14d: no saved desired revision is invented for a runtime-only record");
+  open14("route");
+  ok(textOf(panel14("route")).includes("Saved desired membershipNot recorded for this service."),
+    "14d: the saved desired fact states nothing is recorded for a runtime-only record");
+  ok(textOf(panel14("route")).includes("Last applied membershipNot recorded for this service."),
+    "14d: no applied membership is claimed for a runtime-only record");
+  ok(textOf(panel14("route")).includes("Retained runtime membershipde-fra-01"),
+    "14d: the retained runtime membership renders as its own fact");
+  ok(!textOf(panel14("route")).includes("Applied membership is a recorded claim"),
+    "14d: no recorded-claim note without an applied record");
+  ok(navWrites() === writes14, "14d: the runtime-only probe issued no HTTP");
+
+  // 14e. Connection evidence on a stale record: the freshness claim is
+  //      conditional — a stale record states "historical or stale; not current
+  //      availability" and never claims "fresh bound request only".
+  railByText("svc-alpha").click();
+  route("/api/status", () => ({
+    configuration_revision: "rev-1",
+    services: [{
+      port: 9001, service_id: "svc-alpha", desired_revision: 3, availability: "available",
+      current_generation: "gen-a", fresh_for_seconds: 999, history_storage: "memory_only",
+      history: [{ observed_at: NOW, availability: "available", desired_revision: 3, generation: "gen-a" }],
+      incidents: [],
+      last_observation: { configuration_revision: "rev-1", desired_revision: 3, generation: "gen-a",
+        evidence: "passive_runtime_request", before_restart: false, observed_at: NOW,
+        availability: "available" } },
+    { port: 9002, service_id: "svc-beta", desired_revision: 1, availability: "degraded",
+      current_generation: "gen-b", fresh_for_seconds: 30, history_storage: "memory_only",
+      history: [{ observed_at: NOW, availability: "degraded", desired_revision: 1, generation: "gen-b" }],
+      incidents: [],
+      last_observation: { configuration_revision: "rev-1", desired_revision: 1, generation: "gen-b",
+        evidence: "passive_runtime_request", before_restart: false, observed_at: NOW,
+        availability: "degraded" } },
+    ],
+  }));
+  await call("refresh()");
+  open14("evidence");
+  ok(textOf(panel14("evidence")).includes("historical or stale; not current availability"),
+    "14e: the stale record states it is historical or stale, not current availability");
+  ok(!textOf(panel14("evidence")).includes("fresh bound request only"),
+    "14e: the fresh bound request claim never appears on a stale record");
+  ok(textOf(panel14("evidence")).includes("Availability unknown · no fresh bound request"),
+    "14e: the joined availability renders through the existing formatter");
+  ok(textOf(panel14("evidence")).includes("Observed listener identity and exit address are not part of the bound status evidence"),
+    "14e: unobserved listener/exit facts remain stated as absent");
+  ok(navWrites() === writes14, "14e: the stale probe issued no HTTP");
+
+  // 14f. Restore the fixture routes and the signed-out baseline so the harness
+  //      ends in the same state it would have ended in without section 14.
+  route("/api/status", statusFixture);
+  routes.set("/api/configuration", () => configurationFixture());
+  route("/api/login", () => ({ csrf: "csrf-restore", session: "sess-restore" }));
+  await call("refresh()");
+  ok(g("workspaceSelection") === "saved|svc-alpha",
+    "14f: the selection survives the fixture restoration");
+  ok(navWrites() === writes14, "14: section 14 sent no MUTATING requests of its own");
 
   console.log(`\n${checks - failures}/${checks} assertions passed`);
   process.exit(failures === 0 ? 0 : 1);

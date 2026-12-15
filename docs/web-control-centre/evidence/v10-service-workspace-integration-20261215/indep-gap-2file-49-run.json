@@ -1,0 +1,24 @@
+﻿{
+    "captured_at_utc":  "2026-12-15T01:16:07.3988483Z",
+    "phase":  "gap-closure-2file-canonical",
+    "head":  "7eb1eadc6a587286d71006159ca22cb26327d64b",
+    "interpreter":  "py -3.12 (Python 3.12.10)",
+    "command":  [
+                    "py",
+                    "-3.12",
+                    "-B",
+                    "-P",
+                    "scripts/safe_pytest.py",
+                    "tests/test_management_endpoint_workspace.py",
+                    "tests/test_management_v10_navigation.py",
+                    "-rs"
+                ],
+    "note":  "Gap closure for the two files omitted from the earlier 10-file run. No plugin flags, no environment overrides, no workarounds; canonical harness chooses plugins. Separate run - NOT merged into a single 288-test campaign.",
+    "native_exit_code":  0,
+    "pins_before":  {
+                        "src\\nexus\\management\\static\\app.js":  "B187F341A5C6C846BE39F31472428C1D86003C215E42BD2377BCBE39B658C114",
+                        "src\\nexus\\management\\static\\style.css":  "19D8AD91910F441FDCC0D825A5D1A16129036AEE22C0B200BC166B39B6047CCF",
+                        "nexus\\management\\static\\app.js":  "B187F341A5C6C846BE39F31472428C1D86003C215E42BD2377BCBE39B658C114",
+                        "nexus\\management\\static\\style.css":  "19D8AD91910F441FDCC0D825A5D1A16129036AEE22C0B200BC166B39B6047CCF"
+                    }
+}

@@ -216,4 +216,20 @@
 }
 @media (prefers-reduced-motion:reduce) {
   .ps10 .ps-chevron {transition:none}
-}
+}/* V10 selected-service workspace styles */
+/* Sole append after the frozen 17616-byte head (design tokens, V10 navigation
+   shell, public /status packet — bytes above are untouched). Every selector
+   here is strictly .nx-v10-service-namespaced; .nx appears only as the
+   app-scope ancestor. Canonical tokens only: no redefinitions, no raw hex,
+   no external resources. The 3px teal underline and dark action label are
+   source geometry intent, not render acceptance (H9 held). flex-wrap lets
+   the four labels wrap down to 320px without horizontal overflow — intent,
+   not render-verified. The active tab is never an indistinguishable
+   all-white default: teal indicator + action text (AA on the light canvas). */
+.nx .nx-v10-service-tabs {display:flex;flex-wrap:wrap;align-items:center;gap:var(--nx-space-2);min-width:0;background:none;border:0;border-bottom:1px solid var(--nx-line);border-radius:0;padding:0 0 var(--nx-space-2);margin-bottom:var(--nx-space-4)}
+.nx .nx-v10-service-tabs .nx-btn {border:0;border-bottom:3px solid transparent;border-radius:0;background:none;box-shadow:none;min-width:0;min-height:var(--nx-control);padding:var(--nx-space-2) var(--nx-space-3);color:var(--nx-muted);font-size:var(--nx-type-sm);font-weight:620;white-space:normal}
+.nx .nx-v10-service-tabs .nx-btn:hover {background:var(--nx-canvas);color:var(--nx-text)}
+.nx .nx-v10-service-tabs .nx-btn[aria-current="page"] {border-bottom-color:var(--nx-teal);color:var(--nx-action);font-weight:650}
+.nx .nx-v10-service-tabs .nx-btn:focus-visible {outline:3px solid var(--nx-focus);outline-offset:3px}
+.nx .nx-v10-service-panel {min-width:0}
+@media (prefers-reduced-motion:reduce) {.nx .nx-v10-service-tabs .nx-btn {transition:none}}

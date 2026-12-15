@@ -14,30 +14,156 @@ skip link, reduced motion, min-width:0 wrapping) is present, and the .ps10
 base carries its own body margin reset. Preview-only chrome (scenario
 selects, waveform traces, sample tables, fictional services, static dates)
 must appear nowhere.
+
+Boundary adjudication (2026-12-15): the original ``_segment`` extractor
+("everything after the frozen pin") over-reached into the adjudicated
+append-only service-styles tail. ``_segment`` now returns EXACTLY the
+original public-status segment (the exact ``[prefix_len:public_segment_end]``
+range of the file's own EOL custody contract), so the legacy semantic assertions below keep their original coverage and
+scope; the tail after the committed head is verified by its own additive
+byte-identity oracle instead of being folded into the public segment. Every
+byte of the committed head (17398 LF / 17616 CRLF bytes: prefix + public
+segment) is pinned exactly as committed in its own EOL contract.
+
+EOL portability correction (2026-12-15, append-only): the byte pins above
+were originally authored against the CRLF working-tree geometry only. The
+direct-literal probe (TEMP ``v10-service-eol-probe-20261215``,
+FINAL_EVIDENCE.json / probe_evidence.json) proved the staged git index blob
+(LF, 19127 bytes) fails every CRLF-geometry pin while the disk blob (CRLF,
+19362 bytes) satisfies them. The pins are now TWO exact custody contracts
+(LF and CRLF), literals computed programmatically from the actual
+HEAD/index/disk binaries — never hand-typed, never derived by normalizing
+data to make a hash pass. The contract is chosen from the file's consistent
+whole-file EOL form; raw bytes are validated against it BEFORE any decode;
+bare-CR or mixed forms have no contract and are rejected. Windows-qualified
+static proof only — not Linux runtime approval.
 """
 import hashlib
 import re
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC_CSS = ROOT / "src/nexus/management/static/style.css"
 MIRROR_CSS = ROOT / "nexus/management/static/style.css"
 
-# Byte-pin history of the working-tree style.css (both copies, byte-identical).
-# HISTORY_* is the original pre-append pin, preserved: the 2026-12-14
-# follow-up (coordinator-authorized) changed EXACTLY ONE rule inside that
-# prefix — the rail active background var(--nx-teal) -> var(--nx-action)
-# (+2 bytes). The segment still begins immediately after the corrected prefix.
-HISTORY_PREFIX_LEN = 6287
-HISTORY_PREFIX_SHA256 = "6df676ba8966764ec82588e2f0976122f58da6c710866f524504269f23c89d53"
+# The single coordinator-authorized prefix rule change (2026-12-14 repair):
+# EXACTLY ONE rule inside the prefix — the rail active background
+# var(--nx-teal) -> var(--nx-action). Contains no newlines, so it is valid
+# identically in both EOL representations below.
 AUTH_RULE_OLD = (b'.nx .nx-v10-item[aria-current="page"] '
-                b'{background:var(--nx-teal);font-weight:650;'
-                b'box-shadow:inset 3px 0 var(--nx-selected)}')
+                 b'{background:var(--nx-teal);font-weight:650;'
+                 b'box-shadow:inset 3px 0 var(--nx-selected)}')
 AUTH_RULE_NEW = (b'.nx .nx-v10-item[aria-current="page"] '
                  b'{background:var(--nx-action);font-weight:650;'
                  b'box-shadow:inset 3px 0 var(--nx-selected)}')
-PREFIX_LEN = 6289
-PREFIX_SHA256 = "54056d820c79c566de4e5e981d520a6fd7e3b2bcb2a8551b2d917773b8aebe6c"
+
+PUBLIC_MARK = "/* V10 public /status styling packet"
+TAIL_MARKER = b"/* V10 selected-service workspace styles */"
+
+# ---------------------------------------------------------------------------
+# Two exact EOL custody contracts (2026-12-15 portability correction).
+#
+# LF   = git representation: index blob 3c9b625c..., 19127 bytes; the
+#        HEAD-committed head is 17398 bytes, an exact prefix of it.
+# CRLF = Windows working-tree representation: 19362 bytes on disk (both
+#        copies byte-identical); committed head 17616 bytes.
+#
+# Every literal below was computed programmatically from the ACTUAL binaries
+# (pin_gen.py, TEMP v10-service-eol-probe-20261215) — never hand-typed, never
+# derived by normalizing data to make a hash pass. Representation proof
+# recorded there: index_LF == disk_CRLF with every CR removed, byte-exact.
+# ---------------------------------------------------------------------------
+
+CUSTODY_LF = {
+    "name": "LF",
+    "total_len": 19127,
+    "total_sha256": "891de166a32ac5a8ac2624ac5e448d39cc7a8c6bfd0ad0970bc0b54f81bf2ac4",
+    "prefix_len": 6207,
+    "prefix_sha256": "ff1a791fad685212915f8e549cbc977a98e45622820fff630a7f48c591007423",
+    "hist_prefix_len": 6205,
+    "hist_prefix_sha256": "dbf12f486529223245cf81e53995b61ce451a6378ee45b9838485ba8824d4b68",
+    "public_segment_end": 17398,
+    "public_segment_sha256": "62afb55fc8a0bad276547967cf77dbcbf1b06af44423195727df27a32535b21f",
+    "head_sha256": "6c549b9252085a52881155268e03216919bcd4b01e8e92c20831e1bbbbf9a9fc",
+    "tail_len": 1729,
+    "tail_sha256": "d6edb52e2123d060d3e86d4229174a78b93dbf11e1ef78b90a7ac7f9634286d9",
+}
+
+CUSTODY_CRLF = {
+    "name": "CRLF",
+    "total_len": 19362,
+    "total_sha256": "19d8ad91910f441fdcc0d825a5d1a16129036aee22c0b200bc166b39b6047ccf",
+    "prefix_len": 6289,
+    "prefix_sha256": "54056d820c79c566de4e5e981d520a6fd7e3b2bcb2a8551b2d917773b8aebe6c",
+    "hist_prefix_len": 6287,
+    "hist_prefix_sha256": "6df676ba8966764ec82588e2f0976122f58da6c710866f524504269f23c89d53",
+    "public_segment_end": 17616,
+    "public_segment_sha256": "6a03e5bb9e2382bc2b1303c170e8dd0db83c96c6a213ee8c95aed82c98919241",
+    "head_sha256": "7537bb38d230cc34fd22c22efe60bb891a6bc5814a7b3aba2f08e8d8c88f01dd",
+    "tail_len": 1746,
+    "tail_sha256": "241e71b7da8976f241d477bd99a9df3c4a419ea9217ee2244c1675a1b22d5bf5",
+}
+
+CONTRACTS = (CUSTODY_LF, CUSTODY_CRLF)
+
+
+class CustodyError(ValueError):
+    """Raw bytes do not exactly satisfy the selected EOL custody contract."""
+
+
+def _custody_spec(data: bytes) -> dict:
+    """Choose the exact contract from the file's consistent whole-file EOL.
+
+    Only two forms have a contract: pure LF (git representation) and pure
+    CRLF (Windows working-tree representation). A bare CR or a mixed form
+    has NO contract and is rejected — never guessed, never normalized into
+    a passing representation.
+    """
+    lf = data.count(b"\n")
+    crlf = data.count(b"\r\n")
+    if data.count(b"\r") != crlf:
+        raise CustodyError("bare CR present: no exact custody contract exists")
+    if crlf and lf == crlf:
+        return CUSTODY_CRLF
+    if lf and not crlf:
+        return CUSTODY_LF
+    raise CustodyError("inconsistent whole-file EOL form: no exact custody contract")
+
+
+def _validate_custody(data: bytes, spec: dict) -> None:
+    """Validate RAW bytes against the chosen contract — before any decode.
+
+    Exact byte checks only: total length/SHA, prefix, prefix-history boundary
+    and hash (the authorized rule reversed — the documented history
+    reconstruction, checked against its own exact pin), committed head,
+    public segment, append-only tail, and tail-marker uniqueness. No
+    data.replace is ever used to make a hash pass.
+    """
+    def check(ok: bool, what: str) -> None:
+        if not ok:
+            raise CustodyError("%s custody mismatch: %s" % (spec["name"], what))
+
+    check(len(data) == spec["total_len"], "total length %d" % len(data))
+    check(hashlib.sha256(data).hexdigest() == spec["total_sha256"], "total SHA-256")
+    check(len(data) >= spec["prefix_len"], "file shorter than prefix boundary")
+    check(hashlib.sha256(data[:spec["prefix_len"]]).hexdigest() == spec["prefix_sha256"],
+          "prefix SHA-256")
+    rebuilt = data.replace(AUTH_RULE_NEW, AUTH_RULE_OLD, 1)
+    mark = PUBLIC_MARK.encode("utf-8")
+    check(rebuilt.count(mark) == 1 and rebuilt.index(mark) == spec["hist_prefix_len"],
+          "prefix-history boundary")
+    check(hashlib.sha256(rebuilt[:spec["hist_prefix_len"]]).hexdigest()
+          == spec["hist_prefix_sha256"], "prefix-history SHA-256")
+    check(len(data) >= spec["public_segment_end"], "file shorter than committed head")
+    check(hashlib.sha256(data[:spec["public_segment_end"]]).hexdigest() == spec["head_sha256"],
+          "committed-head SHA-256")
+    check(hashlib.sha256(data[spec["prefix_len"]:spec["public_segment_end"]]).hexdigest()
+          == spec["public_segment_sha256"], "public-segment SHA-256")
+    tail = data[spec["public_segment_end"]:]
+    check(len(tail) == spec["tail_len"], "tail length %d" % len(tail))
+    check(hashlib.sha256(tail).hexdigest() == spec["tail_sha256"], "tail SHA-256")
+    check(data.count(TAIL_MARKER) == 1, "tail marker not unique")
 
 # Canonical tokens the public segment must resolve colours/layout through.
 CANONICAL_TOKENS = (
@@ -70,8 +196,110 @@ EXTERNAL_RESOURCES = (
 
 
 def _segment(data: bytes) -> str:
-    """The appended public-status segment (everything after the frozen pin)."""
-    return data[PREFIX_LEN:].decode("utf-8")
+    """The original public-status segment — the exact slice for the file's
+    contract, with the raw bytes validated against that contract first.
+
+    Bytes [prefix_len:public_segment_end] of the validated raw file. NOT
+    everything-to-EOF: the append-only service-styles tail after the
+    committed head is outside the public segment (adjudication 2026-12-15,
+    unchanged) and is verified by test_adjudicated_tail_byte_identity below.
+    """
+    spec = _custody_spec(data)
+    _validate_custody(data, spec)
+    return data[spec["prefix_len"]:spec["public_segment_end"]].decode("utf-8")
+
+
+# ---------------------------------------------------------------------------
+# Representation fixtures: the two exact representations as raw exact bytes.
+# The CRLF copy is the actual working-tree file; the LF copy is derived ONLY
+# for representation purposes (every CR removed) and pinned to the exact LF
+# contract, whose literals were computed from the actual git index blob — so
+# the derivation is proven equal to the index representation without any
+# runtime git dependency. The production assertions below always validate raw
+# exact bytes; they never use this derivation.
+# ---------------------------------------------------------------------------
+
+
+def _fixture_pair():
+    crlf = SRC_CSS.read_bytes()
+    assert MIRROR_CSS.read_bytes() == crlf, "disk copies must be byte-identical"
+    lf = crlf.replace(b"\r\n", b"\n")
+    _validate_custody(lf, CUSTODY_LF)
+    return lf, crlf
+
+
+def _mutable_offset(data, lo, hi):
+    """First byte in [lo, hi) that is not part of an EOL form."""
+    for offset in range(lo, hi):
+        if data[offset] not in (0x0D, 0x0A):
+            return offset
+    raise AssertionError("no mutable byte in range")
+
+
+def test_custody_contracts_accept_both_exact_representations():
+    """Each representation, copied to its own temp file and read back, is
+    accepted by its own exact contract and yields the exact public slice."""
+    lf, crlf = _fixture_pair()
+    with tempfile.TemporaryDirectory() as tmp:
+        for data, spec in ((lf, CUSTODY_LF), (crlf, CUSTODY_CRLF)):
+            path = Path(tmp) / ("style-%s.css" % spec["name"].lower())
+            path.write_bytes(data)
+            loaded = path.read_bytes()
+            assert loaded == data, "temp copy must be byte-exact"
+            assert _custody_spec(loaded) is spec
+            _validate_custody(loaded, spec)
+            segment = loaded[spec["prefix_len"]:spec["public_segment_end"]].decode("utf-8")
+            assert segment.startswith(PUBLIC_MARK), "public segment must start at the mark"
+            assert segment.strip(), "public segment must be non-empty"
+
+
+def test_custody_contracts_reject_the_other_representation():
+    """A representation validated against the WRONG contract fails exactly —
+    the CRLF-geometry pins must not pass LF bytes, and vice versa (the
+    original portability defect, now proven in both directions)."""
+    lf, crlf = _fixture_pair()
+    for data, spec in ((lf, CUSTODY_CRLF), (crlf, CUSTODY_LF)):
+        try:
+            _validate_custody(data, spec)
+        except CustodyError:
+            continue
+        raise AssertionError("%s contract wrongly accepted the other representation" % spec["name"])
+
+
+def test_custody_contracts_reject_single_byte_mutations():
+    """One mutated byte in the prefix or the public segment — in EITHER
+    representation — fails that representation's exact custody. The EOL form
+    is untouched, so the same contract is still selected."""
+    lf, crlf = _fixture_pair()
+    for data, spec in ((lf, CUSTODY_LF), (crlf, CUSTODY_CRLF)):
+        for offset in (_mutable_offset(data, 0, spec["prefix_len"]),
+                       _mutable_offset(data, spec["prefix_len"], spec["public_segment_end"])):
+            mutated = bytearray(data)
+            mutated[offset] ^= 0x01
+            mutated = bytes(mutated)
+            assert _custody_spec(mutated) is spec, "mutation must not change the EOL form"
+            try:
+                _validate_custody(mutated, spec)
+            except CustodyError:
+                continue
+            raise AssertionError("single-byte mutation at %d passed %s custody" % (offset, spec["name"]))
+
+
+def test_custody_contracts_reject_mixed_and_bare_cr_eol():
+    """A bare CR or a mixed LF/CRLF whole-file form has no contract: mode
+    selection itself must reject it, in either direction."""
+    lf, crlf = _fixture_pair()
+    forms = (
+        crlf.replace(b"\r\n", b"\n", 1),   # one LF line inside a CRLF file
+        crlf.replace(b"\r\n", b"\r", 1),   # one bare-CR line ending
+        lf.replace(b"\n", b"\r\n", 1),     # one CRLF line inside an LF file
+    )
+    for data in forms:
+        try:
+            _custody_spec(data)
+        except CustodyError:
+            continue
+        raise AssertionError("inconsistent whole-file EOL form must have no contract")
 
 
 def _strip_comments(css: str) -> str:
@@ -108,8 +336,10 @@ def test_style_mirror_is_byte_identical():
 
 def test_preexisting_style_prefix_is_byte_preserved():
     data = SRC_CSS.read_bytes()
-    assert len(data) >= PREFIX_LEN
-    assert hashlib.sha256(data[:PREFIX_LEN]).hexdigest() == PREFIX_SHA256
+    spec = _custody_spec(data)
+    _validate_custody(data, spec)
+    assert len(data) >= spec["prefix_len"]
+    assert hashlib.sha256(data[:spec["prefix_len"]]).hexdigest() == spec["prefix_sha256"]
     segment = _segment(data)
     assert segment.startswith("/*")  # the append begins with its own comment
     assert segment.strip()
@@ -222,17 +452,21 @@ def test_hidden_state_and_status_semantics_are_kept():
 
 def test_prefix_history_single_authorized_rule_change():
     """The original prefix pin is preserved except for the one coordinator-
-    authorized rule: rail active background teal -> action (+2 bytes)."""
+    authorized rule: rail active background teal -> action (+2 bytes).
+    Checked in the file's own EOL contract; the reconstruction reverses
+    exactly that rule and nothing else."""
     data = SRC_CSS.read_bytes()
+    spec = _custody_spec(data)
+    _validate_custody(data, spec)
     # Undo the authorized rule; the historical prefix pin must reappear.
     assert data.count(AUTH_RULE_NEW) == 1
     rebuilt = data.replace(AUTH_RULE_NEW, AUTH_RULE_OLD, 1)
-    assert rebuilt.index(b"/* V10 public /status styling packet") == HISTORY_PREFIX_LEN
-    assert hashlib.sha256(rebuilt[:HISTORY_PREFIX_LEN]).hexdigest() == HISTORY_PREFIX_SHA256
+    assert rebuilt.index(PUBLIC_MARK.encode("utf-8")) == spec["hist_prefix_len"]
+    assert hashlib.sha256(rebuilt[:spec["hist_prefix_len"]]).hexdigest() == spec["hist_prefix_sha256"]
     # And forward: the historical prefix plus that single rule is the current
     # prefix, byte-exactly (no other prefix bytes changed).
-    assert rebuilt[:HISTORY_PREFIX_LEN].replace(AUTH_RULE_OLD, AUTH_RULE_NEW, 1) == data[:PREFIX_LEN]
-    assert hashlib.sha256(data[:PREFIX_LEN]).hexdigest() == PREFIX_SHA256
+    assert rebuilt[:spec["hist_prefix_len"]].replace(AUTH_RULE_OLD, AUTH_RULE_NEW, 1) == data[:spec["prefix_len"]]
+    assert hashlib.sha256(data[:spec["prefix_len"]]).hexdigest() == spec["prefix_sha256"]
 
 
 def test_ps10_base_resets_body_margin():
@@ -319,3 +553,37 @@ def test_skip_link_meets_44px_control_target():
     server = (ROOT / "src/nexus/management/server.py").read_text(encoding="utf-8")
     assert '<a href="#ps10Main" class="ps-skip">' in server
     assert 'id="ps10Main" tabindex="-1"' in server
+
+
+def test_adjudicated_tail_byte_identity():
+    """Adjudication 2026-12-15 (additive oracle): the committed head
+    (17398 LF / 17616 CRLF bytes) is preserved exactly as committed — prefix pin, public-segment pin and
+    whole-head pin all hold — and the append-only tail begins with the unique
+    explicit marker and carries strictly scoped .nx-v10-service rules only
+    (no .ps10 selectors, no global .nx overrides, no token redefinitions, no
+    raw hex, no external resources). The legacy public tests above keep their
+    original assertions against the original segment scope."""
+    data = SRC_CSS.read_bytes()
+    spec = _custody_spec(data)
+    _validate_custody(data, spec)
+    assert len(data[:spec["public_segment_end"]]) == spec["public_segment_end"]
+    assert hashlib.sha256(data[:spec["public_segment_end"]]).hexdigest() == spec["head_sha256"]
+    assert hashlib.sha256(data[:spec["prefix_len"]]).hexdigest() == spec["prefix_sha256"]
+    assert hashlib.sha256(data[spec["prefix_len"]:spec["public_segment_end"]]).hexdigest() \
+        == spec["public_segment_sha256"]
+    tail = data[spec["public_segment_end"]:]
+    assert tail.startswith(TAIL_MARKER), "tail does not begin with the adjudicated marker"
+    assert data.count(TAIL_MARKER) == 1, "tail marker is not unique in the file"
+    text = tail.decode("utf-8")
+    assert ".ps10" not in text, "public-segment selector leaked into the tail"
+    stripped = _strip_comments(text)
+    for sel, _body in _rules(stripped):
+        assert sel, "empty selector in tail"
+        for part in sel.split(","):
+            part = part.strip()
+            assert part.startswith(".nx .nx-v10-service-"), f"non-scoped selector in tail: {part!r}"
+    assert not re.search(r"--[\w-]+\s*:", stripped), "custom-property definition in tail"
+    assert not re.search(r"#[0-9a-fA-F]{3,8}\b", stripped), "raw hex in tail"
+    for token in EXTERNAL_RESOURCES:
+        assert token not in text, f"external resource in tail: {token!r}"
+    assert MIRROR_CSS.read_bytes() == data, "mirror must carry the identical tail"

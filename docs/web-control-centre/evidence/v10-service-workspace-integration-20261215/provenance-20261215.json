@@ -1,0 +1,98 @@
+{
+  "packet": "v10-service-workspace-integration-20261215",
+  "head": "7eb1eadc6a587286d71006159ca22cb26327d64b",
+  "stage_and_report_only": true,
+  "path_aliases": {
+    "<user-local-root>": "user profile root on the staging host (alias only; never expanded in this repo)",
+    "<python312-install>": "Python 3.12.10 install root (alias only)",
+    "<indep-temp>": "session temp directory holding the byte-intact originals"
+  },
+  "originals": {
+    "location": "<indep-temp>/v10-service-independent-20261215/",
+    "status": "local, untracked, byte-intact; NOT staged; no raw captures copied into the repository"
+  },
+  "derivatives": [
+    {
+      "derivative": "indep-10file-239-run.txt",
+      "original": "<indep-temp>/pytest-campaign.txt",
+      "original_encoding": "UTF-16LE (BOM, PowerShell redirection, CRLF)",
+      "original_bytes": 2988,
+      "original_sha256": "c19d2173cd66fcab96079ecb1bd4c74bd48cca26b45be484fbe20a8735f4a4df",
+      "transform": "decode UTF-16LE; replace '<python312-install>' -> '<python312-install>' (1 occurrences) and '<user-local-root>' -> '<user-local-root>' (1 occurrences); CRLF -> LF; strip per-line trailing whitespace (5 lines; console padding); encode UTF-8 (no BOM)",
+      "derivative_bytes": 1435,
+      "derivative_sha256": "f354b26e9ec2283c8389302dffd1bbb45de1a2c20989fcb918ddf6f932f596ee",
+      "outcome": "guarded 10-file pytest campaign: 239 passed, native exit 0, offline guard []"
+    },
+    {
+      "derivative": "indep-10file-239-run.json",
+      "original": "<indep-temp>/pytest-campaign-receipt.json",
+      "original_encoding": "UTF-8",
+      "original_bytes": 1408,
+      "original_sha256": "e379c94ab1b7adfaa320d2bdb8ab5dfdb9b63d31718a818b513f20b0ddca08b5",
+      "transform": "byte copy (native-exit receipt retained verbatim)",
+      "derivative_bytes": 1408,
+      "derivative_sha256": "e379c94ab1b7adfaa320d2bdb8ab5dfdb9b63d31718a818b513f20b0ddca08b5",
+      "outcome": "native_exit_code 0; head and full command recorded"
+    },
+    {
+      "derivative": "indep-gap-2file-49-run.txt",
+      "original": "<indep-temp>/gap-2file-run.txt",
+      "original_encoding": "UTF-16LE (BOM, PowerShell redirection, CRLF)",
+      "original_bytes": 2498,
+      "original_sha256": "79f8165600fb80269e0e30e9a7b86a16ca428ad160bd3b4d33b70e0acf244f9c",
+      "transform": "decode UTF-16LE; replace '<python312-install>' -> '<python312-install>' (1 occurrences) and '<user-local-root>' -> '<user-local-root>' (1 occurrences); CRLF -> LF; strip per-line trailing whitespace (5 lines; console padding); encode UTF-8 (no BOM)",
+      "derivative_bytes": 1193,
+      "derivative_sha256": "a7f644f01d00b2cd82e507b8bdbb98c084ed4ee15c504da5c1f0e681ecc1bcf9",
+      "outcome": "gap-closure 2-file run: 49 passed, native exit 0, guard []; separate run, NOT merged into a single 288 campaign"
+    },
+    {
+      "derivative": "indep-gap-2file-49-run.json",
+      "original": "<indep-temp>/gap-2file-run-receipt.json",
+      "original_encoding": "UTF-8",
+      "original_bytes": 1428,
+      "original_sha256": "cced64f9fb498253510f1ec73d8ec03c6e8b1475384b6d745f1edb5697dd0701",
+      "transform": "byte copy (native-exit receipt retained verbatim; pins_before included)",
+      "derivative_bytes": 1428,
+      "derivative_sha256": "cced64f9fb498253510f1ec73d8ec03c6e8b1475384b6d745f1edb5697dd0701",
+      "outcome": "native_exit_code 0; pins_before included"
+    },
+    {
+      "derivative": "indep-harness-424-run.txt",
+      "original": "<indep-temp>/run-output.txt",
+      "original_encoding": "UTF-16LE (BOM, PowerShell redirection, CRLF)",
+      "original_bytes": 49812,
+      "original_sha256": "72abfb2a2a7dc70a8d17c94fc2261d35c5a17cc9f914d78001ac0f524502aba7",
+      "transform": "decode UTF-16LE; no path aliasing needed (no user paths present); CRLF -> LF; strip per-line trailing whitespace (0 lines; console padding); encode UTF-8 (no BOM)",
+      "derivative_bytes": 24491,
+      "derivative_sha256": "2c0301ae6298f58a30df05392e47fe2d12a8d6709fa21ad6accc07794a0c839a",
+      "outcome": "stub-DOM harness replay 424/424 assertions passed incl. the original 315; run used a temp-only extension (harness-ext.js = repo harness + section 15); repo harness stays sections 13+14 / 315 assertions"
+    },
+    {
+      "derivative": "indep-gates-30-run.txt",
+      "original": "<indep-temp>/repair-run.txt",
+      "original_encoding": "UTF-16LE (BOM, PowerShell redirection, CRLF)",
+      "original_bytes": 3808,
+      "original_sha256": "b298f029c72c3c7b28fc6ff55c04aae3f40a6065f147eb7c52da8af3cda47e9a",
+      "transform": "decode UTF-16LE; no path aliasing needed (no user paths present); CRLF -> LF; strip per-line trailing whitespace (0 lines; console padding); encode UTF-8 (no BOM)",
+      "derivative_bytes": 1870,
+      "derivative_sha256": "7319749e5b1a21a91d2f719b69f4d30babceee4ae09212f3dca545b5ea62beb7",
+      "outcome": "gate replay post-repair: 30/30 gate assertions passed, 0 failures"
+    },
+    {
+      "derivative": "indep-gap-correction-20261215.md",
+      "original": "<indep-temp>/gap-correction-20261215.md",
+      "original_encoding": "UTF-8",
+      "original_bytes": 3118,
+      "original_sha256": "a7ce0e6d363ddd6abe4278a1003081409a74d6aa2f5a507ef1b16a2832a8e06c",
+      "transform": "byte copy (append-only correction; supersedes the earlier 10-of-12 population claim only)",
+      "derivative_bytes": 3118,
+      "derivative_sha256": "a7ce0e6d363ddd6abe4278a1003081409a74d6aa2f5a507ef1b16a2832a8e06c",
+      "outcome": "append-only correction; supersedes the earlier 10-of-12 population claim only; historical 11F full-suite record unchanged (not a new attempt)"
+    }
+  ],
+  "not_staged": [
+    "docs/web-control-centre/evidence/v10-service-workspace-20261215/ (pre-existing untracked evidence; deliberately not staged)",
+    "nexus_debug.log / nexus_info.log (dirty; forbidden)",
+    "harness-ext.js and all raw run/diff captures in the session temp directory (local only)"
+  ]
+}

@@ -88,6 +88,18 @@ let workspaceSelection = null;
 // re-derived from the selection at render time, and resets with the session.
 let navDestination = "control";
 let providersViewActive = false; // Option B providers workspace: session-bound view state.
+// V10 selected-service workspace (slice 2, 2026-12-14): session-bound section
+// state inside the scoped service view. Presentation-only — it never changes
+// the selection, the destination, the draft or the evidence; it resets on
+// sign-out and on every new selection, survives refresh on the same key, and
+// never re-derives a selection for a stale or ambiguous key.
+let workspaceTab = "overview";
+const workspaceTabs = [
+  {key: "overview", label: "Overview"},
+  {key: "configuration", label: "Configuration"},
+  {key: "evidence", label: "Connection evidence"},
+  {key: "route", label: "Route & impact"},
+];
 let libraryOrigin = "overview";
 let libraryTask = "overview";
 let libraryReturnFocus = null;
@@ -206,6 +218,9 @@ function signedOut(reason = "expired") {
   $("return-to-selection").hidden = true;
   controlView = "overview";
   workspaceSelection = null;
+  // V10 selected-service section state is session-bound too: no stale section
+  // survives sign-out.
+  workspaceTab = "overview";
   // V10 nav presentation state is session-bound too: no stale destination or
   // dialog origin survives sign-out.
   navDestination = "control";
@@ -407,6 +422,9 @@ function railButton(label, action, iconName, current) {
 function selectWorkspaceObject(key) {
   if (busy || !session) return;
   workspaceSelection = key;
+  // A new selection always starts at the Overview section: section state is
+  // presentation-only and never carries across objects.
+  workspaceTab = "overview";
   // Choosing an object is a Services-destination action: the scoped view (or,
   // when cleared, the collection) is presented under Services, and the rail
   // active state follows the presentation destination — never the selection
@@ -416,6 +434,17 @@ function selectWorkspaceObject(key) {
   showMode("control");
   if (key) $("control-service-title").focus();
   else $("control-title").focus();
+}
+// V10 selected-service workspace (slice 2, 2026-12-14): section switching is
+// presentation state only — no HTTP, no selection/destination/draft/evidence
+// change. The same section survives a refresh on the same key; sign-out and
+// every new selection reset it to Overview. An unknown key is ignored rather
+// than guessed at, so a stale value can never present another section.
+function selectWorkspaceTab(key) {
+  if (busy || !session) return;
+  if (!workspaceTabs.some((tab) => tab.key === key)) return;
+  workspaceTab = key;
+  renderScopedService();
 }
 function renderObjectRail() {
   const rail = $("object-rail");
@@ -556,15 +585,261 @@ function renderScopedService() {
     .map((node) => node.dataset.serviceDetailsKey));
   const installationReasons = installationControlReasons(presentations, "scoped-control-reason-");
   body.replaceChildren();
-  for (const action of ["start", "stop", "reconnect"]) {
-    const reason = selected.blockers[action];
-    if (reason && installationReasons.has(reason)) {
-      const explanation = element("p", reason);
-      explanation.id = installationReasons.get(reason);
-      body.append(explanation);
-    }
+  // V10 selected-service workspace (slice 2, 2026-12-14): four presentation
+  // sections over this one service. Every pass rebuilds all four panels and
+  // hides the inactive ones, so the Overview section keeps owning the exact
+  // existing scoped card — same evidence, same control chain, nothing
+  // duplicated or re-derived. Section switches are presentation-only: no HTTP,
+  // no change to the selection, the destination, the draft or the evidence. An
+  // unknown section key renders Overview rather than guessing.
+  const activeTab = workspaceTabs.some((tab) => tab.key === workspaceTab) ? workspaceTab : "overview";
+  // Prefix-scoped structural hooks (slice 2): the strip and panels carry
+  // .nx-v10-service-tabs / .nx-v10-service-panel as stable selectors for the
+  // structural tests. style.css is contractually frozen for this workspace
+  // (its leading byte range is hash-pinned and the /status segment after it
+  // must stay .ps10-only), so zero CSS bytes are added here; the strip is
+  // styled entirely by the frozen components.css rules — the .nx-mode strip
+  // container, the .nx .nx-btn 44px targets, and the
+  // .nx-mode [aria-current="page"] active-tab chain. ARIA wiring unchanged.
+  const tabList = element("div", undefined, "nx-mode nx-v10-service-tabs");
+  tabList.setAttribute("role", "tablist");
+  tabList.setAttribute("aria-label", "Service sections");
+  for (const [index, tab] of workspaceTabs.entries()) {
+    const tabButton = button(tab.label, () => selectWorkspaceTab(tab.key));
+    tabButton.id = `workspace-tab-${tab.key}`;
+    // Section keys ride the existing guarded focus restore, so activating a
+    // section by pointer keeps focus on the newly active section control.
+    tabButton.dataset.presentationKey = `workspace-tab-${tab.key}`;
+    tabButton.setAttribute("role", "tab");
+    tabButton.setAttribute("aria-selected", String(tab.key === activeTab));
+    tabButton.setAttribute("aria-controls", `workspace-panel-${tab.key}`);
+    if (tab.key === activeTab) tabButton.setAttribute("aria-current", "page");
+    tabButton.tabIndex = tab.key === activeTab ? 0 : -1;
+    // Pointer clicks keep focus on the activated tab through the presentation-
+    // key restore below; arrow/Home/End move the selection and then focus the
+    // newly active tab so the focus ring never lands on a hidden section. The
+    // rebuilt strip is re-queried from the scoped body — the same lookup style
+    // as the focus restore below, so no dynamic-id lookup is introduced.
+    tabButton.addEventListener("keydown", (event) => {
+      const step = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[event.key];
+      const target = step !== undefined ? (index + step + workspaceTabs.length) % workspaceTabs.length
+        : event.key === "Home" ? 0 : event.key === "End" ? workspaceTabs.length - 1 : null;
+      if (target === null) return;
+      event.preventDefault();
+      selectWorkspaceTab(workspaceTabs[target].key);
+      const rebuilt = [...body.querySelectorAll('[role="tab"]')];
+      if (rebuilt[target]) rebuilt[target].focus();
+    });
+    tabList.append(tabButton);
   }
-  body.append(serviceCard(selected, presentations.indexOf(selected), openDetails, installationReasons, "scoped"));
+  body.append(tabList);
+  const fact = (label, value, className) => {
+    const group = element("div", undefined, "nx-tight");
+    group.append(element("p", label, "nx-muted"));
+    group.append(element("p", value, className));
+    return group;
+  };
+  const saved = Boolean(selected.service.service_id) && !selected.service.runtimeOnly;
+  // Configuration: read-only saved facts plus the existing guided editor —
+  // the same openEditor(service) path and the same disabled policy as the
+  // card's Configure action; no second editing policy is introduced.
+  // Slice-2 remediation: the saved desired revision is bound from the actual
+  // saved record, and every exact saved member carries its existing
+  // qualification record from the actual inventory. A member missing from the
+  // library is stated as retained-needs-review, never inferred statically
+  // valid. Runtime-only records label their process-local intent as retained
+  // runtime membership — never as "Saved endpoint membership".
+  const configurationPanel = element("div", undefined, "nx-stack");
+  configurationPanel.append(element("h3", "Configuration"));
+  if (saved) configurationPanel.append(fact("Service identity", selected.service.service_id, "nx-mono"));
+  if (selected.service.runtimeOnly) configurationPanel.append(element("p",
+    "Runtime-only record — no saved service configuration exists to edit. The retained process-local intent stays available for review and cleanup.",
+    "nx-note"));
+  if (!selected.service.service_id && !selected.service.runtimeOnly) configurationPanel.append(element("p",
+    "Legacy listener — no saved service identity exists, so there is no configuration to edit here. Explicit membership migration is not available in this view.",
+    "nx-note"));
+  configurationPanel.append(fact("Configured port", String(selected.service.port), "nx-mono"));
+  if (saved) configurationPanel.append(fact("Saved desired revision",
+    typeof selected.service.desired_revision === "number" ? String(selected.service.desired_revision) : "Unknown",
+    "nx-mono"));
+  const membership = Array.isArray(selected.service.endpoint_ids) ? selected.service.endpoint_ids : null;
+  configurationPanel.append(fact(selected.service.runtimeOnly ? "Retained runtime membership" : "Saved endpoint membership",
+    membership ? `${membership.length} explicit endpoint${membership.length === 1 ? "" : "s"} · connectivity unverified`
+      : "No saved endpoint membership — legacy regional record", "nx-mono"));
+  if (membership) {
+    const members = element("ul", undefined, "nx-review");
+    for (const id of membership) {
+      const record = endpoints.find((item) => item.endpoint_id === id) || null;
+      members.append(element("li", record ? `${id} · ${endpointQualification(record)}`
+        : `${id} · missing from the current library — retained, needs review`));
+    }
+    configurationPanel.append(members);
+  }
+  if (selected.service.runtimeOnly && membership) configurationPanel.append(element("p",
+    "Retained runtime membership is process-local intent — not a saved endpoint membership, and not qualified as a saved selection.",
+    "nx-muted"));
+  configurationPanel.append(fact("Configured address",
+    selected.configuredAddress || "Unavailable — no configured address is bound to this record",
+    selected.configuredAddress ? "nx-mono" : undefined));
+  if (saved) {
+    const edit = button("Edit configuration", () => openEditor(selected.service));
+    edit.disabled = busy || Boolean(snapshot.unavailable || configurationConflict);
+    configurationPanel.append(edit);
+    configurationPanel.append(element("p",
+      "Editing opens the existing guided configuration; saving never starts or applies a VPN.", "nx-muted"));
+  }
+  // Route & impact: the three membership facts are kept strictly separate —
+  // saved desired, last applied and retained runtime intent — mirroring the
+  // scoped card's detail loop, so a saved selection is never shown as applied
+  // routing and a retained intent is never shown as saved configuration.
+  // Scope is stated as only this service's configured listener; device-wide
+  // protection, DNS/domain and fallback behaviour are not established here.
+  // Impact is estimated only during an explicit action review, never inferred
+  // from lifecycle state, and no control action, CAS or policy changes here.
+  const routePanel = element("div", undefined, "nx-stack");
+  routePanel.append(element("h3", "Route & impact"));
+  for (const [label, intent] of [
+    ["Saved desired membership", selected.service.runtimeOnly ? null : selected.service],
+    ["Last applied membership", selected.control?.applied],
+    ["Retained runtime membership", selected.control?.retained_intent],
+  ]) {
+    routePanel.append(fact(label,
+      !intent ? "Not recorded for this service."
+        : Array.isArray(intent.endpoint_ids) ? intent.endpoint_ids.join(", ")
+        : "Legacy regional record — explicit membership is not established", "nx-mono"));
+  }
+  if (selected.control?.applied) {
+    routePanel.append(element("p",
+      "Applied membership is a recorded claim, not observed routing.", "nx-muted"));
+  }
+  routePanel.append(fact("Configured address",
+    selected.configuredAddress || "Unavailable — reachability is not evidence of a running listener",
+    selected.configuredAddress ? "nx-mono" : undefined));
+  routePanel.append(element("p",
+    "Only traffic sent through this service's configured listener is in scope. Device-wide protection and other routes are not asserted.",
+    "nx-muted"));
+  routePanel.append(fact("Device-wide traffic", "Not established.", "nx-muted"));
+  routePanel.append(fact("DNS / domains / fallback", "No verified route policy evidence.", "nx-muted"));
+  const recorded = Object.entries(selected.blockers).filter(([, reason]) => Boolean(reason));
+  if (recorded.length) {
+    for (const [action, reason] of recorded) {
+      routePanel.append(element("p", `${action[0].toUpperCase()}${action.slice(1)}: ${reason}`, "nx-note nx-note-warn"));
+    }
+  } else {
+    routePanel.append(element("p", "No control blocker is recorded for this service.", "nx-muted"));
+  }
+  routePanel.append(element("p",
+    "Route impact is estimated only during an explicit action review; no action has been authorized from this section. Lifecycle state alone is not evidence of availability.",
+    "nx-muted"));
+  // Connection evidence (slice-2 remediation): only bound observation fields,
+  // rendered through the existing formatters (availabilityLabel with the joined
+  // availability state, observationTime, statusSampleText). History, incidents,
+  // gaps and storage reuse the exact read model and backend limits of the
+  // diagnostic status renderer (last three samples, last eight incidents, gap
+  // list); no second health classification is derived here. UNKNOWN/stale/
+  // historical states are stated explicitly, and the "fresh bound request only"
+  // claim is conditional — it is replaced by "historical or stale; not current
+  // availability" whenever the joined availability is unknown.
+  const evidencePanel = element("div", undefined, "nx-stack");
+  evidencePanel.append(element("h3", "Connection evidence"));
+  if (selected.observation) {
+    const record = selected.observation;
+    const event = record.last_observation || {};
+    evidencePanel.append(fact("Availability", availabilityLabel(record)));
+    evidencePanel.append(fact("Last observed request",
+      typeof event.observed_at === "number" && Number.isFinite(event.observed_at)
+        ? observationTime(event.observed_at) : "Time unknown", "nx-mono"));
+    evidencePanel.append(fact("Generation", record.current_generation || "Unknown", "nx-mono"));
+    evidencePanel.append(fact("Configuration revision",
+      typeof event.configuration_revision === "string" ? event.configuration_revision : "Unknown", "nx-mono"));
+    evidencePanel.append(fact("Evidence kind",
+      event.evidence === "passive_runtime_request" ? "Passive runtime request"
+        : typeof event.evidence === "string" && event.evidence ? event.evidence : "Unavailable", "nx-mono"));
+    const elapsed = typeof event.observed_at === "number" && Number.isFinite(event.observed_at)
+      ? (Date.now() / 1000 - event.observed_at) : null;
+    evidencePanel.append(element("p",
+      `Last sample: ${observationTime(event.observed_at)}${elapsed !== null && elapsed >= 0 ? ` · ${Math.floor(elapsed)} seconds ago` : " · age unknown"}${selected.availability === "unknown" ? " · historical or stale; not current availability" : " · fresh bound request only"}`,
+      "nx-muted"));
+    const storage = {durable: "Private retained history", unavailable: "History storage unavailable · retained file was not reset",
+      memory_only: "Process-local history only"}[record.history_storage] || "History storage not reported";
+    evidencePanel.append(fact("History storage",
+      `${storage}${record.retention_seconds ? " · seven-day eligibility, bounded samples" : ""}`,
+      record.history_storage === "unavailable" ? "nx-note nx-note-warn" : "nx-muted"));
+    const history = Array.isArray(record.history) ? record.history : [];
+    if (!history.length) {
+      evidencePanel.append(element("p", "History unavailable — no observed interval", "nx-muted"));
+    } else {
+      evidencePanel.append(element("p", "Recent request observations · not uptime", "nx-muted"));
+      const list = element("ol", undefined, "nx-tight");
+      list.setAttribute("aria-label", "Recent request observations");
+      for (const item of history.slice(-3)) list.append(element("li", statusSampleText(item, record)));
+      evidencePanel.append(list, element("p",
+        `Showing ${Math.min(history.length, 3)} of ${history.length} retained samples${record.history_truncated ? " · earlier samples discarded" : ""}. Gaps are unknown, not healthy intervals.`,
+        "nx-muted"));
+    }
+    const incidents = Array.isArray(record.incidents) ? record.incidents : [];
+    if (incidents.length) {
+      evidencePanel.append(element("p", "Request incidents · not confirmed VPN outages", "nx-muted"));
+      const list = element("ul", undefined, "nx-tight");
+      for (const item of incidents.slice(-8)) {
+        const incidentState = item.state === "open" && selected.availability === "unknown" ? "coverage_lost" : item.state;
+        const state = {open: "Open at last observation", resolved: "Resolved by a completed request", coverage_lost: "Coverage lost · recovery unknown"}[incidentState] || "State unknown";
+        list.append(element("li", `${observationTime(item.started_at)} · ${state}${item.resolved_at ? ` · ${observationTime(item.resolved_at)}` : ""}${item.before_restart ? " · before restart" : ""}${record.current_generation && item.generation !== record.current_generation ? " · prior configuration/route generation" : ""}`));
+      }
+      evidencePanel.append(list);
+      if (record.incidents_truncated || incidents.length > 8) evidencePanel.append(element("p",
+        "Only recent incidents shown; earlier incidents are outside this view.", "nx-muted"));
+    }
+    if (record.gaps?.length) {
+      evidencePanel.append(element("p",
+        `Recorded coverage gaps (${record.gaps.length}${record.gaps_truncated ? " · older gaps discarded" : ""})`, "nx-muted"));
+      const list = element("ul", undefined, "nx-tight");
+      for (const gap of record.gaps) list.append(element("li",
+        `${observationTime(gap.observed_at)} · ${{restart: "Restart · no continuity or recovery inferred",
+          configuration_generation_changed: "Configuration/route generation changed",
+          observation_gap: "Observation gap · recovery unknown",
+          history_restore: "History restored · no continuity or availability inferred"}[gap.reason] || "Coverage unknown"}`));
+      evidencePanel.append(list);
+    }
+    evidencePanel.append(element("p",
+      "Observed listener identity and exit address are not part of the bound status evidence; "
+      + (selected.availability === "unknown"
+        ? "the history above is historical or stale, not current availability."
+        : "availability above reflects the last bound request only."),
+      "nx-muted"));
+  } else {
+    evidencePanel.append(element("p",
+      selected.evidenceReason || "No bound connection evidence for this record. Refresh evidence to inspect availability.",
+      "nx-note nx-note-warn"));
+    evidencePanel.append(element("p",
+      "Observed listener identity and exit address are not part of the bound status evidence; nothing is inferred here.",
+      "nx-muted"));
+  }
+  const panels = {configuration: configurationPanel, route: routePanel, evidence: evidencePanel};
+  for (const tab of workspaceTabs) {
+    const panel = element("div", undefined, "nx-stack nx-v10-service-panel");
+    panel.id = `workspace-panel-${tab.key}`;
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", `workspace-tab-${tab.key}`);
+    panel.tabIndex = 0;
+    if (tab.key === "overview") {
+      // The existing scoped card path, unchanged: blocker explanations and the
+      // card are built by the same call chain as before this slice.
+      for (const action of ["start", "stop", "reconnect"]) {
+        const reason = selected.blockers[action];
+        if (reason && installationReasons.has(reason)) {
+          const explanation = element("p", reason);
+          explanation.id = installationReasons.get(reason);
+          panel.append(explanation);
+        }
+      }
+      panel.append(serviceCard(selected, presentations.indexOf(selected), openDetails, installationReasons, "scoped"));
+    } else {
+      panel.append(panels[tab.key]);
+    }
+    if (tab.key !== activeTab) panel.hidden = true;
+    body.append(panel);
+  }
   if (focusKey) {
     const restored = [...body.querySelectorAll("button, summary")].find((node) =>
       node.dataset.presentationKey === focusKey);

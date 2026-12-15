@@ -1,0 +1,64 @@
+{
+  "packet": "v10-service-workspace-integration-20261215",
+  "section": "final-review EOL portability derivatives (2026-12-15)",
+  "head": "7eb1eadc6a587286d71006159ca22cb26327d64b",
+  "stage_and_report_only": true,
+  "path_aliases": {
+    "<user-local-root>": "user profile root on the staging host (alias only; never expanded in this repo)",
+    "<python312-install>": "Python 3.12 install root (alias only)",
+    "<indep-temp>": "local session temp directory holding the byte-intact originals",
+    "<repo>": "repository root"
+  },
+  "originals": {
+    "location": "<indep-temp>/v10-service-eol-probe-20261215/final-review/",
+    "status": "local, untracked, byte-intact; NOT staged; no raw captures copied into the repository"
+  },
+  "verdict_source": "final-review-report-20261215.md (PASS_OWN_CUSTODY_PORTABILITY)",
+  "historical_note": "The earlier FAIL_LITERAL_EOL_PORTABILITY finding against the old single-geometry pins stands as historical record; these derivatives document the replacement dual-contract fix and its independent verification. Aliases are not publisher proof.",
+  "derivatives": [
+    {
+      "derivative": "indep-final-review-52-run.txt",
+      "original": "<indep-temp>/v10-service-eol-probe-20261215/final-review/pytest_raw_stdout.bin",
+      "original_encoding": "UTF-8 (no BOM, CRLF)",
+      "original_bytes": 193,
+      "original_sha256": "e0ed4acb57eeb8404cef2590e64c47855568b37188814860b74aee1be8141063",
+      "transform": "decode UTF-8; CRLF -> LF; strip per-line trailing whitespace (0 lines; pytest console padding); encode UTF-8 (no BOM)",
+      "derivative_bytes": 189,
+      "derivative_sha256": "08660238bf9d9f7c6848d6fce8907159a43979a80ee0d811b543615e91900bcb",
+      "outcome": "canonical guarded run: 52 passed, native exit 0, offline guard []"
+    },
+    {
+      "derivative": "indep-final-review-52-run.json",
+      "original": "<indep-temp>/v10-service-eol-probe-20261215/final-review/runner_evidence.json",
+      "original_encoding": "UTF-8 (no BOM, CRLF)",
+      "original_bytes": 574,
+      "original_sha256": "e6e50242aef96c5c4e500bbf1a8e7232568751fd4e42bcbdf62d4515ffce9252",
+      "transform": "decode UTF-8; alias the interpreter executable path to <python312-install> (1 occurrences); CRLF -> LF; encode UTF-8 (no BOM); stdout_sha256 cross-checked against pytest_raw_stdout.bin",
+      "derivative_bytes": 514,
+      "derivative_sha256": "3eb4a3ecfbc5cc8b38947dcfe9387a41a4c5028f0b1140f48fd873800212f902",
+      "outcome": "native exit 0; 52 passed; guard line empty; head and full command recorded"
+    },
+    {
+      "derivative": "indep-final-review-68-checks.json",
+      "original": "<indep-temp>/v10-service-eol-probe-20261215/final-review/verify_final_evidence.json",
+      "original_encoding": "UTF-8 (no BOM, CRLF)",
+      "original_bytes": 14890,
+      "original_sha256": "cb10527d4426c2ca07648237990070f84e456c3658e2c4852a10f92a9a48f930",
+      "transform": "decode UTF-8; CRLF -> LF; encode UTF-8 (no BOM); no content change (no user paths present; script field is a bare filename)",
+      "derivative_bytes": 14411,
+      "derivative_sha256": "00af892b570e2cdb9831808cdbd2b3bb44562570d1003a86b5533e525f4fdf7f",
+      "outcome": "68/68 dual-custody pin-map checks passed, 0 failures (LF index + CRLF disk contracts, HEAD prefixes, raw-representation proofs)"
+    },
+    {
+      "derivative": "final-review-report-20261215.md",
+      "original": "<indep-temp>/v10-service-eol-probe-20261215/final-review/FINAL_REVIEW_REPORT.md",
+      "original_encoding": "UTF-8 (no BOM, LF)",
+      "original_bytes": 8722,
+      "original_sha256": "a3b663921edcff4fa8dc5f9e11bd045bb11ae44c6595f73fe2912a411b43cd57",
+      "transform": "byte copy (already UTF-8 no BOM, LF, no user paths, no trailing whitespace)",
+      "derivative_bytes": 8722,
+      "derivative_sha256": "a3b663921edcff4fa8dc5f9e11bd045bb11ae44c6595f73fe2912a411b43cd57",
+      "outcome": "independent verdict PASS_OWN_CUSTODY_PORTABILITY; 68/68 checks; 52 passed native 0 guard []; 17 index blobs and disk hashes unchanged through review"
+    }
+  ]
+}

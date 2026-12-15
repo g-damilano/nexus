@@ -1,0 +1,30 @@
+﻿{
+    "captured_at_utc":  "2026-12-15T01:15:13.1597972Z",
+    "head":  "7eb1eadc6a587286d71006159ca22cb26327d64b",
+    "interpreter":  "py -3.12 (Python 3.12.10)",
+    "command":  [
+                    "py",
+                    "-3.12",
+                    "-B",
+                    "-P",
+                    "scripts/safe_pytest.py",
+                    "-q",
+                    "--tb=short",
+                    "-o",
+                    "addopts=",
+                    "-p",
+                    "pytest_asyncio.plugin",
+                    "tests/test_management_option_b_workspace.py",
+                    "tests/test_management_workspace.py",
+                    "tests/test_management_status_workspace.py",
+                    "tests/test_management_library_workspace.py",
+                    "tests/test_management_conflict_workspace.py",
+                    "tests/test_management_visual_contract.py",
+                    "tests/test_management_option_b_scope.py",
+                    "tests/test_management_option_b_providers.py",
+                    "tests/test_public_status_style.py",
+                    "tests/test_management_v10_service_workspace.py"
+                ],
+    "population_note":  "Checkpoint record describes 12 files; only 10 names recoverable from the record; ran those 10; 2-name gap disclosed, not fabricated.",
+    "native_exit_code":  0
+}
