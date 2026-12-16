@@ -1,0 +1,33 @@
+{
+  "evidence": "ui-browser-header-repair-20261216",
+  "generated": "2026-12-16",
+  "generated_by": "staging worker: fresh recompute from the live working tree; no retest, no commit, no push",
+  "branch": "feature/web-control-centre-v01",
+  "head": "44437e865f0b721535324abe444c6d44f0afbc9b",
+  "head_note": "docs-only worker commit on top of source checkpoint decee4ac32bb4596bd26e1b6044e80218da3b03c; verified unchanged; no reset performed",
+  "paths": [
+  {"path": "src/nexus/management/server.py", "bytes": 100684, "sha256": "6385c48be1095edb4521b6f4cd9a748ed1e7fe21d52498657573f0bd9334b212", "blob": "a13c5b93c9abca1fa22d6c47697b8196538509f5", "crlf": 1939, "lf": 0, "cr": 0},
+  {"path": "nexus/management/server.py", "bytes": 100684, "sha256": "6385c48be1095edb4521b6f4cd9a748ed1e7fe21d52498657573f0bd9334b212", "blob": "a13c5b93c9abca1fa22d6c47697b8196538509f5", "crlf": 1939, "lf": 0, "cr": 0},
+  {"path": "src/nexus/management/static/style.css", "bytes": 35496, "sha256": "74817cb27549d38d7de3733d1f1791aacfe4e8ffda530367fa323bc89f140290", "blob": "b10ff33779176e3e50270c41e99e848c041fef18", "crlf": 425, "lf": 0, "cr": 0},
+  {"path": "nexus/management/static/style.css", "bytes": 35496, "sha256": "74817cb27549d38d7de3733d1f1791aacfe4e8ffda530367fa323bc89f140290", "blob": "b10ff33779176e3e50270c41e99e848c041fef18", "crlf": 425, "lf": 0, "cr": 0},
+  {"path": "tests/test_public_status_html.py", "bytes": 28925, "sha256": "424d23158c8288041f53808bd411b9a3ec4475fade87021dde1bad7065f2d5bb", "blob": "8450d54c1888d39aad610b30d125748c89578cdd", "crlf": 0, "lf": 628, "cr": 0},
+  {"path": "tests/test_public_status_style.py", "bytes": 61456, "sha256": "c613aa5c40126e7013d1469eeb44742e4207cb611796bf260b1c443c09ef143b", "blob": "2e994eff11a3b07470199cb2c80d1a90b2f703ee", "crlf": 0, "lf": 1172, "cr": 0},
+  {"path": "tests/test_management_v10_navigation.py", "bytes": 21136, "sha256": "448ec2f9ca1e71b3f253ea33d4c8e77dc1ac9c1644bd82330cddcf96c4602365", "blob": "67b247edf7f7ce3b52d5ca9591910fe1f8b6879a", "crlf": 0, "lf": 374, "cr": 0},
+  {"path": "tests/test_management_option_b_workspace.py", "bytes": 12970, "sha256": "d5647957aa066ddc9047208b0a8c16f0972be1114960f5119090ced1132d7546", "blob": "d33cfb59b841031c39b9623ff88e3c07faa12786", "crlf": 0, "lf": 270, "cr": 0},
+  {"path": "tests/test_management_v10_service_workspace.py", "bytes": 23150, "sha256": "22f5f7f9ae2b92382a73a00060702837f4c9b787a92308cd9642352b7dd48405", "blob": "d716efca1a45873b6b812043cebcee4c495f262d", "crlf": 0, "lf": 439, "cr": 0},
+  {"path": "tests/test_management_v10_providers.py", "bytes": 33769, "sha256": "cd71816440eaf7d80d3f5c1d02b1e914752a6a9fad618986a73157c37516face", "blob": "9c5a425353b4ade8f47d79320df9e9c814572cfc", "crlf": 0, "lf": 649, "cr": 0},
+  {"path": "tests/test_management_v10_endpoint_editor.py", "bytes": 23663, "sha256": "de6e581e14a25595cc6771d0697ae8a9ec13bc8d2dfa11fde15521c62fb5a7f4", "blob": "c32c88e7912f47fecb21af38378d89df32c4c00b", "crlf": 0, "lf": 503, "cr": 0},
+  {"path": "tests/test_management_v10_navigation_header.py", "bytes": 14064, "sha256": "defd8bbca1f2d1cadb18b87b60ddbcf69e6b615112d0ff2ce97c7ea34c5244df", "blob": "df4965b6559410827583f436f6979990e585ff84", "crlf": 0, "lf": 258, "cr": 0},
+  {"path": "docs/web-control-centre/status-browser-negotiation-20261216.md", "bytes": 5005, "sha256": "1bfe8a800c1628dc0fc1f034255304a530fa8a6548b4adce75381780e4526284", "blob": "7de8f918187609dc31458c109f840e6c23a8295f", "crlf": 0, "lf": 101, "cr": 0},
+  {"path": "docs/web-control-centre/v10-navigation-header-repair-20261216.md", "bytes": 12358, "sha256": "b4f7f2438706985c2b8c9d2ba65b3f0968268e6997fd7e18610ca05a9f55d500", "blob": "5e3c8406abc5626ea6041ddcd9075e8fa7eabc30", "crlf": 0, "lf": 222, "cr": 0}
+  ],
+  "mirror_identity": {"server_py": true, "style_css": true},
+  "style_css_prefix": {"bytes": 31033, "sha256": "25dc0a8105d7d79dd8b11e406218e62e39d4699797a69aafedc98efd3dd2c4a0"},
+  "cross_check": [
+    "campaign11 pins_after.txt (TEMP, 2026-12-16): all 12 shared pins (8 test files + 4 source/mirror) match this fresh recompute byte-for-byte",
+    "status-browser-negotiation-20261216.md: server.py blob a13c5b93c9abca1fa22d6c47697b8196538509f5 (src and mirror), tests/test_public_status_html.py blob 8450d54c1888d39aad610b30d125748c89578cdd - match",
+    "v10-navigation-header-repair-20261216.md: style.css sha256 74817cb27549d38d7de3733d1f1791aacfe4e8ffda530367fa323bc89f140290 (35496 B, both mirrors), prefix-31033 sha256 25dc0a8105d7d79dd8b11e406218e62e39d4699797a69aafedc98efd3dd2c4a0 - match",
+    "tests/test_management_v10_endpoint_editor.py is unchanged at HEAD (clean in git status); listed for custody completeness only, nothing to stage"
+  ],
+  "eol_note": "working tree: source/mirror files CRLF-only (server.py 1939 CRLF; style.css 425 CRLF, 0 bare LF/CR); test files and docs LF in the working tree (repo text=auto; checkout smudges to CRLF - known benign advisory family, not a defect)"
+}

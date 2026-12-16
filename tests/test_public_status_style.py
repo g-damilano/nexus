@@ -110,19 +110,23 @@ TAIL_MARKER = b"/* V10 selected-service workspace styles */"
 COLLECTION_MARKER = b"/* V10 control collection styles */"
 EDITOR_MARKER = b"/* V10 service editor layout styles */"
 PROVIDERS_MARKER = b"/* V10 provider workspace styles */"
+NAV_MARKER = b"/* V10 navigation header repair styles */"
 
 # Explicit ORDERED registry of the adjudicated append segments (marker, root,
 # label). Collection is REQUIRED exactly at the protected-base boundary; the
-# editor and providers segments are OPTIONAL but strictly ordered after their
-# predecessor -- a later registered marker may never appear without its
-# predecessor present (providers-without-editor is rejected), and every marker
-# must be unique and at a line start. Each segment ends where the NEXT
-# registered marker begins (never at EOF), so a later segment can never borrow
-# an earlier root.
+# editor, providers and navigation-header segments are OPTIONAL but strictly
+# ordered after their predecessor -- a later registered marker may never
+# appear without its predecessor present (providers-without-editor is
+# rejected), and every marker must be unique and at a line start. Each segment
+# ends where the NEXT registered marker begins (never at EOF), so a later
+# segment can never borrow an earlier root. The navigation-header entry
+# (2026-12-16 navigation header repair) is the LAST registered segment: its
+# boundary is the file EOF, computed from the registry, never assumed.
 REGISTERED_SEGMENTS = (
     (COLLECTION_MARKER, ".nx .nx-v10-service-collection", "control-collection"),
     (EDITOR_MARKER, ".nx .nx-v10-service-editor", "service-editor"),
     (PROVIDERS_MARKER, ".nx .nx-v10-service-providers", "provider-workspace"),
+    (NAV_MARKER, ".nx .nx-v10-shell", "navigation-header"),
 )
 
 # ---------------------------------------------------------------------------
@@ -745,11 +749,17 @@ def test_adjudicated_tail_byte_identity():
     text = tail.decode("utf-8")
     assert ".ps10" not in text, "public-segment selector leaked into the tail"
     stripped = _strip_comments(text)
+    # Re-scoped 2026-12-16 (navigation header repair): the tail now also
+    # carries the registered navigation-header segment, rooted at
+    # ``.nx .nx-v10-shell`` -- the allowed roots come from the shared
+    # registry, never re-declared here. Every prior assertion is unchanged.
+    allowed_roots = (".nx .nx-v10-service-",) + tuple(
+        root + " " for _marker, root, _label in REGISTERED_SEGMENTS)
     for sel, _body in _rules(stripped):
         assert sel, "empty selector in tail"
         for part in sel.split(","):
             part = part.strip()
-            assert part.startswith(".nx .nx-v10-service-"), f"non-scoped selector in tail: {part!r}"
+            assert part.startswith(allowed_roots), f"non-scoped selector in tail: {part!r}"
     assert not re.search(r"--[\w-]+\s*:", stripped), "custom-property definition in tail"
     assert not re.search(r"#[0-9a-fA-F]{3,8}\b", stripped), "raw hex in tail"
     for token in EXTERNAL_RESOURCES:
@@ -1046,3 +1056,118 @@ def test_providers_append_negatives_are_rejected():
         pass
     else:
         raise AssertionError("mixed whole-file EOL form must have no contract")
+
+
+# ---------------------------------------------------------------------------
+# Navigation-header append (2026-12-16, V10 navigation header repair)
+# ---------------------------------------------------------------------------
+
+def test_navigation_header_append_is_registered_and_scoped():
+    """POSITIVE fixture (2026-12-16, V10 navigation header repair): the
+    registered navigation-header segment -- marker start to the file EOF as
+    the LAST registered entry (boundary computed from the registry, never
+    assumed) -- is judged against its OWN root ``.nx .nx-v10-shell`` in both
+    exact representations: namespace scoping with no cross-root borrowing,
+    canonical tokens only, no ``.ps10``, no raw hex, no token redefinition,
+    no external resources, no id selectors, balanced non-empty rules, no
+    trailing junk. Prefix proof: the pre-append file (31033 CRLF bytes,
+    ``25dc0a81...``) is the exact byte prefix of the current CRLF file --
+    the append-only prefix grew, the protected bytes never moved. No
+    whole-file EOF total is pinned (retracted policy); the post-append
+    totals are observations, never assertions. Source custody only; no
+    render acceptance is claimed (H9 held)."""
+    lf, crlf = _fixture_pair()
+    pre_append_len = 31033
+    pre_append_sha256 = "25dc0a8105d7d79dd8b11e406218e62e39d4699797a69aafedc98efd3dd2c4a0"
+
+    def require(ok, msg):
+        if not ok:
+            raise AssertionError(msg)
+
+    # The navigation entry is taken from the file's own registry -- never
+    # re-declared here -- so the judgment stays bound to the registered root.
+    _marker, n_root, n_label = next(
+        entry for entry in REGISTERED_SEGMENTS if entry[0] == NAV_MARKER)
+
+    for data, spec in ((lf, CUSTODY_LF), (crlf, CUSTODY_CRLF)):
+        assert _custody_spec(data) is spec, "whole-file EOL form must select its contract"
+        _validate_custody(data, spec)
+        assert data.count(NAV_MARKER) == 1, "navigation marker must be unique"
+        n_off = data.index(NAV_MARKER)
+        p_off = data.index(PROVIDERS_MARKER)
+        assert n_off > p_off, "navigation marker must follow the providers marker"
+        assert data[n_off - 1:n_off] == b"\n", "navigation marker must sit at a line start"
+        # LAST registered entry: the segment runs to EOF -- computed here,
+        # never assumed -- and no registered marker may follow it.
+        later = [data.find(m) for m, _r, _l in REGISTERED_SEGMENTS
+                 if data.find(m) > n_off]
+        assert not later, "no registered marker may follow the navigation segment"
+        segment = data[n_off:]
+        assert segment.strip(), "navigation append must be non-empty"
+        _validate_segment(segment, n_root, require, n_label)
+    # Prefix proof: the pre-append file is the exact byte prefix (CRLF form;
+    # the LF derivation keeps its own contract literals unchanged).
+    assert len(crlf) >= pre_append_len
+    assert hashlib.sha256(crlf[:pre_append_len]).hexdigest() == pre_append_sha256
+
+
+def test_navigation_header_append_negatives_are_rejected():
+    """NEGATIVE fixtures (2026-12-16, V10 navigation header repair): each
+    mutation of the navigation segment is rejected by the same registered
+    guards -- an unregistered marker can never introduce a new root (its
+    rules are judged against the providers root), a root lookalike is prefix
+    coincidence without the space boundary, a shell-rooted rule may not be
+    replaced by a global ``.nx`` rule or a ``.ps10`` public rule, a
+    navigation marker without its providers predecessor is rejected, trailing
+    junk after the final rule is rejected, and a duplicated marker is
+    rejected. None is normalized into a passing form."""
+    lf, crlf = _fixture_pair()
+    spec = CUSTODY_CRLF
+
+    def rejected(mutated, target_spec=spec):
+        try:
+            _validate_custody(mutated, target_spec)
+        except CustodyError:
+            return
+        raise AssertionError("negative fixture was wrongly accepted")
+
+    providers_off = crlf.index(PROVIDERS_MARKER)
+    nav_off = crlf.index(NAV_MARKER)
+
+    # (u) unregistered marker after the providers segment: its rules are
+    # judged against the providers root and rejected -- an unregistered
+    # marker can never introduce the navigation root.
+    unregistered = (crlf[:nav_off] + b"/* V10 unregistered nav probe */\r\n"
+                    b".nx .nx-v10-shell .x {display:block}\r\n")
+    rejected(unregistered)
+
+    # (v) root lookalike: ``-extra`` continuation is prefix coincidence, not
+    # the space boundary -- rejected.
+    lookalike = (crlf[:nav_off] + NAV_MARKER +
+                 b"\r\n.nx .nx-v10-shell-extra .x {display:block}\r\n")
+    rejected(lookalike)
+
+    # (w) global ``.nx`` rule inside the navigation segment: the segment is
+    # scoped to its OWN shell root, never to the app scope.
+    global_nx = (crlf[:nav_off] + NAV_MARKER +
+                 b"\r\n.nx .x {display:block}\r\n")
+    rejected(global_nx)
+
+    # (x) public-body selector inside the navigation segment.
+    public = (crlf[:nav_off] + NAV_MARKER +
+              b"\r\n.ps10 .x {color:red}\r\n")
+    rejected(public)
+
+    # (y) navigation marker without its providers predecessor: the registry
+    # is strictly ordered, so a later marker may never appear without the
+    # segment before it.
+    no_providers = crlf[:providers_off] + NAV_MARKER + crlf[nav_off + len(NAV_MARKER):]
+    assert PROVIDERS_MARKER not in no_providers, "fixture must not carry the providers marker"
+    rejected(no_providers)
+
+    # (z) trailing junk after the final navigation rule (the segment ends at
+    # EOF, so junk at EOF lands inside it).
+    rejected(crlf + b"junk nav tail\r\n")
+
+    # (aa) duplicated navigation marker (marker-count oracle).
+    rejected(crlf[:nav_off] + NAV_MARKER + crlf[nav_off:])

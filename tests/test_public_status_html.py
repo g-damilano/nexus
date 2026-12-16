@@ -508,3 +508,122 @@ def test_server_slice_files_are_mirror_parity():
     assert source.count('add_get("/status"') == 1
     assert "render_public_status_html" in source
     assert "_accept_prefers_html" in source
+
+
+# ---------------------------------------------------------------------------
+# Chrome compatibility packet (2026-12-16): real browser Accept headers.
+# Additive only; every frozen negotiation case above is untouched. The real
+# Chrome capture below is the EXACT header value observed by the coordinator's
+# browser (Chrome 158, GET /status): the signed-exchange range carries the
+# standard v=b3 parameter before its own q value. The old strict parser
+# rejected ANY parameter other than q on every range, so this real header fell
+# closed to JSON and the /status page did not match the reference.
+# ---------------------------------------------------------------------------
+
+CHROME_EXACT_ACCEPT = (
+    "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,"
+    "image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;"
+    "v=b3;q=0.7")
+EDGE_ACCEPT = ("text/html,application/xhtml+xml,application/xml;q=0.9,"
+               "image/avif,image/webp,*/*;q=0.8")
+FIREFOX_ACCEPT = ("text/html,application/xhtml+xml,application/xml;q=0.9,"
+                  "image/avif,image/webp,*/*;q=0.8")
+
+# Parameters on UNRELATED media ranges only. The negotiation-relevant ranges
+# (text/html, application/json) keep rejecting every non-q parameter, so the
+# frozen "text/html;charset=utf-8" strict-fallback case stays intact.
+BROWSER_COMPAT_CASES = [
+    # (accept header value, expects_html)
+    (CHROME_EXACT_ACCEPT, True),
+    (EDGE_ACCEPT, True),
+    (FIREFOX_ACCEPT, True),
+    # The captured q is 0.7, not 0.07: signed-exchange q is irrelevant to
+    # HTML selection, and the strict qvalue grammar still applies to it.
+    ("text/html;q=0.7,application/signed-exchange;v=b3;q=0.07", True),
+    ("text/html,application/signed-exchange;v=b3;q=0.0700", False),  # >3 digits
+    # Parameter order on an unrelated range: value before q and q before value.
+    ("text/html,application/signed-exchange;v=b3;q=0.9", True),
+    ("text/html,application/signed-exchange;q=0.9;v=b3", True),
+    # Media types stay case-insensitive; parameter names/values keep case.
+    ("Text/HTML,application/Signed-Exchange;V=B3;q=0.9", True),
+    # Wildcard with a parameter is still only a default: never HTML alone.
+    ("*/*;v=b3", False),
+    ("application/signed-exchange;v=b3", False),
+    # html/json ranges keep the unknown-parameter strict fallback.
+    ("text/html;v=b3", False),
+    ("application/json;v=b3, text/html", False),
+    ("text/html;charset=utf-8,application/signed-exchange;v=b3", False),
+    # Malformed irrelevant parameters fail closed to JSON.
+    ("text/html,application/signed-exchange;v", False),        # no "="
+    ("text/html,application/signed-exchange;v=", False),       # empty value
+    ("text/html,application/signed-exchange;=b3", False),      # empty name
+    ("text/html,application/signed-exchange;;v=b3", False),    # empty part
+    ("text/html,application/signed-exchange;v=b3;q=abc", False),
+    ("text/html,application/signed-exchange;v=b3;q=0.5;q=0.5", False),
+    ("text/html,application/signed-exchange;v=b3\x00", False),  # NUL control
+    ("text/html,application/signed-exchange;v=b3\x7f", False),  # DEL control
+    ("text/html,application/signed-exchange;\x0bv=b3", False),  # VT control
+    # Quoted-string values are validated, not ignored: proper RFC 9110
+    # quoted-pairs and internal separators parse; malformed quotes fail closed.
+    ('text/html,application/signed-exchange;v="b3";q=0.9', True),
+    ('text/html,application/signed-exchange;note="a;b";q=0.9', True),
+    ('text/html,application/signed-exchange;note="a\\"b";q=0.9', True),
+    ('text/html,application/signed-exchange;v="b3', False),    # unterminated
+    ('text/html,application/signed-exchange;v="b3\\"', False),  # escaped close, unterminated
+    ('text/html,application/signed-exchange;v="b3"\x00', False),  # control in quotes
+]
+
+
+def test_real_browser_accept_headers_select_html(tmp_path):
+    """The exact captured Chrome 158 header and normal Edge/Firefox headers
+    select the HTML representation over the real shipped server code."""
+    _, app, _ = setup(tmp_path)
+    browser = Browser(app)
+
+    async def scenario():
+        for accept in (CHROME_EXACT_ACCEPT, EDGE_ACCEPT, FIREFOX_ACCEPT):
+            response = await browser.request("GET", "/status", origin=None,
+                                             headers={"Accept": accept})
+            assert response.status == 200
+            assert response.content_type == "text/html"
+            assert response.text.startswith("<!doctype html>")
+            assert response.headers["Vary"] == "Accept"
+
+    run(scenario())
+
+
+@pytest.mark.parametrize("accept,expects_html", BROWSER_COMPAT_CASES)
+def test_browser_parameter_negotiation_cases(tmp_path, accept, expects_html):
+    _, app, _ = setup(tmp_path)
+    browser = Browser(app)
+
+    async def scenario():
+        response = await browser.request("GET", "/status", origin=None,
+                                         headers={"Accept": accept})
+        assert response.status == 200
+        if expects_html:
+            assert response.content_type == "text/html"
+        else:
+            assert response.content_type == "application/json"
+            assert json.loads(response.text) == EXPECTED_STATUS
+
+    run(scenario())
+
+
+def test_head_with_browser_header_returns_html_without_auth(tmp_path):
+    """HEAD carries the same negotiated representation, posture headers and
+    login-free sanitized access as GET."""
+    _, app, _ = setup(tmp_path)
+    browser = Browser(app)
+
+    async def scenario():
+        head = await browser.request("HEAD", "/status", origin=None,
+                                     headers={"Accept": CHROME_EXACT_ACCEPT})
+        assert head.status == 200
+        assert head.content_type == "text/html"
+        assert head.headers["Vary"] == "Accept"
+        assert head.headers["Cache-Control"] == "no-store"
+        assert head.headers["X-Content-Type-Options"] == "nosniff"
+        assert "Set-Cookie" not in head.headers
+
+    run(scenario())

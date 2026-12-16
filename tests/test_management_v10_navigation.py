@@ -170,7 +170,13 @@ def test_css_is_token_only_and_responsive():
     # rail-collapse contract (last 720px block) is preserved.
     assert ".nx-v10-menu {display:none}" in block
     assert ".nx-v10-rail:not(.open) {display:none!important}" in block
-    start = block.rindex("@media (max-width:720px)")
+    # Re-scoped 2026-12-16 (navigation header repair): this file's css_block()
+    # runs to EOF, so an unbounded rindex would bind to the NEW nav-repair 720px
+    # block. The original V10 mobile rules live in the nav region bounded by
+    # the frozen-head append marker, so the rail-collapse contract is judged
+    # against that region -- every existing assertion is unchanged.
+    nav_end = block.index("/* Sole append after the frozen 17616-byte head")
+    start = block.rindex("@media (max-width:720px)", 0, nav_end)
     media = block[start:block.index("\n}", start)]
     assert "flex-wrap:nowrap" in media  # rail collapse still inside the block
     assert ".nx-v10-menu:not([hidden])" in media
@@ -334,3 +340,36 @@ def test_settings_dialog_focus_origin_is_never_a_hidden_rail_element():
     # The window Escape handler is gated on the disclosure only: while the
     # settings dialog owns the screen it must not close anything else.
     assert 'event.key === "Escape" && workspaceNavOpen && session' in nav
+
+
+def test_navigation_header_repair_narrow_rules_are_shell_scoped():
+    """Navigation header repair (2026-12-16): the new nav-repair segment keeps
+    the narrow-viewport disclosure contracts -- the Menu button shows ONLY
+    inside ``@media (max-width:720px)`` and ONLY when not [hidden], Close shows
+    ONLY inside the open rail (inheriting the existing
+    ``.nx-v10-rail:not(.open) {display:none!important}`` layout removal), and
+    both keep 44px targets with unwrapped labels. Source intent only; no
+    rendered-geometry claim."""
+    style = (STATIC / "style.css").read_text(encoding="utf-8")
+    mirror = (MIRROR / "style.css").read_text(encoding="utf-8")
+    marker = "/* V10 navigation header repair styles */"
+    assert style.count(marker) == 1, "nav-repair marker must be unique"
+    segment = style[style.index(marker):]
+    assert mirror[mirror.index(marker):] == segment, "nav-repair segment mirror drift"
+    start = segment.index("@media (max-width:720px)")
+    media = segment[start:segment.index("\n}", start)]
+    assert ".nx .nx-v10-shell .nx-v10-menu:not([hidden]) {display:inline-flex}" in media
+    assert ".nx .nx-v10-shell .nx-v10-rail.open .nx-v10-close {display:inline-flex}" in media
+    assert ".nx .nx-v10-shell .nx-v10-rail.open .nx-v10-menu" in media
+    assert "min-height:var(--nx-control)" in media
+    assert "white-space:nowrap" in media
+    # No Menu/Close display rule may appear in the media block outside the
+    # [hidden]/.open gates -- a bare display rule here would resurrect the
+    # desktop-visibility defect at narrow widths.
+    for line in media.splitlines():
+        if ".nx-v10-menu" in line or ".nx-v10-close" in line:
+            assert ":not([hidden])" in line or ".nx-v10-rail.open" in line, line
+    # Desktop hide rules sit ABOVE the media block, at specificity 3.
+    above = segment[:start]
+    assert ".nx .nx-v10-shell .nx-v10-menu {display:none}" in above
+    assert ".nx .nx-v10-shell .nx-v10-close {display:none;" in above

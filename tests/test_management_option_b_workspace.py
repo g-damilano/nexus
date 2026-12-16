@@ -252,9 +252,16 @@ def test_style_css_rail_block_is_token_only_with_control_height():
 
 def test_style_css_rail_collapses_at_720px_preserving_order():
     css = _src("style.css")
-    # The rail collapse block is the last 720px media query; an earlier
-    # pre-existing 720px block covers the top bar only.
-    start = css.rindex("@media (max-width:720px)")
+    # Re-scoped 2026-12-16 (navigation header repair adjudication): the rail
+    # collapse block is the last 720px media query INSIDE THE PROTECTED HEAD;
+    # an earlier pre-existing 720px block covers the top bar only. The search
+    # region is bounded by the adjudicated service-workspace append marker --
+    # stable, exact and unique (hash-custodied at the frozen-head boundary).
+    # Later registered appends (collection, editor, providers, navigation
+    # header repair and refinement) each carry their own blocks; an unbounded
+    # rindex would bind to them. Every assertion below is unchanged.
+    head = css[:css.index("/* V10 selected-service workspace styles */")]
+    start = head.rindex("@media (max-width:720px)")
     media = css[start:css.index("\n}", start)]
     assert "flex-wrap:nowrap" in media
     assert "overflow-x:auto" in media

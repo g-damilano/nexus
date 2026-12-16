@@ -57,6 +57,8 @@ mirror.
 import re
 from pathlib import Path
 
+from tests.test_public_status_style import NAV_MARKER, REGISTERED_SEGMENTS
+
 ROOT = Path(__file__).resolve().parents[1]
 STATIC = ROOT / "src/nexus/management/static"
 MIRROR = ROOT / "nexus/management/static"
@@ -444,11 +446,22 @@ def _declared_rules(css: str, media: str = ""):
 
 
 def _provider_segment(text: str) -> str:
-    """The append-only providers segment: from its unique marker to EOF,
-    comments stripped. The marker must be unique; the segment must end with
-    a rule (no junk tail)."""
+    """The append-only providers segment: from its unique marker to the NEXT
+    registered segment marker in the shared custody registry (or EOF when no
+    registered marker follows), comments stripped. The marker must be unique;
+    the segment must end with a rule (no junk tail). Re-scoped 2026-12-16
+    (navigation header repair): the segment now ends at the registered
+    navigation-header marker instead of at EOF, so nav-rooted rules can never
+    leak into the providers oracle; every existing provider assertion is
+    unchanged."""
     assert text.count(PROVIDERS_CSS_MARKER) == 1, "providers segment marker must be unique"
-    stripped = re.sub(r"/\*.*?\*/", "", text[text.index(PROVIDERS_CSS_MARKER):], flags=re.S)
+    start = text.index(PROVIDERS_CSS_MARKER)
+    end = len(text)
+    for marker, _root, _label in REGISTERED_SEGMENTS:
+        pos = text.find(marker.decode("ascii"), start + len(PROVIDERS_CSS_MARKER))
+        if pos != -1:
+            end = min(end, pos)
+    stripped = re.sub(r"/\*.*?\*/", "", text[start:end], flags=re.S)
     assert stripped.rstrip().endswith("}"), "providers segment must end with a rule, not junk"
     return stripped
 
@@ -608,3 +621,30 @@ def test_provider_name_is_emphasized_and_metadata_uses_canonical_small_type():
         "metadata must keep the line height and wrapping"
     assert "color:" not in library, \
         "metadata muted colour stays with the existing nx-muted class"
+
+
+def test_provider_segment_boundary_is_the_next_registered_marker():
+    """Boundary proof (2026-12-16, navigation header repair): the providers
+    segment ends at the NEXT registered marker in the shared custody registry
+    -- the navigation-header marker -- never at EOF. The scanned segment
+    carries no nav-rooted rule and none of the navigation hooks; the
+    successor marker sits after the providers marker, exactly once, at a line
+    start. Pure boundary proof; no provider oracle assertion is relaxed."""
+    style = (STATIC / "style.css").read_text(encoding="utf-8")
+    p_off = style.index(PROVIDERS_CSS_MARKER)
+    successors = [style.find(m.decode("ascii"), p_off + len(PROVIDERS_CSS_MARKER))
+                  for m, _root, _label in REGISTERED_SEGMENTS]
+    successors = [pos for pos in successors if pos != -1]
+    assert successors, "the providers segment must have a registered successor"
+    segment = _provider_segment(style)
+    assert ".nx .nx-v10-shell" not in segment, "nav-rooted rule leaked into the providers segment"
+    for hook in ("nx-v10-brand", "nx-v10-close", "nx-v10-menu"):
+        assert hook not in segment, f"navigation hook leaked into the providers segment: {hook}"
+    nav_off = successors[0]
+    assert nav_off > p_off, "the registered successor must follow the providers marker"
+    assert style.count(NAV_MARKER.decode("ascii")) == 1, "navigation marker must be unique"
+    assert style[nav_off - 1] == "\n", "navigation marker must sit at a line start"
+    # The successor segment is the navigation-header entry of the shared
+    # registry -- taken from the registry, never re-declared here.
+    nav_entry = next(entry for entry in REGISTERED_SEGMENTS if entry[0] == NAV_MARKER)
+    assert nav_entry[1] == ".nx .nx-v10-shell", "registry root for the navigation segment"

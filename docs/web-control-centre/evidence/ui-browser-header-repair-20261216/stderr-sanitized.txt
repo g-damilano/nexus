@@ -1,0 +1,13 @@
+# Evidence: sanitized stderr - ui-browser-header-repair packet (2026-12-16).
+# Origin: TEMP campaign11_stderr.txt (713 B), verbatim except path aliases.
+# Alias: <python3.12> = local Python 3.12 install root (non-public).
+# Content: pytest-asyncio asyncio_default_fixture_loop_scope deprecation
+# warnings only; no test errors (campaign11_report.md).
+# Note: the canonical 141-run stderr (PowerShell error record for the same
+# deprecation warning, merged into its stdout by PowerShell) is aliased
+# identically inside stdout-canonical-141-sanitized.txt.
+---
+<python3.12>\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))

@@ -363,3 +363,63 @@
 .nx .nx-v10-service-providers > .nx-row .nx-btn {flex:1 1 auto;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce) {.nx .nx-v10-service-providers .nx-btn {transition:none}}
+/* V10 navigation header repair styles */
+/* Fifth adjudicated append (2026-12-16, V10 navigation header repair): lands
+   after the provider workspace segment; every byte above -- protected base,
+   public status segment, adjudicated workspace tail, collection, editor and
+   provider appends -- is untouched under both EOL custody contracts (the
+   pre-append file is the exact 31033-byte prefix). Repairs the management
+   rail header only, on real hooks: the brand row, the Menu disclosure button
+   and the Close button. No index.html or app.js change, no new span, no new
+   JS hook. Decisions: (1) the brand text is an anonymous text node that the
+   app-wide anywhere-wrap policy breaks mid-word; the brand row keeps its
+   words whole (nowrap, normal overflow-wrap, min-width:0) and the 40px mark
+   never shrinks (flex:0 0 40px). (2) The desktop Menu and Close buttons are
+   hidden by class-level selectors that out-declare the component button
+   rule, which previously beat the single-class display:none and left both
+   buttons visible on the desktop header. (3) The Close button sits on the
+   navy rail: surface text on a transparent field, and on hover and focus
+   the action background with a surface outline -- both states pass AA
+   contrast on the navy field, computed in the header-repair unit test.
+   (4) The Menu button sits on the white appbar and inherits the base text
+   colour; it is never painted white blindly. (5) At the narrow viewport the
+   Menu button shows only when not [hidden], and Close shows only while the
+   rail is open -- the closed-rail layout removal is inherited, so no
+   offscreen focusable control. (6) Narrow-viewport buttons keep 44px
+   control targets with 8px inline padding and never wrap their labels.
+   Canonical tokens only: no redefined tokens, no raw hex, no external
+   resources, no id selectors. Geometry and contrast are source intent, not
+   render acceptance (H9 held). */
+.nx .nx-v10-shell .nx-v10-brand {white-space:nowrap;overflow-wrap:normal;min-width:0}
+.nx .nx-v10-shell .nx-v10-brand img {flex:0 0 40px}
+.nx .nx-v10-shell .nx-v10-menu {display:none}
+.nx .nx-v10-shell .nx-v10-close {display:none;color:var(--nx-surface);background:transparent;border-color:transparent}
+.nx .nx-v10-shell .nx-v10-close:hover,.nx .nx-v10-shell .nx-v10-close:focus-visible {color:var(--nx-surface);background:var(--nx-action)}
+.nx .nx-v10-shell .nx-v10-close:focus-visible {outline:3px solid var(--nx-surface)}
+@media (max-width:720px) {
+.nx .nx-v10-shell .nx-v10-menu:not([hidden]) {display:inline-flex}
+.nx .nx-v10-shell .nx-v10-rail.open .nx-v10-close {display:inline-flex}
+.nx .nx-v10-shell .nx-v10-rail.open .nx-v10-menu,.nx .nx-v10-shell .nx-v10-rail.open .nx-v10-close {min-height:var(--nx-control);padding-inline:var(--nx-space-2);white-space:nowrap}
+}
+/* V10 navigation header refinement (2026-12-16, same adjudication as the
+   navigation header repair): the repair's narrow geometry rule keyed the
+   Menu under `.nx-v10-rail.open`, but the appbar Menu lives OUTSIDE the
+   rail (index.html: the Menu sits in the header, the Close inside the
+   rail), so that selector never matches the real Menu and the 44px touch
+   geometry never reached it. This refinement applies the full touch
+   contract to the ACTUAL elements -- the appbar Menu when disclosed
+   (:not([hidden])) and the Close inside the open rail: min-width AND
+   min-height are the 44px --nx-control token, flex:0 0 auto (never
+   shrink), white-space:nowrap plus overflow-wrap:normal (no mid-word
+   break), padding-inline is the 8px --nx-space-2 token. Same
+   specificity as the repair's own narrow rules, so the later block wins
+   the cascade. The pre-append file is the exact untouched prefix (the
+   protected base, the public status packet, the adjudicated service
+   tail, collection, editor, providers and navigation header repair
+   appends -- all unchanged). No index.html or app.js change, no new
+   span, no new JS hook. Canonical tokens only: no redefinitions, no raw
+   hex, no external resources, no id selectors. Geometry is source
+   intent, not rendered acceptance (H9 held). */
+@media (max-width:720px) {
+.nx .nx-v10-shell .nx-v10-menu:not([hidden]),.nx .nx-v10-shell .nx-v10-rail.open .nx-v10-close {min-width:var(--nx-control);min-height:var(--nx-control);flex:0 0 auto;white-space:nowrap;overflow-wrap:normal;padding-inline:var(--nx-space-2)}
+}

@@ -67,6 +67,91 @@ MAX_ACCEPT_RANGES = 32
 # are malformed and fall closed to JSON.
 _MEDIA_TOKEN_RE = re.compile(r"[\w!#$%&'*+.^_`|~-]+/[\w!#$%&'*+.^_`|~-]+")
 _QVALUE_RE = re.compile(r"[01](\.[0-9]{0,3})?")
+# RFC 9110 parameter grammar for parameters on media ranges OTHER than the two
+# negotiation-relevant types (text/html, application/json), e.g. the real
+# Chrome "application/signed-exchange;v=b3;q=0.7" range. Parameter names and
+# unquoted values are RFC tokens; quoted values are validated as RFC 9110
+# quoted-strings with proper escapes and are never silently ignored. Any
+# malformed segment still falls closed to JSON; the relevant ranges keep
+# rejecting every non-q parameter (charset et al. stay fail-closed).
+_PARAM_TOKEN_RE = re.compile(r"[A-Za-z0-9!#$%&'*+\-.^_`|~]+")
+# RFC 9110 qdtext: HTAB / SP / %x21 / %x23-5B / %x5D-7E / obs-text.
+_QDTEXT_RE = re.compile(r"[\t\x20\x21\x23-\x5B\x5D-\xFF]")
+# RFC 9110 quoted-pair escape target: HTAB / SP / VCHAR / obs-text.
+_QUOTED_PAIR_RE = re.compile(r"[\t\x20\x21-\x7E\x80-\xFF]")
+
+
+def _split_accept_segment(segment):
+    """Split one media-range segment on ';', respecting RFC 9110
+    quoted-strings so a quoted value may contain ';'. Returns the raw parts,
+    or None when the segment is malformed: an unterminated quoted-string, a
+    backslash outside a quoted-string, or a control character (C0 other than
+    HTAB, or DEL) anywhere in the segment."""
+    for char in segment:
+        code = ord(char)
+        if (code < 0x20 and char != "\t") or code == 0x7F:
+            return None
+    parts = []
+    part = []
+    in_quotes = False
+    index = 0
+    while index < len(segment):
+        char = segment[index]
+        if in_quotes:
+            if char == "\\":
+                if (index + 1 >= len(segment)
+                        or not _QUOTED_PAIR_RE.fullmatch(segment[index + 1])):
+                    return None
+                part.append(char)
+                part.append(segment[index + 1])
+                index += 2
+                continue
+            if char == '"':
+                in_quotes = False
+            elif not _QDTEXT_RE.fullmatch(char):
+                return None
+            part.append(char)
+            index += 1
+            continue
+        if char == '"':
+            in_quotes = True
+        elif char == "\\":
+            return None  # Backslash outside a quoted-string is malformed.
+        elif char == ";":
+            parts.append("".join(part))
+            part = []
+            index += 1
+            continue
+        part.append(char)
+        index += 1
+    if in_quotes:
+        return None  # Unterminated quoted-string.
+    parts.append("".join(part))
+    return parts
+
+
+def _valid_parameter_value(value):
+    """RFC 9110 parameter value: a non-empty token, or a well-formed,
+    properly terminated quoted-string. Surrounding whitespace is already
+    stripped; anything else (empty, control residue, bad escape, trailing
+    content after the closing quote) is malformed."""
+    if value.startswith('"'):
+        index = 1
+        while index < len(value):
+            char = value[index]
+            if char == "\\":
+                if (index + 1 >= len(value)
+                        or not _QUOTED_PAIR_RE.fullmatch(value[index + 1])):
+                    return False
+                index += 2
+                continue
+            if char == '"':
+                return index == len(value) - 1  # Closing quote must end it.
+            if not _QDTEXT_RE.fullmatch(char):
+                return False
+            index += 1
+        return False  # Unterminated quoted-string.
+    return bool(_PARAM_TOKEN_RE.fullmatch(value))
 
 _STATUS_COMPONENT_LABELS = {
     "management": ("Management", "Serving process"),
@@ -149,10 +234,20 @@ def _accept_prefers_html(accept):
     an unlisted JSON is not explicit. Equal q values choose HTML.
     ``application/xhtml+xml`` alone is never HTML (no XML output). Any segment
     that does not parse strictly makes the whole header fall back to JSON:
-    empty segment, media token outside the RFC token grammar, q outside
-    ("0"|"1") ["." 0*3DIGIT] or outside [0,1], duplicate q, unknown
-    parameter, or a repeated media type carrying contradictory q values
-    (deterministic: identical repeats are tolerated, conflicts are malformed).
+    empty segment, media token outside the RFC token grammar, control
+    character, q outside ("0"|"1") ["." 0*3DIGIT] or outside [0,1], duplicate
+    q, unknown parameter, malformed quoted-string, or a repeated media type
+    carrying contradictory q values (deterministic: identical repeats are
+    tolerated, conflicts are malformed).
+
+    The two negotiation-relevant ranges keep the strict rule: ``text/html``
+    and ``application/json`` accept ONLY a q parameter, so ``charset=utf-8``
+    and any other parameter stay fail-closed. Any OTHER media range (the real
+    Chrome ``application/signed-exchange;v=b3;q=0.7`` included) additionally
+    accepts RFC 9110 parameters in any order, with token or properly escaped
+    quoted-string values; malformed ones still fall closed to JSON. Only the
+    selected representation changes: the projected payload, sanitization and
+    authentication posture are identical for both representations.
     """
     if not accept or len(accept) > MAX_ACCEPT_CHARS:
         return False
@@ -161,25 +256,33 @@ def _accept_prefers_html(accept):
         return False
     seen = {}
     for segment in ranges:
-        parts = [part.strip() for part in segment.split(";")]
+        parts = _split_accept_segment(segment)
+        if parts is None:
+            return False
+        parts = [part.strip() for part in parts]
         if not parts[0] or not _MEDIA_TOKEN_RE.fullmatch(parts[0]):
             return False
         media = parts[0].lower()
+        strict = media in ("text/html", "application/json")
         quality = 1.0
         seen_quality = False
         for parameter in parts[1:]:
             if not parameter or "=" not in parameter:
                 return False
             key, _, value = parameter.partition("=")
-            if key.strip().lower() != "q" or seen_quality or not value.strip():
-                return False
             value = value.strip()
-            if not _QVALUE_RE.fullmatch(value):
+            if key.strip().lower() == "q":
+                if seen_quality or not value or not _QVALUE_RE.fullmatch(value):
+                    return False
+                quality = float(value)
+                if not 0.0 <= quality <= 1.0:
+                    return False
+                seen_quality = True
+                continue
+            if strict or not _PARAM_TOKEN_RE.fullmatch(key):
+                return False  # Relevant ranges: q only; others: token names.
+            if not _valid_parameter_value(value):
                 return False
-            quality = float(value)
-            if not 0.0 <= quality <= 1.0:
-                return False
-            seen_quality = True
         if media in seen and seen[media] != quality:
             return False  # Duplicate explicit range with contradictory q.
         seen[media] = quality

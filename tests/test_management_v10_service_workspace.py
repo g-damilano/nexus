@@ -21,6 +21,10 @@ fixture serving (H9).
 
 from pathlib import Path
 import hashlib
+
+from tests.test_public_status_style import (
+    REGISTERED_SEGMENTS, _custody_spec, _validate_custody, CustodyError,
+)
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -288,18 +292,31 @@ def test_style_css_head_is_preserved_and_the_append_is_strictly_scoped():
     targets through the canonical token, wrapping labels, the 3px teal active
     underline with the dark --nx-action label (AA against the light canvas, pure
     math), visible focus and reduced motion. Geometry and contrast are source
-    intent, not rendered acceptance (H9 held)."""
+    intent, not rendered acceptance (H9 held).
+
+    Re-scoped 2026-12-16 (navigation header repair adjudication): the strict
+    namespace scan binds to the EXACT original service-tail segment — from the
+    adjudicated tail marker to the FIRST registered append marker in the shared
+    ordered registry (never a hardcoded duplicate whitelist). Later registered
+    segments (collection, editor, providers, navigation header and its
+    refinement) are validated against their OWN registry roots through the
+    shared whole-file custody helper, so no later segment is ignored and no
+    root is blanket-checked against the service prefix. Every original
+    assertion is unchanged."""
     src = (STATIC / "style.css").read_bytes()
     assert src == (MIRROR / "style.css").read_bytes(), "style.css mirror drifted"
     contract = _head_contract(src)
     assert len(src[:contract["end"]]) == contract["end"]
     assert hashlib.sha256(src[:contract["end"]]).hexdigest() == contract["sha256"]
-    text = src[contract["end"]:].decode("utf-8")
+    tail_off = src.index(TAIL_MARKER.encode("utf-8"))
+    tail_end = src.index(REGISTERED_SEGMENTS[0][0])  # registry markers are bytes
+    assert tail_off < tail_end, "service tail must precede the first registered append"
+    text = src[tail_off:tail_end].decode("utf-8")
     assert text.startswith(TAIL_MARKER), "append does not begin with the adjudicated marker"
-    assert text.count(TAIL_MARKER) == 1, "append marker is not unique in the file"
+    assert src.count(TAIL_MARKER.encode("utf-8")) == 1, "append marker is not unique in the file"
     assert ".ps10" not in text, "public-segment selector leaked into the append"
     stripped = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
-    # Strict namespace: nothing in the append reaches outside the scoped hooks.
+    # Strict namespace: nothing in the ORIGINAL tail reaches outside the scoped hooks.
     for part in (m.group(1).strip() for m in re.finditer(r"([^{}]+)\{", stripped)):
         if part.startswith("@media") or part.startswith("@supports"):
             continue
@@ -309,6 +326,11 @@ def test_style_css_head_is_preserved_and_the_append_is_strictly_scoped():
     assert not re.search(r"#[0-9a-fA-F]{3,8}\b", stripped), "raw hex in the append"
     for token in EXTERNAL_RESOURCES:
         assert token not in text, f"external resource in the append: {token!r}"
+    # Whole-file shared custody: every registered append (collection, editor,
+    # providers, navigation header + refinement) is validated against its OWN
+    # registry root, so nothing after the original tail is ignored or
+    # blanket-checked against the service prefix.
+    _validate_custody(src, _custody_spec(src))
     # Strip geometry: the four labels wrap instead of overflowing the strip.
     strip = _tail_rule(stripped, ".nx .nx-v10-service-tabs")
     assert "display:flex" in strip and "flex-wrap:wrap" in strip
@@ -335,6 +357,52 @@ def test_style_css_head_is_preserved_and_the_append_is_strictly_scoped():
         _tail_rule(stripped, ".nx .nx-v10-service-tabs .nx-btn:focus-visible")
     motion = text[text.index("@media (prefers-reduced-motion:reduce)"):]
     assert ".nx .nx-v10-service-tabs .nx-btn {transition:none}" in motion
+
+
+def test_service_tail_negative_fixtures_are_rejected():
+    """Custody negatives (2026-12-16, service-workspace re-scope): the shared
+    whole-file custody rejects an unregistered unscoped/global nav append --
+    its marker is not in the ordered registry, so its rules are judged against
+    the preceding navigation segment's own shell root and a bare
+    ``.nx-v10-menu`` selector is not shell-scoped -- and a single-byte mutation
+    of the frozen head fails the head hash. The live file carrying the
+    adjudicated navigation append passes custody today (positive control)."""
+    src = (STATIC / "style.css").read_bytes()
+    spec = _custody_spec(src)
+
+    def rejected(mutated, target_spec=spec):
+        try:
+            _validate_custody(mutated, target_spec)
+        except CustodyError:
+            return
+        raise AssertionError("negative fixture was wrongly accepted")
+
+    # (1) Unregistered unscoped/global nav rule appended at EOF: the marker is
+    #     not in the ordered registry, so the rule lands inside the navigation
+    #     segment (boundary EOF) and is judged against its shell root -- a
+    #     bare ``.nx-v10-menu`` rule is not shell-scoped and fails custody.
+    unscoped = (src + b"/* V10 unregistered nav probe */\r\n"
+                b".nx-v10-menu {display:block}\r\n")
+    rejected(unscoped)
+
+    # (2) Old service byte mutation: one mutated byte inside the frozen head
+    #     fails the head hash literal and the whole custody check.
+    head_end = _head_contract(src)["end"]
+    mutated = bytearray(src)
+    for off in range(head_end):
+        if mutated[off] not in (0x0D, 0x0A, 0x58):  # skip EOL forms and 'X'
+            mutated[off] = 0x58  # 'X' -- changes the byte without creating EOL
+            break
+    else:
+        raise AssertionError("no mutable byte in the protected head")
+    mutated = bytes(mutated)
+    assert mutated != src, "fixture must actually mutate the file"
+    assert hashlib.sha256(mutated[:head_end]).hexdigest() != _head_contract(src)["sha256"]
+    rejected(mutated)
+
+    # (3) Positive control: the live file with the adjudicated navigation
+    #     append passes the shared whole-file custody today.
+    _validate_custody(src, spec)
 
 
 def test_head_custody_accepts_both_exact_representations():

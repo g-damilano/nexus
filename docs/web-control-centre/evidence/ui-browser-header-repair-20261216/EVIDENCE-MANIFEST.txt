@@ -1,0 +1,106 @@
+Evidence manifest - ui-browser-header-repair packet (2026-12-16)
+
+Scope: custody record for the staged source/test/documentation changes and
+the verification artifacts captured for them. Companion receipts staged in
+the same commit: docs/web-control-centre/status-browser-negotiation-20261216.md
+and docs/web-control-centre/v10-navigation-header-repair-20261216.md.
+
+Staging facts (all pins freshly recomputed from the live working tree at
+staging time; no retest, no commit, no push performed by the staging worker):
+- HEAD 44437e865f0b721535324abe444c6d44f0afbc9b, branch
+  feature/web-control-centre-v01; source checkpoint
+  decee4ac32bb4596bd26e1b6044e80218da3b03c preserved; no reset performed.
+- source-pin-map.json: all 14 whitelist paths pinned (bytes, sha256, git
+  blob, CRLF/LF/CR counts); both mirror pairs byte-identical; style.css
+  prefix-31033 sha256 25dc0a8105d7d79dd8b11e406218e62e39d4699797a69aafedc98efd3dd2c4a0;
+  all 12 pins shared with campaign11 pins_after.txt match (8 test files +
+  4 source/mirror); receipt blobs confirmed (server.py a13c5b93..., html
+  test 8450d54c..., header test df4965b6...).
+
+Files (7):
+  stdout-campaign11.txt                   raw stdout, byte-identical copy of
+                                          TEMP campaign11_stdout.txt (519 B).
+                                          354 passed / 11 test files; offline
+                                          guard blocked events: []. Latest
+                                          independent full verification; per-file
+                                          cross-check records html=94 (backs the
+                                          status receipt population).
+  (excluded, not staged)                   stdout-canonical-141-sanitized.txt was
+                                          staged by the prior worker after
+                                          trailing-whitespace transformation,
+                                          against a diagnostic STOP. That
+                                          transformation is a recorded deviation
+                                          and is NOT retro-approved; the file is
+                                          unstaged from the index and retained on
+                                          disk as a historical artifact. The
+                                          historical 141-pass run is cited by count
+                                          only (141 passed; exit=0) via the header
+                                          receipt; the transformed copy carries no
+                                          qualification and no hash entry here.
+  stderr-sanitized.txt                    sanitized stderr: TEMP campaign11_stderr.txt
+                                          (713 B) verbatim except path aliasing.
+                                          pytest-asyncio asyncio_default_fixture_loop_scope
+                                          deprecation only; no test errors. The
+                                          canonical 141-run stderr (PowerShell error
+                                          record) was merged by PowerShell into the
+                                          on-disk stdout-canonical-141-sanitized.txt
+                                          (historical artifact, not staged).
+  source-pin-map.json                     fresh source pin map (see above).
+  shots/desktop-1440x900.png              desktop header view (campaign render).
+  shots/mobile-360x800-open.png           mobile nav open (campaign render).
+  shots/status-desktop-1440x900.png       desktop status page (campaign render).
+
+Screenshot verification notes:
+- Actual IHDR dimensions: desktop-1440x900.png = 1440x200 (header crop);
+  mobile-360x800-open.png = 345x800; status-desktop-1440x900.png = 1425x1150
+  (full-page). Filename labels are campaign labels; content dimensions differ
+  (viewport vs. content/full-page captures). Recorded as-is.
+- The staging worker could not visually re-verify the renders (no image input
+  in this session); renders were retained as-is from the render campaign per
+  campaign11_report.md ("prior render evidence ... retained as-is; no browser
+  re-run"). Visual acceptance remains held.
+- Screenshots copied byte-for-byte (no re-encoding).
+
+Test population notes (separate runs, never summed):
+- 64 baseline / 94 GREEN: status Accept-negotiation receipt (single-file run).
+  The 94-node run's raw stdout is not retained in TEMP; the campaign11
+  per-file cross-check (test_public_status_html.py = 94 nodes within the 354)
+  is the retained verification.
+- 102 slice-1 / 141 canonical: header-repair receipt runs (7 files).
+- 213: status scoped independent verification (4 files, per independent verdict).
+- 354: campaign11 full independent verification (11 files), the freshest run.
+
+Holds (unchanged): rendering/visual acceptance (H9), deployment/live operation,
+native-method authority. This manifest is custody documentation only; it does
+not certify any held item.
+
+Evidence file hashes (sha256, computed at staging time; this manifest
+excluded - a file cannot carry its own hash):
+  source-pin-map.json                    704915e881c43db951d6d1edcb7c6e99934d9c61f01470b2a48566aab0fd37c6
+  stderr-sanitized.txt                   41654649478ba64037e2e8e0f0b189582f78455ff8b7feea01fb97abe46f9a57
+  stdout-campaign11.txt                  085f8fefbd2fd2496887ab1ca654fd248f86d811b83d4de7aa1afab6ca8c4f4a
+  shots/desktop-1440x900.png            ad571126aa12b617be3ae128bcde2eb2b67b97d056a7ab3f563b9f1a21918208
+  shots/mobile-360x800-open.png         0f23c16e66eb65fe9b0d5e72e212f4ed81687fb7955026001d11cd6e88f240b2
+  shots/status-desktop-1440x900.png     e261906f1bad1cd42557da9699f4c93954e05980a7129f03262285bc80c28e31
+
+Provenance of this staging refresh (2026-12-16, forward-only):
+- The prior staging worker left manifest/citation gaps: the 141-trace entry was
+  qualified despite an unapproved trailing-whitespace transformation performed
+  against a diagnostic STOP. That deviation is recorded above and NOT
+  retro-approved; the transformed file is unstaged (retained on disk only) and
+  its hash entry is removed from this manifest. The historical 141-run stdout is
+  cited by count only.
+- Wrong-count substitution recorded: the prior worker staged
+  tests/test_management_v10_endpoint_editor.py although it is not whitelisted.
+  It is not re-staged; source-pin-map.json lists it for custody completeness
+  only (unchanged at HEAD).
+- Evidence directory name ui-browser-header-repair-20261216 is accepted
+  prospectively (2026-12-16); no move/rename performed.
+- Campaign11 native-exit/argv capture confirmed present in TEMP
+  (nexus-ui-fix-independent-20261216: run_campaign11.ps1, test_argv.json,
+  pins_after.txt, campaign11_report.md with NATIVE_EXIT = 0); nothing fabricated.
+  Raw TEMP captures referenced only; no private sources cited.
+- The two companion receipts (status-browser-negotiation-20261216.md,
+  v10-navigation-header-repair-20261216.md) carry appended forward-only
+  qualification paragraphs dated 2026-12-16; their pre-append pins in
+  source-pin-map.json remain the historical custody record.
