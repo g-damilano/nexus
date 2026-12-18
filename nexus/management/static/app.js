@@ -2207,6 +2207,13 @@ function reviewControl(plan) {
     content.append(ids.length ? list : element("p", "None reported by the server.", "nx-muted"));
   }
   if (plan.impact?.untracked_shared_use) content.append(element("p", "The server reports untracked shared use.", "nx-note"));
+  // SL-5b: present the server-derived effects classification exactly as served —
+  // the dialog surfaces plan.impact.requires_acknowledgement and the served
+  // impact facts above; it never re-derives impact from target membership.
+  const acknowledgement = plan.impact?.requires_acknowledgement === true;
+  content.append(element("p", acknowledgement
+    ? "Server classification: impact-bearing — acknowledgement required."
+    : "Server classification: no server-reported dependent impact — acknowledgement not required.", "nx-muted"));
   $("control-confirm").textContent = `Confirm ${plan.action}`;
   return new Promise((resolve) => {
     const finish = (accepted) => {
