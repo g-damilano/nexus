@@ -752,6 +752,77 @@ function submitCredentials() {
   ok(providerPosts().length === postsBeforeBusy,
     "16: the refused Manual import click issues no POST");
 
+  // -- 17. SL-3 (2026-12-18): Settings-driven entry into the SAME guided
+  //   providers view. The stub DOM has no showModal, so the open dialog is
+  //   represented directly; the entry click closes the dialog as a navigation
+  //   and invokes the existing openProviders() flow — one gated GET, zero
+  //   POSTs, focus on the providers heading. Later-change framing reuses the
+  //   existing phase labels unchanged. The static markup contract is pinned
+  //   against the shipped index.html, as in section 12.
+  providerSnapshot = snapshot([
+    providerRow("alpha", "Alpha VPN", { can_cancel: true, revision: "sl3-rev-1" }),
+  ]);
+  document.getElementById("provider-refresh").click();
+  await flush();
+  ok(g("controlView") === "providers",
+    "17: the providers view is the replay origin for the settings entry");
+  const getsBeforeEntry = apiCalls.filter((c) => c.url === "/api/provider-setup" && c.options.method === "GET").length;
+  const postsBeforeEntry = providerPosts().length;
+  document.getElementById("settings-dialog").open = true; // the dialog is open for the entry
+  document.getElementById("settings-providers").click();
+  await flush();
+  ok(document.getElementById("settings-dialog").open === false,
+    "17: the settings entry closes the settings dialog");
+  ok(document.getElementById("settings-dialog").returnValue === "navigate",
+    "17: the dialog closes as a navigation (no focus restore; the view focuses itself)");
+  ok(g("controlView") === "providers" && document.getElementById("providers").hidden === false,
+    "17: the entry opens the SAME existing providers view (no new wizard or route)");
+  ok(document.activeElement === document.getElementById("providers-title"),
+    "17: focus lands on the providers heading through the existing openProviders flow");
+  const getsAfterEntry = apiCalls.filter((c) => c.url === "/api/provider-setup" && c.options.method === "GET").length;
+  ok(getsAfterEntry === getsBeforeEntry + 1,
+    "17: the entry loads evidence through the existing gated GET (exactly one new)");
+  ok(providerPosts().length === postsBeforeEntry,
+    "17: the entry issues zero provider POSTs (no new operation site)");
+  ok(providerChips().length === 1 && textOf(providerChips()[0]).includes("Alpha VPN"),
+    "17: the existing catalogue renders through the unchanged provider list renderer");
+  ok(call('PROVIDER_PHASE_LABELS.account_state_changed') === "Canonical account state changed. Stage credentials and test again.",
+    "17: later-change framing reuses the existing account_state_changed label");
+  // Busy guard: while the app is busy the entry is refused by the handler's
+  // own fence — the dialog stays open, nothing loads, no POST.
+  document.getElementById("settings-dialog").open = true;
+  call("busy = true");
+  document.getElementById("settings-providers").click();
+  await flush();
+  ok(document.getElementById("settings-dialog").open === true,
+    "17: the busy guard refuses the entry (the dialog stays open)");
+  ok(g("controlView") === "providers",
+    "17: the refused entry leaves the view unchanged");
+  ok(providerPosts().length === postsBeforeEntry,
+    "17: the refused entry issues no POST");
+  call("busy = false");
+  document.getElementById("settings-dialog").open = false;
+
+  // Static markup contract of the shipped dialog (the stub DOM does not parse
+  // index.html, as in section 12): the entry is a plain secondary button
+  // beside the existing global controls, the row keeps its single primary,
+  // and the disclaimer reflects the guided entry instead of disclaiming it.
+  const settingsDialogStart = markup.indexOf('<dialog id="settings-dialog"');
+  const settingsDialog = markup.slice(settingsDialogStart,
+    markup.indexOf("</dialog>", settingsDialogStart) + "</dialog>".length);
+  ok(settingsDialog.includes('<button id="settings-providers" class="nx-btn" type="button">Open provider setup</button>'),
+    "17: the shipped settings dialog carries the guided provider entry as a plain secondary button");
+  ok(settingsDialog.split("<button").length - 1 === 5,
+    "17: the settings dialog holds exactly five buttons (the four globals plus the entry)");
+  ok(settingsDialog.split("nx-btn-primary").length - 1 === 1
+      && settingsDialog.includes('id="settings-import" class="nx-btn nx-btn-primary"'),
+    "17: the dialog keeps one primary action (Import provider files) per row group");
+  ok(!settingsDialog.includes("not a setting here")
+      && settingsDialog.includes("Provider library setup is a guided workspace view"),
+    "17: the disclaimer reflects the guided entry instead of disclaiming the integration");
+  ok(!settingsDialog.includes('id="provider'),
+    "17: no provider-pane element id leaks into the settings dialog");
+
   console.log(`\n${checks - failures}/${checks} assertions passed`);
   process.exit(failures === 0 ? 0 : 1);
 })().catch((error) => {

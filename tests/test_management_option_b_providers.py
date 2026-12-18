@@ -106,16 +106,25 @@ def test_settings_dialog_is_global_only():
     # No provider-setup id survives inside the dialog.
     for pane_id in PANE_IDS:
         assert f'id="{pane_id}"' not in dialog, pane_id
-    # No provider-pane element id of any kind remains (the dialog keeps only
-    # its four global buttons and the global availability note).
+    # No provider-pane element id of any kind remains (the dialog keeps its
+    # global buttons — including the guided provider entry — and the global
+    # availability note).
     assert 'id="provider' not in dialog
-    assert dialog.count("<button") == 4
+    assert dialog.count("<button") == 5
+    # The guided entry is a plain secondary button reusing the existing
+    # contract; the row keeps its single primary (Import provider files).
+    assert '<button id="settings-providers" class="nx-btn" type="button">Open provider setup</button>' in dialog
+    assert dialog.count("nx-btn-primary") == 1
+    assert 'id="settings-import" class="nx-btn nx-btn-primary"' in dialog
 
 
 def test_settings_help_points_to_the_workspace():
     html = _src("index.html")
     dialog = _settings_dialog(html)
-    assert "Provider library setup is a workspace view, not a setting here." in dialog
+    # The disclaimer states the guided-entry relationship (first-run setup and
+    # later changes route through the Open provider setup entry).
+    assert ("Provider library setup is a guided workspace view: the Open provider setup "
+            "entry below takes you there for first-run setup and later provider changes.") in dialog
 
 
 # ---------------------------------------------------------------- app.js

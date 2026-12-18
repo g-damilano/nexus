@@ -1,6 +1,7 @@
 """Setup protocol and HTTP boundaries, synthetic libraries, no network/VPN."""
 import asyncio
 import json
+from pathlib import Path
 
 import pytest
 
@@ -356,3 +357,90 @@ def test_http_logout_while_sample_is_pending_returns_401_without_promoting_succe
         assert result.status == 401 and PASSWORD not in result.text
         assert (await browser.request("GET", "/api/provider-setup")).status == 401
     asyncio.run(scenario())
+
+
+# ---------------------------------------------------------------------------
+# SL-3 (2026-12-18): Settings-driven entry into the SAME guided providers
+# view. Static source contracts only (in-process, guard-safe, following the
+# tests/test_management_option_b_providers.py precedent): one entry control
+# inside the Settings dialog closes the dialog as a navigation and invokes
+# the existing openProviders() flow. No new wizard, endpoint, route or server
+# state; the later-change framing reuses the existing phase labels. The
+# behavioural replay lives in section 17 of
+# docs/web-control-centre/option-b-providers-harness-20261214.js.
+# ---------------------------------------------------------------------------
+
+
+def _sl3_sources():
+    root = Path(__file__).resolve().parents[1]
+    src = root / "src" / "nexus" / "management" / "static"
+    return ((src / "app.js").read_text(encoding="utf-8"),
+            (src / "index.html").read_text(encoding="utf-8"))
+
+
+def _sl3_dialog(html):
+    begin = html.index('<dialog id="settings-dialog"')
+    return html[begin:html.index("</dialog>", begin)]
+
+
+def test_sl3_settings_dialog_carries_one_guided_provider_entry():
+    _, html = _sl3_sources()
+    dialog = _sl3_dialog(html)
+    # One new entry control reusing the existing button contract: a plain
+    # secondary button — the row keeps its single primary (Import provider
+    # files) — with type="button" and the existing 44px nx-btn target class.
+    assert '<button id="settings-providers" class="nx-btn" type="button">Open provider setup</button>' in dialog
+    assert dialog.count("<button") == 5
+    assert dialog.count("nx-btn-primary") == 1
+    assert 'id="settings-import" class="nx-btn nx-btn-primary"' in dialog
+    # The entry is settings-namespaced: no provider-pane element id leaks into
+    # the dialog (the existing view is reused by reference, never copied).
+    assert 'id="provider' not in dialog
+
+
+def test_sl3_settings_disclaimer_reflects_the_guided_entry():
+    _, html = _sl3_sources()
+    dialog = _sl3_dialog(html)
+    # The disclaimer no longer disclaims the integration; it reflects the
+    # guided entry in sentence case, and the global-only availability note
+    # is untouched.
+    assert "not a setting here" not in dialog
+    assert ("Provider library setup is a guided workspace view: the Open provider setup "
+            "entry below takes you there for first-run setup and later provider changes.") in dialog
+    assert "Automatic provider-specific retrieval is not available yet" in dialog
+
+
+def test_sl3_settings_entry_reuses_the_existing_guided_flow():
+    js, _ = _sl3_sources()
+    start = js.index('$("settings-providers").addEventListener("click"')
+    handler = js[start:js.index("});", start)]
+    # The same existing flow: the dialog closes as a navigation (no focus
+    # restore — the view focuses itself) and the existing openProviders()
+    # entry runs; the entry itself adds no api( call site.
+    assert '$("settings-dialog").close("navigate");' in handler
+    assert "openProviders();" in handler
+    assert "api(" not in handler
+    # The same busy/session/initialisation fence as openSettings and
+    # openProviders, so a refused click never closes the dialog first.
+    assert "if (busy || !session || initialisationMode) return;" in handler
+    # The entry sits on the existing settings busy fence beside its siblings.
+    assert '"settings-sessions", "settings-providers"' in js
+
+
+def test_sl3_later_change_framing_reuses_the_existing_phase_labels():
+    js, _ = _sl3_sources()
+    labels = js[js.index("const PROVIDER_PHASE_LABELS = {"):js.index("\nfunction providerPhaseText(")]
+    # Later-change framing reuses the existing labels unchanged — including
+    # account_state_changed — and adds no new server state or label.
+    assert 'account_state_changed: "Canonical account state changed. Stage credentials and test again.",' in labels
+    assert 'library_changed: "The library changed. Stage credentials and test again.",' in labels
+    assert 'account_or_library_changed: "Account or library inputs changed. Stage credentials and test again.",' in labels
+    assert labels.count(': "') == 18
+
+
+def test_sl3_changed_assets_are_mirror_equal():
+    root = Path(__file__).resolve().parents[1]
+    for name in ("app.js", "index.html"):
+        src = root / "src" / "nexus" / "management" / "static" / name
+        mirror = root / "nexus" / "management" / "static" / name
+        assert src.read_bytes() == mirror.read_bytes(), name

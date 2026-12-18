@@ -3138,7 +3138,7 @@ function setBusy(value, kind) {
   $("revoke-sessions").disabled = value;
   $("remember-device").disabled = value;
   $("initialise-cancel").disabled = value;
-  for (const id of ["settings-open", "settings-import", "settings-accounts", "settings-sessions"]) $(id).disabled = value;
+  for (const id of ["settings-open", "settings-import", "settings-accounts", "settings-sessions", "settings-providers"]) $(id).disabled = value;
   renderProviderSetup();
   for (const id of ["save", "add-service", "cancel-edit", "editor-back", "resume-edit", "editor-library", "library-open", "library-close", "library-import", "library-accounts", "library-overview", "library-review", "inventory-capture", "inventory-review-run", "inventory-baseline-replace", "inventory-replace-confirm-yes", "inventory-replace-confirm-no", "import-account-action", "refresh", "logout", "sign-in", "editor-import", "import-submit", "return-to-selection", "history-export", "history-preview", "history-repair-open", "history-archives-open", "history-task-back", "history-close", "history-capacity-action", "history-return-repair", "archive-list", "archive-preview"]) $(id).disabled = value || $(id).dataset.blocked === "true";
   $("archive-fields").disabled = value;
@@ -3931,6 +3931,17 @@ $("settings-accounts").addEventListener("click", () => settingsLibrary("accounts
 $("settings-sessions").addEventListener("click", () => {
   $("settings-dialog").close("navigate");
   $("revoke-sessions").click();
+});
+// SL-3 (2026-12-18): one guided entry from Settings into the SAME existing
+// providers view — first-run setup and later provider changes reuse
+// openProviders()/loadProviderSetup()/renderProviderSetup() and the existing
+// phase labels. No new wizard, no new endpoint, no new route, no server
+// change. "navigate" suppresses the close-time focus restore: the providers
+// view takes focus on itself (providers-title), as when opened from the rail.
+$("settings-providers").addEventListener("click", () => {
+  if (busy || !session || initialisationMode) return;
+  $("settings-dialog").close("navigate");
+  openProviders();
 });
 $("settings-dialog").addEventListener("close", () => {
   // Provider state is owned by the providers workspace, not by this dialog;
