@@ -52,7 +52,7 @@ SYNTHETIC_PROFILE = (
 PREVIEW_ACTIONS = ("start", "stop", "reconnect")
 PREVIEW_KEYS = {
     "shared_endpoint_services", "routing_dependents", "untracked_shared_use",
-    "requires_acknowledgement", "impact_complete",
+    "requires_acknowledgement", "impact_complete", "safety_disclosures",
 }
 ROW_KEYS = {
     "service_id", "desired", "applied", "retained_intent", "applied_scope",

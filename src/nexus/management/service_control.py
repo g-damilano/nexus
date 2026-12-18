@@ -67,6 +67,36 @@ class _Record:
     observed_at: float | None = None
 
 
+# SL-7 safety disclosures: per-action recovery text, honest to the verified
+# control behavior cited below (line numbers at slice base HEAD 1d77e8ab):
+#   _plan :314-318 — stop/reconnect act on the retained record.resource intent
+#     even when the desired configuration is missing or invalid; service_not_managed
+#     only when no retained intent exists.
+#   _run :427-441 — on failure the record enters cleanup_failed/operation_failed;
+#     for non-stop actions one cleanup stop is attempted and, if it fails, the
+#     cleanup intent is retained ("Retain cleanup intent; stop remains available
+#     for retry").
+#   shutdown :445-449 — walks every retained resource at shutdown.
+# No retry is ever scheduled automatically, so no text promises one.
+_RECOVERY_STOP_RECONNECT = (
+    "Stop acts on the retained runtime intent even when the saved desired "
+    "configuration is missing or invalid; reconnect uses the retained intent "
+    "but requires the saved configuration to still match at plan time. With no "
+    "retained intent the server refuses the action (service_not_managed). If "
+    "the operation fails, the record surfaces cleanup_failed with its failure "
+    "reason, and the retained cleanup intent is never silently dropped: it "
+    "stays visible as cleanup_required, is walked at shutdown, and keeps Stop "
+    "available for an operator-initiated retry. No retry is ever performed "
+    "automatically."
+)
+_RECOVERY_START = (
+    "If start fails, the record enters a cleanup state and one cleanup stop is "
+    "attempted; if that cleanup also fails, the cleanup intent is retained so "
+    "Stop remains available for an operator-initiated retry. No retained-intent "
+    "start recovery is claimed, and no retry is ever performed automatically."
+)
+
+
 class ManagedServiceControl:
     """One configuration/control mutex and one process-lifetime applied ledger.
 
@@ -255,6 +285,18 @@ class ManagedServiceControl:
         return {
             "shared": shared, "dependents": dependents, "external_shared": external_shared,
             "dependents_error": dependents_error, "reconnect_error": reconnect_error,
+            # SL-7: static per-action safety disclosures, served verbatim with
+            # every preview entry. _plan consumes only the named impact keys
+            # above, so these never leak into the plan, its token, or its
+            # allowed/blocker verdicts.
+            "safety_disclosures": {
+                "validation": {
+                    "required_checks": sorted(self.REQUIRED_CHECKS),
+                    "max_proof_seconds": self.MAX_PROOF_SECONDS,
+                },
+                "recovery": (_RECOVERY_START if action == "start"
+                             else _RECOVERY_STOP_RECONNECT),
+            },
         }
 
     def _action_impact_preview(self, service_id, record, desired):
@@ -262,7 +304,9 @@ class ManagedServiceControl:
 
         Read-only presentation evidence: never issues a token, never carries
         allowed/blocker verdicts, and never raises — an action whose intent or
-        fact computation fails previews as null.
+        fact computation fails previews as null. Every non-null entry also
+        carries the static safety_disclosures (validation requirements plus the
+        per-action recovery text) computed in _impact_facts.
         """
         preview = {}
         for action in ("start", "stop", "reconnect"):
@@ -281,6 +325,7 @@ class ManagedServiceControl:
                     "untracked_shared_use": facts["external_shared"] is True and not facts["shared"],
                     "requires_acknowledgement": action != "start" and bool(facts["dependents"]),
                     "impact_complete": not facts["dependents_error"] and not facts["reconnect_error"],
+                    "safety_disclosures": facts["safety_disclosures"],
                 }
             except Exception:
                 preview[action] = None

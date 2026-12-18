@@ -2145,6 +2145,41 @@ function serviceCard(presentation, index, openDetails, installationReasons, idPr
     if (summaries.length) {
       actions.append(element("p", `Server impact preview — ${summaries.join(" · ")}`, "nx-muted"));
     }
+    // SL-7 safety disclosures (validation + recovery plan): rendered exactly as
+    // served in each preview entry's safety_disclosures. The client never
+    // re-derives, rewrites or fabricates disclosure text; identical served
+    // values are merged for readability, and an entry without served
+    // disclosures renders nothing.
+    const validationParts = [];
+    const validationSeen = new Set();
+    const recoverySeen = new Map();
+    for (const action of ["start", "stop", "reconnect"]) {
+      const safety = impactPreview[action]?.safety_disclosures;
+      if (!safety) continue;
+      const checks = Array.isArray(safety.validation?.required_checks)
+        ? safety.validation.required_checks.join(", ") : "";
+      const seconds = safety.validation?.max_proof_seconds;
+      const validation = checks && typeof seconds === "number" && Number.isFinite(seconds)
+        ? `required checks ${checks}; proof window ${seconds} seconds` : "";
+      if (validation && !validationSeen.has(validation)) {
+        validationSeen.add(validation);
+        validationParts.push(validation);
+      }
+      const recovery = typeof safety.recovery === "string" ? safety.recovery : "";
+      if (recovery) {
+        const label = action[0].toUpperCase() + action.slice(1);
+        if (!recoverySeen.has(recovery)) recoverySeen.set(recovery, []);
+        recoverySeen.get(recovery).push(label.toLowerCase());
+      }
+    }
+    const disclosureParts = [];
+    if (validationParts.length) disclosureParts.push(`validation: ${validationParts.join(" / ")}`);
+    for (const [recovery, labels] of recoverySeen) {
+      disclosureParts.push(`recovery (${labels.join("/")}): ${recovery}`);
+    }
+    if (disclosureParts.length) {
+      actions.append(element("p", `Safety disclosures — ${disclosureParts.join(" · ")}`, "nx-muted"));
+    }
   }
   if (presentation.availability === "degraded") actions.append(button("Inspect service status", () => showMode("status", true)));
   for (const node of [...addressRow.querySelectorAll("button"), ...actions.querySelectorAll("button")]) node.dataset.presentationKey =
@@ -2245,6 +2280,25 @@ function reviewControl(plan) {
   content.append(element("p", acknowledgement
     ? "Server classification: impact-bearing — acknowledgement required."
     : "Server classification: no server-reported dependent impact — acknowledgement not required.", "nx-muted"));
+  // SL-7 safety disclosures: the served validation + recovery text for this
+  // exact plan action, read from the same served snapshot row the service card
+  // preview uses. Never re-derived from the plan or target, and never rendered
+  // when the server served no disclosure for this action.
+  const safetyRow = controlProjection?.services?.find(
+    (item) => item.service_id === plan.target.service_id);
+  const safety = safetyRow?.action_impact_preview?.[plan.action]?.safety_disclosures;
+  if (safety) {
+    const checks = Array.isArray(safety.validation?.required_checks)
+      ? safety.validation.required_checks.join(", ") : "";
+    const seconds = safety.validation?.max_proof_seconds;
+    if (checks && typeof seconds === "number" && Number.isFinite(seconds)) {
+      content.append(element("p",
+        `Validation: required checks ${checks}; proof window ${seconds} seconds.`, "nx-note"));
+    }
+    if (typeof safety.recovery === "string" && safety.recovery) {
+      content.append(element("p", `Recovery: ${safety.recovery}`, "nx-note"));
+    }
+  }
   $("control-confirm").textContent = `Confirm ${plan.action}`;
   return new Promise((resolve) => {
     const finish = (accepted) => {

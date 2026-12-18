@@ -23,8 +23,10 @@ from nexus.utilities.vpn_registry import VPNRegistry
 PREVIEW_ACTIONS = ("start", "stop", "reconnect")
 PREVIEW_KEYS = {
     "shared_endpoint_services", "routing_dependents", "untracked_shared_use",
-    "requires_acknowledgement", "impact_complete",
+    "requires_acknowledgement", "impact_complete", "safety_disclosures",
 }
+SAFETY_DISCLOSURE_KEYS = {"validation", "recovery"}
+VALIDATION_KEYS = {"required_checks", "max_proof_seconds"}
 ROW_KEYS = {
     "service_id", "desired", "applied", "retained_intent", "applied_scope",
     "runtime_applied", "operation_pending", "cleanup_required", "observed",
@@ -206,6 +208,100 @@ async def test_preview_never_carries_token_allowed_or_blocker(rig):
         assert set(preview[action]) == PREVIEW_KEYS
         for forbidden in ("impact_token", "allowed", "blocker"):
             assert forbidden not in preview[action]
+        # SL-7: the served disclosure subtree carries only its own keys and
+        # never a token/allowed/blocker verdict at any depth.
+        disclosures = preview[action]["safety_disclosures"]
+        assert set(disclosures) == SAFETY_DISCLOSURE_KEYS
+        assert set(disclosures["validation"]) == VALIDATION_KEYS
+        for forbidden in ("impact_token", "allowed", "blocker"):
+            assert forbidden not in disclosures
+            assert forbidden not in disclosures["validation"]
+
+
+def _deep_keys(value):
+    """Every mapping key at any depth inside a JSON value."""
+    found = set()
+    if isinstance(value, dict):
+        for key, child in value.items():
+            found.add(key)
+            found |= _deep_keys(child)
+    elif isinstance(value, list):
+        for child in value:
+            found |= _deep_keys(child)
+    return found
+
+
+@pytest.mark.asyncio
+async def test_safety_disclosures_validation_matches_the_server_constants(rig):
+    """Served verbatim from REQUIRED_CHECKS / MAX_PROOF_SECONDS, nothing else."""
+    r = rig
+    await r.control.act(**r.args())
+    preview = _row(r.control, "a")["action_impact_preview"]
+    for action in PREVIEW_ACTIONS:
+        entry = preview[action]
+        assert entry is not None
+        disclosures = entry["safety_disclosures"]
+        assert set(disclosures) == SAFETY_DISCLOSURE_KEYS
+        validation = disclosures["validation"]
+        assert set(validation) == VALIDATION_KEYS
+        assert validation["required_checks"] == sorted(ManagedServiceControl.REQUIRED_CHECKS)
+        assert validation["max_proof_seconds"] == ManagedServiceControl.MAX_PROOF_SECONDS
+
+
+@pytest.mark.asyncio
+async def test_safety_disclosures_recovery_differs_between_stop_and_start(rig):
+    """Per-action honest recovery text; operator-initiated retry only."""
+    r = rig
+    await r.control.act(**r.args())
+    preview = _row(r.control, "a")["action_impact_preview"]
+    start = preview["start"]["safety_disclosures"]["recovery"]
+    stop = preview["stop"]["safety_disclosures"]["recovery"]
+    reconnect = preview["reconnect"]["safety_disclosures"]["recovery"]
+    assert isinstance(start, str) and start
+    assert stop != start
+    # Stop and reconnect share the retained-intent behavior, so one served text.
+    assert stop == reconnect
+    # The retry contract is pinned: operator-initiated, never automatic, and
+    # the start text never claims retained-intent start recovery.
+    for text in (start, stop):
+        assert "operator-initiated" in text
+        assert "automatically" in text
+    assert "No retained-intent start recovery is claimed" in start
+
+
+@pytest.mark.asyncio
+async def test_safety_disclosures_present_for_every_served_action_without_token(rig):
+    """Every non-null preview entry carries the pair; no token at any depth."""
+    r = rig
+    await r.control.act(**r.args())
+    await r.control.act(**r.args("b"))
+    preview = _row(r.control, "a")["action_impact_preview"]
+    for action in PREVIEW_ACTIONS:
+        entry = preview[action]
+        assert entry is not None, f"{action} preview missing with intent available"
+        assert "safety_disclosures" in entry
+        assert set(entry["safety_disclosures"]) == SAFETY_DISCLOSURE_KEYS
+        assert isinstance(entry["safety_disclosures"]["recovery"], str)
+        assert "impact_token" not in _deep_keys(entry)
+    assert "impact_token" not in _deep_keys(preview)
+
+
+@pytest.mark.asyncio
+async def test_plan_shape_unchanged_and_disclosures_never_leak_into_plan(rig):
+    """The plan keeps its exact served shape; disclosures are preview-only."""
+    r = rig
+    await r.control.act(**r.args())
+    await r.control.act(**r.args("b"))
+    plan = await r.control.plan(**r.args("a", "stop"))
+    assert set(plan) == {
+        "service_id", "action", "control_revision", "configuration_revision",
+        "target", "allowed", "blocker", "impact", "impact_token",
+    }
+    assert set(plan["impact"]) == {
+        "shared_endpoint_services", "routing_dependents",
+        "untracked_shared_use", "requires_acknowledgement",
+    }
+    assert "safety_disclosures" not in _deep_keys(plan)
 
 
 @pytest.mark.asyncio
