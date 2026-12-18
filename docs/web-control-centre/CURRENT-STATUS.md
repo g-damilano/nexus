@@ -5191,3 +5191,10 @@ README-only discovery links, not application merges.
 - Remaining recorded gaps after this slice: (3) real-browser rendering of the classification paragraph — unverified, folds into held H9/H-4 installed-app qualification; (4) live adapter `routing_dependents`/`reconnect_blocked` queries — unverified, deployment/live hold. Both stay recorded-open.
 - Non-blocking observation from the SL-6 entry stands (no change made): `snapshot()` per-row adapter queries — fleet-scale GET /api/service-control polling latency watch item.
 - Receipt: docs/web-control-centre/sl6-gap-followup-20261218.md (tests tests/test_sl6_gap_followup.py).
+
+## 2026-12-18: Class-A carry-forward re-qualification landed at 0360da6e (docs-only slice)
+
+- Scope: Class-A carry-forward re-qualification landed at `0360da6e` (parent `e7552d57`): docs-only slice re-qualifying UX-ACCEPTANCE-REGISTER-v1.json rows S07/C01/C03/E01 against the HEAD `e7552d57` UI bytes (app.js SHA256 `95400c38…`, src/nexus and nexus mirrors byte-equal); baseline `f6bf7577` delta classified per row; register and new receipt only, no production/test file changed.
+- Verification (independent validator, fresh re-passes at commit): 187/187 tests fresh-passed across the eight recorded populations (composition / v10-control-collection / sl5-expert-disclosure / v10-endpoint-editor / visual-contract / sl5b-effects-classification / workspace / workspace-zoom); zero guard events on all runs; independent validator SAFE-TO-COMMIT with zero findings.
+- Not claimed: E01 independent-disclosure hold retained; no human acceptance, no installed-app/live/browser-visual qualification. No push, no deployment, no live change.
+- Receipt: docs/web-control-centre/ux-classa-carryforward-requal-20261218.md. Local-only commit count now 93.
