@@ -2115,6 +2115,37 @@ function serviceCard(presentation, index, openDetails, installationReasons, idPr
       actions.append(explanation);
     }
   }
+  // SL-6 server-derived per-action impact preview: served classification facts
+  // only, read from the control row. Never re-derived from endpoint membership
+  // or target data, never an eligibility/blocker input, and never rendered when
+  // the server supplied no preview. An incomplete server impact is reported as
+  // incomplete and never as "no impact".
+  const impactPreview = control?.action_impact_preview;
+  if (impactPreview && ["start", "stop", "reconnect"].some((action) => impactPreview[action])) {
+    const summaries = [];
+    for (const action of ["start", "stop", "reconnect"]) {
+      const entry = impactPreview[action];
+      if (!entry) continue;
+      const label = action[0].toUpperCase() + action.slice(1);
+      let verdict;
+      if (entry.requires_acknowledgement === true) {
+        verdict = "impact-bearing — acknowledgement required";
+      } else if (entry.impact_complete === false) {
+        verdict = "server could not establish complete peer impact";
+      } else {
+        verdict = "no server-reported dependent impact";
+      }
+      const counts = [];
+      const shared = (entry.shared_endpoint_services || []).length;
+      const dependents = (entry.routing_dependents || []).length;
+      if (shared > 0) counts.push(`${shared} shared endpoint service${shared === 1 ? "" : "s"}`);
+      if (dependents > 0) counts.push(`${dependents} affected routing dependent${dependents === 1 ? "" : "s"}`);
+      summaries.push(`${label}: ${verdict}${counts.length ? ` — ${counts.join(" · ")}` : ""}`);
+    }
+    if (summaries.length) {
+      actions.append(element("p", `Server impact preview — ${summaries.join(" · ")}`, "nx-muted"));
+    }
+  }
   if (presentation.availability === "degraded") actions.append(button("Inspect service status", () => showMode("status", true)));
   for (const node of [...addressRow.querySelectorAll("button"), ...actions.querySelectorAll("button")]) node.dataset.presentationKey =
     JSON.stringify([service.service_id || null, service.port, node.dataset.controlAction || node.textContent]);
