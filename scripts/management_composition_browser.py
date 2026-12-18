@@ -135,7 +135,8 @@ async def exercise(cdp, fixture, output):
         return json.loads(await cdp.evaluate("""JSON.stringify((()=>{
           const visible=e=>!!e&&e.checkVisibility({checkVisibilityCSS:true});
           const cards=[...document.querySelectorAll('#services > article')];
-          return {ids:cards.map(c=>c.querySelector('h3').textContent),
+          return {ids:cards.map(c=>{const n=c.querySelector('.nx-v10-service-identity .nx-v10-service-name');
+            return n?n.textContent:null;}),
             exposedLedgers:cards.filter(c=>/Lifecycle:|Desired revision:|current admission:/.test(c.innerText)).length,
             stateBeforeAddress:cards.every(c=>{const s=c.querySelector('[data-health-port]'),a=c.querySelector('.nx-address');
               return !a||(s&&!!(s.compareDocumentPosition(a)&Node.DOCUMENT_POSITION_FOLLOWING));}),
@@ -201,16 +202,31 @@ async def exercise(cdp, fixture, output):
 
     # Use the current configured address and actual Copy DOM handler; host
     # clipboard isolation is explicit, not falsely reported as OS integration.
-    copy = "#services > article:last-child button"
+    # The copy result is the card-scoped inline p[role=status] on the intended
+    # card; the preexisting global #message is captured first and must remain
+    # untouched by the copy outcome.
+    copy = "#services > article:last-child .nx-v10-service-address button"
+    await cdp.evaluate(
+        "window.__copyMessageBefore=document.getElementById('message').textContent")
     await activate(copy)
     results["C03_exact_configured_copy_API_argument"] = json.loads(
         await cdp.evaluate("JSON.stringify(window.__copyArgs)")) == [f"http://127.0.0.1:{19080 + COUNT - 1}"]
     results["copy_does_not_claim_listener_verification"] = await cdp.evaluate(
-        "document.getElementById('message').textContent.includes('does not test listener')")
+        """(()=>{const s=document.querySelector('#services > article:last-child .nx-v10-service-address p[role=status]');
+        return !!s&&s.checkVisibility({checkVisibilityCSS:true})
+          &&!s.classList.contains('nx-note-error')
+          &&s.textContent.includes('Configured address copied')
+          &&s.textContent.includes('does not test listener reachability')
+          &&document.getElementById('message').textContent===window.__copyMessageBefore;})()""")
     await cdp.evaluate("window.__copyReject=true")
     await activate(copy)
     results["copy_failure_preserves_truthful_fallback"] = await cdp.evaluate(
-        "document.getElementById('message').textContent.includes('Copy unavailable')")
+        """(()=>{const s=document.querySelector('#services > article:last-child .nx-v10-service-address p[role=status]');
+        return !!s&&s.checkVisibility({checkVisibilityCSS:true})
+          &&s.classList.contains('nx-note-error')
+          &&s.textContent.includes('Copy unavailable')
+          &&s.textContent.includes('Select and copy the displayed configured address')
+          &&document.getElementById('message').textContent===window.__copyMessageBefore;})()""")
 
     if initial["details"]:
         summary = "#services > article:last-child details > summary"
@@ -320,8 +336,13 @@ async def exercise(cdp, fixture, output):
         "(()=>{const e=document.querySelector(" + json.dumps(stop) + ");"
         "return !!e&&!e.disabled&&e.checkVisibility()&&!e.closest('details')})()")
     results["retained_cleanup_warning_outside_details"] = await cdp.evaluate(
-        "[...document.querySelectorAll('#services > article')].some(c=>c.querySelector('h3').textContent==="
-        + json.dumps(target) + "&&c.innerText.includes('Cleanup required'))")
+        """[...document.querySelectorAll('#services > article')].some(c=>{
+          const n=c.querySelector('.nx-v10-service-identity .nx-v10-service-name');
+          const st=c.querySelector('.nx-v10-service-status');
+          const w=[...(st?st.querySelectorAll('*'):[])].find(e=>e.textContent.includes('Cleanup required'));
+          return !!n&&n.textContent===""" + json.dumps(target) + """
+            &&c.checkVisibility({checkVisibilityCSS:true})
+            &&!!w&&w.checkVisibility({checkVisibilityCSS:true})&&!w.closest('details');})""")
     before = len(fixture.actions())
     peers = fixture.adapter.active - {target}
     await activate(stop)

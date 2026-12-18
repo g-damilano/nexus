@@ -299,14 +299,18 @@ async def projection_exercise(cdp, fixture, output, baseline):
       let copied=null;const original=navigator.clipboard.writeText;
       navigator.clipboard.writeText=async value=>{copied=value};
       try{
+        const messageBefore=document.getElementById('message').textContent;
         const button=[...e.querySelectorAll('button')].find(n=>/copy.*address/i.test(n.textContent));
         if(button)button.click();await Promise.resolve();await Promise.resolve();
         const t=h.text(e),withoutNegated=t.replace(
           /\bnot (?:a |an )?(?:observed |currently )?(?:running |verified |live )?(?:address|listener)\b/gi,'');
+        const status=e.querySelector('.nx-v10-service-address p[role=status]');
         return {expected,copied,card_text:t,configured_label:/configured address/i.test(t),
           positive_live_claim:/\bverified\s+(?:live\s+|running\s+)?(?:address|listener)\b|\blive listener\b|\blistener\s+(?:verified|running)\b/i.test(withoutNegated),
-          feedback_disclaims_probe:/does not test|not.*reachability test|does not.*verify/i.test(
-            document.getElementById('message').textContent)};
+          feedback_disclaims_probe:h.visible(status)
+            &&/Configured address copied/i.test(status.textContent)
+            &&/does not test listener reachability/i.test(status.textContent)
+            &&document.getElementById('message').textContent===messageBefore};
       }finally{navigator.clipboard.writeText=original}
     })()""")
     await click(cdp, 'button[data-service-id="browser-service"]')

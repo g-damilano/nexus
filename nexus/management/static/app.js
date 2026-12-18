@@ -228,6 +228,10 @@ function signedOut(reason = "expired") {
   // session, and the input is cleared with it.
   servicesSearchQuery = "";
   $("service-search").value = "";
+  // The quick-switch disclosure is session-bound too: it closes on sign-out.
+  $("workspace-shortcuts").open = false;
+  // The grid focus origin is session-bound too: no stale origin survives sign-out.
+  selectionOriginKey = null;
   // V10 selected-service section state is session-bound too: no stale section
   // survives sign-out.
   workspaceTab = "overview";
@@ -424,13 +428,30 @@ function selectionKeys(presentations) {
   });
 }
 function railButton(label, action, iconName, current) {
-  const node = button(label, action, iconName);
+  // Any usable rail entry closes the quick-switch disclosure it lives in; the
+  // disabled/busy/session guard keeps blocked activations inert.
+  const node = button(label, () => {
+    if (node.disabled || busy || !session) return;
+    $("workspace-shortcuts").open = false;
+    action();
+  }, iconName);
   node.classList.add("nx-object-item");
   if (current) node.setAttribute("aria-current", "true");
   return node;
 }
+// Focus origin of the current selection: the grid name button a selection
+// started from, when it is a mounted grid control. Cleared on every
+// selection that did not originate in the grid.
+let selectionOriginKey = null;
 function selectWorkspaceObject(key) {
   if (busy || !session) return;
+  // Focus origin: only the exact mounted grid name control for this key is
+  // recorded, so Back can never restore a different row. Rail and programmatic
+  // selections never originate in the grid and keep the overview-title return.
+  if (key) {
+    const focused = document.activeElement;
+    selectionOriginKey = focused && focused.dataset.workspaceKey === key ? key : null;
+  }
   workspaceSelection = key;
   // A new selection always starts at the Overview section: section state is
   // presentation-only and never carries across objects.
@@ -442,8 +463,19 @@ function selectWorkspaceObject(key) {
   navDestination = key ? "services" : "control";
   controlView = "overview";
   showMode("control");
-  if (key) $("control-service-title").focus();
-  else $("control-title").focus();
+  if (key) {
+    // A valid selection closes the quick-switch disclosure; the summary
+    // control remains the way to reopen it.
+    $("workspace-shortcuts").open = false;
+    $("control-service-title").focus();
+  } else {
+    // Back returns focus to the originating grid name only when it is still
+    // an enabled mounted control for the same key; otherwise the overview title.
+    const origin = selectionOriginKey ? [...$("services").querySelectorAll("button")].find((node) =>
+      node.dataset.workspaceKey === selectionOriginKey && !node.disabled) : null;
+    selectionOriginKey = null;
+    (origin || $("control-title")).focus();
+  }
 }
 // V10 selected-service workspace (slice 2, 2026-12-14): section switching is
 // presentation state only — no HTTP, no selection/destination/draft/evidence
@@ -470,7 +502,12 @@ function renderObjectRail() {
   // Current entries follow the display destination, never the remembered key:
   // Overview is current on the Control destination regardless of any retained
   // selection; a service chip is current only on the Services destination.
-  const overview = railButton("Overview", () => selectWorkspaceObject(null), "globe",
+  const overview = railButton("Overview", () => {
+    // The Overview shortcut is a fresh presentation, never a row return: the
+    // remembered grid origin is cleared so no stale row is restored.
+    selectionOriginKey = null;
+    selectWorkspaceObject(null);
+  }, "globe",
     mode === "control" && controlView === "overview" && navDestination === "control");
   overview.dataset.presentationKey = "overview";
   rail.append(overview);
@@ -485,6 +522,7 @@ function renderObjectRail() {
       if (service.service_id || service.runtimeOnly) {
         const node = railButton(service.service_id, () => {}, "globe", false);
         node.disabled = true;
+        node.dataset.blocked = "true";
         const reason = service.runtimeOnly
           ? "Runtime identity ambiguous — duplicate runtime service id; disabled"
           : "Service identity ambiguous — duplicate service id; disabled";
@@ -494,6 +532,7 @@ function renderObjectRail() {
       } else {
         const node = railButton(`Legacy listener ${service.port} — identity ambiguous`, () => {}, "globe", false);
         node.disabled = true;
+        node.dataset.blocked = "true";
         rail.append(node);
       }
       continue;
@@ -508,6 +547,8 @@ function renderObjectRail() {
   const add = railButton("Add service", () => { if (!busy && session) openEditor(); }, "plus",
     controlView === "editor" && mode === "control");
   add.dataset.presentationKey = "add-service";
+  add.dataset.blocked = $("add-service").dataset.blocked === "true" ? "true" : "false";
+  add.disabled = busy || add.dataset.blocked === "true";
   rail.append(add);
   const providers = railButton("Providers", openProviders, "settings",
     mode === "control" && controlView === "providers");
@@ -521,7 +562,9 @@ function renderObjectRail() {
     mode === "status");
   status.dataset.presentationKey = "status-mode";
   rail.append(status);
-  if (focusKey) {
+  // Never restore focus into the rail while the disclosure is closed: the
+  // closed rail is hidden, and focus must never land on a hidden element.
+  if (focusKey && $("workspace-shortcuts").open) {
     const restored = [...rail.querySelectorAll("button")].find((node) =>
       node.dataset.presentationKey === focusKey && !node.disabled);
     const target = restored || overview;
@@ -544,6 +587,7 @@ function renderScopedService() {
   // remembered (possibly stale) service can never hide the Control collection.
   const scopedView = navDestination === "services";
   $("services").hidden = Boolean(selected) && scopedView;
+  const gridHidden = $("services").hidden;
   // One display unit: the whole collection (heading + library/Add + grid) is
   // hidden only under the Services destination while a selection is active, so
   // no orphaned global list can appear under the scoped selected-service view.
@@ -551,6 +595,11 @@ function renderScopedService() {
   // grid's own flag above keeps the existing hidden-grid semantics used by
   // editor focus restore.
   $("services-collection").hidden = workspaceSelection !== null && scopedView;
+  // The toolbar and column headers belong to the grid display unit: they hide
+  // with the grid under an active scoped selection, and the column header also
+  // hides while the rendered grid holds no record.
+  $("service-toolbar").hidden = gridHidden;
+  $("service-columns").hidden = gridHidden || !$("services").querySelectorAll("article").length;
   if (controlView !== "overview" || mode !== "control") {
     // Guard first: the scoped section belongs only to the control overview.
     // In editor/library mode the section stays hidden even when the selection
@@ -694,6 +743,7 @@ function renderScopedService() {
   if (saved) {
     const edit = button("Edit configuration", () => openEditor(selected.service));
     edit.disabled = busy || Boolean(snapshot.unavailable || configurationConflict);
+    edit.dataset.blocked = String(Boolean(snapshot.unavailable || configurationConflict));
     configurationPanel.append(edit);
     configurationPanel.append(element("p",
       "Editing opens the existing guided configuration; saving never starts or applies a VPN.", "nx-muted"));
@@ -835,9 +885,13 @@ function renderScopedService() {
     if (tab.key === "overview") {
       // The existing scoped card path, unchanged: blocker explanations and the
       // card are built by the same call chain as before this slice.
+      // One paragraph per distinct reason: the same blocker across all three
+      // actions must not duplicate the explanation id in the scoped overview.
+      const seenReasons = new Set();
       for (const action of ["start", "stop", "reconnect"]) {
         const reason = selected.blockers[action];
-        if (reason && installationReasons.has(reason)) {
+        if (reason && installationReasons.has(reason) && !seenReasons.has(reason)) {
+          seenReasons.add(reason);
           const explanation = element("p", reason);
           explanation.id = installationReasons.get(reason);
           panel.append(explanation);
@@ -1900,6 +1954,9 @@ function renderServices() {
     count.textContent = "";
     count.hidden = true;
   }
+  // The clear affordance exists only for an active query; the column header
+  // visibility is owned by renderScopedService, the single writer.
+  $("service-search-clear").hidden = !query;
   if (!presentations.length) {
     const empty = element("div", undefined, "nx-panel nx-empty nx-tight");
     empty.append(element("h3", snapshot.unavailable ? "Saved configuration unavailable" : "No services configured"), element("p", snapshot.unavailable ? "Refresh evidence to recover desired services. An unavailable configuration is not proof that no runtime resources exist." : "Add a service to choose explicit endpoints and save a desired local listener. No VPN is started.", "nx-muted"));
@@ -1954,6 +2011,9 @@ function serviceCard(presentation, index, openDetails, installationReasons, idPr
     const title = button(name, () => selectWorkspaceObject(selectionKey), undefined);
     title.classList.add("nx-v10-service-name");
     title.dataset.presentationKey = JSON.stringify([service.service_id || null, service.port, "identity"]);
+    // Exact selection key beside the presentation key: only this name control
+    // is a valid Back origin for the selection.
+    title.dataset.workspaceKey = selectionKey;
     titleBox.append(title);
   } else {
     titleBox.append(element("h3", name));
@@ -1981,14 +2041,26 @@ function serviceCard(presentation, index, openDetails, installationReasons, idPr
   const addressRow = element("div", undefined, "nx-row");
   const addressTrack = element("div", undefined, "nx-v10-service-address");
   if (typeof address === "string" && address) {
+    const copyStatus = element("p", "", "nx-note");
+    copyStatus.setAttribute("role", "status");
+    copyStatus.hidden = true;
     addressRow.append(element("p", address, "nx-mono nx-address"));
     addressRow.append(button("Copy configured address", async () => {
+      // Feedback stays inline on this card: the global message is never
+      // overwritten by a copy result, so unrelated status copy is preserved.
       try {
         await navigator.clipboard.writeText(address);
-        message("Configured address copied. This does not test listener reachability.");
-      } catch (_) { message("Copy unavailable. Select and copy the displayed configured address.", true); }
+        copyStatus.textContent = "Configured address copied. This does not test listener reachability.";
+        copyStatus.classList.remove("nx-note-error");
+        copyStatus.hidden = false;
+      } catch (_) {
+        copyStatus.textContent = "Copy unavailable. Select and copy the displayed configured address.";
+        copyStatus.classList.add("nx-note-error");
+        copyStatus.hidden = false;
+      }
     }, "copy"));
     addressTrack.append(addressRow);
+    addressTrack.append(copyStatus);
     addressTrack.append(element("p", "Configured address only — not an observed running listener", "nx-muted"));
   } else addressTrack.append(element("p", `Configured port ${service.port} · address unavailable without bind-host evidence`, "nx-muted"));
   addressTrack.append(element("p", service.endpoint_ids ? `${service.endpoint_ids.length} explicit endpoint${service.endpoint_ids.length === 1 ? "" : "s"} · connectivity unverified` : "Legacy regional membership · explicit migration not available here", "nx-muted"));
@@ -2006,8 +2078,18 @@ function serviceCard(presentation, index, openDetails, installationReasons, idPr
   if (service.service_id) {
     const localReasons = new Map();
     for (const action of ["start", "stop", "reconnect"]) {
-      const node = button(action[0].toUpperCase() + action.slice(1), () => requestControl(service.service_id, action),
-        undefined, presentation.primaryAction === action);
+      const node = button(action[0].toUpperCase() + action.slice(1), () => requestControl(service.service_id, action).then(() => {
+        // Settlement focus return only on the scoped Overview surface: the
+        // exact enabled action regains focus, never a grid button or Refresh;
+        // an ended session keeps requestControl's own focus.
+        if (!session || $("control-service").hidden || controlView !== "overview") return;
+        if (idPrefix !== "scoped" || workspaceTab !== "overview") return;
+        if (workspaceSelection !== (service.runtimeOnly ? `runtime|${service.service_id}` : `saved|${service.service_id}`)) return;
+        const settled = [...$("control-service-body").querySelectorAll("button")].find((item) =>
+          item.dataset.controlServiceId === service.service_id && item.dataset.controlAction === action);
+        if (settled && !settled.disabled) { settled.focus(); return; }
+        $("control-service-title").focus();
+      }), undefined, presentation.primaryAction === action);
       const blocker = presentation.blockers[action];
       node.dataset.controlAction = action;
       node.dataset.controlServiceId = service.service_id;
@@ -2782,11 +2864,39 @@ function observationTime(value) {
 }
 function statusServiceControls(serviceId) {
   if (busy || !session) return;
-  controlView = "overview";
-  showMode("control");
-  const origin = [...$("services").querySelectorAll("button")].find((node) =>
-    !node.disabled && (node.dataset.serviceId === serviceId || node.dataset.controlServiceId === serviceId));
-  (origin || $("control-title")).focus();
+  // Resolve the exact unique identity with the same selection-key rule the
+  // rail uses; an ambiguous or removed identity is never guessed at.
+  const presentations = servicePresentations();
+  const keys = selectionKeys(presentations);
+  const index = keys.findIndex((entry) => entry === `saved|${serviceId}` || entry === `runtime|${serviceId}`);
+  if (index < 0) {
+    message("This service is missing or has a duplicate ID. Refresh evidence before choosing a service.");
+    return;
+  }
+  const key = keys[index];
+  const runtimeOnly = presentations[index].service.runtimeOnly;
+  // One target rule for both surfaces: a saved key binds only its Configure
+  // control, a runtime-only key only its retained Stop. A disabled Configure
+  // is never replaced by Stop.
+  const target = (root) => (runtimeOnly
+    ? [...root.querySelectorAll("button")].find((node) =>
+        node.dataset.controlServiceId === serviceId && node.dataset.controlAction === "stop" && !node.disabled)
+    : [...root.querySelectorAll("button")].find((node) => node.dataset.serviceId === serviceId && !node.disabled));
+  // A visible grid carrying this exact key is the direct origin: show the
+  // Control overview and focus the exact enabled target, or the grid name.
+  const name = $("services").hidden ? null : [...$("services").querySelectorAll("button")].find((node) =>
+    node.dataset.workspaceKey === key);
+  if (name) {
+    navDestination = "control";
+    controlView = "overview";
+    showMode("control");
+    (target($("services")) || name).focus();
+    return;
+  }
+  // Filtered out or already scoped: bind the exact key through the existing
+  // selection path (no HTTP), then focus the scoped target or its title.
+  selectWorkspaceObject(key);
+  (target($("control-service-body")) || $("control-service-title")).focus();
 }
 function openHistoryTask(task = "overview", serviceId = null) {
   if (busy || !session) return;
@@ -2828,8 +2938,17 @@ function renderStatus() {
   for (const presentation of presentations) counts[presentation.availability]++;
   $("status-summary").textContent = !collected ? "Status projection unavailable — service availability unknown"
     : services.length ? `${counts.available} last request successful · ${counts.degraded} request incident${counts.degraded === 1 ? "" : "s"} · ${counts.unknown} unknown · passive samples, not continuous monitoring`
-      : snapshot.unavailable ? "Saved configuration unavailable — availability unknown" : "Unconfigured — no services saved";
-  if (!services.length) $("status-services").append(element("p", "No saved services in this projection. No runtime observations have been collected.", "nx-panel nx-empty"));
+      : snapshot.unavailable || configurationConflict ? "Saved configuration unavailable — availability unknown"
+      : "Unconfigured — no services saved";
+  // Only a genuinely readable empty population may claim no saved services and
+  // no collected observations; a failed status or configuration projection is
+  // never presented as an empty one, and a configuration conflict is never
+  // presented as unconfigured.
+  if (!services.length) {
+    if (!collected) $("status-services").append(element("p", "Status evidence unavailable. Refresh evidence to retry.", "nx-panel nx-empty"));
+    else if (snapshot.unavailable || configurationConflict) $("status-services").append(element("p", "Saved configuration unavailable — availability unknown. Refresh evidence to recover desired services; an unavailable configuration is not proof that no runtime resources exist.", "nx-panel nx-empty"));
+    else $("status-services").append(element("p", "No saved services in this projection. No runtime observations have been collected.", "nx-panel nx-empty"));
+  }
   for (const presentation of presentations) {
     const service = presentation.observation || presentation.service;
     const card = element("article", undefined, "nx-service");
@@ -2851,7 +2970,9 @@ function renderStatus() {
     const elapsed = event && Number.isFinite(event.observed_at) ? (Date.now() / 1000 - event.observed_at) : null;
     card.append(element("p", event
       ? `Last sample: ${observationTime(event.observed_at)}${elapsed !== null && elapsed >= 0 ? ` · ${Math.floor(elapsed)} seconds ago` : " · age unknown"}${presentation.availability === "unknown" ? " · historical or stale; not current availability" : " · fresh bound request only"}`
-      : "Last sample: none — availability unknown", "nx-muted"));
+      : collected
+        ? "Last sample: none — availability unknown"
+        : "Last sample unavailable — availability unknown", "nx-muted"));
     const technical = disclosure("Observation and runtime details", "evidence");
     if (control) appendControlState(technical, control);
     const storage = {durable: "Private retained history", unavailable: "History storage unavailable · retained file was not reset",
@@ -2912,9 +3033,13 @@ function renderStatus() {
     $("status-services").append(card);
   }
   $("history-summary").textContent = collected
-    ? services.some((service) => service.history?.length)
-      ? "Bounded retained request samples only. Restart, stale evidence and configuration changes leave unknown gaps; no uptime percentage is inferred."
-      : "History and incident coverage: not collected. Empty records do not establish an incident-free or available service."
+    ? snapshot.unavailable || configurationConflict
+      // Failed or unavailable evidence: coverage is unknown, never claimed
+      // "not collected" over evidence that failed to bind.
+      ? "History coverage is unknown because saved settings could not be confirmed. Refresh evidence to retry."
+      : services.some((service) => service.history?.length)
+        ? "Bounded retained request samples only. Restart, stale evidence and configuration changes leave unknown gaps; no uptime percentage is inferred."
+        : "History and incident coverage: not collected. Empty records do not establish an incident-free or available service."
     : "Status projection unavailable. No runtime history or incident observations can be shown.";
   if (focusKey) {
     const restored = [...root.querySelectorAll("button, summary")].find((node) => node.dataset.statusKey === focusKey);
@@ -2963,7 +3088,10 @@ async function refresh() {
   $("library-summary").textContent = `${endpoints.length} existing profile${endpoints.length === 1 ? "" : "s"} inspected · ${endpoints.filter((item) => item.status !== "static_valid").length} blocked or missing · ${endpoints.filter((item) => item.credential_requirement === "managed_account" && item.account_state === "required").length} account setup required · all connectivity unverified`;
   if (inventory.unavailable) $("library-summary").textContent = "Inventory refresh unavailable. Previous profile evidence may be stale; no new qualification is established. Retained runtime cleanup remains separate.";
   if (draft) {
-    draft.stale = draft.revision !== snapshot.revision;
+    // Stale is confirmed only by a readable configuration comparison; a failed
+    // read never presents a confirmed revision change (keeps any prior
+    // confirmation intact and never sets one from an unreadable snapshot).
+    if (latestConfigurationReadable()) draft.stale = draft.revision !== snapshot.revision;
     if (draft.saveUncertain && latestConfigurationReadable()) draft.reconcileReadRequired = false;
     if (latestConfigurationReadable() && draft.service) {
       const latest = snapshot.services.find((row) => row.service_id === draft.service.service_id);
@@ -2983,7 +3111,13 @@ async function refresh() {
     showImportResult("Inventory refreshed. Imported profiles remain unselected unless you chose them. Connectivity is unverified.");
     importRefreshPending = false;
   }
-  return {inventoryAvailable: !inventory.unavailable, configurationAvailable: latestConfigurationReadable()};
+  // Availability is the declared shape of each projection, not mere object
+  // presence: status/control must carry their services array and accounts must
+  // declare its metadata. A 401 still throws through the api() session path.
+  return {inventoryAvailable: !inventory.unavailable, configurationAvailable: latestConfigurationReadable(),
+    statusAvailable: Boolean(status && Array.isArray(status.services)),
+    controlAvailable: Boolean(control && Array.isArray(control.services)),
+    accountsAvailable: Boolean(accounts && typeof accounts.state === "string" && Array.isArray(accounts.accounts))};
 }
 async function openWorkspace() {
   $("login").hidden = true;
@@ -2998,7 +3132,7 @@ async function openWorkspace() {
   showMode(mode);
   await refresh();
 }
-function setBusy(value) {
+function setBusy(value, kind) {
   if (value && draft) draft.pendingSelectionFocus = endpointFocusKey();
   busy = value;
   $("revoke-sessions").disabled = value;
@@ -3019,11 +3153,15 @@ function setBusy(value) {
   updateAccountSave();
   $("import-form").setAttribute("aria-busy", String(value));
   updateBatchControls();
-  $("import-submit").textContent = value ? "Working…" : "Inspect and import profile";
-  for (const node of $("services").querySelectorAll("button")) node.disabled = value || node.dataset.blocked === "true";
+  $("import-submit").textContent = value && kind === "import" ? "Working…" : "Inspect and import profile";
   for (const node of $("status-services").querySelectorAll("button")) node.disabled = value;
   for (const node of $("editor").querySelectorAll("#endpoints button, #selection-problems button")) node.disabled = value || node.dataset.blocked === "true";
-  $("save").textContent = value ? "Saving…" : "Save configuration";
+  for (const id of ["services", "object-rail", "control-service-body"]) {
+    for (const node of $(id).querySelectorAll("button")) node.disabled = value || node.dataset.blocked === "true";
+  }
+  $("control-service-clear").disabled = value || $("control-service-clear").dataset.blocked === "true";
+  for (const id of ["nav-control", "nav-services", "nav-providers", "nav-activity", "nav-settings"]) $(id).disabled = value;
+  $("save").textContent = value && kind === "save" ? "Saving…" : "Save configuration";
   updateReview();
   renderLibraryTask();
   if (!value && draft?.pendingSelectionFocus) {
@@ -3083,6 +3221,18 @@ $("nav-menu-close").addEventListener("click", () => {
   // busy so an operator can always dismiss the narrow-viewport rail.
   resetWorkspaceNav();
   $("nav-menu-toggle").focus();
+});
+// Escape from the quick-switch disclosure closes it and leaves focus on the
+// summary control; propagation stops here so the window-level Escape path
+// (the narrow-viewport nav disclosure) never also fires. A closed disclosure
+// is a no-op: focus is never moved into or out of it.
+$("workspace-shortcuts").addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  if (!$("workspace-shortcuts").open) return;
+  event.preventDefault();
+  event.stopPropagation();
+  $("workspace-shortcuts").open = false;
+  $("shortcuts-toggle").focus();
 });
 window.addEventListener("keydown", (event) => {
   // Escape closes the narrow-viewport disclosure and returns focus to the
@@ -3766,6 +3916,14 @@ $("service-search").addEventListener("input", () => {
   servicesSearchQuery = $("service-search").value;
   renderServices();
 });
+// Clearing the search is display-only state: it empties the session-bound
+// query, restores the full grid and refocuses the input. Zero HTTP.
+$("service-search-clear").addEventListener("click", () => {
+  servicesSearchQuery = "";
+  $("service-search").value = "";
+  renderServices();
+  $("service-search").focus();
+});
 $("settings-open").addEventListener("click", openSettings);
 $("settings-close").addEventListener("click", () => $("settings-dialog").close());
 $("settings-import").addEventListener("click", () => settingsLibrary("import"));
@@ -3965,7 +4123,7 @@ $("import-form").addEventListener("submit", async (event) => {
     showImportResult("Profile is too large. Choose one .ovpn file up to 1 MiB.", true);
     return;
   }
-  setBusy(true);
+  setBusy(true, "import");
   importedAccountTarget = null;
   renderLibraryTask();
   showImportResult("Inspecting profile…");
@@ -4112,7 +4270,7 @@ $("service-form").addEventListener("submit", async (event) => {
   };
   const method = draft.service ? "PUT" : "POST"; // One canonical writer.
   let savedServiceId = null; // Success remains distinct from evidence refresh.
-  setBusy(true);
+  setBusy(true, "save");
   draft.attempt = serviceIntent({...body});
   try {
     snapshot = await api("/api/services", method, body);
@@ -4154,9 +4312,29 @@ $("service-form").addEventListener("submit", async (event) => {
 $("refresh").addEventListener("click", async () => {
   if (busy) return;
   setBusy(true);
+  message("Refreshing evidence…");
   try {
-    await refresh();
-    message(draft && draft.stale ? "Configuration changed. Your unsaved draft is preserved; review updated settings before saving." : "Evidence refreshed. Draft membership is unchanged; this refresh triggered no traffic or qualification.");
+    const result = await refresh();
+    const failed = [];
+    if (!result.inventoryAvailable) failed.push("inventory");
+    if (!result.configurationAvailable) failed.push("configuration");
+    if (!result.statusAvailable) failed.push("status");
+    if (!result.controlAvailable) failed.push("runtime control evidence");
+    if (!result.accountsAvailable) failed.push("accounts");
+    if (failed.length === 5) {
+      message(`Evidence refresh failed: ${failed.join(", ")} unavailable. Press Refresh evidence to retry.`, true);
+    } else if (failed.length) {
+      // Name each unavailable area; never claim a blanket success over partial
+      // evidence. Draft and selection are unchanged; stale guidance rides only
+      // on a configuration read that actually confirmed a change.
+      const staleNote = draft && result.configurationAvailable && draft.stale
+        ? " The saved configuration changed; review updated settings before saving." : "";
+      message(`Refresh incomplete: ${failed.join(", ")} unavailable. Press Refresh evidence to retry.` + (draft ? " Your unsaved draft is preserved." : "") + staleNote, true);
+    } else {
+      message(draft && draft.stale
+        ? "Evidence refreshed. Your unsaved draft is preserved; the saved configuration changed — review updated settings before saving."
+        : "Evidence refreshed.");
+    }
   } catch (error) { invalidateControl(); message("Evidence refresh failed. Runtime control is locked until a successful refresh.", true); }
   finally { setBusy(false); }
 });

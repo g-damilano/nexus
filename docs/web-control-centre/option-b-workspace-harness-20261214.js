@@ -1721,6 +1721,1063 @@ function navWrites() {
   ok(g("session") === "", "16e: sign-out clears the session again");
   ok(navWrites() === writes16, "16: section 16 sent no MUTATING requests of its own");
 
+  // -- 17. Signed-in management busy/refresh regression section (additive,
+  //       2026-12-16, strengthened). Reproduces the operator journey on the
+  //       app through the ACTUAL UI handlers only: the real login-form submit,
+  //       the real rail chips, the real scoped tab clicks and the real #refresh
+  //       click handler — with a held response so the pending window is
+  //       observable. Harness .click() does not enforce disabled, so every
+  //       disabled assertion reads node.disabled directly and the probe never
+  //       relies on clicking a disabled element. No existing assertion is
+  //       altered; this block only adds checks before the final summary. It
+  //       ends with a 401 that must clear the signed-in UI.
+  {
+    const nav17 = (id) => document.getElementById(id);
+    const body17 = nav17("control-service-body");
+    const tab17 = (key) => [...body17.querySelectorAll('[role="tab"]')]
+      .find((node) => node.id === `workspace-tab-${key}`);
+    const gridButton17 = (action, serviceId) => queryAll(nav17("services"), "button")
+      .find((node) => node.dataset.controlAction === action && node.dataset.controlServiceId === serviceId);
+
+    // Deterministic baseline routes for the whole section: sections 13–16 may
+    // have left probe overrides behind, so the five read endpoints are reset
+    // to their baseline fixture responders here. No existing assertion depends
+    // on those overrides (they were probe-local), and this only re-points the
+    // route map for the new checks.
+    route("/api/configuration", () => configurationFixture());
+    route("/api/inventory", inventoryFixture);
+    route("/api/status", statusFixture);
+    route("/api/service-control", controlFixture);
+    route("/api/accounts", { state: "managed", accounts: [] });
+    const savedRoutes17 = {
+      "/api/configuration": routes.get("/api/configuration"),
+      "/api/inventory": routes.get("/api/inventory"),
+      "/api/status": routes.get("/api/status"),
+      "/api/service-control": routes.get("/api/service-control"),
+      "/api/accounts": routes.get("/api/accounts"),
+    };
+
+    // Valid incarnation-v1 fixture: readable by latestConfigurationReadable()
+    // (identity_protocol, string revision, unique ports, 32-hex incarnations,
+    // string regions, unique string endpoint ids, integer desired_revision).
+    const configurationFixture17 = () => ({
+      identity_protocol: "incarnation-v1",
+      revision: "rev-1",
+      services: [
+        { service_id: "svc-alpha", port: 9001, region: "*", endpoint_ids: ["de-fra-01"],
+          incarnation: "a".repeat(32), desired_revision: 3, configured_address: "10.20.0.5:9001" },
+        { service_id: "svc-beta", port: 9002, region: "eu", endpoint_ids: ["nl-ams-01"],
+          incarnation: "b".repeat(32), desired_revision: 1, configured_address: "10.20.0.6:9002" },
+        { service_id: null, port: 9003, region: "*", endpoint_ids: null },
+      ],
+    });
+    // Truly empty but fully readable population for the Activity probes:
+    // readable configuration, no saved services, no runtime records.
+    const configurationFixtureEmpty17 = () => ({
+      identity_protocol: "incarnation-v1",
+      revision: "rev-1",
+      services: [],
+    });
+    const controlFixtureEmpty17 = () => ({
+      configuration_revision: "rev-1",
+      runtime_binding: "configured",
+      qualification_acquisition: "none",
+      services: [],
+    });
+
+    // -- 17.0 Sign in through the REAL login-form submit wiring. Section 16
+    //       ended signed out, so the probes reproduce the signed-in journey.
+    const loginSubmit17 = nav17("login-form").listeners.get("submit") || [];
+    ok(loginSubmit17.length === 1, "17: login-form has exactly one submit listener");
+    route("/api/login", () => ({ csrf: "csrf-section17", session: "sess-section17" }));
+    nav17("token").value = "section17-admin-password";
+    await loginSubmit17[0]({ preventDefault() {} });
+    ok(g("session") === "sess-section17", "17: sign-in restores the session through the real form path");
+    ok(nav17("login").hidden === true && nav17("workspace").hidden === false,
+      "17: login hidden and workspace visible after sign-in");
+    ok(nav17("object-rail").hidden === false, "17: object rail visible after sign-in");
+    const writes17 = navWrites(); // POST /api/login counted; the probes must add none
+
+    // -- 17a. Rail eligibility after the real sign-in: every rail chip's real
+    //       disabled state plus the busy flag are asserted directly.
+    ok(g("busy") === false, "17a: the sign-in busy window has closed");
+    for (const label of ["svc-alpha", "svc-beta", "svc-orphan", "Legacy listener 9003"]) {
+      const chip = railByText(label);
+      ok(Boolean(chip), `17a: rail shows ${label}`);
+      ok(Boolean(chip) && chip.disabled === false, `17a: the ${label} rail chip is usable after sign-in`);
+    }
+    const ambiguous17 = railButtons().filter((node) => textOf(node).includes("identity ambiguous"));
+    ok(ambiguous17.length === 2 && ambiguous17.every((node) => node.disabled === true),
+      "17a: both ambiguous duplicate-port chips stay disabled");
+    ok(railByText("svc-alpha").dataset.presentationKey === "saved|svc-alpha",
+      "17a: the svc-alpha chip binds its selection key");
+
+    // -- 17b. Selection through the real chip click: the chip must be enabled
+    //       BEFORE the click (never click a disabled element), and the click
+    //       routes to the Services destination with the scoped overview. The
+    //       rail lives inside the Quick-switch disclosure, so open it first:
+    //       the chip is reachable only while the disclosure is open.
+    ok(railByText("svc-alpha").disabled === false,
+      "17b: the svc-alpha chip is enabled before selection");
+    nav17("workspace-shortcuts").open = true;
+    railByText("svc-alpha").click();
+    ok(g("workspaceSelection") === "saved|svc-alpha" && g("navDestination") === "services",
+      "17b: selection binds svc-alpha under the Services destination");
+    ok(nav17("control-service").hidden === false, "17b: the scoped service view is visible");
+    ok(tab17("route") !== undefined, "17b: the scoped tab strip is rendered");
+    tab17("route").click();
+    ok(g("workspaceTab") === "route", "17b: the Route section is active after the tab click");
+    ok(navWrites() === writes17, "17b: selection and tab switch issued no mutating request");
+
+    // -- 17c. Refresh on a READABLE configuration with a held status response:
+    //       the pending window must show honest feedback, disable the guarded
+    //       controls, and never duplicate the request. On completion the tab,
+    //       selection, chip, Edit and the allowed Stop must all be usable.
+    routes.set("/api/configuration", configurationFixture17);
+    let release17 = null;
+    const held17 = new Promise((resolve) => { release17 = resolve; });
+    routes.set("/api/status", () => held17.then(() => statusFixture));
+    const before17 = apiCalls.length;
+    ok(nav17("refresh").disabled === false, "17c: refresh is enabled before the click");
+    nav17("refresh").click();
+    await flush(); // the five GETs are in flight; the held status keeps refresh pending
+    ok(g("busy") === true, "17c: refresh is pending while the response is held");
+    ok(apiCalls.length === before17 + 5, "17c: exactly five GET requests are in flight");
+    ok(apiCalls.slice(before17).every((entry) => entry.options.method === "GET"),
+      "17c: the refresh issues no non-GET request");
+    ok(nav17("message").textContent.includes("Refreshing evidence"),
+      "17c: the pending window reports the refresh in the status message");
+    for (const id of ["refresh", "logout", "settings-open", "library-open", "save"]) {
+      ok(nav17(id).disabled === true, `17c: ${id} is disabled while busy`);
+    }
+    for (const id of ["nav-control", "nav-services", "nav-providers", "nav-activity", "nav-settings"]) {
+      ok(nav17(id).disabled === true, `17c: ${id} is disabled while busy`);
+    }
+    ok(nav17("control-service-clear").disabled === true,
+      "17c: Back to overview is disabled while busy");
+    ok(queryAll(nav17("services"), "button").every((node) => node.disabled === true),
+      "17c: every grid control is disabled while busy");
+    ok(queryAll(nav17("control-service-body"), "button").every((node) => node.disabled === true),
+      "17c: every scoped-body control is disabled while busy");
+    // Clicks on guarded controls while busy must not change state: the guards
+    // are what is proven here (harness .click() does not enforce disabled).
+    railByText("svc-beta").click();
+    tab17("overview").click();
+    nav17("refresh").click();
+    ok(g("workspaceSelection") === "saved|svc-alpha", "17c: busy blocks selection changes");
+    ok(g("workspaceTab") === "route", "17c: busy blocks section switches");
+    ok(apiCalls.length === before17 + 5, "17c: the second refresh click never duplicates the request");
+    release17(statusFixture);
+    await flush();
+    ok(g("busy") === false, "17c: the busy window closes on completion");
+    ok(g("workspaceTab") === "route", "17c: the active section survives the refresh");
+    // Explicit active-tab proof in the DOM, not only in state: the Route tab
+    // carries aria-selected/aria-current and its panel is the visible one.
+    ok(tab17("route").getAttribute("aria-selected") === "true"
+      && tab17("route").getAttribute("aria-current") === "page",
+      "17c: the Route tab is explicitly marked active after the refresh");
+    const routePanel17 = queryAll(nav17("control-service-body"), '[role="tabpanel"]')
+      .find((node) => node.getAttribute("aria-labelledby") === "workspace-tab-route");
+    ok(Boolean(routePanel17) && routePanel17.hidden === false,
+      "17c: the Route panel is the visible scoped panel after the refresh");
+    ok(tab17("route").disabled === false,
+      "17c: the active Route tab is an enabled control after the refresh");
+    ok(g("workspaceSelection") === "saved|svc-alpha", "17c: the selection survives the refresh");
+    const chip17 = railByText("svc-alpha");
+    ok(Boolean(chip17) && chip17.disabled === false, "17c: the svc-alpha chip is usable after the refresh");
+    // Edit configuration lives in the scoped Configuration tab panel (a div
+    // inside the scoped body), not inside the overview card article — search
+    // the whole scoped body. Hidden panels keep their nodes; disabled state is
+    // what the check proves.
+    const edit17 = queryAll(nav17("control-service-body"), "button")
+      .find((node) => textOf(node).trim() === "Edit configuration");
+    ok(Boolean(edit17) && edit17.disabled === false, "17c: Edit configuration is usable after the refresh");
+    // The scoped overview card's own Configure control for svc-alpha (the same
+    // serviceCard builder the grid uses) must also be usable after the refresh.
+    const configure17 = queryAll(nav17("control-service-body"), "button")
+      .find((node) => textOf(node).trim() === "Configure" && node.dataset.serviceId === "svc-alpha");
+    ok(Boolean(configure17) && configure17.disabled === false,
+      "17c: the svc-alpha scoped Configure is usable after the refresh");
+    const stop17c = gridButton17("stop", "svc-alpha");
+    ok(Boolean(stop17c) && stop17c.disabled === false,
+      "17c: the allowed Stop control is usable after the refresh");
+    // The same Stop control inside the scoped body (the scoped overview card),
+    // re-enabled by the same refresh — scoped and grid states must agree.
+    const scopedStop17 = queryAll(nav17("control-service-body"), "button")
+      .find((node) => node.dataset.controlAction === "stop"
+        && node.dataset.controlServiceId === "svc-alpha");
+    ok(Boolean(scopedStop17) && scopedStop17.disabled === false,
+      "17c: the scoped Stop control is usable after the refresh");
+    for (const id of ["refresh", "logout", "settings-open", "library-open"]) {
+      ok(nav17(id).disabled === false, `17c: ${id} is re-enabled after the refresh`);
+    }
+    for (const id of ["nav-control", "nav-services", "nav-providers", "nav-activity", "nav-settings"]) {
+      ok(nav17(id).disabled === false, `17c: ${id} is re-enabled after the refresh`);
+    }
+    ok(nav17("control-service-clear").disabled === false,
+      "17c: Back to overview is re-enabled after the refresh");
+    ok(nav17("message").textContent.includes("Evidence refreshed"),
+      "17c: the completed refresh reports its evidence result");
+    ok(apiCalls.length === before17 + 5 && navWrites() === writes17,
+      "17c: the refresh issued exactly five GETs and no writes");
+
+    // -- 17c2. Restore the ambiguous fixture and refresh again: permanently
+    //       blocked chips stay disabled across the busy window, eligible chips
+    //       are re-enabled, and the message names the unavailable area instead
+    //       of claiming blanket success.
+    routes.set("/api/configuration", () => configurationFixture());
+    const before172 = apiCalls.length;
+    nav17("refresh").click();
+    await flush();
+    ok(g("busy") === false, "17c2: the refresh settles");
+    ok(apiCalls.length === before172 + 5, "17c2: the refresh issued exactly five GETs");
+    ok(railByText("svc-alpha").disabled === false && railByText("svc-beta").disabled === false,
+      "17c2: eligible chips are re-enabled after the busy window");
+    ok(railByText("Legacy listener 9003").disabled === false,
+      "17c2: the unique legacy chip is re-enabled after the busy window");
+    const ambiguous172 = railButtons().filter((node) => textOf(node).includes("identity ambiguous"));
+    ok(ambiguous172.length === 2 && ambiguous172.every((node) => node.disabled === true),
+      "17c2: ambiguous chips stay disabled across the busy window");
+    ok(ambiguous172.every((node) => node.dataset.blocked === "true"),
+      "17c2: ambiguous chips carry the permanent-block mirror");
+    ok(!nav17("message").textContent.includes("Evidence refreshed"),
+      "17c2: an unavailable area is not reported as blanket success");
+    ok(nav17("message").textContent.includes("configuration"),
+      "17c2: the status message names the unavailable area");
+    // Retry guidance must name the real control ("Refresh evidence"), not a
+    // button label that does not exist.
+    ok(nav17("message").textContent.includes("Refresh evidence"),
+      "17c2: the status message carries retry guidance for the real control");
+
+    // -- 17d. Selection, section and scoped/grid consistency after refresh.
+    ok(nav17("control-service").hidden === false && scopedCards().length === 1,
+      "17d: the scoped card is still rendered for the selection");
+    ok(textOf(scopedCards()[0]).includes("svc-alpha"), "17d: the scoped card still shows svc-alpha");
+    ok(textOf(scopedCards()[0]) === textOf(overviewCards().find((card) => textOf(card).includes("svc-alpha"))),
+      "17d: the scoped card matches the grid card from the same builder");
+    ok(navWrites() === writes17, "17d: the refreshes issued no mutating request");
+
+    // -- 17e. Partial failures through the REAL refresh click handler: a
+    //       failed area must not be reported as blanket success, the missing
+    //       area must be named in the status message, and the unavailable area
+    //       must keep its own visible surface. The configuration route is set
+    //       to the readable fixture so each case's message names exactly its
+    //       own failed area (17f re-asserts the same fixture anyway). Each
+    //       case restores the ACTUAL prior responder it captured with
+    //       routes.get(), never the section baseline, so a later case never
+    //       inherits a different fixture (e.g. the duplicate-ports original).
+    routes.set("/api/configuration", configurationFixture17);
+    const partial17 = async (name, path, responder, surfaces, extra) => {
+      const prior17 = routes.get(path);
+      routes.set(path, responder);
+      const before17e = apiCalls.length;
+      nav17("refresh").click();
+      await flush();
+      ok(g("busy") === false, `17e/${name}: the refresh settles after the partial failure`);
+      ok(apiCalls.length === before17e + 5 && apiCalls.slice(before17e).every((entry) => entry.options.method === "GET"),
+        `17e/${name}: the partial refresh issued exactly five GETs and no writes`);
+      const message17e = nav17("message").textContent;
+      ok(!message17e.includes("Evidence refreshed"),
+        `17e/${name}: the failed area is not reported as blanket success`);
+      ok(message17e.includes("unavailable"),
+        `17e/${name}: the status message states the failure`);
+      ok(message17e.includes("Refresh evidence"),
+        `17e/${name}: the status message carries retry guidance`);
+      // A single-area failure is an INCOMPLETE refresh, not a failed one: the
+      // message must carry the incomplete/partial wording so the two severities
+      // are never conflated (only an all-areas failure may say "failed").
+      ok(message17e.includes("incomplete") || message17e.includes("partial"),
+        `17e/${name}: the status message distinguishes an incomplete refresh from a failed one`);
+      ok(!message17e.includes("Unconfigured"),
+        `17e/${name}: the status message makes no unconfigured claim`);
+      for (const [id, token] of surfaces) {
+        ok(textOf(nav17(id)).includes(token), `17e/${name}: the visible ${id} surface names the unavailable area`);
+      }
+      // No absent-history or unconfigured claim anywhere on Activity while any
+      // evidence area failed: the failed projection is never presented as an
+      // empty population and never as "no observations collected".
+      ok(!textOf(nav17("status-services")).includes("No runtime observations have been collected"),
+        `17e/${name}: Activity never claims absent observations over failed evidence`);
+      ok(!textOf(nav17("status-summary")).includes("Unconfigured — no services saved"),
+        `17e/${name}: Activity never claims an unconfigured population over failed evidence`);
+      if (extra) extra();
+      routes.set(path, prior17);
+    };
+    await partial17("status", "/api/status", () => ({ status: 500, error: "status unavailable" }),
+      [["status-summary", "Status projection unavailable"]],
+      () => {
+        ok(nav17("message").textContent.includes("status"), "17e/status: the status message names the unavailable area");
+        // Fragment-level, not just the exact sentence: a failed status area
+        // never claims no observations were collected anywhere on Activity.
+        ok(!textOf(nav17("status-services")).includes("No runtime observations have been collected"),
+          "17e/status: a failed status area never claims no observations were collected");
+      });
+    await partial17("inventory", "/api/inventory", () => ({ status: 500, error: "inventory unavailable" }),
+      [["library-summary", "Inventory refresh unavailable"]],
+      () => ok(nav17("message").textContent.includes("inventory"),
+        "17e/inventory: the status message names the unavailable area"));
+    await partial17("control", "/api/service-control", () => ({ status: 500, error: "control unavailable" }),
+      [["runtime-label", "Runtime control unavailable"]],
+      () => {
+        ok(nav17("message").textContent.includes("runtime control"),
+          "17e/control: the status message names the unavailable area");
+        // Failed control evidence: every control stays disabled with the named
+        // installation-wide reason — never silently actionable.
+        const stop17e = gridButton17("stop", "svc-alpha");
+        ok(Boolean(stop17e) && stop17e.disabled === true && stop17e.dataset.blocked === "true",
+          "17e/control: the retained Stop stays disabled with failed control evidence");
+        ok(textOf(nav17("runtime-summary")).includes("Refresh evidence before runtime control"),
+          "17e/control: the disabled control states the refresh-evidence reason, not an empty claim");
+        // Explanation ids are unique installation-wide: one paragraph per
+        // distinct reason, no duplicated DOM ids in the scoped overview.
+        // (Stub-safe lookup: role/aria attribute selectors only — the harness
+        // stub has no #id or descendant-combinator support.)
+        const scopedPanel17 = queryAll(nav17("control-service-body"), '[role="tabpanel"]')
+          .find((node) => node.getAttribute("aria-labelledby") === "workspace-tab-overview");
+        ok(Boolean(scopedPanel17), "17e/control: the scoped overview panel exists");
+        const reasonIds17 = queryAll(scopedPanel17, "p").map((node) => node.id)
+          .filter((id) => id && id.startsWith("scoped-control-reason-"));
+        ok(reasonIds17.length > 0 && new Set(reasonIds17).size === reasonIds17.length,
+          "17e/control: scoped overview explanation ids are unique (no duplicated ids)");
+      });
+    await partial17("configuration", "/api/configuration", () => ({ status: 500, error: "configuration unavailable" }),
+      [["runtime-summary", "Saved configuration is unavailable, not empty"]],
+      () => {
+        ok(nav17("message").textContent.includes("configuration"),
+          "17e/configuration: the status message names the unavailable area");
+        ok(nav17("add-service").disabled === true && nav17("add-service").dataset.blocked === "true",
+          "17e/configuration: Add service stays blocked while the configuration is unavailable");
+        // Retained Stop with failed configuration (control evidence readable):
+        // the retained runtime intent stays stoppable — controlBlocker keeps
+        // Stop separate from configuration availability. Contrast with the
+        // failed-control case above where Stop is disabled.
+        const orphanStop17 = gridButton17("stop", "svc-orphan");
+        ok(Boolean(orphanStop17) && orphanStop17.disabled === false,
+          "17e/configuration: the retained Stop stays usable with failed configuration");
+      });
+    await partial17("accounts", "/api/accounts", () => ({ status: 500, error: "accounts unavailable" }),
+      [["account-summary", "Account metadata unavailable"]],
+      () => {
+        ok(nav17("message").textContent.includes("accounts"),
+          "17e/accounts: the status message names the unavailable area");
+        // Accounts-only fixture: configuration stays readable, so it must not
+        // be listed as a failed area in the status message.
+        ok(!nav17("message").textContent.includes("configuration"),
+          "17e/accounts: configuration is not listed as failed in the accounts-only case");
+      });
+
+    // -- 17e/total. ALL five read routes fail at once through ONE manual
+    //       Refresh (the five single-area cases above are incomplete refreshes;
+    //       this is the total-failure contrast): the refresh settles, the status
+    //       message is error-styled and says failed (never refreshed), names all
+    //       five areas, and Activity never invents empty/no-observation or
+    //       unconfigured claims over the failed evidence. All five routes are
+    //       restored here so 17f still proves recovery on the readable fixture.
+    route("/api/configuration", () => ({ status: 500, error: "configuration unavailable" }));
+    route("/api/inventory", () => ({ status: 500, error: "inventory unavailable" }));
+    route("/api/status", () => ({ status: 500, error: "status unavailable" }));
+    route("/api/service-control", () => ({ status: 500, error: "control unavailable" }));
+    route("/api/accounts", () => ({ status: 500, error: "accounts unavailable" }));
+    const before17t = apiCalls.length;
+    const writes17t = navWrites();
+    nav17("refresh").click();
+    await flush();
+    ok(apiCalls.length === before17t + 5
+      && apiCalls.slice(before17t).every((entry) => entry.options.method === "GET"),
+      "17e/total: the all-fail refresh issued exactly five GETs");
+    ok(navWrites() === writes17t, "17e/total: the all-fail refresh issued no writes");
+    ok(g("busy") === false, "17e/total: the busy window closes after the total failure");
+    ok(nav17("message").classList.contains("nx-note-error"),
+      "17e/total: the status message carries the error class");
+    const message17t = nav17("message").textContent;
+    ok(message17t.includes("failed") && !message17t.includes("refreshed"),
+      "17e/total: the message reports a failure, never a refreshed success");
+    ok(["configuration", "inventory", "status", "runtime control", "accounts"]
+      .every((area) => message17t.includes(area)),
+      "17e/total: the message names all five unavailable areas");
+    ok(message17t.includes("Refresh evidence"),
+      "17e/total: the message carries retry guidance for the real control");
+    ok(!textOf(nav17("status-summary")).includes("Unconfigured — no services saved"),
+      "17e/total: the Activity summary never claims an unconfigured population over failed evidence");
+    ok(!textOf(nav17("history-summary")).includes("No runtime observations have been collected"),
+      "17e/total: the history summary never claims absent observations over failed evidence");
+    ok(!textOf(nav17("status-services")).includes("No runtime observations have been collected"),
+      "17e/total: Activity never claims absent observations over failed evidence");
+    for (const path of ["/api/configuration", "/api/inventory", "/api/status",
+      "/api/service-control", "/api/accounts"]) {
+      routes.set(path, savedRoutes17[path]);
+    }
+
+    // -- 17f. Full recovery on the readable fixture: the success message and
+    //       the usable controls return.
+    routes.set("/api/configuration", configurationFixture17);
+    const before17f = apiCalls.length;
+    nav17("refresh").click();
+    await flush();
+    ok(call("latestConfigurationReadable()") === true, "17f: the configuration is readable after recovery");
+    ok(nav17("message").textContent.includes("Evidence refreshed"),
+      "17f: the recovered refresh reports its evidence result");
+    ok(textOf(nav17("runtime-summary")).includes("Runtime integration bound"),
+      "17f: the runtime integration evidence is restored");
+    ok(nav17("add-service").disabled === false, "17f: Add service is usable again after recovery");
+    ok(apiCalls.length === before17f + 5 && navWrites() === writes17,
+      "17f: the recovery refresh issued exactly five GETs and no writes");
+
+    // -- 17g. No false "Saving…" label while a refresh is in flight: only the
+    //       actual save operation may claim "Saving…", and the release always
+    //       restores the honest label.
+    let release17g = null;
+    const held17g = new Promise((resolve) => { release17g = resolve; });
+    routes.set("/api/status", () => held17g.then(() => statusFixture));
+    nav17("refresh").click();
+    await flush();
+    ok(g("busy") === true, "17g: the refresh is pending");
+    ok(!nav17("save").textContent.includes("Saving"),
+      "17g: a refresh never claims Saving… on the save control");
+    ok(!nav17("import-submit").textContent.includes("Working"),
+      "17g: a refresh never claims Working… on the import control");
+    ok(!nav17("message").textContent.includes("Saving"),
+      "17g: the status message does not claim a save during the refresh");
+    release17g(statusFixture);
+    await flush();
+    ok(!nav17("save").textContent.includes("Saving"),
+      "17g: the save label is honest after the refresh settles");
+    ok(nav17("save").textContent === "Save configuration",
+      "17g: the save label is restored after the refresh settles");
+    ok(nav17("import-submit").textContent === "Inspect and import profile",
+      "17g: the import label is restored after the refresh settles");
+    routes.set("/api/status", savedRoutes17["/api/status"]);
+
+    // -- 17h. Activity (status) must never claim an empty population from
+    //       failed evidence: a failed status or configuration area may not
+    //       render "No saved services in this projection…" or
+    //       "Unconfigured — no services saved" over unavailable evidence. The
+    //       legitimate fully-empty readable case keeps the original wording.
+    routes.set("/api/configuration", configurationFixtureEmpty17);
+    routes.set("/api/service-control", controlFixtureEmpty17);
+    routes.set("/api/status", () => ({ status: 500, error: "status unavailable" }));
+    nav17("refresh").click();
+    await flush();
+    ok(g("busy") === false, "17h/status-fail: the refresh settles");
+    ok(textOf(nav17("status-summary")) === "Status projection unavailable — service availability unknown",
+      "17h/status-fail: the summary states the projection is unavailable");
+    ok(!textOf(nav17("status-services")).includes("No runtime observations have been collected"),
+      "17h/status-fail: no false empty-observation claim over failed status evidence");
+    ok(textOf(nav17("status-services")).includes("Status evidence unavailable"),
+      "17h/status-fail: the Activity surface states the evidence is unavailable");
+    ok(!textOf(nav17("status-summary")).includes("Unconfigured — no services saved"),
+      "17h/status-fail: no unconfigured claim over failed evidence");
+    routes.set("/api/status", { configuration_revision: "rev-1", services: [] });
+    routes.set("/api/configuration", () => ({ status: 500, error: "configuration unavailable" }));
+    nav17("refresh").click();
+    await flush();
+    ok(g("busy") === false, "17h/config-fail: the refresh settles");
+    ok(textOf(nav17("status-summary")) === "Saved configuration unavailable — availability unknown",
+      "17h/config-fail: the summary states the configuration is unavailable");
+    ok(!textOf(nav17("status-summary")).includes("Unconfigured — no services saved"),
+      "17h/config-fail: an unavailable configuration is never presented as unconfigured");
+    ok(!textOf(nav17("status-services")).includes("No runtime observations have been collected"),
+      "17h/config-fail: no false empty-observation claim over unavailable configuration");
+    ok(textOf(nav17("status-services")).includes("Saved configuration unavailable"),
+      "17h/config-fail: the Activity surface states the configuration is unavailable");
+    // Configuration unavailable: history/incident coverage is unknown, so the
+    // history summary must never claim "not collected" over failed configuration.
+    ok(!textOf(nav17("history-summary")).includes("not collected"),
+      "17h/config-fail: the history summary never claims coverage not collected over failed configuration");
+    routes.set("/api/configuration", configurationFixtureEmpty17);
+    routes.set("/api/status", { configuration_revision: "rev-1", services: [] });
+    routes.set("/api/service-control", controlFixtureEmpty17);
+    nav17("refresh").click();
+    await flush();
+    ok(g("busy") === false, "17h/empty-readable: the refresh settles");
+    ok(textOf(nav17("status-summary")) === "Unconfigured — no services saved",
+      "17h/empty-readable: a truly empty readable population is reported as unconfigured");
+    ok(textOf(nav17("status-services")).includes("No saved services in this projection. No runtime observations have been collected."),
+      "17h/empty-readable: the legitimate empty wording is kept");
+    // Genuine readable-empty population: the normal not-collected coverage
+    // wording stays (the only place it is legitimate).
+    ok(textOf(nav17("history-summary")).includes("History and incident coverage: not collected"),
+      "17h/empty-readable: the normal not-collected coverage wording is kept");
+    routes.set("/api/configuration", savedRoutes17["/api/configuration"]);
+    routes.set("/api/status", savedRoutes17["/api/status"]);
+    routes.set("/api/service-control", savedRoutes17["/api/service-control"]);
+
+    // -- 17h2. Dirty draft across two incomplete refreshes, through the real
+    //       manual Refresh only (five GETs each, zero writes): a FAILED
+    //       configuration read must never confirm a revision change (no stale
+    //       flag, no "saved revision changed" summary, save locked by the
+    //       unavailable-evidence hold), while a readable CHANGED revision with
+    //       a failed accounts read confirms staleness honestly and keeps the
+    //       draft retained and locked. No state is forced and no disabled
+    //       control is clicked; the port edit rides the real input listener.
+    typeSearch("");
+    if (g("workspaceSelection") !== null) nav17("control-service-clear").click();
+    ok(g("workspaceSelection") === null, "17h2: any scoped selection is exited before the draft journey");
+    // Rebind the readable configuration fixture through a real refresh: the
+    // 17h probes left an empty readable snapshot with no svc-beta in the grid.
+    // The control route is already the rev-1 controlFixture (aligned).
+    routes.set("/api/configuration", configurationFixture17);
+    const before17h2 = apiCalls.length;
+    const writes17h2 = navWrites();
+    nav17("refresh").click();
+    await flush();
+    ok(g("busy") === false, "17h2: the rebinding refresh settles");
+    ok(g("latestConfigurationReadable()") === true, "17h2: the readable configuration is bound");
+    ok(nav17("message").textContent.includes("Evidence refreshed"),
+      "17h2: the rebinding refresh reports full success");
+    ok(apiCalls.length === before17h2 + 5 && navWrites() === writes17h2,
+      "17h2: the rebinding refresh issued exactly five GETs and no writes");
+    // The actual enabled grid Configure opens the draft; the port edit rides
+    // the real "port" input listener (dirty flag + captured fields).
+    const betaConfigure17h2 = queryAll(nav17("services"), "button")
+      .find((node) => textOf(node).trim() === "Configure" && node.dataset.serviceId === "svc-beta");
+    ok(Boolean(betaConfigure17h2) && betaConfigure17h2.disabled === false,
+      "17h2: the svc-beta grid Configure is enabled before the click");
+    betaConfigure17h2.click();
+    ok(g("controlView") === "editor" && Boolean(g("draft")) && g("draft").values.service_id === "svc-beta",
+      "17h2: the grid Configure opens the svc-beta draft in the editor");
+    const draft17h2 = g("draft");
+    const membership17h2 = [...draft17h2.selected].sort().join();
+    ok(membership17h2 === "nl-ams-01", "17h2: the draft carries the exact saved membership");
+    const port17h2 = nav17("port");
+    port17h2.value = "9012";
+    for (const handler of port17h2.listeners.get("input") || []) handler({ target: port17h2 });
+    ok(draft17h2.dirty === true && draft17h2.values.port === "9012",
+      "17h2: the port edit marks the draft dirty and captures the new value");
+    nav17("editor-back").click();
+    ok(g("controlView") === "overview" && g("draft") === draft17h2 && draft17h2.values.port === "9012",
+      "17h2: the editor Back keeps the dirty draft and its edited port");
+    // Phase 1: the configuration read FAILS. The incomplete refresh may not
+    // invent a revision change over unreadable evidence.
+    routes.set("/api/configuration", () => ({ status: 500, error: "configuration unavailable" }));
+    const calls17h2a = apiCalls.length;
+    const writes17h2a = navWrites();
+    nav17("refresh").click();
+    await flush();
+    ok(g("busy") === false, "17h2/config-fail: the refresh settles");
+    ok(apiCalls.length === calls17h2a + 5 && navWrites() === writes17h2a,
+      "17h2/config-fail: the refresh issued exactly five GETs and no writes");
+    ok(nav17("message").textContent.includes("Refresh incomplete: configuration unavailable")
+      && nav17("message").textContent.includes("Your unsaved draft is preserved"),
+      "17h2/config-fail: the message names the failed area and preserves the draft");
+    ok(!nav17("message").textContent.includes("saved configuration changed"),
+      "17h2/config-fail: a failed read never claims the saved configuration changed");
+    ok(textOf(nav17("draft-summary")).includes("svc-beta")
+      && !textOf(nav17("draft-summary")).includes("saved revision changed"),
+      "17h2/config-fail: the draft summary never claims a revision change");
+    ok(draft17h2.stale !== true, "17h2/config-fail: no stale confirmation over a failed read");
+    ok(nav17("save").disabled === true
+      && textOf(nav17("save-blocker")).includes("Latest saved settings are unavailable"),
+      "17h2/config-fail: save stays locked by the unavailable-evidence hold");
+    ok(g("draft") === draft17h2 && draft17h2.values.service_id === "svc-beta"
+      && draft17h2.values.port === "9012" && port17h2.value === "9012"
+      && [...draft17h2.selected].sort().join() === membership17h2,
+      "17h2/config-fail: the draft identity, port and membership are unchanged");
+    // Phase 2: a readable rev-2 configuration (same identities, matching
+    // control revision) with a FAILED accounts read. Staleness is confirmed
+    // exactly by the readable comparison; accounts stays named as failed.
+    routes.set("/api/configuration", () => {
+      const fixture = configurationFixture17();
+      fixture.revision = "rev-2";
+      return fixture;
+    });
+    routes.set("/api/service-control", () => ({ ...controlFixture, configuration_revision: "rev-2" }));
+    routes.set("/api/accounts", () => ({ status: 500, error: "accounts unavailable" }));
+    const calls17h2b = apiCalls.length;
+    const writes17h2b = navWrites();
+    nav17("refresh").click();
+    await flush();
+    ok(g("busy") === false, "17h2/rev-2: the refresh settles");
+    ok(apiCalls.length === calls17h2b + 5 && navWrites() === writes17h2b,
+      "17h2/rev-2: the refresh issued exactly five GETs and no writes");
+    ok(nav17("message").textContent.includes("Refresh incomplete: accounts unavailable")
+      && nav17("message").textContent.includes("Your unsaved draft is preserved")
+      && nav17("message").textContent.includes("The saved configuration changed; review updated settings before saving."),
+      "17h2/rev-2: accounts stays failed and the confirmed revision change is stated");
+    ok(textOf(nav17("draft-summary")).includes("saved revision changed"),
+      "17h2/rev-2: the readable comparison confirms the revision change in the summary");
+    ok(draft17h2.stale === true, "17h2/rev-2: the draft is confirmed stale");
+    ok(nav17("save").disabled === true
+      && textOf(nav17("save-blocker")).includes("Saved configuration changed"),
+      "17h2/rev-2: save stays locked by the confirmed staleness blocker");
+    ok(g("draft") === draft17h2 && draft17h2.values.service_id === "svc-beta"
+      && draft17h2.values.port === "9012" && port17h2.value === "9012"
+      && [...draft17h2.selected].sort().join() === membership17h2,
+      "17h2/rev-2: the draft identity, port and membership are retained");
+    // Restore every read route before the 401 journey; the 401 sign-out
+    // clears the draft with the session (signedOut -> clearDraft).
+    for (const path of ["/api/configuration", "/api/inventory", "/api/status",
+      "/api/service-control", "/api/accounts"]) {
+      routes.set(path, savedRoutes17[path]);
+    }
+
+    // -- 17i. A 401 during a manual refresh clears the signed-in UI: the
+    //       session-bound api() 401 path signs out exactly the session that
+    //       received the 401, and the refresh handler reports it as an error.
+    routes.set("/api/status", () => ({ status: 401, error: "session expired" }));
+    nav17("refresh").click();
+    await flush();
+    ok(g("session") === "", "17i: the 401 clears the session");
+    ok(nav17("login").hidden === false && nav17("workspace").hidden === true,
+      "17i: the signed-in UI is replaced by the login surface");
+    ok(nav17("object-rail").hidden === true && railButtons().length === 0,
+      "17i: the object rail is cleared");
+    ok(g("workspaceSelection") === null && g("workspaceTab") === "overview" && g("navDestination") === "control",
+      "17i: session-bound selection and section state are cleared");
+    ok(nav17("message").classList.contains("nx-note-error"),
+      "17i: the 401 refresh failure is presented as an error");
+    ok(g("busy") === false, "17i: the busy window closes after the 401 sign-out");
+    routes.set("/api/status", savedRoutes17["/api/status"]);
+  }
+
+  // -- 18. Interaction regression (additive, corrected oracle 2026-12-16).
+  //       Markup shape (tagName/type/details nesting) belongs to the Python
+  //       markup checks; this block drives real handlers and runtime state
+  //       only. Synthetic data only: the clipboard is the harness's in-memory
+  //       stub, and the only non-GET calls are the synthetic login, the control
+  //       plans and the logout teardown. Harness .click() does not enforce
+  //       disabled; disabled assertions read node.disabled directly. Reuses
+  //       the section-level nav/typeSearch/searchInput helpers; every zero-HTTP
+  //       claim asserts the apiCalls delta, not only nav writes.
+  {
+    const scopedStop18 = (serviceId) => queryAll(nav("control-service-body"), "button")
+      .find((node) => node.dataset.controlAction === "stop" && node.dataset.controlServiceId === serviceId);
+    const gridButtons18 = () => queryAll(nav("services"), "button");
+    const betaName18 = () => gridButtons18()
+      .find((node) => node.dataset.presentationKey === JSON.stringify(["svc-beta", 9002, "identity"]));
+
+    // 18.0 Restore all five synthetic read routes explicitly and sign in
+    //      through the real login-form submit handler (independent of any
+    //      preceding section's ending route/session state). The control route
+    //      carries control_revision: 7 so the sign-in refresh (openWorkspace
+    //      -> refresh) binds controlProjection with it before any plan journey:
+    //      requestControl reads expected_control_revision from
+    //      controlProjection, and the server demands both expected revisions.
+    route("/api/configuration", () => configurationFixture());
+    route("/api/inventory", inventoryFixture);
+    route("/api/status", statusFixture);
+    route("/api/service-control", () => ({ ...controlFixture, control_revision: 7 }));
+    route("/api/accounts", { state: "managed", accounts: [] });
+    route("/api/login", () => ({ csrf: "csrf-section18", session: "sess-section18" }));
+    ok(g("session") === "", "18: the section starts signed out");
+    const loginSubmit18 = nav("login-form").listeners.get("submit") || [];
+    ok(loginSubmit18.length === 1, "18: login-form has exactly one submit listener");
+    nav("token").value = "section18-final-password";
+    await loginSubmit18[0]({ preventDefault() {} });
+    ok(g("session") === "sess-section18" && nav("workspace").hidden === false,
+      "18: sign-in binds the session through the real form path");
+    ok(g("controlProjection") && g("controlProjection").control_revision === 7,
+      "18: the sign-in refresh binds the local control fixture revision");
+
+    // 18a. #workspace-shortcuts: starts closed; a valid rail selection closes
+    //      it and focuses the exact scoped title; Escape dispatched only to the
+    //      details handler closes it and leaves focus on the summary.
+    const shortcuts18 = nav("workspace-shortcuts");
+    ok(shortcuts18.open === false, "18a: the shortcuts start closed");
+    shortcuts18.open = true;
+    const chipBeta18 = railByText("svc-beta");
+    ok(Boolean(chipBeta18) && chipBeta18.disabled === false,
+      "18a: the svc-beta rail chip is an enabled selection control");
+    chipBeta18.click();
+    ok(g("workspaceSelection") === "saved|svc-beta" && nav("control-service").hidden === false,
+      "18a: the rail selection opens the svc-beta scope");
+    ok(shortcuts18.open === false, "18a: a valid selection closes the shortcuts");
+    ok(document.activeElement === nav("control-service-title"),
+      "18a: selection focuses the exact scoped title");
+    // Escape must be dispatched while the disclosure is actually OPEN: the
+    // real handler is a no-op on a closed disclosure, and the selection above
+    // already closed it. Reopen first, then capture preventDefault and
+    // stopPropagation with booleans instead of empty no-op methods.
+    shortcuts18.open = true;
+    let escaped18Prevented = false;
+    let escaped18Stopped = false;
+    for (const handler of shortcuts18.listeners.get("keydown") || []) {
+      // The real handler stops propagation so the window-level Escape path
+      // never also fires; the stub event must carry that method.
+      handler({ key: "Escape", target: shortcuts18,
+        preventDefault() { escaped18Prevented = true; },
+        stopPropagation() { escaped18Stopped = true; } });
+    }
+    ok(escaped18Prevented === true && escaped18Stopped === true,
+      "18a: Escape on the open disclosure calls preventDefault and stopPropagation");
+    ok(shortcuts18.open === false, "18a: Escape from the details handler closes the shortcuts");
+    ok(document.activeElement === nav("shortcuts-toggle"),
+      "18a: Escape leaves focus on the summary");
+    nav("control-service-clear").click(); // visible Back exits the selection
+    ok(g("workspaceSelection") === null && nav("control-service").hidden === true,
+      "18a: the visible Back exits the selected view");
+    // Overview from the OPEN shortcuts: every usable rail entry closes the
+    // disclosure it lives in, so the Overview click must close it too.
+    shortcuts18.open = true;
+    const overviewRail18 = railByText("Overview");
+    ok(Boolean(overviewRail18) && overviewRail18.disabled === false,
+      "18a: the Overview rail entry is an enabled control");
+    overviewRail18.click();
+    ok(shortcuts18.open === false,
+      "18a: the Overview click from the open shortcuts closes them");
+
+    // 18b. Collection visible before use; the Clear button tracks the query
+    //      (hidden with none, visible and enabled with one, hidden after
+    //      clearing); clearing restores every record and focuses the search
+    //      with zero HTTP at all.
+    typeSearch("");
+    ok(nav("service-search-clear").hidden === true,
+      "18b: the Clear button is hidden with no query");
+    ok(nav("services").hidden === false && overviewCards().length === 6,
+      "18b: the collection is visible with every record before use");
+    typeSearch("zzz-no-such-record");
+    ok(textOf(nav("services")).includes("No records match this search"),
+      "18b: the zero-result grid states the filter");
+    const columns18 = nav("service-columns");
+    ok(columns18.hidden === true, "18b: the column header hides while no records are visible");
+    const clear18 = nav("service-search-clear");
+    ok(clear18.hidden === false && clear18.disabled === false,
+      "18b: the Clear button is visible and enabled with an active query");
+    const writes18b = navWrites();
+    const calls18b = apiCalls.length;
+    clear18.click();
+    ok(g("servicesSearchQuery") === "" && searchInput.value === "",
+      "18b: clearing empties the session query and the input");
+    ok(clear18.hidden === true, "18b: the Clear button hides again with no query");
+    ok(overviewCards().length === 6, "18b: clearing shows every record again");
+    ok(columns18.hidden === false, "18b: the column header returns once records are visible");
+    ok(document.activeElement === searchInput, "18b: clearing focuses the search input");
+    ok(apiCalls.length === calls18b && navWrites() === writes18b,
+      "18b: clearing issued zero HTTP");
+
+    // 18c. Grid name svc-beta -> scope -> Back: focus returns to the
+    //      exact (rebuilt, enabled) svc-beta grid button; the query is
+    //      unchanged and Back issues zero HTTP at all.
+    typeSearch("beta");
+    const nameBefore18 = betaName18();
+    ok(Boolean(nameBefore18) && nameBefore18.disabled === false,
+      "18c: the svc-beta grid name is an enabled control before the click");
+    nameBefore18.focus();
+    ok(document.activeElement === nameBefore18, "18c: the grid name holds focus before the click");
+    nameBefore18.click();
+    ok(g("workspaceSelection") === "saved|svc-beta" && nav("control-service").hidden === false,
+      "18c: the name click opens the svc-beta scope");
+    const writes18c = navWrites();
+    const calls18c = apiCalls.length;
+    nav("control-service-clear").click();
+    ok(g("workspaceSelection") === null && nav("control-service").hidden === true,
+      "18c: Back clears the scope");
+    const nameAfter18 = betaName18();
+    ok(Boolean(nameAfter18) && nameAfter18.disabled === false,
+      "18c: the svc-beta grid name is enabled after Back");
+    ok(document.activeElement === nameAfter18,
+      "18c: focus returns to the exact grid name button, not the overview title");
+    ok(g("servicesSearchQuery") === "beta" && searchInput.value === "beta",
+      "18c: the existing query is unchanged");
+    ok(apiCalls.length === calls18c && navWrites() === writes18c,
+      "18c: Back issued zero HTTP");
+
+    // 18d. Draft first, in the visible grid (never a hidden Configure): svc-beta
+    //      Configure, then the visible editor Back — the draft must survive.
+    const configureBeta18 = gridButtons18()
+      .find((node) => textOf(node).trim() === "Configure" && node.dataset.serviceId === "svc-beta");
+    ok(Boolean(configureBeta18) && configureBeta18.disabled === false,
+      "18d: the svc-beta Configure is enabled before the click");
+    configureBeta18.click();
+    ok(g("controlView") === "editor" && Boolean(g("draft")) && g("draft").values.service_id === "svc-beta",
+      "18d: the svc-beta draft opens in the visible grid");
+    const draft18 = g("draft"); // captured BEFORE Back so identity can be compared
+    nav("editor-back").click();
+    ok(g("controlView") === "overview" && g("draft") === draft18 && draft18.values.service_id === "svc-beta",
+      "18d: the visible editor Back keeps the draft");
+
+    // 18d. Quick switch to svc-alpha while the "beta" query excludes it from
+    //      the grid; blocked plan, then a cancelled allowed plan through the
+    //      synthetic dialog cancel. Deltas are counted from case start.
+    const writes18d = navWrites();
+    const calls18d = apiCalls.length;
+    const plan18 = apiCalls.filter((entry) => entry.url === "/api/service-control/plan").length;
+    const action18 = apiCalls.filter((entry) => entry.url === "/api/service-control/action").length;
+    shortcuts18.open = true; // open the Quick switch before using it
+    const chipAlpha18 = railByText("svc-alpha");
+    ok(Boolean(chipAlpha18) && chipAlpha18.disabled === false,
+      "18d: the svc-alpha rail chip is enabled before the click");
+    chipAlpha18.click();
+    ok(g("workspaceSelection") === "saved|svc-alpha" && g("navDestination") === "services"
+      && g("workspaceTab") === "overview",
+      "18d: the quick switch binds svc-alpha under Services at Overview");
+    ok(!gridButtons18().some((node) => typeof node.dataset.presentationKey === "string"
+      && node.dataset.presentationKey.includes("svc-alpha")),
+      "18d: the query still excludes svc-alpha from the grid");
+    const stop18 = scopedStop18("svc-alpha");
+    ok(Boolean(stop18) && stop18.disabled === false, "18d: the scoped Stop is enabled before the click");
+    stop18.focus();
+    ok(document.activeElement === stop18, "18d: the scoped Stop holds focus before the click");
+    route("/api/service-control/plan", () => ({ allowed: false, blocker: "impact_unavailable" }));
+    stop18.click();
+    await flush();
+    const blockedPlans18 = apiCalls.filter((entry) => entry.url === "/api/service-control/plan").slice(plan18);
+    ok(blockedPlans18.length === 1 && blockedPlans18[0].options.method === "POST",
+      "18d: exactly one plan POST since case start");
+    const blockedBody18 = JSON.parse(blockedPlans18[0]?.options.body || "{}");
+    ok(blockedBody18.service_id === "svc-alpha" && blockedBody18.action === "stop",
+      "18d: the plan request carries the exact target and action");
+    ok(blockedBody18.expected_configuration_revision === "rev-1"
+      && blockedBody18.expected_control_revision === 7,
+      "18d: the plan request carries both expected revisions from the bound projection");
+    ok(apiCalls.filter((entry) => entry.url === "/api/service-control/action").length === action18,
+      "18d: no action request was ever sent");
+    ok(textOf(nav("message")).includes("No action was sent"),
+      "18d: the blocked plan reports no action was sent");
+    ok(g("workspaceSelection") === "saved|svc-alpha" && g("workspaceTab") === "overview"
+      && g("navDestination") === "services",
+      "18d: the blocked stop retains key, tab and destination");
+    ok(apiCalls.length === calls18d + 1 && navWrites() === writes18d + 1,
+      "18d: the only delta since case start is the plan POST");
+    const stopAfter18 = scopedStop18("svc-alpha");
+    ok(Boolean(stopAfter18) && stopAfter18.disabled === false && document.activeElement === stopAfter18,
+      "18d: focus returns to the exact enabled scoped Stop");
+    ok(document.activeElement !== nav("refresh"), "18d: focus never falls to Refresh while the grid is filtered");
+
+    // Cancelled allowed plan: the dialog cancel handler only — no confirm, no
+    // action, exact scoped focus retained. The plan mirrors the bound
+    // projection: control_revision 7 (the app rejects a plan whose revision
+    // differs from expected_control_revision) and the target's configuration
+    // revision alongside the control revision.
+    route("/api/service-control/plan", () => ({
+      allowed: true, service_id: "svc-alpha", action: "stop",
+      control_revision: 7,
+      target: { service_id: "svc-alpha", port: 9001, endpoint_ids: ["de-fra-01"],
+        desired_revision: 3, configuration_revision: "rev-1" },
+      impact: {}, impact_token: "tok-section18",
+    }));
+    const stopCancel18 = scopedStop18("svc-alpha");
+    ok(Boolean(stopCancel18) && stopCancel18.disabled === false,
+      "18d: the scoped Stop is enabled for the cancelled plan");
+    stopCancel18.click();
+    await flush();
+    ok(nav("control-dialog").open === true, "18d: the allowed plan opens the review dialog");
+    nav("control-cancel").onclick();
+    await flush();
+    ok(nav("control-dialog").open === false, "18d: the cancel handler closes the dialog");
+    ok(textOf(nav("message")).includes("No action was sent"),
+      "18d: the cancelled plan reports no action was sent");
+    ok(apiCalls.filter((entry) => entry.url === "/api/service-control/action").length === action18,
+      "18d: the cancelled plan sent no action request");
+    ok(apiCalls.length === calls18d + 2 && navWrites() === writes18d + 2,
+      "18d: the cancelled plan added exactly one plan POST");
+    const stopCancelled18 = scopedStop18("svc-alpha");
+    ok(Boolean(stopCancelled18) && stopCancelled18.disabled === false && document.activeElement === stopCancelled18,
+      "18d: cancellation keeps focus on the exact enabled scoped Stop");
+    ok(g("workspaceSelection") === "saved|svc-alpha" && g("workspaceTab") === "overview",
+      "18d: cancellation retains the selection and tab");
+    route("/api/service-control/plan", () => ({ status: 404, error: "plan probe removed" }));
+
+    // 18e. Enter Activity through nav-activity with the draft and the alpha
+    //      selection intact; Review service controls for the filtered-out
+    //      svc-orphan must navigate to its scoped overview, focus its visible
+    //      Stop, retain query and draft, and issue no HTTP at all.
+    nav("nav-activity").click();
+    ok(g("mode") === "status", "18e: nav-activity enters Activity");
+    ok(g("draft") === draft18 && draft18.values.service_id === "svc-beta",
+      "18e: the svc-beta draft survives entry to Activity");
+    ok(g("workspaceSelection") === "saved|svc-alpha",
+      "18e: the svc-alpha selection survives entry to Activity");
+    const review18 = queryAll(nav("status-services"), "button")
+      .find((node) => node.dataset.statusControls === "svc-orphan");
+    ok(Boolean(review18) && review18.disabled === false,
+      "18e: the svc-orphan status card offers an enabled Review service controls");
+    const calls18e = apiCalls.length;
+    review18.click();
+    await flush();
+    ok(apiCalls.length === calls18e, "18e: the review issued no HTTP at all");
+    ok(g("mode") === "control" && g("controlView") === "overview" && g("navDestination") === "services",
+      "18e: the review returns to the control overview under Services");
+    ok(g("workspaceSelection") === "runtime|svc-orphan",
+      "18e: the review binds the exact runtime-only svc-orphan key");
+    ok(nav("control-service").hidden === false && scopedCards().length === 1
+      && textOf(scopedCards()[0]).includes("svc-orphan"),
+      "18e: the svc-orphan scoped overview is rendered");
+    const orphanStop18 = scopedStop18("svc-orphan");
+    ok(Boolean(orphanStop18) && orphanStop18.disabled === false,
+      "18e: the svc-orphan scoped Stop is enabled");
+    ok(document.activeElement === orphanStop18, "18e: focus lands on the svc-orphan scoped Stop");
+    ok(g("servicesSearchQuery") === "beta" && searchInput.value === "beta", "18e: the search is retained");
+    ok(g("draft") === draft18 && draft18.values.service_id === "svc-beta",
+      "18e: the svc-beta draft is retained");
+    nav("control-service-clear").click(); // visible Back returns to the collection
+    ok(g("workspaceSelection") === null && nav("control-service").hidden === true,
+      "18e: Back exits the scoped overview");
+
+    // 18f. Copy configured address, success then rejection, through the
+    //      in-memory clipboard stub only. The global #message must stay
+    //      byte-identical (sentinel = the cancelled-plan notice); all copy
+    //      feedback is inline on the card: the rejected status is ONE node
+    //      with role=status, visible, error-styled and carrying the manual
+    //      fallback wording. Zero HTTP asserted on the apiCalls delta.
+    typeSearch("");
+    ok(nav("services").hidden === false && overviewCards().length === 6,
+      "18f: the collection is visible before the search reset");
+    const betaCard18 = overviewCards().find((card) => textOf(card).includes("svc-beta"));
+    const copyBeta18 = queryAll(betaCard18, "button")
+      .find((node) => textOf(node).trim() === "Copy configured address");
+    ok(Boolean(copyBeta18) && copyBeta18.disabled === false,
+      "18f: the svc-beta card offers an enabled Copy configured address");
+    const sentinel18 = textOf(nav("message"));
+    ok(sentinel18.includes("No action was sent"),
+      "18f: the sentinel is the cancelled-plan notice");
+    const inlineStatus18 = (card) => queryAll(card, "*")
+      .filter((node) => node.getAttribute("role") === "status");
+    const calls18f = apiCalls.length;
+    const writes18f = navWrites();
+    let copyCalls18 = [];
+    let copyFail18 = false;
+    context.navigator.clipboard.writeText = async (value) => {
+      copyCalls18.push(value);
+      if (copyFail18) throw new Error("stub clipboard rejection");
+    };
+    copyBeta18.click();
+    await flush();
+    ok(copyCalls18.length === 1 && copyCalls18[0] === "10.20.0.6:9002",
+      "18f: the success copy passes the exact configured address to the stub");
+    ok(textOf(nav("message")) === sentinel18,
+      "18f: the global message stays byte-identical on success");
+    const successInline18 = inlineStatus18(betaCard18);
+    ok(successInline18.some((node) => !node.hidden && textOf(node).includes("Configured address copied")
+      && textOf(node).includes("does not test listener reachability")),
+      "18f: the card shows the copied inline status on success");
+    ok(successInline18.every((node) => !node.classList.contains("nx-note-error")),
+      "18f: no inline error style on success");
+    copyFail18 = true;
+    copyBeta18.click();
+    await flush();
+    ok(copyCalls18.length === 2 && copyCalls18[1] === "10.20.0.6:9002",
+      "18f: the rejection still passes the exact configured address");
+    ok(textOf(nav("message")) === sentinel18,
+      "18f: the global message stays byte-identical on rejection");
+    const rejectedNode18 = inlineStatus18(betaCard18)
+      .find((node) => !node.hidden && textOf(node).includes("Copy unavailable")
+        && textOf(node).includes("Select and copy the displayed configured address")
+        && node.classList.contains("nx-note-error"));
+    ok(Boolean(rejectedNode18),
+      "18f: ONE inline role=status node on the card carries the visible error-styled manual fallback");
+    ok(copyCalls18.every((value) => value === "10.20.0.6:9002"),
+      "18f: no other payload ever reached the stub — no global overwrite");
+    ok(apiCalls.length === calls18f && navWrites() === writes18f,
+      "18f: the copy checks issued zero HTTP");
+    context.navigator.clipboard.writeText = async () => {};
+
+    // 18f2. Review-service-controls handoff from Activity: the visible
+    //       svc-beta, then the svc-alpha filtered out by the "beta" query,
+    //       then svc-beta again. Each handoff focuses its exact enabled
+    //       Configure target WITHOUT clicking it, keeps draft18 and the query,
+    //       and issues zero HTTP. The third handoff must focus the freshly
+    //       rendered scoped svc-beta Configure, never the stale svc-alpha node.
+    typeSearch("beta");
+    ok(nav("services").hidden === false && overviewCards().length === 1
+      && textOf(overviewCards()[0]).includes("svc-beta"),
+      "18f2: the beta query narrows the grid before the handoffs");
+    nav("nav-activity").click();
+    ok(g("mode") === "status", "18f2: nav-activity enters Activity for the first handoff");
+    const review18f2 = (serviceId) => queryAll(nav("status-services"), "button")
+      .find((node) => node.dataset.statusControls === serviceId);
+    const gridConfigure18f2 = () => queryAll(nav("services"), "button")
+      .find((node) => textOf(node).trim() === "Configure" && node.dataset.serviceId === "svc-beta");
+    const scopedConfigure18f2 = (serviceId) => queryAll(nav("control-service-body"), "button")
+      .find((node) => textOf(node).trim() === "Configure" && node.dataset.serviceId === serviceId);
+
+    // First handoff: svc-beta is the only visible grid record, so the review
+    // is the direct grid origin — Control overview, exact enabled grid
+    // Configure, no selection bound.
+    const betaReview18f2 = review18f2("svc-beta");
+    ok(Boolean(betaReview18f2) && betaReview18f2.disabled === false,
+      "18f2/1: the svc-beta Review control is enabled before the click");
+    const calls18f2a = apiCalls.length;
+    const writes18f2a = navWrites();
+    betaReview18f2.click();
+    await flush();
+    ok(apiCalls.length === calls18f2a && navWrites() === writes18f2a,
+      "18f2/1: the first handoff issued zero HTTP");
+    ok(g("mode") === "control" && g("controlView") === "overview" && g("navDestination") === "control",
+      "18f2/1: the grid-origin handoff returns to the Control overview");
+    ok(g("workspaceSelection") === null && nav("control-service").hidden === true,
+      "18f2/1: the grid-origin handoff binds no selection");
+    const betaGridConfigure18f2 = gridConfigure18f2();
+    ok(Boolean(betaGridConfigure18f2) && betaGridConfigure18f2.disabled === false,
+      "18f2/1: the exact svc-beta grid Configure is enabled");
+    ok(document.activeElement === betaGridConfigure18f2,
+      "18f2/1: focus lands on the enabled svc-beta grid Configure, never the name button");
+    ok(g("servicesSearchQuery") === "beta" && searchInput.value === "beta",
+      "18f2/1: the beta query is retained");
+    ok(g("draft") === draft18 && draft18.values.service_id === "svc-beta",
+      "18f2/1: the svc-beta draft is retained");
+
+    // Second handoff: the "beta" query filters svc-alpha out of the grid, so
+    // the review binds the exact scoped key and focuses the scoped Configure.
+    nav("nav-activity").click();
+    ok(g("mode") === "status", "18f2/2: nav-activity re-enters Activity");
+    const alphaReview18f2 = review18f2("svc-alpha");
+    ok(Boolean(alphaReview18f2) && alphaReview18f2.disabled === false,
+      "18f2/2: the svc-alpha Review control is enabled before the click");
+    const calls18f2b = apiCalls.length;
+    const writes18f2b = navWrites();
+    alphaReview18f2.click();
+    await flush();
+    ok(apiCalls.length === calls18f2b && navWrites() === writes18f2b,
+      "18f2/2: the second handoff issued zero HTTP");
+    ok(g("workspaceSelection") === "saved|svc-alpha" && g("navDestination") === "services",
+      "18f2/2: the filtered-out review binds the exact scoped svc-alpha key");
+    ok(nav("services").hidden === true && nav("control-service").hidden === false,
+      "18f2/2: the scoped view hides the grid and shows the selected service");
+    const alphaScopedConfigure18f2 = scopedConfigure18f2("svc-alpha");
+    ok(Boolean(alphaScopedConfigure18f2) && alphaScopedConfigure18f2.disabled === false,
+      "18f2/2: the scoped svc-alpha Configure is enabled");
+    ok(document.activeElement === alphaScopedConfigure18f2
+      && nav("control-service-body").contains(document.activeElement),
+      "18f2/2: focus lands on the scoped svc-alpha Configure without clicking it");
+    ok(g("servicesSearchQuery") === "beta" && searchInput.value === "beta",
+      "18f2/2: the beta query is retained");
+    ok(g("draft") === draft18 && draft18.values.service_id === "svc-beta",
+      "18f2/2: the svc-beta draft is retained");
+
+    // Third handoff: svc-beta again while the alpha scope is open. The scope
+    // re-renders, so the focus target must be the freshly mounted beta
+    // Configure — provably not the stale (detached) alpha node.
+    nav("nav-activity").click();
+    ok(g("mode") === "status", "18f2/3: nav-activity re-enters Activity");
+    const betaReviewAgain18f2 = review18f2("svc-beta");
+    ok(Boolean(betaReviewAgain18f2) && betaReviewAgain18f2.disabled === false,
+      "18f2/3: the svc-beta Review control is enabled before the click");
+    const calls18f2c = apiCalls.length;
+    const writes18f2c = navWrites();
+    betaReviewAgain18f2.click();
+    await flush();
+    ok(apiCalls.length === calls18f2c && navWrites() === writes18f2c,
+      "18f2/3: the third handoff issued zero HTTP");
+    ok(g("workspaceSelection") === "saved|svc-beta",
+      "18f2/3: the third handoff rebinds the exact svc-beta key");
+    ok(nav("services").hidden === true && nav("control-service").hidden === false,
+      "18f2/3: the scoped svc-beta view replaces the alpha scope");
+    const betaScopedConfigure18f2 = scopedConfigure18f2("svc-beta");
+    ok(Boolean(betaScopedConfigure18f2) && betaScopedConfigure18f2.disabled === false,
+      "18f2/3: the scoped svc-beta Configure is enabled");
+    ok(document.activeElement === betaScopedConfigure18f2
+      && document.activeElement !== alphaScopedConfigure18f2
+      && nav("control-service-body").contains(document.activeElement),
+      "18f2/3: focus is the visible exact svc-beta Configure, never the stale alpha node");
+    ok(g("servicesSearchQuery") === "beta" && searchInput.value === "beta",
+      "18f2/3: the beta query is retained");
+    ok(g("draft") === draft18 && draft18.values.service_id === "svc-beta",
+      "18f2/3: the svc-beta draft is retained");
+
+    // 18g. Sign out through the real logout handler: the shortcuts close, and
+    //      session/search/selection/rail state is cleaned up.
+    route("/api/logout", () => ({ ok: true }));
+    shortcuts18.open = true;
+    nav("logout").click();
+    await flush();
+    ok(g("session") === "", "18g: the real logout handler ends the session");
+    ok(shortcuts18.open === false, "18g: sign-out closes the shortcuts");
+    ok(g("servicesSearchQuery") === "" && searchInput.value === "", "18g: sign-out clears the search state");
+    ok(g("workspaceSelection") === null && g("workspaceTab") === "overview",
+      "18g: sign-out clears selection and tab");
+    ok(railButtons().length === 0, "18g: the object rail is cleared");
+  }
   console.log(`\n${checks - failures}/${checks} assertions passed`);
   process.exit(failures === 0 ? 0 : 1);
 })().catch((error) => {

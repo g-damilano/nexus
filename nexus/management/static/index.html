@@ -38,7 +38,6 @@
     <div class="nx-grow"></div>
     <button id="settings-open" class="nx-btn nx-btn-quiet" type="button" aria-haspopup="dialog" aria-controls="settings-dialog" hidden><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-settings"></use></svg>Settings</button>
     <label id="advanced-toggle" class="nx-check" hidden><input id="advanced" type="checkbox">Advanced</label>
-    <span class="nx-muted">Local management</span>
   </header>
   <main id="main" class="nx-shell nx-stack" tabindex="-1">
     <p id="message" class="nx-note" role="status" aria-live="polite" hidden></p>
@@ -56,28 +55,29 @@
     </section>
     <div id="workspace" class="nx-stack" hidden>
       <div class="nx-row nx-between">
-        <div class="nx-row"><button class="nx-btn nx-btn-quiet" id="refresh" type="button"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-refresh"></use></svg>Refresh evidence</button><button class="nx-btn nx-btn-quiet" id="logout" type="button">Sign out</button><button class="nx-btn nx-btn-quiet" id="revoke-sessions" type="button" hidden>Sign out other devices</button></div>
+        <div class="nx-row"><details id="workspace-shortcuts" class="nx-v10-shortcuts"><summary id="shortcuts-toggle">Quick switch</summary><nav id="object-rail" class="nx-object-rail" aria-label="Workspace objects" hidden></nav></details><button class="nx-btn nx-btn-quiet" id="refresh" type="button"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-refresh"></use></svg>Refresh evidence</button></div>
+        <div class="nx-row"><button class="nx-btn nx-btn-quiet" id="logout" type="button">Sign out</button><button class="nx-btn nx-btn-quiet" id="revoke-sessions" type="button" hidden>Sign out other devices</button></div>
       </div>
       <div id="draft-context" class="nx-note nx-row nx-between" hidden>
         <p id="draft-summary" aria-live="polite"></p>
         <button id="resume-edit" class="nx-btn" type="button">Resume editing</button>
       </div>
-      <nav id="object-rail" class="nx-object-rail" aria-label="Workspace objects" hidden></nav>
       <section id="control" class="nx-stack" aria-labelledby="control-title">
         <div id="control-overview" class="nx-stack">
         <div class="nx-row nx-between">
-          <div class="nx-tight"><h1 id="control-title" tabindex="-1">Control</h1><p class="nx-muted">Your services, with explicit endpoint membership</p></div>
+          <div class="nx-tight"><h1 id="control-title" tabindex="-1">Control</h1></div>
            <span class="nx-state nx-unknown"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-unknown"></use></svg><span id="runtime-label">Runtime control unavailable</span></span>
         </div>
         <div id="runtime-summary" class="nx-note">Saved configuration is desired intent only. Loading runtime binding evidence; service availability is unknown.</div>
         <section id="services-collection" class="nx-v10-service-collection" aria-labelledby="services-collection-title" hidden>
-        <div class="nx-row nx-between"><div class="nx-tight"><h2 id="services-collection-title">Your services</h2><p class="nx-muted">Saved service configuration and retained runtime records for this installation. Select a service in the rail for its scoped context.</p></div><div class="nx-row"><button id="library-open" class="nx-btn nx-btn-quiet" type="button">VPN library</button><button id="add-service" class="nx-btn nx-btn-primary" type="button"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-plus"></use></svg>Add service</button></div></div>
-        <div class="nx-v10-service-toolbar">
+        <div class="nx-row nx-between"><div class="nx-tight"><h2 id="services-collection-title" tabindex="-1">Your services</h2><p class="nx-muted">Saved services and retained runtime records for this installation. Select a service name for details.</p></div><div class="nx-row"><button id="library-open" class="nx-btn nx-btn-quiet" type="button">VPN library</button><button id="add-service" class="nx-btn nx-btn-primary" type="button"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-plus"></use></svg>Add service</button></div></div>
+        <div id="service-toolbar" class="nx-v10-service-toolbar">
           <label class="nx-v10-service-search-label" for="service-search">Search services</label>
-          <input id="service-search" class="nx-input nx-v10-service-search" type="search" autocomplete="off" aria-describedby="service-count">
+          <input id="service-search" class="nx-input nx-v10-service-search" type="search" autocomplete="off" placeholder="Name, port or exact endpoint ID" aria-describedby="service-count">
+          <button id="service-search-clear" class="nx-btn nx-btn-quiet" type="button" hidden>Clear search</button>
           <span id="service-count" class="nx-muted" aria-live="polite" hidden></span>
         </div>
-        <div class="nx-v10-service-header" aria-hidden="true"><span>Service</span><span>Connection evidence</span><span>Configured address</span><span>Actions</span></div>
+        <div id="service-columns" class="nx-v10-service-header" aria-hidden="true"><span>Service</span><span>Connection evidence</span><span>Configured address</span><span>Actions</span></div>
         <div id="services" class="nx-columns nx-v10-service-grid"></div>
         </section>
         </div>

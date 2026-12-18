@@ -579,6 +579,12 @@ function ok(condition, label) {
   call('workspaceSelection = null; controlView = "overview"; showMode("control", false)');
   const betaChip = railByText("svc-beta");
   ok(Boolean(betaChip), "F2 setup: svc-beta chip present");
+  // The rail lives inside the quick-switch disclosure and its chips are only
+  // focusable while the disclosure is open (focus restore is gated on it in
+  // renderObjectRail). The stub DOM defaults to closed, so open it explicitly
+  // before modelling keyboard focus; production opens it from the summary
+  // control and the harness drives state directly (same mechanism as F3).
+  document.getElementById("workspace-shortcuts").open = true;
   betaChip.focus();
   ok(document.activeElement === betaChip, "F2 setup: chip holds keyboard focus");
   await call("refresh()");
@@ -586,6 +592,8 @@ function ok(condition, label) {
   ok(Boolean(rebuiltBeta) && rebuiltBeta !== betaChip, "F2-a: rail rebuilt (old chip detached)");
   ok(document.activeElement === rebuiltBeta,
     "F2-b: keyboard focus restored to the rebuilt chip (presentationKey), not <body>");
+  ok(document.getElementById("workspace-shortcuts").open === true,
+    "F2-a2: disclosure stays open through the rebuild refresh");
 
   // Focus outside the rail is not stolen by a re-render.
   document.getElementById("token").focus();
@@ -594,6 +602,8 @@ function ok(condition, label) {
     "F2-c: focus outside the rail is never stolen by re-render");
 
   // Removed identity falls back to Overview, never <body>.
+  ok(document.getElementById("workspace-shortcuts").open === true,
+    "F2-c2: disclosure still open before the alpha focus leg");
   const alphaChip = railByText("svc-alpha");
   alphaChip.focus();
   ok(document.activeElement === alphaChip, "F2 setup: alpha chip focused");
@@ -601,6 +611,23 @@ function ok(condition, label) {
   await call("refresh()");
   ok(document.activeElement === railByText("Overview"),
     "F2-d: removed rail identity falls back to Overview focus, never <body>");
+
+  // Negative counterexample: with the disclosure closed, a rebuild never
+  // restores focus into the hidden rail. Model the stale chip focus first,
+  // close the disclosure, then re-render the rail directly.
+  fullFixture();
+  await call("refresh()");
+  const staleBeta = railByText("svc-beta");
+  ok(Boolean(staleBeta), "F2-g setup: svc-beta chip present for closed-disclosure rebuild");
+  staleBeta.focus();
+  document.getElementById("workspace-shortcuts").open = false;
+  call("renderObjectRail()");
+  const closedRebuild = railByText("svc-beta");
+  ok(Boolean(closedRebuild) && closedRebuild !== staleBeta,
+    "F2-g: rail rebuilt while the disclosure stays closed");
+  ok(document.activeElement !== closedRebuild
+    && !document.getElementById("object-rail").contains(document.activeElement),
+    "F2-h: closed disclosure never restores hidden rail focus on rebuild");
 
   // Signed out: rail hidden, no stale rail focus.
   call("signedOut()");

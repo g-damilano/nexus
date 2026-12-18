@@ -98,6 +98,9 @@ def test_collection_region_is_a_labelled_section_starting_hidden():
     title = doc.by_id.get("services-collection-title")
     assert title is not None and title.tag == "h2"
     assert "Your services" in title.text
+    # The nav-services handler focuses this heading (app.js: $("services-collection-title").focus());
+    # it must be programmatically focusable WITHOUT becoming a normal tab stop.
+    assert title.attrs.get("tabindex") == "-1"
     assert not doc.duplicate_ids, f"no duplicate ids: {doc.duplicate_ids}"
 
 
@@ -119,16 +122,66 @@ def test_collection_wraps_heading_controls_and_grid_as_one_unit():
 
 def test_collection_copy_distinguishes_installation_wide_from_scoped():
     html = (STATIC / "index.html").read_text(encoding="utf-8")
-    # Settled truthful copy (bounded copy correction 2026-12-14): the collection
-    # is NOT configured-only — it also contains runtime-only records the UI
-    # labels "No saved desired service". Pin the exact truthful subtitle.
+    # Settled truthful copy (bounded copy correction 2026-12-14, refined
+    # 2026-12-16 toolbar slice): the collection is NOT configured-only — it
+    # also contains runtime-only records. Pin the exact truthful subtitle and
+    # the search guidance the placeholder carries.
     assert (
-        "Saved service configuration and retained runtime records for this "
-        "installation. Select a service in the rail for its scoped context."
+        "Saved services and retained runtime records for this installation. "
+        "Select a service name for details."
     ) in html
+    assert 'placeholder="Name, port or exact endpoint ID"' in html
     app = _app()
     # The scoped view keeps its own installation-wide separation copy.
     assert "installation-wide facts and controls remain in the overview" in app
+
+
+def test_workspace_shortcuts_is_a_native_details_wrap_of_the_object_rail():
+    doc = parse_index()
+    details = doc.by_id.get("workspace-shortcuts")
+    summary = doc.by_id.get("shortcuts-toggle")
+    rail = doc.by_id.get("object-rail")
+    assert details is not None and details.tag == "details", \
+        "the rail wrapper is a native details disclosure"
+    assert "hidden" not in details.attrs, "details closed at rest"
+    assert "open" not in details.attrs, "details closed at rest: no open attribute"
+    assert summary is not None and summary.tag == "summary"
+    assert summary.text == "Quick switch"
+    assert "workspace-shortcuts" in summary.ancestors, \
+        "the summary is the details wrapper's own disclosure child"
+    assert rail is not None and rail.tag == "nav"
+    assert "workspace-shortcuts" in rail.ancestors, \
+        "the intact object rail lives inside the details wrapper"
+    assert "workspace" in rail.ancestors, \
+        "the wrapper stays inside the workspace region"
+
+
+def test_collection_search_and_toolbar_ids_are_markup_ready():
+    doc = parse_index()
+    toolbar = doc.by_id.get("service-toolbar")
+    columns = doc.by_id.get("service-columns")
+    search = doc.by_id.get("service-search")
+    clear = doc.by_id.get("service-search-clear")
+    assert toolbar is not None, "service-toolbar id present on the search row"
+    assert columns is not None, "service-columns id present on the grid header"
+    assert search is not None and search.attrs.get("type") == "search"
+    assert search.attrs.get("placeholder") == "Name, port or exact endpoint ID"
+    assert search.attrs.get("aria-describedby") == "service-count", \
+        "the count description association is retained"
+    assert clear is not None and clear.tag == "button"
+    assert clear.attrs.get("type") == "button"
+    assert "hidden" in clear.attrs, "clear button starts hidden; wiring is separate"
+    assert clear.text.strip() == "Clear search"
+    # search and clear share the toolbar row; toolbar and columns sit in the
+    # collection region (accessible label association below).
+    assert "service-toolbar" in search.ancestors, "search input lives in the toolbar"
+    assert "service-toolbar" in clear.ancestors, "clear button lives in the toolbar"
+    assert "services-collection" in toolbar.ancestors, "toolbar lives in the collection"
+    assert "services-collection" in columns.ancestors, "columns live in the collection"
+    html = (STATIC / "index.html").read_text(encoding="utf-8")
+    assert '<label class="nx-v10-service-search-label" for="service-search">Search services</label>' in html, \
+        "the visible label targets the search input"
+    assert not doc.duplicate_ids, f"no duplicate ids: {doc.duplicate_ids}"
 
 
 def test_collection_classes_exist_in_the_design_system_stylesheets():

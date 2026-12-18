@@ -423,3 +423,23 @@
 @media (max-width:720px) {
 .nx .nx-v10-shell .nx-v10-menu:not([hidden]),.nx .nx-v10-shell .nx-v10-rail.open .nx-v10-close {min-width:var(--nx-control);min-height:var(--nx-control);flex:0 0 auto;white-space:nowrap;overflow-wrap:normal;padding-inline:var(--nx-space-2)}
 }
+/* V10 workspace toolbar composition (bounded slice): the utility row keeps
+   its native flow -- the Quick switch summary is a real native disclosure
+   marker carrying the app-wide 44px control token, closed at rest, and the
+   rail never overlays. When open, the row group hosting the disclosure takes
+   the full line so the rail keeps its normal desktop width; inside that line
+   the rail scrolls at narrow widths (zero width, full-width minimum) instead
+   of stretching the page. The search field takes its own line with compact
+   inline padding so its placeholder stays legible, and the toolbar sits a
+   token gap below the collection header. Canonical tokens only; source
+   intent only, no rendered claim (H9 held). */
+.nx .nx-v10-shell .nx-v10-shortcuts {min-width:0}
+.nx .nx-v10-shell .nx-v10-shortcuts>summary {font-weight:650;padding-inline:var(--nx-space-2)}
+.nx .nx-v10-shell .nx-v10-shortcuts[open] {flex:1 1 100%}
+.nx .nx-v10-shell .nx-v10-shortcuts[open]>.nx-object-rail {margin-top:var(--nx-space-2)}
+.nx .nx-v10-shell .nx-v10-brand {justify-content:flex-start}
+.nx .nx-v10-shell .nx-v10-close {margin-left:auto}
+.nx .nx-v10-shell .nx-row:has(> .nx-v10-shortcuts[open]) {width:100%}
+.nx .nx-v10-shell .nx-v10-shortcuts[open]>.nx-object-rail {width:0;min-width:100%}
+.nx .nx-v10-shell .nx-v10-service-collection .nx-v10-service-search {flex-basis:80%;padding-inline:var(--nx-space-2)}
+.nx .nx-v10-shell .nx-v10-service-collection .nx-v10-service-toolbar {margin-top:var(--nx-space-2)}
