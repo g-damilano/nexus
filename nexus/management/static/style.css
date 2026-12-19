@@ -443,3 +443,22 @@
 .nx .nx-v10-shell .nx-v10-shortcuts[open]>.nx-object-rail {width:0;min-width:100%}
 .nx .nx-v10-shell .nx-v10-service-collection .nx-v10-service-search {flex-basis:80%;padding-inline:var(--nx-space-2)}
 .nx .nx-v10-shell .nx-v10-service-collection .nx-v10-service-toolbar {margin-top:var(--nx-space-2)}
+/* Focus clearance repair (2026-12-19; receipt docs/web-control-centre/css-focus-clearance-repair-20261219.md):
+   the canonical ring footprint is a 3px outline plus a 3px offset, so a focused control needs
+   at least 6px of clearance on every side of its scrollport. The historical block-axis-only
+   rule left the inline axis and controls outside the editor and library panels clipped at the
+   scrollport edge (reproduced at HEAD: the service search input bottom at the 800x600 viewport
+   bottom; endpoint checkboxes and region toggles clipped at the endpoint list inline edges at
+   both qualified viewports). Canonical token-only append under the navigation header repair
+   route: all four sides of scroll margin on every focusable control inside the shell, plus
+   inline-axis scroll padding on the endpoint list. No id selectors, no !important, no
+   JavaScript, no palette or token redefinition. */
+.nx .nx-v10-shell button,
+.nx .nx-v10-shell input,
+.nx .nx-v10-shell select,
+.nx .nx-v10-shell textarea,
+.nx .nx-v10-shell summary,
+.nx .nx-v10-shell a[href],
+.nx .nx-v10-shell [tabindex] {scroll-margin:var(--nx-space-2)}
+.nx .nx-v10-shell .nx-endpoint-list {padding-inline:var(--nx-space-2);scroll-padding-inline:var(--nx-space-2)}
+
