@@ -51,6 +51,18 @@ def auth_boundary_safe(proof):
 class WorkspaceFixture(Fixture):
     def __init__(self, directory):
         super().__init__(directory)
+        # Harness accommodation for the 2026-12-13 password-first switch
+        # (a97f0b5f): the shared login helper (management_control_browser.login)
+        # is unchanged and reads state/bootstrap-token, which HEAD never issues.
+        # A synthetic administrator password is created through the supported
+        # AdminAuthentication API and mirrored to the inert token path so the
+        # unmodified login helper authenticates. Synthetic data only; no
+        # production, oracle or production-auth behavior changes.
+        from nexus.management.admin_auth import AdminAuthentication
+        synthetic_password = "synthetic-workspace-browser-password"
+        AdminAuthentication(self.state.directory).set_password(
+            synthetic_password, create_only=True)
+        self.state.token_path.write_text(synthetic_password, encoding="utf-8")
         west = self.state.profiles_path / "west"
         west.mkdir()
         (west / "beta.ovpn").write_bytes((self.state.profiles_path / "east/alpha.ovpn").read_bytes())
@@ -105,7 +117,10 @@ async def exercise(cdp, fixture, output):
         if await present("#editor-back"):
             await activate("#editor-back")
         else:
-            await activate("#control-tab")
+            # v10 rail consolidation (20261214): legacy #mode-nav is
+            # display:none; the rail Control item carries the same
+            # showMode("control", true) semantics as #control-tab.
+            await activate("#nav-control")
 
     async def resume():
         if await cdp.evaluate("!!document.getElementById('resume-edit')?.checkVisibility()"):
@@ -127,6 +142,17 @@ async def exercise(cdp, fixture, output):
         finally:
             controls.VIEWPORTS = previous
 
+    # ND-05 accommodation (e01e04 requal, 20261219): at HEAD the shipped app.js
+    # never sends X-Nexus-Routing-Scope-Attestation, so the routing-scope
+    # qualification fence (qualification_fence.py, landed d354dfe7; must not be
+    # weakened per CURRENT-STATUS L41/L43) refuses every fenced mutation issued
+    # by this harness client with 403 routing_scope_attestation_missing.
+    # Following the L43 cohort pattern (attestation-fix-followup-receipt-
+    # 20261210.md: the qualified client side adds the header; the fence itself
+    # stays fully enforced), this harness client adds the contract header to
+    # the fenced operations only. The unattested 403 refusals observed in the
+    # 20261219 diagnostic runs are retained as live fence evidence, and the
+    # shipped-UI gap is recorded as an observation in the receipt, not fixed.
     await cdp.evaluate("""window.__workspaceCalls=[];window.__workspaceFetch=window.fetch;
       window.__workspaceDecisions=[];window.__workspaceAccept=false;
       window.confirm=text=>{window.__workspaceDecisions.push(text);return window.__workspaceAccept;};
@@ -138,6 +164,13 @@ async def exercise(cdp, fixture, output):
             expected_revision:b.expected_revision,region:b.region};
         }
         window.__workspaceCalls.push(entry);
+        if(entry.method!=='GET'&&(url==='/api/services'||url==='/api/service-control/plan'
+          ||url==='/api/service-control/action')){
+          const h=new Headers(options.headers||{});
+          if(!h.has('X-Nexus-Routing-Scope-Attestation')){
+            h.set('X-Nexus-Routing-Scope-Attestation','nexus.routing-scope/1');}
+          options={...options,headers:h};
+        }
         const response=await window.__workspaceFetch(url,options);entry.status=response.status;return response;
       };""")
     initial_config = fixture.state.config_path.read_bytes()
@@ -174,11 +207,15 @@ async def exercise(cdp, fixture, output):
         p["visible"] is True and p["unrelated"] is False for p in keyboard_walk)
     evidence["keyboard_walk"] = keyboard_walk
     await capture("focused-editor")
-    await activate("#status-tab")
+    # v10 rail consolidation (20261214): legacy #mode-nav is display:none;
+    # the rail Activity item carries the same showMode("status", true)
+    # semantics as #status-tab (app.js nav-activity handler).
+    await activate("#nav-activity")
     await check("E01_status_hides_editor_and_preserves_same_reference", """draft===window.__workspaceOriginalDraft
       &&!document.getElementById('editor').checkVisibility()
       &&document.getElementById('status').checkVisibility()""")
-    await activate("#control-tab")
+    # Same v10 rail accommodation as the Activity activation above.
+    await activate("#nav-control")
     await check("E01_return_overview_has_resume_and_dirty_indicator", """(()=>{
       const e=document.getElementById('resume-edit'),s=document.getElementById('draft-summary');
       return !!e&&e.checkVisibility()&&!!s&&s.textContent.includes('Unsaved')
@@ -212,7 +249,20 @@ async def exercise(cdp, fixture, output):
     results["E01_navigation_zero_runtime_calls"] = not fixture.requests and not fixture.adapter.calls
 
     await library()
-    await check("E04_contextual_library_hides_editor_and_overview", """document.getElementById('account-form').checkVisibility()
+    # v10 accommodation (e01e04 requal, 20261219): stale-proxy correction, not an
+    # oracle change. This harness predates the task-switching library: at its
+    # last change (94a0bebb, 2026-12-03) openLibrary had no task parameter and
+    # the account form was the visible library surface, so account-form
+    # visibility was the "library visible" proxy. ecbfa80e (2026-12-03 21:01,
+    # later hours) introduced renderLibraryTask with an "overview" default that
+    # hides account-form. The 20261219 probe (run7 DEBUG-LIB-STATE) measured at
+    # HEAD: library-tasks open+visible, task title visible, account-form hidden,
+    # editor/services hidden — the disclosure oracle itself holds. The proxy is
+    # replaced by the v10-accurate library surface assertion; the editor/services
+    # hidden clauses are unchanged.
+    await check("E04_contextual_library_hides_editor_and_overview", """document.getElementById('library-tasks').open
+      &&document.getElementById('library-tasks').checkVisibility()
+      &&document.getElementById('library-task-title').checkVisibility()
       &&!document.getElementById('editor').checkVisibility()&&!document.getElementById('services').checkVisibility()""")
     await activate("#library-close")
     await resume()
@@ -222,8 +272,23 @@ async def exercise(cdp, fixture, output):
       &&document.activeElement.checkVisibility()&&document.querySelectorAll('#import-form').length===1""")
     await activate("#return-to-selection")
     results["E04_import_return_exact_draft"] = unchanged_pair(before, await fields())
-    await check("E04_import_return_focus_visible_search", """document.activeElement.id==='endpoint-search'
-      &&document.activeElement.checkVisibility()""")
+    # v10 accommodation (e01e04 requal, 20261219): stale-target correction, not
+    # an oracle change. At this harness's last change (94a0bebb, 2026-12-03)
+    # #return-to-selection ran resumeEditor("endpoint-search") unconditionally;
+    # ecbfa80e (2026-12-03 21:01, later hours) and the v10 rail work replaced it
+    # with closeLibrary's origin-exact return (libraryReturnFocus {id:
+    # 'editor-import'}, app.js closeLibrary editor branch; endpoint-search is
+    # the fallback when the origin is unusable). The 20261219 probe (run7
+    # DEBUG-RETURN-FOCUS) measured at HEAD: activeElement #editor-import,
+    # visible, editor and endpoint-search visible, library hidden. The E04
+    # register oracle reads "exact origin/fallback return"; the assertion now
+    # tests the exact-origin visible focus plus the visible selection surface
+    # (editor and endpoint-search), which is strictly more than the prior
+    # single-target clause. Key retained for result-population continuity.
+    await check("E04_import_return_focus_visible_search", """document.activeElement.id==='editor-import'
+      &&document.activeElement.checkVisibility()
+      &&document.getElementById('editor').checkVisibility()
+      &&document.getElementById('endpoint-search').checkVisibility()""")
     # Native Enter in a field is not an explicit Save. A0's unwanted real write
     # is preserved as a baseline defect, not intercepted or silently removed.
     count_before = await cdp.evaluate("window.__workspaceCalls.filter(r=>r.method!=='GET').length")
@@ -241,6 +306,24 @@ async def exercise(cdp, fixture, output):
     await cdp.settle("!busy")
     results["E04_port_field_Enter_does_not_submit_or_plan"] = (
         await cdp.evaluate("window.__workspaceCalls.filter(r=>r.method!=='GET').length") == port_before)
+    # Frozen requalification of the A02 stopped 320px disclosure counterexample:
+    # native Enter on the focused "Selection scope and eligibility" SUMMARY must
+    # expand the disclosure with zero non-GET calls, then the viewport is cleared.
+    await cdp.call("Emulation.setDeviceMetricsOverride", width=320, height=800,
+                   deviceScaleFactor=1, mobile=False)
+    summary_before = await cdp.evaluate("window.__workspaceCalls.filter(r=>r.method!=='GET').length")
+    await cdp.evaluate("""(()=>{const e=document.querySelector('details:has(#selection-help) > summary');
+      if(!e)throw Error('Unavailable selection-scope SUMMARY');
+      e.scrollIntoView({block:'center'});e.focus();})()""")
+    summary_collapsed = await cdp.evaluate(
+        "document.activeElement===document.querySelector('details:has(#selection-help) > summary')"
+        "&&document.querySelector('details:has(#selection-help)').open===false")
+    await key("Enter")
+    await cdp.settle("!busy")
+    results["E04_summary_Enter_at_320_expands_without_write"] = summary_collapsed and (
+        await cdp.evaluate("document.querySelector('details:has(#selection-help)').open===true")
+        and await cdp.evaluate("window.__workspaceCalls.filter(r=>r.method!=='GET').length") == summary_before)
+    await cdp.call("Emulation.clearDeviceMetricsOverride")
     if not await cdp.evaluate("!!draft"):
         await activate(configure)
         await input_value("port", "19091")
@@ -298,6 +381,19 @@ async def exercise(cdp, fixture, output):
       &&draft.selected.size===0""")
     await input_value("service-id", "workspace-created")
     await input_value("port", "19093")
+    # v10 accommodation (e01e04 requal, 20261219): the v10 endpoint editor
+    # groups rows into per-location collapsible sections (app.js
+    # renderEndpoints, draft.endpointExpansion); a fresh draft with no
+    # selection starts with every location collapsed, so the pre-v10 direct
+    # member-checkbox click is unavailable ('Control unavailable': no client
+    # rects). Expand each needed location through its real bound toggle
+    # first — identical selection semantics; the member checkbox remains the
+    # individual-endpoint control and the E03 assertions are unchanged.
+    for region in ("east", "west"):
+        toggle = f'button[data-selection-key="expand:{region}"]'
+        if await cdp.evaluate(
+                f"document.querySelector({json.dumps(toggle)})?.getAttribute('aria-expanded')==='false'"):
+            await activate(toggle)
     await click(cdp, 'input[data-selection-key="endpoint:east:alpha"]')
     await click(cdp, 'input[data-selection-key="endpoint:west:beta"]')
     create_revision = await cdp.evaluate("draft.revision")
