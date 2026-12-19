@@ -1,0 +1,20 @@
+{
+  "case": "helpers",
+  "baseline": false,
+  "results": {
+    "actual_JS_latest_only_proposal": true,
+    "actual_JS_draft_only_proposal": true,
+    "actual_JS_threeway_port_conflict_not_auto_chosen": true,
+    "actual_JS_equal_changes_agree": true,
+    "actual_JS_membership_conflict_no_union": true,
+    "actual_JS_member_identity_case_sensitive": true,
+    "actual_JS_duplicate_members_not_equal": true,
+    "actual_JS_allowlist_excludes_secrets_and_envelopes": true,
+    "actual_JS_helpers_do_not_mutate_B_D_L": true,
+    "no_runtime_plan_or_action": true,
+    "mandatory_versioned_original_proof_on_all_actual_writes": true
+  },
+  "evidence": {
+    "calls": []
+  }
+}

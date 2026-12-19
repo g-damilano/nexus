@@ -1,0 +1,64 @@
+{
+  "case": "uncertain-different",
+  "baseline": false,
+  "results": {
+    "actual_store_save_completed": true,
+    "ambiguous_save_preserves_draft_and_blocks_duplicate": true,
+    "ambiguous_save_requires_post_attempt_read_before_review": true,
+    "fresh_read_reports_observation_without_causal_claim": true,
+    "uncertain_comparison_cancel_does_not_unfence_mutation": true,
+    "uncertain_reconciliation_explicit_acceptance_not_replay": true,
+    "no_second_save_after_outcome": true,
+    "no_runtime_plan_or_action": true,
+    "mandatory_versioned_original_proof_on_all_actual_writes": true
+  },
+  "evidence": {
+    "calls": [
+      {
+        "path": "/api/services",
+        "method": "PUT",
+        "protocol": "incarnation-v1",
+        "originalProof": "75d9c0c4e78f4f2d9743e30c937da9c6",
+        "body": {
+          "expected_revision": "4f8392ebee1a8ee81454ab224a9537719470156ea55f0c628df3b4b49a0334fe",
+          "service_id": "browser-service",
+          "expected_incarnation": "75d9c0c4e78f4f2d9743e30c937da9c6",
+          "port": 8002,
+          "endpoint_ids": [
+            "UK:a",
+            "UK:b"
+          ],
+          "region": "UK"
+        },
+        "status": 200,
+        "transportRejected": true,
+        "rejected": true
+      },
+      {
+        "path": "/api/inventory",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/status",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "case": "port-collision",
+  "baseline": false,
+  "results": {
+    "collision_requires_explicit_new_value_no_target_adoption": true,
+    "collision_resolution_review_does_not_save": true,
+    "explicit_collision_resolution_preserves_other_target": true,
+    "no_runtime_plan_or_action": true,
+    "mandatory_versioned_original_proof_on_all_actual_writes": true
+  },
+  "evidence": {
+    "calls": [
+      {
+        "path": "/api/inventory",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/status",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/services",
+        "method": "PUT",
+        "protocol": "incarnation-v1",
+        "originalProof": "7796dc5fd61f4bdebf3860d80139d7f0",
+        "body": {
+          "expected_revision": "3fad416e7517355fa16a116e004a72a4ea19ef7067ee2a8f041da7b34f5e8d6f",
+          "service_id": "browser-service",
+          "expected_incarnation": "7796dc5fd61f4bdebf3860d80139d7f0",
+          "port": 8005,
+          "endpoint_ids": [
+            "UK:a",
+            "UK:b"
+          ],
+          "region": "UK"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/inventory",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/status",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      }
+    ]
+  }
+}

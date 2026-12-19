@@ -1,0 +1,39 @@
+{
+  "case": "external-identity",
+  "baseline": false,
+  "results": {
+    "identity_unavailable_or_changed_locks_original_B_D": true,
+    "opaque_proof_not_in_normal_or_comparison_ledger": true,
+    "no_runtime_plan_or_action": true,
+    "mandatory_versioned_original_proof_on_all_actual_writes": true
+  },
+  "evidence": {
+    "calls": [
+      {
+        "path": "/api/inventory",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/status",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      }
+    ]
+  }
+}

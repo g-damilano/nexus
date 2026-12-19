@@ -1,0 +1,129 @@
+{
+  "case": "incarnation",
+  "baseline": false,
+  "results": {
+    "canonical_remove_create_byte_identical_digest": true,
+    "fresh_CAS_original_incarnation_HTTP409_distinct_no_write": true,
+    "identity_unavailable_or_changed_locks_original_B_D": true,
+    "opaque_proof_not_in_normal_or_comparison_ledger": true,
+    "explicit_new_targeting_captures_new_base_not_rebinding_old_draft": true,
+    "explicit_new_target_save_persists_after_original_rejection": true,
+    "no_runtime_plan_or_action": true,
+    "mandatory_versioned_original_proof_on_all_actual_writes": true
+  },
+  "evidence": {
+    "calls": [
+      {
+        "path": "/api/inventory",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/status",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/services",
+        "method": "PUT",
+        "protocol": "incarnation-v1",
+        "originalProof": "cccb8d0cf4524db1a131844501b43565",
+        "body": {
+          "service_id": "browser-service",
+          "port": 8002,
+          "region": "UK",
+          "endpoint_ids": [
+            "UK:a",
+            "UK:b"
+          ],
+          "expected_revision": "fc880d60241cc35bcea947bf0fff32ac233d2508929ca0563f78e955ed96e71b",
+          "expected_incarnation": "cccb8d0cf4524db1a131844501b43565"
+        },
+        "status": 409
+      },
+      {
+        "path": "/api/inventory",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/status",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/services",
+        "method": "PUT",
+        "protocol": "incarnation-v1",
+        "originalProof": "7bd57720aca54576ad12cb9f2bb32735",
+        "body": {
+          "expected_revision": "fc880d60241cc35bcea947bf0fff32ac233d2508929ca0563f78e955ed96e71b",
+          "service_id": "browser-service",
+          "expected_incarnation": "7bd57720aca54576ad12cb9f2bb32735",
+          "port": 8002,
+          "endpoint_ids": [
+            "UK:a",
+            "UK:b"
+          ],
+          "region": "UK"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/inventory",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/status",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      }
+    ]
+  }
+}

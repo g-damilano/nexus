@@ -1,0 +1,171 @@
+{
+  "cases": {
+    "port": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "members": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "members-latest": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "unrelated": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "uncertain": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "confirmed": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "second-race": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "deleted": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "reused": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "port-collision": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "create-collision": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "missing": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "latest-failure": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "latest-inconsistent": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "auth": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "cleanup": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "uncertain-different": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "uncertain-unknown": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "uncertain-5xx": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "helpers": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "accepted-base": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "incarnation": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "incarnation-high": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "external-identity": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "rollback-identity": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "missing-proof": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "foreign-proof": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "observed-restore": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "invalid-restore": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "replace-mismatch": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "replace-unreadable": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    },
+    "replace-unchanged-io": {
+      "exit_code": 0,
+      "gate": "passed",
+      "failed_keys": []
+    }
+  },
+  "head": "3254dc3cca58f0d79ffc1b6f67b6ee1a5e0af43d",
+  "candidate_manifest_sha256": "d97815c968433a3c77bf2fb4ebb5b0af9ad2134f8b9d76f6e69c9aec201fd553",
+  "totals": {
+    "passed": 32,
+    "failed": 0,
+    "startup_failure": 0
+  }
+}

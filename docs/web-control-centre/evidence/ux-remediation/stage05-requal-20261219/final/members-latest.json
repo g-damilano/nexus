@@ -1,0 +1,171 @@
+{
+  "case": "members-latest",
+  "baseline": false,
+  "results": {
+    "definite409_preserves_original_base_draft_and_port": true,
+    "definite409_does_not_write": true,
+    "stale_save_fenced_no_hidden_retry": true,
+    "explicit_in_editor_comparison_available": true,
+    "comparison_has_B_D_L_and_exact_sets": true,
+    "comparison_cancel_preserves_B_D_no_revision_capture": true,
+    "membership_conflict_requires_explicit_choice_no_implicit_union": true,
+    "acceptance_captures_reviewed_CAS_but_does_not_save": true,
+    "explicit_save_uses_latest_reviewed_revision": true,
+    "unrelated_fields_preserved": true,
+    "no_runtime_plan_or_action": true,
+    "mandatory_versioned_original_proof_on_all_actual_writes": true
+  },
+  "evidence": {
+    "writes": [
+      {
+        "path": "/api/services",
+        "method": "PUT",
+        "protocol": "incarnation-v1",
+        "originalProof": "4b67b1b76cd249bab45d67d7e27714d7",
+        "body": {
+          "expected_revision": "4f8392ebee1a8ee81454ab224a9537719470156ea55f0c628df3b4b49a0334fe",
+          "service_id": "browser-service",
+          "expected_incarnation": "4b67b1b76cd249bab45d67d7e27714d7",
+          "port": 8002,
+          "endpoint_ids": [
+            "UK:a",
+            "UK:c"
+          ],
+          "region": "UK"
+        },
+        "status": 409
+      },
+      {
+        "path": "/api/services",
+        "method": "PUT",
+        "protocol": "incarnation-v1",
+        "originalProof": "4b67b1b76cd249bab45d67d7e27714d7",
+        "body": {
+          "expected_revision": "25da34ab781d50095dc14100968c2c279406026a9fddd83efe9a76f4fdd2923c",
+          "service_id": "browser-service",
+          "expected_incarnation": "4b67b1b76cd249bab45d67d7e27714d7",
+          "port": 8002,
+          "endpoint_ids": [
+            "UK:a",
+            "UK:d"
+          ],
+          "region": "UK"
+        },
+        "status": 200
+      }
+    ],
+    "calls": [
+      {
+        "path": "/api/services",
+        "method": "PUT",
+        "protocol": "incarnation-v1",
+        "originalProof": "4b67b1b76cd249bab45d67d7e27714d7",
+        "body": {
+          "expected_revision": "4f8392ebee1a8ee81454ab224a9537719470156ea55f0c628df3b4b49a0334fe",
+          "service_id": "browser-service",
+          "expected_incarnation": "4b67b1b76cd249bab45d67d7e27714d7",
+          "port": 8002,
+          "endpoint_ids": [
+            "UK:a",
+            "UK:c"
+          ],
+          "region": "UK"
+        },
+        "status": 409
+      },
+      {
+        "path": "/api/inventory",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/status",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/inventory",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/status",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/services",
+        "method": "PUT",
+        "protocol": "incarnation-v1",
+        "originalProof": "4b67b1b76cd249bab45d67d7e27714d7",
+        "body": {
+          "expected_revision": "25da34ab781d50095dc14100968c2c279406026a9fddd83efe9a76f4fdd2923c",
+          "service_id": "browser-service",
+          "expected_incarnation": "4b67b1b76cd249bab45d67d7e27714d7",
+          "port": 8002,
+          "endpoint_ids": [
+            "UK:a",
+            "UK:d"
+          ],
+          "region": "UK"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/inventory",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/status",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      }
+    ]
+  }
+}

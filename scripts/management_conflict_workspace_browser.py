@@ -250,8 +250,10 @@ async def exercise(cdp, fixture, output):
             body = {"service_id": "browser-service", "port": 8002, "region": "UK",
                 "endpoint_ids": ["UK:a", "UK:b"], "expected_revision": fresh_revision,
                 "expected_incarnation": original_proof}
+            # ND-05 fenced-write accommodation: attestation header reaches server identity logic; fence unchanged, UI path proven separately.
             rejected = json.loads(await cdp.evaluate("""(async()=>{const response=await fetch('/api/services',{method:'PUT',
               headers:{'Content-Type':'application/json','X-Nexus-Session':session,'X-Nexus-CSRF':csrf,
+                'X-Nexus-Routing-Scope-Attestation':'nexus.routing-scope/1',
                 'X-Nexus-Configuration-Protocol':'incarnation-v1'},body:JSON.stringify(""" + json.dumps(body) + """)});
               return JSON.stringify({status:response.status,reason:(await response.json()).reason});})()"""))
             results["restored_bytes_fresh_CAS_old_proof_rejected_no_write"] = (
@@ -273,8 +275,10 @@ async def exercise(cdp, fixture, output):
             body = {"service_id": "browser-service", "port": 8002, "region": "UK",
                 "endpoint_ids": ["UK:a", "UK:b"], "expected_revision": latest["revision"],
                 "expected_incarnation": original_proof}
+            # ND-05 fenced-write accommodation: attestation header reaches server identity logic; fence unchanged, UI path proven separately.
             proof = await cdp.evaluate("""(async()=>{const response=await fetch('/api/services',{method:'PUT',
               headers:{'Content-Type':'application/json','X-Nexus-Session':session,'X-Nexus-CSRF':csrf,
+                'X-Nexus-Routing-Scope-Attestation':'nexus.routing-scope/1',
                 'X-Nexus-Configuration-Protocol':'incarnation-v1'},body:JSON.stringify(""" + json.dumps(body) + """)});
               const value=await response.json();return JSON.stringify({status:response.status,reason:value.reason});})()""")
             proof = json.loads(proof)
@@ -297,8 +301,10 @@ async def exercise(cdp, fixture, output):
             body = {"service_id": "browser-service", "port": 8002, "region": "UK",
                 "endpoint_ids": ["UK:a", "UK:b"], "expected_revision": fixture.store.snapshot()["revision"],
                 "expected_incarnation": original_proof}
+            # ND-05 fenced-write accommodation: attestation header reaches server identity logic; fence unchanged, UI path proven separately.
             rejected = json.loads(await cdp.evaluate("""(async()=>{const response=await fetch('/api/services',{method:'PUT',
               headers:{'Content-Type':'application/json','X-Nexus-Session':session,'X-Nexus-CSRF':csrf,
+                'X-Nexus-Routing-Scope-Attestation':'nexus.routing-scope/1',
                 'X-Nexus-Configuration-Protocol':'incarnation-v1'},body:JSON.stringify(""" + json.dumps(body) + """)});
               return JSON.stringify({status:response.status,reason:(await response.json()).reason});})()"""))
             results["observed_external_then_restored_digest_HTTP_identity_rejection"] = (
