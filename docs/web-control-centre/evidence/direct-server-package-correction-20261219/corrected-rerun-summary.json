@@ -1,0 +1,86 @@
+{
+  "outcome": "HOLD",
+  "phase": "complete",
+  "image": "sha256:5a21db378cc6724812598c41bd6cef710e0d140f6a854ca7ae4a42cbc9d95927",
+  "frozen_exit_code": 0,
+  "frozen_report": {
+    "outcome": "PASS_NATIVE_DEB_PAYLOAD_AND_INSTALLED_MANAGEMENT",
+    "phase": "complete",
+    "real_systemd_install": false,
+    "host_changes": false,
+    "vpn_actions": 0,
+    "dpkg_deb_parse_extract": true,
+    "maintainer_shell_syntax": true,
+    "preinst_refused_operations": [
+      "install",
+      "upgrade"
+    ],
+    "synthetic_override_block_refusals": [
+      "nexus-management.service",
+      "nexus-management.service.d",
+      "nexus-.service.d",
+      "service.d"
+    ],
+    "unrelated_override_not_rejected": true,
+    "installed_package_exact_files": 95,
+    "actual_health": 200,
+    "protected_configuration": 401,
+    "actual_listener_owner_verified": true,
+    "uid": 10001,
+    "wheel_sha256": "302b52d1aa21b2b4976c7fd7101c477ae35044ffca00ecd567b6cb9fc1780b33",
+    "package_sha256": "e7c9f51100b43cff27b52470688039e66066718701fa7781046042389e9e7893",
+    "scope": "Actual .deb extraction, offline wheel installation and nonroot loopback management; no apt/systemd-host installation.",
+    "owned_management_child_stopped": true
+  },
+  "diagnostic_exit_code": 0,
+  "diagnostic_report": {
+    "outcome": "PASS_NATIVE_DEB_PAYLOAD_AND_INSTALLED_MANAGEMENT",
+    "phase": "complete",
+    "real_systemd_install": false,
+    "host_changes": false,
+    "vpn_actions": 0,
+    "preinst_runs": [
+      {
+        "operation": "install",
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Administrator installation is required.\n"
+      },
+      {
+        "operation": "upgrade",
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Nexus server upgrades are not yet qualified; existing installation preserved.\n"
+      }
+    ],
+    "dpkg_deb_parse_extract": true,
+    "maintainer_shell_syntax": true,
+    "preinst_refused_operations": [
+      "install",
+      "upgrade"
+    ],
+    "preinst_text": "#!/bin/sh\n# First-install-only candidate. Never adopt an existing service or state.\nset -eu\ncase \"${1:-}\" in\n    install) ;;\n    abort-upgrade) exit 0 ;;\n    *) echo \"Nexus server upgrades are not yet qualified; existing installation preserved.\" >&2; exit 1 ;;\nesac\n[ \"$(id -u)\" = 0 ] || { echo \"Administrator installation is required.\" >&2; exit 1; }\n. /etc/os-release\n[ \"${ID:-}:${VERSION_ID:-}:$(uname -m)\" = \"debian:12:x86_64\" ] ||\n    { echo \"This candidate requires Debian 12 amd64.\" >&2; exit 1; }\n[ -d /run/systemd/system ] && [ -x /usr/bin/systemctl ] ||\n    { echo \"A running systemd host is required; no installation was started.\" >&2; exit 1; }\n[ -d /run/systemd/system ] && /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin \\\n    /usr/bin/systemctl show --property=Version --value >/dev/null ||\n    { echo \"The systemd manager is unavailable; no installation was started.\" >&2; exit 1; }\n# Use the live manager's complete load path, including runtime/generator/control\n# paths. Reject per-unit, dash-prefix and global service drop-ins rather than\n# silently inheriting root execution or weaker hardening.\nunit_paths=$(/usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin \\\n    /usr/bin/systemctl show --property=UnitPath --value)\n[ -n \"$unit_paths\" ] || { echo \"Cannot verify the systemd unit load path.\" >&2; exit 1; }\nfor directory in $unit_paths; do\n    case \"$directory\" in /*) ;; *) echo \"Unsupported systemd unit load path.\" >&2; exit 1 ;; esac\n    for suffix in nexus-management.service nexus-management.service.d nexus-.service.d service.d; do\n        path=$directory/$suffix\n        if [ -e \"$path\" ] || [ -L \"$path\" ]; then\n            echo \"Existing Nexus unit or applicable service override found; installation refused.\" >&2\n            exit 1\n        fi\n    done\ndone\nfor path in /opt/nexus /var/lib/nexus-management \\\n    /usr/lib/systemd/system/nexus-management.service \\\n    /lib/systemd/system/nexus-management.service \\\n    /etc/systemd/system/nexus-management.service \\\n    /usr/lib/sysusers.d/nexus.conf /etc/sysusers.d/nexus.conf \\\n    /usr/lib/nexus-server /usr/bin/nexus-server-status; do\n    if [ -e \"$path\" ] || [ -L \"$path\" ]; then\n        echo \"Existing Nexus installation or state found. No adoption, reset or upgrade is allowed.\" >&2\n        exit 1\n    fi\ndone\nif getent passwd nexus-management >/dev/null || getent group nexus-management >/dev/null; then\n    echo \"Existing Nexus service identity found; no account adoption is allowed.\" >&2\n    exit 1\nfi\n",
+    "preinst_sha256": "57dfff4979b5875a8439c5ef5db225fff603f939b890630d6559d8f05545e087",
+    "anchors": {
+      "unit_paths_check_present": true,
+      "opt_nexus_loop_present": true
+    },
+    "extracted_block": "[ -n \"$unit_paths\" ] || { echo \"Cannot verify the systemd unit load path.\" >&2; exit 1; }\nfor directory in $unit_paths; do\n    case \"$directory\" in /*) ;; *) echo \"Unsupported systemd unit load path.\" >&2; exit 1 ;; esac\n    for suffix in nexus-management.service nexus-management.service.d nexus-.service.d service.d; do\n        path=$directory/$suffix\n        if [ -e \"$path\" ] || [ -L \"$path\" ]; then\n            echo \"Existing Nexus unit or applicable service override found; installation refused.\" >&2\n            exit 1\n        fi\n    done\ndone\n",
+    "synthetic_override_block_refusals": [
+      "nexus-management.service",
+      "nexus-management.service.d",
+      "nexus-.service.d",
+      "service.d"
+    ],
+    "unrelated_override_not_rejected": true,
+    "installed_package_exact_files": 95,
+    "actual_health": 200,
+    "protected_configuration": 401,
+    "actual_listener_owner_verified": true,
+    "uid": 10001,
+    "wheel_sha256": "302b52d1aa21b2b4976c7fd7101c477ae35044ffca00ecd567b6cb9fc1780b33",
+    "package_sha256": "e7c9f51100b43cff27b52470688039e66066718701fa7781046042389e9e7893",
+    "scope": "Actual .deb extraction, offline wheel installation and nonroot loopback management; no apt/systemd-host installation.",
+    "owned_management_child_stopped": true
+  }
+}

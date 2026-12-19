@@ -1,0 +1,5 @@
+{
+  "exit_code": 0,
+  "stdout": "{\n  \"outcome\": \"PASS_NATIVE_DEB_PAYLOAD_AND_INSTALLED_MANAGEMENT\",\n  \"phase\": \"complete\",\n  \"real_systemd_install\": false,\n  \"host_changes\": false,\n  \"vpn_actions\": 0,\n  \"dpkg_deb_parse_extract\": true,\n  \"maintainer_shell_syntax\": true,\n  \"preinst_refused_operations\": [\n    \"install\",\n    \"upgrade\"\n  ],\n  \"synthetic_override_block_refusals\": [\n    \"nexus-management.service\",\n    \"nexus-management.service.d\",\n    \"nexus-.service.d\",\n    \"service.d\"\n  ],\n  \"unrelated_override_not_rejected\": true,\n  \"installed_package_exact_files\": 95,\n  \"actual_health\": 200,\n  \"protected_configuration\": 401,\n  \"actual_listener_owner_verified\": true,\n  \"uid\": 10001,\n  \"wheel_sha256\": \"302b52d1aa21b2b4976c7fd7101c477ae35044ffca00ecd567b6cb9fc1780b33\",\n  \"package_sha256\": \"e7c9f51100b43cff27b52470688039e66066718701fa7781046042389e9e7893\",\n  \"scope\": \"Actual .deb extraction, offline wheel installation and nonroot loopback management; no apt/systemd-host installation.\",\n  \"owned_management_child_stopped\": true\n}\n",
+  "stderr": ""
+}
