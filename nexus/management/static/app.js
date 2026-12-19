@@ -320,7 +320,14 @@ async function api(path, method = "GET", body) {
   const response = await fetch(path, {
     method, credentials: "omit",
     headers: {"Content-Type": "application/json", "X-Nexus-CSRF": csrf, "X-Nexus-Session": session,
-      ...(["/api/configuration", "/api/services"].includes(path) ? {"X-Nexus-Configuration-Protocol": "incarnation-v1"} : {})},
+      ...(["/api/configuration", "/api/services"].includes(path) ? {"X-Nexus-Configuration-Protocol": "incarnation-v1"} : {}),
+      // ND-05 routing-scope fence: qualification_fence.FENCED_OPERATIONS is the
+      // source of truth for this pair list. Attest exactly once on a fenced
+      // operation so real-browser mutations are not refused 403.
+      ...([["POST", "/api/services"], ["PUT", "/api/services"],
+          ["POST", "/api/service-control/plan"], ["POST", "/api/service-control/action"]]
+        .some(([m, p]) => m === method && p === path)
+        ? {"X-Nexus-Routing-Scope-Attestation": "nexus.routing-scope/1"} : {})},
     body: body === undefined ? undefined : JSON.stringify(body)
   });
   if (response.status === 401 && session === sentSession) signedOut();
