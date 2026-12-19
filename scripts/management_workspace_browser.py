@@ -173,6 +173,27 @@ async def exercise(cdp, fixture, output):
         }
         const response=await window.__workspaceFetch(url,options);entry.status=response.status;return response;
       };""")
+    # ND-05 attestation E2E observation (unreached-cases slice, 20261219): this
+    # observer is installed AFTER the main recorder above, so it sees the exact
+    # fetch options the shipped app.js produced BEFORE the has()-guarded
+    # accommodation can add anything. It records how many times the product
+    # itself carried X-Nexus-Routing-Scope-Attestation on each fenced pair
+    # (qualification_fence.FENCED_OPERATIONS: POST/PUT /api/services, POST
+    # /api/service-control/plan, POST /api/service-control/action). Purely
+    # additive: the guarded injection above is unchanged and remains a no-op at
+    # HEAD because the product sends the header (407488eb).
+    await cdp.evaluate("""window.__workspaceAttested=[];window.__workspaceMainFetch=window.fetch;
+      window.fetch=async(url,options)=>{
+        if(options&&options.method&&options.method!=='GET'&&[["POST","/api/services"],["PUT","/api/services"],
+          ["POST","/api/service-control/plan"],["POST","/api/service-control/action"]]
+          .some(([m,p])=>m===options.method&&p===url)){
+          const source=options.headers||{};
+          const keys=source instanceof Headers?[...source.keys()]:Object.keys(source);
+          window.__workspaceAttested.push({path:url,method:options.method,
+            attestation_headers:keys.filter(k=>k.toLowerCase()==='x-nexus-routing-scope-attestation').length});
+        }
+        return window.__workspaceMainFetch(url,options);
+      };""")
     initial_config = fixture.state.config_path.read_bytes()
     await check("E04_no_draft_has_no_enabled_hidden_Save",
                 "draft===null&&document.getElementById('save').disabled")
@@ -413,6 +434,14 @@ async def exercise(cdp, fixture, output):
         and not fixture.requests and not fixture.adapter.calls)
     # Real canonical CAS rejection from an independent fixture-side writer.
     await activate(configure)
+    # E07 subsequent disclosure state (unreached-cases slice, 20261219): the
+    # static "Selection scope and eligibility" details was expanded by the E04
+    # 320px counterexample above and has since survived a completed create
+    # save, editor close/reopen cycles and a completed simple edit. The
+    # shipped app has no writer for this details element's open state
+    # (static index.html markup), so the expanded disclosure must persist.
+    await check("E07_disclosure_state_survives_save_and_reopen", """document.querySelector('details:has(#selection-help)').open===true
+      &&document.getElementById('editor').checkVisibility()""")
     await input_value("port", "19094")
     conflict_before = await fields()
     newer = json.loads(fixture.state.config_path.read_text(encoding="utf-8"))
@@ -426,6 +455,13 @@ async def exercise(cdp, fixture, output):
       &&document.getElementById('save').disabled
       &&window.__workspaceCalls.slice(""" + str(conflict_count) + """).filter(r=>r.path==='/api/services'&&r.method==='PUT').length===1
       &&window.__workspaceCalls.findLast(r=>r.path==='/api/services').status===409""")
+    # E05 attestation E2E: the real 409 above is a canonical CAS rejection that
+    # passed the routing-scope fence (the product-attested request reached the
+    # store), and no attestation error text may surface for it.
+    await check("E05_attestation_409_conflict_is_not_attestation_refusal", """(()=>{
+      const last=window.__workspaceCalls.findLast(r=>r.path==='/api/services'&&r.method==='PUT');
+      return last&&last.status===409
+        &&!/attestation|routing.scope/i.test(document.getElementById('message').textContent);})()""")
     await activate("#cancel-edit")
 
     # Retained cleanup remains reachable without losing a dirty draft even
@@ -479,6 +515,71 @@ async def exercise(cdp, fixture, output):
             "&&window.__workspaceCalls.filter(r=>r.synthetic_transport_rejected).length===1"))
     await activate("#cancel-edit")
 
+    # E06/E07 accounts flow and subsequent disclosure states (unreached-cases
+    # slice, 20261219). The accounts task is a real reachable UI in the shipped
+    # app: overview #library-open -> library tasks -> #library-accounts ->
+    # PUT /api/accounts (app.js renderAccounts / account-form submit handler).
+    # /api/accounts is NOT one of the four qualification_fence.FENCED_OPERATIONS
+    # pairs, so no attestation is expected or observed for it; these checks are
+    # real-mutation coverage of the accounts flow, grounded in the shipped UI.
+    # The overview library entry is #library-open (the library() helper's
+    # #editor-library branch is only visible from inside the open editor).
+    await activate("#library-open")
+    await activate("#library-accounts")
+    await check("E06_accounts_task_title_form_and_editable_fields", """document.getElementById('library-task-title').textContent
+      ==='Manage endpoint accounts'
+      &&document.getElementById('library-task-title').checkVisibility()
+      &&document.getElementById('account-form').checkVisibility()
+      &&accountEditable()&&accountInventoryFresh&&accountProjection.state==='unconfigured'
+      &&!document.getElementById('account-fields').disabled""")
+    await check("E06_account_save_disabled_without_explicit_endpoint", """document.getElementById('account-save').disabled
+      &&document.getElementById('account-scope').textContent.includes('(none)')""")
+    await click(cdp, '#account-endpoints input[data-endpoint-id="west:beta"]')
+    await check("E06_account_selection_enables_save_with_exact_scope", """!document.getElementById('account-save').disabled
+      &&document.getElementById('account-scope').textContent.includes('west:beta')
+      &&accountSelected.size===1&&accountSelected.has('west:beta')""")
+    await cdp.evaluate("""document.getElementById('account-username').value='SYNTHETIC-ACCOUNT-USER';
+      document.getElementById('account-password').value='SYNTHETIC-ACCOUNT-SECRET';""")
+    account_calls = await cdp.evaluate("window.__workspaceCalls.length")
+    await activate("#account-save")
+    await cdp.settle("!busy")
+    account_writes = json.loads(await cdp.evaluate(
+        f"JSON.stringify(window.__workspaceCalls.slice({account_calls}).filter(r=>r.method!=='GET'))"))
+    results["E06_account_save_one_exact_PUT_accounts"] = (
+        len([r for r in account_writes if r["path"] == "/api/accounts"]) == 1
+        and any(r["path"] == "/api/accounts" and r["method"] == "PUT" and r["status"] == 200
+                for r in account_writes))
+    await check("E06_account_save_clears_secrets_and_reports_desired_only", """!document.getElementById('account-username').value
+      &&!document.getElementById('account-password').value
+      &&document.getElementById('account-result').checkVisibility()
+      &&/Desired accounts saved/.test(document.getElementById('account-result').textContent)
+      &&!/SYNTHETIC-ACCOUNT/.test(document.body.textContent)""")
+    await check("E06_account_projection_reflects_one_configured_endpoint", """accountProjection.state==='managed'
+      &&accountProjection.accounts.length===1
+      &&accountProjection.accounts[0].endpoint_id==='west:beta'
+      &&accountProjection.accounts[0].configured===true
+      &&document.getElementById('account-summary').textContent.includes('1 endpoint accounts configured')""")
+    # E07 subsequent disclosure states: library task switching. openLibrary
+    # clears unsaved account secrets and re-renders the task; the profile-import
+    # details opens only for the import task and closes outside it.
+    await cdp.evaluate("""document.getElementById('account-username').value='SYNTHETIC-UNSAVED-SECRET';""")
+    await activate("#library-overview")
+    await activate("#library-import")
+    await check("E07_task_switch_to_import_clears_unsaved_account_secrets", """!document.getElementById('account-username').value
+      &&!document.getElementById('account-password').value
+      &&document.getElementById('library-task-title').textContent==='Import one VPN profile'
+      &&document.getElementById('profile-import').open===true
+      &&document.getElementById('account-form').hidden""")
+    await activate("#library-overview")
+    await activate("#library-accounts")
+    await check("E07_return_to_accounts_keeps_selection_and_closed_import_disclosure", """document.getElementById('library-task-title').textContent
+      ==='Manage endpoint accounts'
+      &&!document.getElementById('profile-import').open
+      &&document.getElementById('account-form').checkVisibility()
+      &&!document.getElementById('account-username').value
+      &&accountSelected.has('west:beta')""")
+    await activate("#library-close")
+
     # Real server session invalidation; same URL/config is explicitly NOT
     # identity proof. No operator continuity is assumed or granted by this test.
     await activate(configure)
@@ -514,10 +615,27 @@ async def exercise(cdp, fixture, output):
       &&!document.getElementById('editor').checkVisibility()
       &&![localStorage,sessionStorage].some(s=>Object.keys(s).some(k=>/19097|SYNTHETIC-SECRET/.test(k+s.getItem(k))))""")
     results["E02_reauth_zero_runtime_replay"] = len(fixture.requests) == runtime_before
+    # E05 attestation E2E conclusion (unreached-cases slice, 20261219): the
+    # shipped app.js (407488eb) carries X-Nexus-Routing-Scope-Attestation
+    # exactly once on every fenced operation this run issued; no fenced
+    # mutation was refused 403 by the routing-scope fence, and no attestation
+    # error text surfaced anywhere in the workspace DOM. The has()-guarded
+    # harness accommodation above remained a no-op throughout (observer sees
+    # the product headers before the guard can add anything).
+    await check("E05_attestation_product_header_sent_exactly_once", """window.__workspaceAttested.length===3
+      &&window.__workspaceAttested.every(r=>r.attestation_headers===1)""")
+    await check("E05_attestation_no_fenced_403_refusal", """(()=>{
+      const fenced=window.__workspaceCalls.filter(r=>r.method!=='GET'
+        &&['/api/services','/api/service-control/plan','/api/service-control/action'].includes(r.path));
+      return fenced.length>=3&&fenced.every(r=>r.status!==403)&&fenced.some(r=>r.status===200);})()""")
+    await check("E05_attestation_no_error_surface_after_all_fenced_flows", """(()=>{
+      return !/attestation|routing.scope/i.test(document.body.textContent)
+        &&!document.getElementById('workspace').hidden;})()""")
     results["E04_viewports_named_controls_targets_no_overflow"] = all(
         not c["pageOverflow"] and not c["smallTargets"] and not c["unnamedControls"] for c in captures)
     evidence.update(
         calls=json.loads(await cdp.evaluate("JSON.stringify(window.__workspaceCalls)")),
+        attestation=json.loads(await cdp.evaluate("JSON.stringify(window.__workspaceAttested)")),
         decisions=json.loads(await cdp.evaluate("JSON.stringify(window.__workspaceDecisions)")),
         runtime_requests=fixture.requests, adapter_calls=fixture.adapter.calls,
         initial_config_sha256=hashlib.sha256(initial_config).hexdigest(),
