@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "catalog_version": "2026.12.20.1",
+  "services": [
+    {
+      "id": "pia",
+      "name": "Private Internet Access",
+      "website": "https://www.privateinternetaccess.com",
+      "credential_type": "username_password",
+      "ovpn": {
+        "availability": "official_download",
+        "source_kind": "official_zip",
+        "source": "https://www.privateinternetaccess.com/openvpn/",
+        "distribution": "not_cleared_for_redistribution"
+      },
+      "notes": "Pre-made OpenVPN sets (UDP/TCP, standard and strong-encryption) published at the official openvpn download page and via the client control panel; service credentials issued per account."
+    },
+    {
+      "id": "protonvpn",
+      "name": "ProtonVPN",
+      "website": "https://protonvpn.com",
+      "credential_type": "service_credentials",
+      "ovpn": {
+        "availability": "account_portal",
+        "source_kind": "account_generator",
+        "source": "https://account.protonvpn.com",
+        "distribution": "account_scoped_not_redistributable"
+      },
+      "notes": "Manual OpenVPN configs downloaded per country or server from the account portal (Downloads, OpenVPN configuration files); dedicated OpenVPN username and password from Account, OpenVPN username. Configs older than September 2023 stopped working after 2026-02-28."
+    },
+    {
+      "id": "nordvpn",
+      "name": "NordVPN",
+      "website": "https://nordvpn.com",
+      "credential_type": "service_credentials",
+      "ovpn": {
+        "availability": "account_portal",
+        "source_kind": "account_generator",
+        "source": "https://my.nordaccount.com",
+        "distribution": "account_scoped_not_redistributable"
+      },
+      "notes": "Manual setup uses service credentials, distinct from the Nord Account login, generated in the Nord Account; OpenVPN configs generated per country or server."
+    },
+    {
+      "id": "ivpn",
+      "name": "IVPN",
+      "website": "https://www.ivpn.net",
+      "credential_type": "account_id",
+      "ovpn": {
+        "availability": "official_generator",
+        "source_kind": "official_generator",
+        "source": "https://www.ivpn.net/en/openvpn-config/",
+        "distribution": "not_cleared_for_redistribution"
+      },
+      "notes": "OpenVPN config generator on the official site produces per-location files; authentication uses the IVPN account ID, case-sensitive, with any non-blank password."
+    },
+    {
+      "id": "windscribe",
+      "name": "Windscribe",
+      "website": "https://windscribe.com",
+      "credential_type": "service_credentials",
+      "ovpn": {
+        "availability": "account_generator",
+        "source_kind": "account_generator",
+        "source": "https://windscribe.com/myaccount/config-generator",
+        "distribution": "account_scoped_not_redistributable"
+      },
+      "notes": "Per-location .ovpn files and separate OpenVPN credentials from the account Config Generator; config download requires a paid plan."
+    },
+    {
+      "id": "airvpn",
+      "name": "AirVPN",
+      "website": "https://airvpn.org",
+      "credential_type": "username_password",
+      "ovpn": {
+        "availability": "account_generator",
+        "source_kind": "account_generator",
+        "source": "https://airvpn.org/generator/",
+        "distribution": "account_scoped_not_redistributable"
+      },
+      "notes": "OpenVPN configs generated in the client area Config Generator; servers run OpenVPN 2.7 with DCO, AEAD ciphers only, OpenVPN 2.3 no longer supported; WireGuard also fully supported."
+    },
+    {
+      "id": "mullvad",
+      "name": "Mullvad",
+      "website": "https://mullvad.net",
+      "credential_type": "account_number",
+      "ovpn": {
+        "availability": "retired",
+        "source_kind": "none",
+        "source": "",
+        "distribution": "not_applicable"
+      },
+      "notes": "OpenVPN retired: removed from the app in version 2025.14 in December 2025 and OpenVPN servers shut down by 2026-01-15; WireGuard only. Account-number authentication."
+    }
+  ]
+}

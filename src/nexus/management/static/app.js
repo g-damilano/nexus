@@ -7,6 +7,7 @@ let settingsReturnMode = "control";
 let providerProjection = null;
 let providerViewEpoch = 0;
 let providerFetchEpoch = 0;
+let providerCatalogFetchEpoch = 0;
 const providerPending = new Set();
 const providerUncertain = new Set();
 // Rows abandoned by an explicit switch while an operation was still in flight:
@@ -292,6 +293,8 @@ function signedOut(reason = "expired") {
   providersViewActive = false;
   $("providers").hidden = true;
   $("provider-list").replaceChildren();
+  $("provider-catalog-list").replaceChildren();
+  $("provider-catalog-status").textContent = "";
   $("provider-select").value = "";
   providerSelectedId = "";
   $("provider-credentials-form").reset();
@@ -1066,6 +1069,7 @@ function openProviders() {
   showMode("control");
   providerViewEpoch++;
   loadProviderSetup();
+  loadProviderCatalog();
   $("providers-title").focus();
 }
 function closeProviderView() {
@@ -1084,6 +1088,70 @@ function closeProviderView() {
   // revision; a conflict or failure is a visible unconfirmed hold on that
   // provider only — never retried, never blocking unrelated providers.
   if (capability) cancelProviderDraft(row, capability);
+}
+// Provider catalog slice 1: informational-only VPN services list. One
+// authenticated GET when the providers view opens; no action buttons, no
+// mutations, no HTML injection. Epoch/session fences mirror loadProviderSetup,
+// on a dedicated fetch epoch so the catalog read never cancels or is
+// cancelled by the provider-setup projection read.
+const providerCatalogCredentialLabels = {
+  username_password: "Username and password",
+  service_credentials: "Service credentials",
+  account_id: "Account ID",
+  account_number: "Account number"
+};
+const providerCatalogAvailabilityLabels = {
+  official_download: "OpenVPN files via official download",
+  official_generator: "OpenVPN files via official generator",
+  account_portal: "OpenVPN files via account portal",
+  account_generator: "OpenVPN files via account config generator",
+  retired: "OpenVPN retired by the provider"
+};
+function providerCatalogLabel(map, key) {
+  return Object.prototype.hasOwnProperty.call(map, key) ? map[key] : "Not listed";
+}
+async function loadProviderCatalog() {
+  const view = providerViewEpoch, request = ++providerCatalogFetchEpoch, capability = session;
+  try {
+    const value = await api("/api/provider-catalog");
+    if (view !== providerViewEpoch || request !== providerCatalogFetchEpoch || capability !== session) return;
+    if (!Array.isArray(value.services) || typeof value.catalog_version !== "string") throw new Error("Catalog evidence is unavailable.");
+    renderProviderCatalog(value);
+  } catch (_) {
+    // Same ownership fence as the success path: a superseded request never
+    // replaces newer catalog evidence, and an older session's failure never
+    // touches a newer session. Informational only — nothing is retried.
+    if (view !== providerViewEpoch || request !== providerCatalogFetchEpoch || capability !== session) return;
+    $("provider-catalog-list").replaceChildren();
+    $("provider-catalog-status").textContent = "VPN service catalog unavailable. Nothing was retried.";
+  }
+}
+function renderProviderCatalog(value) {
+  const status = $("provider-catalog-status"), list = $("provider-catalog-list");
+  list.replaceChildren();
+  status.textContent = `Catalog ${value.catalog_version} — informational metadata bundled with this build.`;
+  for (const row of value.services) {
+    const wrap = element("div", undefined, "nx-stack nx-tight");
+    wrap.append(element("strong", row.name));
+    const facts = element("p", undefined, "nx-muted nx-tight");
+    facts.append(document.createTextNode(providerCatalogLabel(providerCatalogCredentialLabels, row.credential_type)
+      + " · " + providerCatalogLabel(providerCatalogAvailabilityLabels, row.ovpn.availability)));
+    // The official source renders as a link only for a non-empty https URL;
+    // the reader already validated this, the UI re-checks defensively.
+    const source = row.ovpn.source;
+    if (typeof source === "string" && source.startsWith("https://") && source.length > "https://".length) {
+      facts.append(document.createTextNode(" · Official source: "));
+      const link = document.createElement("a");
+      link.href = source;
+      link.textContent = source;
+      link.rel = "noopener noreferrer";
+      link.target = "_blank";
+      facts.append(link);
+    }
+    wrap.append(facts);
+    wrap.append(element("p", row.notes, "nx-muted nx-tight"));
+    list.append(wrap);
+  }
 }
 function renderProviderList() {
   const list = $("provider-list");

@@ -35,6 +35,7 @@ from .history_recovery import HistoryRecovery
 from .events import EventRequestError, ManagementEvents, safe_service
 from .provider_setup import ProviderSetup, ProviderSetupError
 from nexus.providers.library import ProviderLibrary, ProviderLibraryError
+from nexus.providers.catalog import CatalogError, catalog as load_provider_catalog
 
 
 COOKIE = "nexus_management_session"
@@ -43,6 +44,9 @@ SESSION_SECONDS = 8 * 60 * 60
 MAX_PROFILE_BASE64 = 4 * ((MAX_PROFILE_BYTES + 2) // 3)
 MAX_PROFILE_REQUEST = MAX_PROFILE_BASE64 + 8 * 1024
 STATIC = Path(__file__).with_name("static")
+# Provider catalog slice 1: the bundled metadata-only ledger ships inside the
+# packaged source tree; tests patch this constant to exercise the 503 path.
+PROVIDER_CATALOG_ROOT = Path(__file__).resolve().parents[1] / "providers"
 ASSETS = {
     "app.js": "text/javascript",
     "style.css": "text/css",
@@ -958,6 +962,11 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
         except ProviderLibraryError:
             response = web.json_response({"error": "Provider library unavailable.",
                                          "reason": "provider_library_unavailable"}, status=503)
+        except CatalogError:
+            # CatalogError subclasses ValueError, so this must precede the
+            # generic 400 clause below; fixed nonsecret reason only.
+            response = web.json_response({"error": "Provider catalog unavailable.",
+                                         "reason": "provider_catalog_unavailable"}, status=503)
         except IdentityConflict as exc:
             response = web.json_response({"error": str(exc), "reason": "service_identity_changed"}, status=409)
         except RevisionConflict as exc:
@@ -1274,6 +1283,16 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
         if not isinstance(version, str):
             raise ProviderLibraryError("collection_unavailable_or_changed")
         return web.json_response({"providers": rows, "library_version": version})
+
+    async def provider_catalog(request):
+        """Authenticated read seam: metadata-only service ledger.
+
+        Bundled catalog.json only — no network, no .ovpn bytes. CatalogError
+        propagates to the protect middleware, which maps it to the fixed 503
+        provider_catalog_unavailable response.
+        """
+        value = load_provider_catalog(PROVIDER_CATALOG_ROOT)
+        return web.json_response({"services": value["services"], "catalog_version": value["catalog_version"]})
 
     async def inventory(request):
         return web.json_response({"endpoints": manager.inventory(), "live_verification": "not_run"})
@@ -1886,6 +1905,7 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
     app.router.add_get("/api/provider-setup", provider_setup)
     app.router.add_post("/api/provider-setup", provider_setup)
     app.router.add_get("/api/provider-library", provider_library)
+    app.router.add_get("/api/provider-catalog", provider_catalog)
     app.router.add_get("/api/status", service_status)
     app.router.add_get("/api/runtime-logs", runtime_logs)
     app.router.add_get("/api/runtime-logs/export", runtime_logs)

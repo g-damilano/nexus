@@ -115,6 +115,12 @@
           <p id="provider-result" class="nx-note" role="status" aria-live="polite" hidden></p>
           <p class="nx-muted">Use your provider's VPN/service credentials, which may differ from its website login. Saved credentials are encrypted for this installation and reused for the profiles you select.</p>
           <details><summary>About provider libraries</summary><p class="nx-muted nx-tight">Catalogue library counts and per-row profile counts are catalogue facts about offered libraries, not connectivity. Sample verification covers one approved sample endpoint, not every endpoint. Staged credentials are a session draft for this setup session, not a persistent provider account.</p></details>
+          <section id="provider-catalog" class="nx-stack" aria-labelledby="provider-catalog-title">
+            <h3 id="provider-catalog-title">VPN services</h3>
+            <p id="provider-catalog-status" class="nx-note" role="status">Loading VPN service catalog…</p>
+            <div id="provider-catalog-list" class="nx-stack" aria-label="VPN service catalog"></div>
+            <p class="nx-muted">Metadata only: official-source pointers and honest distribution status for well-known VPN services. No configuration files are bundled here, and redistribution stays subject to each provider's own terms.</p>
+          </section>
         </section>
         <section id="editor" class="nx-panel nx-form nx-stack nx-v10-service-editor" aria-labelledby="editor-title" hidden>
           <div><button id="editor-back" class="nx-btn nx-btn-quiet" type="button">Back to Control</button></div>
