@@ -215,8 +215,8 @@ def test_review_default_keeps_loopback_application_without_gateway(monkeypatch, 
     run = Mock()
     monkeypatch.setattr(transport, "serve", serve)
     monkeypatch.setattr(bootstrap, "instance_lock", lambda _: nullcontext())
-    monkeypatch.setattr(bootstrap, "prepare_state", lambda _: object())
-    monkeypatch.setattr(server, "create_app", lambda state, port: app)
+    monkeypatch.setattr(bootstrap, "prepare_state", lambda _: SimpleNamespace(identity_path=tmp_path / "instance-identity", key_path=tmp_path / "instance-key"))
+    monkeypatch.setattr(server, "create_app", lambda state, port, control_factory=None: app)
     monkeypatch.setattr(web, "run_app", run)
     assert bootstrap.main(["--state-dir", str(tmp_path), "--port", "9123"]) == 0
     assert run.call_args.args == (app,)
