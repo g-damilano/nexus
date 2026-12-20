@@ -1,5 +1,6 @@
-"""Provider HTTP transport wiring slice 3: authenticated server seam, consent
-UI source contract, mirror equality, purity and frozen-block custody.
+"""Provider HTTP transport wiring slice 3 (per-provider URL mapping slice 4):
+authenticated server seam, consent UI source contract, mirror equality,
+purity and frozen-block custody.
 
 Fully mocked and offline: the no-socket Requests harness drives the real
 middleware over real request bytes; the transport session factory is never
@@ -165,7 +166,7 @@ def test_status_initial_state_is_empty_read_only_and_stable(tmp_path):
         second = await browser.request("GET", STATUS_PATH)
         assert second.text == first.text
         assert first.headers["Cache-Control"] == "no-store"
-        assert browser.manager.provider_transport is None
+        assert browser.manager.provider_transports == {}
         assert browser.manager.provider_transport_consent is None
     asyncio.run(scenario())
     assert browser.manager.state.config_path.read_bytes() == before
@@ -255,7 +256,7 @@ def test_consent_rejections_are_fixed_and_record_nothing(tmp_path, body, reason)
             "error": "Provider transport consent rejected.", "reason": reason,
         }
         fetch.assert_not_called()
-        assert browser.manager.provider_transport is None
+        assert browser.manager.provider_transports == {}
         assert browser.manager.provider_transport_consent is None
         status = await browser.request("GET", STATUS_PATH)
         assert json.loads(status.text)["consent"] is None
@@ -287,9 +288,12 @@ def test_consent_success_constructs_stores_and_returns_sanitized_state(tmp_path)
         }
         # No URL, credential, password material or body echo in the response.
         assert "https://" not in response.text and "source" not in response.text
-        # The transport was constructed and stored in memory for this process.
-        transport = browser.manager.provider_transport
-        assert type(transport) is HttpProviderTransport
+        # One transport per allowed provider was constructed and stored in
+        # memory for this process, keyed by exactly the allowed ids.
+        transports = browser.manager.provider_transports
+        assert set(transports) == {"pia", "protonvpn", "nordvpn", "ivpn",
+                                   "windscribe", "airvpn"}
+        assert all(type(t) is HttpProviderTransport for t in transports.values())
         consent = browser.manager.provider_transport_consent
         assert type(consent) is OperatorConsentV1
         assert consent.operator_confirmed is True
@@ -300,6 +304,41 @@ def test_consent_success_constructs_stores_and_returns_sanitized_state(tmp_path)
     asyncio.run(scenario())
     assert browser.manager.state.config_path.read_bytes() == before_config
     assert CATALOG_JSON.read_bytes() == before_catalog
+
+
+def test_consent_maps_each_provider_to_its_own_catalog_source_url(tmp_path):
+    """Slice 4: one transport per allowed provider, each bound to its OWN
+    catalog ``ovpn.source`` URL (slice 3 used a single placeholder URL for
+    all providers). The URLs are the catalog's official page/directory
+    pointers, not verified direct artifact endpoints. No fetch authority is
+    created or exercised by the mapping."""
+    browser = TransportRequests(_configured(tmp_path))
+    catalog = json.loads(CATALOG_JSON.read_text(encoding="utf-8"))
+    expected = {row["id"]: row["ovpn"]["source"] for row in catalog["services"]}
+    allowed = ["pia", "protonvpn", "nordvpn", "ivpn", "windscribe", "airvpn"]
+
+    async def scenario():
+        await browser.login()
+        with patch.object(HttpProviderTransport, "_fetch") as fetch:
+            response = await browser.request(
+                "POST", CONSENT_PATH,
+                {"operator_confirmed": True, "allowed_provider_ids": allowed})
+        assert response.status == 200
+        transports = browser.manager.provider_transports
+        # Exactly one transport per allowed provider, keyed by provider id.
+        assert set(transports) == set(allowed)
+        for pid, transport in transports.items():
+            # Each transport carries its OWN provider's catalog source URL
+            # as both sample and release URL (unchanged slice-2 interface).
+            assert transport._sample_url == expected[pid]
+            assert transport._release_url == expected[pid]
+        # The per-provider mapping gives six distinct URLs here (no shared
+        # placeholder); mullvad is absent because its source is unusable.
+        assert len({transport._sample_url for transport in transports.values()}) \
+            == len(allowed)
+        # No fetch authority is created or exercised by the mapping.
+        fetch.assert_not_called()
+    asyncio.run(scenario())
 
 
 def test_consent_is_process_local_and_replaced_by_a_new_record(tmp_path):
@@ -319,11 +358,18 @@ def test_consent_is_process_local_and_replaced_by_a_new_record(tmp_path):
         payload = json.loads(status.text)
         assert payload["consent"]["allowed_provider_ids"] == ["ivpn"]
         assert browser.manager.provider_transport_consent.allowed_provider_ids == ("ivpn",)
+        # The second consent replaces the WHOLE per-provider transport dict:
+        # the old provider's key is gone, only the new allowed provider remains.
+        assert set(browser.manager.provider_transports) == {"ivpn"}
+        assert "pia" not in browser.manager.provider_transports
         # A fresh process (new app) records nothing: state is per-process.
         fresh = TransportRequests(_configured(tmp_path / "fresh"))
         await fresh.login()
         empty = await fresh.request("GET", STATUS_PATH)
         assert json.loads(empty.text)["consent"] is None
+        # A fresh process also starts with an empty per-provider transport dict.
+        assert fresh.manager.provider_transports == {}
+        assert fresh.manager.provider_transport_consent is None
     asyncio.run(scenario())
 
 
@@ -341,7 +387,7 @@ def test_consent_route_without_catalog_is_fixed_503(tmp_path, monkeypatch):
             "error": "Provider catalog unavailable.",
             "reason": "provider_catalog_unavailable",
         }
-        assert browser.manager.provider_transport is None
+        assert browser.manager.provider_transports == {}
     asyncio.run(scenario())
 
 

@@ -687,12 +687,13 @@ class Management:
         self.login_failures = 0
         self.login_blocked_until = 0.0
         self.events = ManagementEvents()
-        # Provider HTTP transport seam (slice 3): in-memory, per-process only.
-        # Records operator consent and the constructed transport; nothing is
-        # fetched automatically, no fetch is enabled by this record, and a
-        # process restart returns both to None (no persistence, no disk write).
+        # Provider HTTP transport seam (slice 3; per-provider URL mapping
+        # slice 4): in-memory, per-process only. Records operator consent and
+        # one transport per allowed provider; nothing is fetched automatically,
+        # no fetch is enabled by this record, and a process restart returns
+        # both to their empty initial state (no persistence, no disk write).
         self.provider_transport_consent = None
-        self.provider_transport = None
+        self.provider_transports = {}
 
     def event_service(self, value, snapshot=None):
         """Only a canonical authorized identity, never a requested-name fallback."""
@@ -1391,11 +1392,13 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
         """Authenticated + CSRF consent record for the provider HTTP seam.
 
         Strict fixed-reason validation against the bundled catalog. On success
-        constructs HttpProviderTransport with the real aiohttp session factory
+        constructs one HttpProviderTransport per allowed provider, each bound
+        to its own catalog source URL, with the real aiohttp session factory
         (the factory is never called here — no fetch is performed or enabled)
-        and stores consent plus transport in memory for this process only.
-        Nothing is persisted. Refusals are fixed nonsecret ConsentError
-        reasons mapped to 400 by protect; a missing catalog is the fixed 503.
+        and stores consent plus the per-provider transports in memory for this
+        process only. Nothing is persisted. Refusals are fixed nonsecret
+        ConsentError reasons mapped to 400 by protect; a missing catalog is
+        the fixed 503.
         """
         body = await _json(request, strict_constants=True)
         if set(body) != {"operator_confirmed", "allowed_provider_ids"}:
@@ -1417,18 +1420,23 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
             if not source or not _consent_source_usable(source):
                 raise ConsentError("provider_source_unavailable")
         consent = OperatorConsentV1(True, tuple(ids))
-        # Placeholder artifact URLs (slice 3): the bundled catalog exposes
-        # source directory/page URLs only, not artifact endpoints. The first
-        # allowed provider's catalog source URL stands in for both sample and
-        # release URLs so construction passes the exact-host allowlist gate.
-        # Per-provider URL mapping is a follow-on slice; no fetch is enabled
-        # or performed before then.
-        placeholder = rows[ids[0]]["ovpn"]["source"]
-        transport = HttpProviderTransport(
-            consent=consent, catalog_root=PROVIDER_CATALOG_ROOT,
-            sample_url=placeholder, release_url=placeholder)
+        # Per-provider artifact URL mapping (slice 4): one transport per
+        # allowed provider, each bound to its OWN catalog source URL (the
+        # loop above already refused any id whose source is empty or unusable).
+        # Honest disclosure: these catalog ovpn.source values are official
+        # page/directory pointers from the bundled catalog, NOT verified
+        # direct artifact endpoints; direct-artifact verification is a
+        # follow-on. This mapping replaces slice 3's single-placeholder
+        # stand-in. Fetch remains disabled (fetch_enabled stays False), the
+        # session factory is never called here, and nothing is persisted.
+        manager.provider_transports = {
+            pid: HttpProviderTransport(
+                consent=consent, catalog_root=PROVIDER_CATALOG_ROOT,
+                sample_url=rows[pid]["ovpn"]["source"],
+                release_url=rows[pid]["ovpn"]["source"])
+            for pid in ids
+        }
         manager.provider_transport_consent = consent
-        manager.provider_transport = transport
         return web.json_response({
             "ok": True,
             "allowed_provider_ids": list(consent.allowed_provider_ids),
