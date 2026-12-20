@@ -129,6 +129,15 @@
               <div class="nx-row"><button id="provider-transport-record" class="nx-btn" type="button" disabled>Record consent</button></div>
               <p id="provider-transport-result" class="nx-note" role="status" aria-live="polite" hidden></p>
             </section>
+            <section id="provider-custom-injection" class="nx-stack" aria-labelledby="provider-custom-injection-title">
+              <h4 id="provider-custom-injection-title">Custom profile pre-qualification</h4>
+              <p class="nx-muted">Choose one VPN service, then select a local OpenVPN profile file to pre-qualify it against the bundled catalog entry for that service. The file is read into this browser's memory only and sent once to this installation for a static check; it is never uploaded to the provider, written to disk by this build, or retained afterwards. The result is informational: it installs nothing, enables no retrieval and starts nothing.</p>
+              <div class="nx-field"><label for="provider-custom-injection-service">VPN service</label><select id="provider-custom-injection-service" class="nx-input" aria-label="VPN service" disabled></select></div>
+              <p id="provider-custom-injection-credential" class="nx-muted"></p>
+              <div class="nx-field"><label for="provider-custom-injection-file">VPN profile (.ovpn)</label><input id="provider-custom-injection-file" class="nx-input" type="file" accept=".ovpn" disabled></div>
+              <div class="nx-row"><button id="provider-custom-injection-submit" class="nx-btn" type="button" disabled>Pre-qualify profile</button></div>
+              <p id="provider-custom-injection-result" class="nx-note" role="status" aria-live="polite" hidden></p>
+            </section>
           </section>
         </section>
         <section id="editor" class="nx-panel nx-form nx-stack nx-v10-service-editor" aria-labelledby="editor-title" hidden>

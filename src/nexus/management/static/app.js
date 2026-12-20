@@ -14,6 +14,13 @@ let providerCatalogFetchEpoch = 0;
 let providerTransportFetchEpoch = 0;
 let providerTransportPending = false;
 let providerTransportServices = null;
+// Provider custom injection slice 7: in-memory pre-qualification sub-panel
+// state. The catalog load populates the service select; the chosen .ovpn is
+// read with FileReader into memory as base64 and POSTed exactly once to the
+// existing qualification route. Pending fence guards the one POST; nothing is
+// stored, and the state is session-bound (cleared on sign-out).
+let providerCustomInjectionServices = null;
+let providerCustomInjectionPending = false;
 const providerPending = new Set();
 const providerUncertain = new Set();
 // Rows abandoned by an explicit switch while an operation was still in flight:
@@ -309,6 +316,16 @@ function signedOut(reason = "expired") {
   $("provider-transport-result").textContent = "";
   $("provider-transport-result").hidden = true;
   $("provider-transport-record").disabled = true;
+  providerCustomInjectionServices = null;
+  providerCustomInjectionPending = false;
+  $("provider-custom-injection-service").replaceChildren();
+  $("provider-custom-injection-service").disabled = true;
+  $("provider-custom-injection-credential").textContent = "";
+  $("provider-custom-injection-file").value = "";
+  $("provider-custom-injection-file").disabled = true;
+  $("provider-custom-injection-submit").disabled = true;
+  $("provider-custom-injection-result").textContent = "";
+  $("provider-custom-injection-result").hidden = true;
   $("provider-select").value = "";
   providerSelectedId = "";
   $("provider-credentials-form").reset();
@@ -1086,7 +1103,7 @@ function openProviders() {
   // Consent sub-panel (slice 3): reads its state after the catalog load so the
   // checkbox rows can reuse the catalog's service identities; both reads stay
   // fenced on their own epochs and the consent GET alone drives the status.
-  loadProviderCatalog().then((services) => loadProviderTransportConsent(services));
+  loadProviderCatalog().then((services) => { loadProviderTransportConsent(services); initProviderCustomInjection(services); });
   $("providers-title").focus();
 }
 function closeProviderView() {
@@ -1273,6 +1290,164 @@ async function recordProviderTransportConsent() {
   }
 }
 $("provider-transport-record").addEventListener("click", recordProviderTransportConsent);
+// Provider custom injection slice 7: in-memory pre-qualification sub-panel.
+// The catalog load populates the service select (catalog identities only;
+// credential-type labels reused from the catalog renderer); a chosen .ovpn
+// file is read with FileReader into memory as base64 with the data-URL prefix
+// stripped, the 128 KiB limit is checked client-side before any request, and
+// the profile is POSTed exactly once to the existing qualification route.
+// The response is the fixed 8-field projection rendered as honest text: no
+// profile bytes, inline content or credentials are ever echoed, stored,
+// re-read or sent anywhere else, and this sub-panel persists nothing.
+const providerCustomInjectionReasons = {
+  profile_too_large: "The profile is larger than the 128 KiB limit; it was not checked.",
+  unsupported_encoding: "The profile uses a character encoding this build does not support; it was not pre-qualified.",
+  unsupported_control_character: "The profile contains a control character this build does not support; it was not pre-qualified.",
+  unsupported_directive_encoding: "The profile contains a directive encoding this build does not support; it was not pre-qualified.",
+  unsupported_escape_syntax: "The profile uses an escape syntax this build does not support; it was not pre-qualified.",
+  unsupported_quoting: "The profile uses quoting this build does not support; it was not pre-qualified.",
+  unsafe_directive: "The profile contains a directive this build treats as unsafe; it was not pre-qualified.",
+  unsupported_arguments: "The profile contains directive arguments this build does not support; it was not pre-qualified.",
+  unsupported_device: "The profile requests a device type this build does not support; it was not pre-qualified.",
+  unsupported_protocol: "The profile requests a protocol this build does not support; it was not pre-qualified.",
+  unsupported_remote: "The profile's remote directive is not in a form this build supports; it was not pre-qualified.",
+  unsupported_dependency_syntax: "The profile uses a dependency syntax this build does not support; it was not pre-qualified.",
+  duplicate_credential_directive: "The profile contains a duplicate credential directive; it was not pre-qualified.",
+  empty_inline_block: "The profile contains an empty inline block; it was not pre-qualified.",
+  unsupported_inline_syntax: "The profile uses an inline-block syntax this build does not support; it was not pre-qualified.",
+  unterminated_inline_block: "The profile contains an unterminated inline block; it was not pre-qualified.",
+  unsupported_directive: "The profile contains a directive this build does not support; it was not pre-qualified.",
+  required_client_directive_missing: "The profile is missing a directive this build requires for client profiles; it was not pre-qualified.",
+  certificate_key_pair_incomplete: "The profile's certificate and key directives are incomplete; it was not pre-qualified.",
+  inline_credential_unsupported: "The profile carries an inline credential block this build does not support; it was not pre-qualified.",
+  credential_type_mismatch: "The profile's credential requirement does not match this service's account type. Nothing was installed.",
+  unknown_provider: "The selected service is not in the bundled catalog. Nothing was checked.",
+  invalid_base64: "The profile could not be read as base64. Nothing was checked.",
+  invalid_request_body: "The pre-qualification request was invalid. Nothing was checked.",
+  invalid_custom_injection_fields: "The pre-qualification request fields were invalid. Nothing was checked.",
+  content_encoding_not_supported: "Content encoding is not supported for this request. Nothing was checked.",
+  provider_catalog_unavailable: "The provider catalog is unavailable. Nothing was checked."
+};
+function providerCustomInjectionReasonText(error) {
+  return Object.prototype.hasOwnProperty.call(providerCustomInjectionReasons, error.reason)
+    ? providerCustomInjectionReasons[error.reason]
+    : "The profile was not pre-qualified.";
+}
+function providerCustomInjectionReady() {
+  return Array.isArray(providerCustomInjectionServices) && providerCustomInjectionServices.length > 0
+    && $("provider-custom-injection-service").value !== ""
+    && $("provider-custom-injection-file").files.length > 0;
+}
+function providerCustomInjectionState() {
+  $("provider-custom-injection-submit").disabled = busy || providerCustomInjectionPending || !session
+    || initialisationMode || !providerCustomInjectionReady();
+}
+function initProviderCustomInjection(services) {
+  providerCustomInjectionServices = Array.isArray(services) ? services : null;
+  const select = $("provider-custom-injection-service");
+  const result = $("provider-custom-injection-result");
+  select.replaceChildren();
+  result.textContent = "";
+  result.hidden = true;
+  providerCustomInjectionPending = false;
+  if (providerCustomInjectionServices === null) {
+    // Truthful unavailable state: the catalog read failed, so no service can
+    // be chosen and no profile is ever sent. Nothing is retried.
+    select.disabled = true;
+    $("provider-custom-injection-credential").textContent =
+      "VPN service catalog unavailable — pre-qualification unavailable. Nothing was retried.";
+    $("provider-custom-injection-file").disabled = true;
+    providerCustomInjectionState();
+    return;
+  }
+  for (const row of providerCustomInjectionServices) {
+    const option = document.createElement("option");
+    option.value = row.id;
+    option.textContent = row.name;
+    select.append(option);
+  }
+  select.disabled = false;
+  $("provider-custom-injection-file").disabled = false;
+  providerCustomInjectionCredentialHint();
+  providerCustomInjectionState();
+}
+function providerCustomInjectionCredentialHint() {
+  const row = providerCustomInjectionServices?.find(
+    (entry) => entry.id === $("provider-custom-injection-service").value);
+  $("provider-custom-injection-credential").textContent = row
+    ? "Credential type for this service: "
+      + providerCatalogLabel(providerCatalogCredentialLabels, row.credential_type) + "."
+    : "";
+}
+async function submitProviderCustomInjection() {
+  if (busy || !session || initialisationMode || providerCustomInjectionPending) return;
+  const file = $("provider-custom-injection-file").files[0];
+  const providerId = $("provider-custom-injection-service").value;
+  if (!file || !providerId) return;
+  const result = $("provider-custom-injection-result");
+  result.textContent = "";
+  result.hidden = true;
+  if (file.size > 131072) {
+    // Client-side pre-check of the same fixed limit the route enforces: the
+    // oversized file is never read and never sent.
+    result.textContent = "File is larger than the 128 KiB limit; it was not checked.";
+    result.hidden = false;
+    return;
+  }
+  providerCustomInjectionPending = true;
+  $("provider-custom-injection-submit").disabled = true;
+  const capability = session;
+  try {
+    const encoded = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result).replace(/^data:[^;]*;base64,/, ""));
+      reader.onerror = () => reject(new Error("The profile file could not be read."));
+      reader.readAsDataURL(file);
+    });
+    if (capability !== session) return;  // a sign-out supersedes this read.
+    const value = await api("/api/provider-custom-injection", "POST",
+      {provider_id: providerId, profile: encoded});
+    if (capability !== session) return;
+    if (value === null || typeof value !== "object" || Array.isArray(value)
+        || typeof value.provider_id !== "string" || typeof value.catalog_version !== "string"
+        || typeof value.sha256 !== "string" || typeof value.static_valid !== "boolean"
+        || typeof value.credential_requirement !== "string"
+        || typeof value.credential_type !== "string"
+        || typeof value.credential_type_match !== "boolean"
+        || !(value.reason === null || typeof value.reason === "string")) {
+      throw new Error("Qualification evidence is unavailable.");
+    }
+    const row = providerCustomInjectionServices?.find((entry) => entry.id === value.provider_id);
+    const name = row ? row.name : value.provider_id;
+    if (value.static_valid === true && value.credential_type_match === true && value.reason === null) {
+      result.textContent = "Pre-qualified: the profile passed the static check for " + name
+        + " and its credential requirement matches this service's account type. "
+        + "Nothing was installed, stored or sent to the provider.";
+    } else if (value.static_valid === true && value.reason === "credential_type_mismatch") {
+      result.textContent = "The profile passed the static check, but its credential requirement "
+        + "does not match this service's account type. Nothing was installed or stored.";
+    } else {
+      result.textContent = providerCustomInjectionReasonText(
+        {reason: typeof value.reason === "string" ? value.reason : ""});
+    }
+    result.hidden = false;
+    providerCustomInjectionPending = false;
+    providerCustomInjectionState();
+  } catch (error) {
+    if (error.status === 401) return;  // the session fence signs out; nothing to report here.
+    if (capability !== session) return;
+    result.textContent = providerCustomInjectionReasonText(error);
+    result.hidden = false;
+    providerCustomInjectionPending = false;
+    providerCustomInjectionState();
+  }
+}
+$("provider-custom-injection-file").addEventListener("change", providerCustomInjectionState);
+$("provider-custom-injection-service").addEventListener("change", () => {
+  providerCustomInjectionCredentialHint();
+  providerCustomInjectionState();
+});
+$("provider-custom-injection-submit").addEventListener("click", submitProviderCustomInjection);
 function renderProviderList() {
   const list = $("provider-list");
   // Capture keyboard focus before rebuild (workspace F2 pattern): if focus is
