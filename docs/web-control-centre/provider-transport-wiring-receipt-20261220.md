@@ -166,7 +166,7 @@ caps (`PROFILE_LIMIT` 131072, `ARCHIVE_LIMIT` 33554432).
 - Visual/accessibility qualification of the new sub-panel (rendered replay,
   keyboard, zoom, contrast, responsive) is **not** part of this slice; the
   static contracts and existing visual-contract population pass.
-- No commit, no push, no live-server contact, no stash or log files touched.
+- No push, no live-server contact, no stash or log files touched. (At slice authoring the tree was uncommitted; the slice landed in the two exact-path commits recorded in the header.)
 - **Pre-existing, not this slice:** src/nexus/management/service_control.py and nexus/management/service_control.py diverge at HEAD (src last touched ceca603f, mirror cff45d81; 21 insertions/116 deletions; both sides clean at HEAD). Mirror-equality violation predates this slice; recorded for a separate bounded slice, not fixed here.
 
 ## Follow-ons
