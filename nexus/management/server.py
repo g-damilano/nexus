@@ -38,6 +38,10 @@ from .provider_setup import ProviderSetup, ProviderSetupError
 from nexus.providers.library import ProviderLibrary, ProviderLibraryError
 from nexus.providers.catalog import CatalogError, catalog as load_provider_catalog
 from nexus.providers.acquisition import ARCHIVE_LIMIT, PROFILE_LIMIT
+from nexus.providers.custom_injection import (
+    PROFILE_LIMIT as CUSTOM_INJECTION_PROFILE_LIMIT,
+    qualify_custom_profile as _qualify_custom_profile,
+)
 from nexus.providers.http_transport import (
     HttpProviderTransport, OperatorConsentV1, _allowed_hosts_from_catalog,
 )
@@ -48,6 +52,10 @@ SESSION_HEADER = "X-Nexus-Session"
 SESSION_SECONDS = 8 * 60 * 60
 MAX_PROFILE_BASE64 = 4 * ((MAX_PROFILE_BYTES + 2) // 3)
 MAX_PROFILE_REQUEST = MAX_PROFILE_BASE64 + 8 * 1024
+# Catalog-aware custom injection slice: bounded request cap for the base64
+# profile body, mirroring the upload-profile derivation (4 * ceil(limit/3)
+# base64 characters plus 8 KiB of JSON envelope).
+MAX_CUSTOM_INJECTION_REQUEST = 4 * ((CUSTOM_INJECTION_PROFILE_LIMIT + 2) // 3) + 8 * 1024
 STATIC = Path(__file__).with_name("static")
 # Provider catalog slice 1: the bundled metadata-only ledger ships inside the
 # packaged source tree; tests patch this constant to exercise the 503 path.
@@ -1357,6 +1365,60 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
         value = load_provider_catalog(PROVIDER_CATALOG_ROOT)
         return web.json_response({"services": value["services"], "catalog_version": value["catalog_version"]})
 
+    async def provider_custom_injection(request):
+        """Authenticated + CSRF static pre-qualification of an operator .ovpn.
+
+        Memory-only: the base64 profile is decoded, statically qualified
+        against the bundled catalog entry and returned as a fixed metadata
+        projection (digest, verdict, credential requirement/match, fixed
+        reason). Nothing is persisted, transported or fetched; the response
+        never echoes profile bytes, inline content or credentials. Refusals
+        are fixed nonsecret reasons mapped to 400 by protect; a missing or
+        changed catalog is the fixed 503 via CatalogError. This handler is
+        deliberately placed outside the provider-transport consent region:
+        the slice-3 purity scan over that region owns the consent handlers,
+        and this route's no-echo contract is enforced by its own tests.
+        """
+        if request.headers.get("Content-Encoding", "identity").strip().lower() != "identity":
+            raise ConsentError("content_encoding_not_supported")
+        try:
+            body = await _json(request.clone(client_max_size=MAX_CUSTOM_INJECTION_REQUEST),
+                               strict_constants=True)
+        except web.HTTPRequestEntityTooLarge:
+            raise ConsentError("profile_too_large") from None
+        except (web.HTTPBadRequest, web.HTTPUnsupportedMediaType):
+            raise ConsentError("invalid_request_body") from None
+        if set(body) != {"provider_id", "profile"}:
+            raise ConsentError("invalid_custom_injection_fields")
+        provider_id = body["provider_id"]
+        encoded = body["profile"]
+        if type(provider_id) is not str or not provider_id or type(encoded) is not str:
+            raise ConsentError("invalid_custom_injection_fields")
+        value = load_provider_catalog(PROVIDER_CATALOG_ROOT)
+        rows = {row["id"]: row for row in value["services"]}
+        entry = rows.get(provider_id)
+        if entry is None:
+            raise ConsentError("unknown_provider")
+        try:
+            # validate=True rejects padding/whitespace/invalid characters;
+            # binascii.Error subclasses ValueError.
+            content = base64.b64decode(encoded, validate=True)
+        except (ValueError, binascii.Error):
+            raise ConsentError("invalid_base64") from None
+        if len(content) > CUSTOM_INJECTION_PROFILE_LIMIT:
+            raise ConsentError("profile_too_large")
+        qualification = _qualify_custom_profile(entry, content)
+        return web.json_response({
+            "provider_id": qualification.provider_id,
+            "catalog_version": value["catalog_version"],
+            "sha256": qualification.sha256,
+            "static_valid": qualification.static_valid,
+            "credential_requirement": qualification.credential_requirement,
+            "credential_type": qualification.credential_type,
+            "credential_type_match": qualification.credential_type_match,
+            "reason": qualification.reason,
+        })
+
     async def provider_transport(request):
         """Authenticated read seam: provider transport wiring state (slice 3).
 
@@ -2058,6 +2120,7 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
     app.router.add_get("/api/provider-catalog", provider_catalog)
     app.router.add_get("/api/provider-transport", provider_transport)
     app.router.add_post("/api/provider-transport/consent", provider_transport_consent)
+    app.router.add_post("/api/provider-custom-injection", provider_custom_injection)
     app.router.add_get("/api/status", service_status)
     app.router.add_get("/api/runtime-logs", runtime_logs)
     app.router.add_get("/api/runtime-logs/export", runtime_logs)
