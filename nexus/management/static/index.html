@@ -120,6 +120,15 @@
             <p id="provider-catalog-status" class="nx-note" role="status">Loading VPN service catalog…</p>
             <div id="provider-catalog-list" class="nx-stack" aria-label="VPN service catalog"></div>
             <p class="nx-muted">Metadata only: official-source pointers and honest distribution status for well-known VPN services. No configuration files are bundled here, and redistribution stays subject to each provider's own terms.</p>
+            <section id="provider-transport-consent" class="nx-stack" aria-labelledby="provider-transport-consent-title">
+              <h4 id="provider-transport-consent-title">Provider retrieval consent</h4>
+              <p class="nx-muted">Record which VPN services you authorise this installation to consider for future provider file retrieval. This records operator intent only: it downloads nothing, enables no retrieval in this build, and sends nothing to any provider. Consent is held in memory for this server process only and is not saved to disk.</p>
+              <p id="provider-transport-status" class="nx-note" role="status" aria-live="polite">Loading retrieval consent state…</p>
+              <div id="provider-transport-services" class="nx-stack" role="group" aria-label="VPN services authorised for future retrieval consideration" aria-describedby="provider-transport-consent-help"></div>
+              <p id="provider-transport-consent-help" class="nx-muted">Services whose provider has retired the relevant delivery method are listed for completeness; the server refuses them with a fixed reason and nothing is recorded.</p>
+              <div class="nx-row"><button id="provider-transport-record" class="nx-btn" type="button" disabled>Record consent</button></div>
+              <p id="provider-transport-result" class="nx-note" role="status" aria-live="polite" hidden></p>
+            </section>
           </section>
         </section>
         <section id="editor" class="nx-panel nx-form nx-stack nx-v10-service-editor" aria-labelledby="editor-title" hidden>

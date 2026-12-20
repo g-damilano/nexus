@@ -8,6 +8,12 @@ let providerProjection = null;
 let providerViewEpoch = 0;
 let providerFetchEpoch = 0;
 let providerCatalogFetchEpoch = 0;
+// Provider HTTP transport seam slice 3: informational consent sub-panel state.
+// Dedicated fetch epoch so the consent read never cancels or is cancelled by
+// the catalog or provider-setup reads; pending fence guards the one POST.
+let providerTransportFetchEpoch = 0;
+let providerTransportPending = false;
+let providerTransportServices = null;
 const providerPending = new Set();
 const providerUncertain = new Set();
 // Rows abandoned by an explicit switch while an operation was still in flight:
@@ -295,6 +301,14 @@ function signedOut(reason = "expired") {
   $("provider-list").replaceChildren();
   $("provider-catalog-list").replaceChildren();
   $("provider-catalog-status").textContent = "";
+  providerTransportFetchEpoch++;
+  providerTransportPending = false;
+  providerTransportServices = null;
+  $("provider-transport-services").replaceChildren();
+  $("provider-transport-status").textContent = "";
+  $("provider-transport-result").textContent = "";
+  $("provider-transport-result").hidden = true;
+  $("provider-transport-record").disabled = true;
   $("provider-select").value = "";
   providerSelectedId = "";
   $("provider-credentials-form").reset();
@@ -1069,7 +1083,10 @@ function openProviders() {
   showMode("control");
   providerViewEpoch++;
   loadProviderSetup();
-  loadProviderCatalog();
+  // Consent sub-panel (slice 3): reads its state after the catalog load so the
+  // checkbox rows can reuse the catalog's service identities; both reads stay
+  // fenced on their own epochs and the consent GET alone drives the status.
+  loadProviderCatalog().then((services) => loadProviderTransportConsent(services));
   $("providers-title").focus();
 }
 function closeProviderView() {
@@ -1114,16 +1131,18 @@ async function loadProviderCatalog() {
   const view = providerViewEpoch, request = ++providerCatalogFetchEpoch, capability = session;
   try {
     const value = await api("/api/provider-catalog");
-    if (view !== providerViewEpoch || request !== providerCatalogFetchEpoch || capability !== session) return;
+    if (view !== providerViewEpoch || request !== providerCatalogFetchEpoch || capability !== session) return null;
     if (!Array.isArray(value.services) || typeof value.catalog_version !== "string") throw new Error("Catalog evidence is unavailable.");
     renderProviderCatalog(value);
+    return value.services;
   } catch (_) {
     // Same ownership fence as the success path: a superseded request never
     // replaces newer catalog evidence, and an older session's failure never
     // touches a newer session. Informational only — nothing is retried.
-    if (view !== providerViewEpoch || request !== providerCatalogFetchEpoch || capability !== session) return;
+    if (view !== providerViewEpoch || request !== providerCatalogFetchEpoch || capability !== session) return null;
     $("provider-catalog-list").replaceChildren();
     $("provider-catalog-status").textContent = "VPN service catalog unavailable. Nothing was retried.";
+    return null;
   }
 }
 function renderProviderCatalog(value) {
@@ -1153,6 +1172,107 @@ function renderProviderCatalog(value) {
     list.append(wrap);
   }
 }
+// Provider HTTP transport seam slice 3: informational consent sub-panel. One
+// authenticated GET of /api/provider-transport when the providers view opens
+// (after the catalog load, so checkbox rows reuse catalog identities); the
+// Record consent button POSTs the selected catalog ids exactly once. This
+// records operator intent only: it enables no retrieval, downloads nothing
+// and sends nothing to a provider. Epoch/session fences mirror
+// loadProviderCatalog on a dedicated fetch epoch.
+const providerTransportReasons = {
+  invalid_consent_fields: "The consent request was invalid. Nothing was recorded.",
+  operator_confirmation_required: "Consent must be explicitly confirmed. Nothing was recorded.",
+  unknown_provider: "A selected service is not in the bundled catalog. Nothing was recorded.",
+  provider_source_unavailable: "A selected service has no usable official source. Nothing was recorded."
+};
+function providerTransportReasonText(error) {
+  return Object.prototype.hasOwnProperty.call(providerTransportReasons, error.reason)
+    ? providerTransportReasons[error.reason]
+    : "Consent was rejected. Nothing was recorded.";
+}
+function providerTransportRecordState() {
+  const checked = $("provider-transport-services").querySelectorAll("input[type=checkbox]:checked").length;
+  $("provider-transport-record").disabled = busy || providerTransportPending || !session
+    || initialisationMode || checked === 0;
+}
+async function loadProviderTransportConsent(services) {
+  const view = providerViewEpoch, request = ++providerTransportFetchEpoch, capability = session;
+  providerTransportPending = false;
+  providerTransportServices = Array.isArray(services) ? services : null;
+  try {
+    const value = await api("/api/provider-transport");
+    if (view !== providerViewEpoch || request !== providerTransportFetchEpoch || capability !== session) return;
+    if (value.wired !== true || value.fetch_enabled !== false || !Array.isArray(value.allowed_hosts)
+        || !("consent" in value) || !("caps" in value)) throw new Error("Transport state is unavailable.");
+    renderProviderTransportConsent(value);
+  } catch (_) {
+    // Same ownership fence as the success path: informational only, nothing retried.
+    if (view !== providerViewEpoch || request !== providerTransportFetchEpoch || capability !== session) return;
+    $("provider-transport-services").replaceChildren();
+    $("provider-transport-status").textContent = "Retrieval consent state unavailable. Nothing was retried.";
+    providerTransportRecordState();
+  }
+}
+function renderProviderTransportConsent(value) {
+  const services = $("provider-transport-services"), status = $("provider-transport-status");
+  services.replaceChildren();
+  const consent = value.consent;
+  const recorded = consent !== null && Array.isArray(consent?.allowed_provider_ids)
+    ? consent.allowed_provider_ids : null;
+  if (providerTransportServices === null) {
+    status.textContent = "VPN service catalog unavailable — consent selection unavailable. "
+      + (recorded ? "A consent record exists for this server process." : "Nothing was retried.");
+    providerTransportRecordState();
+    return;
+  }
+  for (const row of providerTransportServices) {
+    const label = element("label", undefined, "nx-check");
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.value = row.id;
+    input.checked = recorded !== null && recorded.includes(row.id);
+    input.addEventListener("change", providerTransportRecordState);
+    label.append(input, document.createTextNode(row.name));
+    services.append(label);
+  }
+  if (recorded === null) {
+    status.textContent = "No retrieval consent recorded for this server process. Recording consent "
+      + "downloads nothing and enables no retrieval in this build.";
+  } else {
+    const names = recorded.map((id) => providerTransportServices.find((row) => row.id === id)?.name || id);
+    status.textContent = `Retrieval consent recorded for ${names.join(", ")}. Retrieval remains `
+      + "disabled in this build; nothing has been downloaded.";
+  }
+  providerTransportRecordState();
+}
+async function recordProviderTransportConsent() {
+  if (busy || !session || initialisationMode || providerTransportPending) return;
+  const ids = Array.from($("provider-transport-services").querySelectorAll("input[type=checkbox]:checked"))
+    .map((input) => input.value);
+  if (!ids.length) return;
+  providerTransportPending = true;
+  $("provider-transport-record").disabled = true;
+  const result = $("provider-transport-result");
+  result.textContent = "";
+  result.hidden = true;
+  try {
+    const value = await api("/api/provider-transport/consent", "POST",
+      {operator_confirmed: true, allowed_provider_ids: ids});
+    if (value.ok !== true || !Array.isArray(value.allowed_provider_ids)
+        || !Array.isArray(value.allowed_hosts)) throw new Error("Consent acknowledgement is unavailable.");
+    result.textContent = "Consent recorded for this server process only. Retrieval remains disabled; "
+      + "nothing was downloaded and nothing was sent to any provider.";
+    result.hidden = false;
+    await loadProviderTransportConsent(providerTransportServices);
+  } catch (error) {
+    if (error.status === 401) return;  // the session fence signs out; nothing to report here.
+    result.textContent = providerTransportReasonText(error);
+    result.hidden = false;
+    providerTransportPending = false;
+    providerTransportRecordState();
+  }
+}
+$("provider-transport-record").addEventListener("click", recordProviderTransportConsent);
 function renderProviderList() {
   const list = $("provider-list");
   // Capture keyboard focus before rebuild (workspace F2 pattern): if focus is

@@ -13,6 +13,7 @@ from html import escape as _html_escape
 from pathlib import Path
 import re
 import time
+from urllib.parse import urlsplit
 
 from aiohttp import web
 
@@ -36,6 +37,10 @@ from .events import EventRequestError, ManagementEvents, safe_service
 from .provider_setup import ProviderSetup, ProviderSetupError
 from nexus.providers.library import ProviderLibrary, ProviderLibraryError
 from nexus.providers.catalog import CatalogError, catalog as load_provider_catalog
+from nexus.providers.acquisition import ARCHIVE_LIMIT, PROFILE_LIMIT
+from nexus.providers.http_transport import (
+    HttpProviderTransport, OperatorConsentV1, _allowed_hosts_from_catalog,
+)
 
 
 COOKIE = "nexus_management_session"
@@ -47,6 +52,52 @@ STATIC = Path(__file__).with_name("static")
 # Provider catalog slice 1: the bundled metadata-only ledger ships inside the
 # packaged source tree; tests patch this constant to exercise the 503 path.
 PROVIDER_CATALOG_ROOT = Path(__file__).resolve().parents[1] / "providers"
+
+
+class ConsentError(ValueError):
+    """Fixed nonsecret provider-transport consent refusal (slice 3).
+
+    Reasons are a closed set of fixed strings; they never carry provider ids,
+    URLs, credentials or caller text. The protect middleware maps this to a
+    fixed 400 response. Like CatalogError it subclasses ValueError, so its
+    clause must precede the generic 400 clause there.
+    """
+
+    def __init__(self, reason):
+        self.reason = reason
+        super().__init__(reason)
+
+
+def _consent_source_usable(source):
+    """Second-gate source check mirroring the transport's narrower contract.
+
+    True only for an https URL with a hostname, no userinfo, no non-default
+    port and no IP literal. The strict catalog reader already enforces
+    https-only and no whitespace; this defensive gate matches
+    nexus.providers.http_transport._allowed_hosts_from_catalog so a consented
+    provider can never select an unusable or off-allowlist source.
+    """
+    try:
+        parsed = urlsplit(source)
+    except ValueError:
+        return False
+    if parsed.scheme != "https" or "@" in parsed.netloc:
+        return False
+    host = parsed.hostname
+    if not host:
+        return False
+    try:
+        port = parsed.port
+    except ValueError:
+        return False
+    if port is not None and port != 443:
+        return False
+    try:
+        ipaddress.ip_address(host)
+    except ValueError:
+        return True
+    return False
+
 ASSETS = {
     "app.js": "text/javascript",
     "style.css": "text/css",
@@ -636,6 +687,12 @@ class Management:
         self.login_failures = 0
         self.login_blocked_until = 0.0
         self.events = ManagementEvents()
+        # Provider HTTP transport seam (slice 3): in-memory, per-process only.
+        # Records operator consent and the constructed transport; nothing is
+        # fetched automatically, no fetch is enabled by this record, and a
+        # process restart returns both to None (no persistence, no disk write).
+        self.provider_transport_consent = None
+        self.provider_transport = None
 
     def event_service(self, value, snapshot=None):
         """Only a canonical authorized identity, never a requested-name fallback."""
@@ -967,6 +1024,11 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
             # generic 400 clause below; fixed nonsecret reason only.
             response = web.json_response({"error": "Provider catalog unavailable.",
                                          "reason": "provider_catalog_unavailable"}, status=503)
+        except ConsentError as exc:
+            # Also a ValueError subclass: same ordering rule. Fixed nonsecret
+            # reason only; never provider ids, URLs or caller text.
+            response = web.json_response({"error": "Provider transport consent rejected.",
+                                         "reason": exc.reason}, status=400)
         except IdentityConflict as exc:
             response = web.json_response({"error": str(exc), "reason": "service_identity_changed"}, status=409)
         except RevisionConflict as exc:
@@ -1293,6 +1355,86 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
         """
         value = load_provider_catalog(PROVIDER_CATALOG_ROOT)
         return web.json_response({"services": value["services"], "catalog_version": value["catalog_version"]})
+
+    async def provider_transport(request):
+        """Authenticated read seam: provider transport wiring state (slice 3).
+
+        Read-only: no network, no transport construction, no consent change.
+        Reports whether a consent record exists for this process and the
+        catalog-derived host allowlist; fetch stays disabled until separate
+        authority. CatalogError propagates to protect (fixed 503).
+        """
+        consent = manager.provider_transport_consent
+        hosts = []
+        if consent is not None:
+            # Fixed-503 gate: the strict catalog reader raises CatalogError
+            # (mapped to 503 by protect) before the transport-side host
+            # derivation, which would otherwise raise AcquisitionError.
+            load_provider_catalog(PROVIDER_CATALOG_ROOT)
+            hosts = sorted(_allowed_hosts_from_catalog(PROVIDER_CATALOG_ROOT))
+        return web.json_response({
+            "wired": True,
+            "fetch_enabled": False,
+            "consent": None if consent is None else {
+                "operator_confirmed": True,
+                "allowed_provider_ids": list(consent.allowed_provider_ids),
+            },
+            # With a recorded consent the host allowlist is read live from the
+            # bundled catalog; a missing catalog is the fixed 503 via protect.
+            # Without consent the seam reports an empty allowlist and never
+            # touches the catalog.
+            "allowed_hosts": hosts,
+            "caps": {"profile_limit": PROFILE_LIMIT, "archive_limit": ARCHIVE_LIMIT},
+        })
+
+    async def provider_transport_consent(request):
+        """Authenticated + CSRF consent record for the provider HTTP seam.
+
+        Strict fixed-reason validation against the bundled catalog. On success
+        constructs HttpProviderTransport with the real aiohttp session factory
+        (the factory is never called here — no fetch is performed or enabled)
+        and stores consent plus transport in memory for this process only.
+        Nothing is persisted. Refusals are fixed nonsecret ConsentError
+        reasons mapped to 400 by protect; a missing catalog is the fixed 503.
+        """
+        body = await _json(request, strict_constants=True)
+        if set(body) != {"operator_confirmed", "allowed_provider_ids"}:
+            raise ConsentError("invalid_consent_fields")
+        if body["operator_confirmed"] is not True:
+            raise ConsentError("operator_confirmation_required")
+        ids = body["allowed_provider_ids"]
+        if type(ids) is not list or not ids or len(ids) > 64:
+            raise ConsentError("invalid_consent_fields")
+        if any(type(pid) is not str or not pid for pid in ids) or len(set(ids)) != len(ids):
+            raise ConsentError("invalid_consent_fields")
+        value = load_provider_catalog(PROVIDER_CATALOG_ROOT)
+        rows = {row["id"]: row for row in value["services"]}
+        for pid in ids:
+            row = rows.get(pid)
+            if row is None:
+                raise ConsentError("unknown_provider")
+            source = row["ovpn"]["source"]
+            if not source or not _consent_source_usable(source):
+                raise ConsentError("provider_source_unavailable")
+        consent = OperatorConsentV1(True, tuple(ids))
+        # Placeholder artifact URLs (slice 3): the bundled catalog exposes
+        # source directory/page URLs only, not artifact endpoints. The first
+        # allowed provider's catalog source URL stands in for both sample and
+        # release URLs so construction passes the exact-host allowlist gate.
+        # Per-provider URL mapping is a follow-on slice; no fetch is enabled
+        # or performed before then.
+        placeholder = rows[ids[0]]["ovpn"]["source"]
+        transport = HttpProviderTransport(
+            consent=consent, catalog_root=PROVIDER_CATALOG_ROOT,
+            sample_url=placeholder, release_url=placeholder)
+        manager.provider_transport_consent = consent
+        manager.provider_transport = transport
+        return web.json_response({
+            "ok": True,
+            "allowed_provider_ids": list(consent.allowed_provider_ids),
+            "allowed_hosts": sorted(_allowed_hosts_from_catalog(PROVIDER_CATALOG_ROOT)),
+            "caps": {"profile_limit": PROFILE_LIMIT, "archive_limit": ARCHIVE_LIMIT},
+        })
 
     async def inventory(request):
         return web.json_response({"endpoints": manager.inventory(), "live_verification": "not_run"})
@@ -1906,6 +2048,8 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
     app.router.add_post("/api/provider-setup", provider_setup)
     app.router.add_get("/api/provider-library", provider_library)
     app.router.add_get("/api/provider-catalog", provider_catalog)
+    app.router.add_get("/api/provider-transport", provider_transport)
+    app.router.add_post("/api/provider-transport/consent", provider_transport_consent)
     app.router.add_get("/api/status", service_status)
     app.router.add_get("/api/runtime-logs", runtime_logs)
     app.router.add_get("/api/runtime-logs/export", runtime_logs)
