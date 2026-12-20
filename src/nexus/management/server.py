@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from html import escape as _html_escape
 from pathlib import Path
 import re
+import tempfile
 import time
 from urllib.parse import urlsplit
 
@@ -37,6 +38,7 @@ from .events import EventRequestError, ManagementEvents, safe_service
 from .provider_setup import ProviderSetup, ProviderSetupError
 from nexus.providers.library import ProviderLibrary, ProviderLibraryError
 from nexus.providers.catalog import CatalogError, catalog as load_provider_catalog
+from nexus.providers.catalog_update import evaluate_catalog_update
 from nexus.providers.acquisition import ARCHIVE_LIMIT, PROFILE_LIMIT
 from nexus.providers.custom_injection import (
     PROFILE_LIMIT as CUSTOM_INJECTION_PROFILE_LIMIT,
@@ -56,6 +58,12 @@ MAX_PROFILE_REQUEST = MAX_PROFILE_BASE64 + 8 * 1024
 # profile body, mirroring the upload-profile derivation (4 * ceil(limit/3)
 # base64 characters plus 8 KiB of JSON envelope).
 MAX_CUSTOM_INJECTION_REQUEST = 4 * ((CUSTOM_INJECTION_PROFILE_LIMIT + 2) // 3) + 8 * 1024
+# Catalog update evaluation route (slice 9): the candidate catalog cap mirrors
+# catalog.py's private _MAX_BYTES (64 KiB), defined locally like slice 6 did
+# with PROFILE_LIMIT; the request bound adds the base64 derivation
+# (4 * ceil(limit/3) characters) plus 8 KiB of JSON envelope.
+CATALOG_UPDATE_LIMIT = 64 * 1024
+MAX_CATALOG_UPDATE_REQUEST = 4 * ((CATALOG_UPDATE_LIMIT + 2) // 3) + 8 * 1024
 STATIC = Path(__file__).with_name("static")
 # Provider catalog slice 1: the bundled metadata-only ledger ships inside the
 # packaged source tree; tests patch this constant to exercise the 503 path.
@@ -1419,6 +1427,62 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
             "reason": qualification.reason,
         })
 
+    async def provider_catalog_update(request):
+        """Authenticated + CSRF evaluation of an operator-submitted candidate catalog.
+
+        Evaluation only: the base64 candidate catalog.json is written to an
+        ephemeral tempfile.TemporaryDirectory (the only filesystem write in
+        this route; the directory is removed when the request ends) and
+        evaluated through the slice-8 evaluate_catalog_update seam against
+        the bundled catalog. Applying an update remains a custody act (a
+        reviewed commit), never a runtime operation. The response never
+        echoes candidate content (names, websites, notes, URLs or raw file
+        bytes) - fixed report fields only. Refusals are fixed nonsecret
+        ConsentError reasons mapped to 400 by protect; a broken bundled
+        catalog propagates CatalogError to protect's fixed 503 (same as
+        provider_catalog). This handler is deliberately placed outside the
+        provider-transport consent region so the slice-3 purity scan contract
+        is untouched.
+        """
+        if request.headers.get("Content-Encoding", "identity").strip().lower() != "identity":
+            raise ConsentError("content_encoding_not_supported")
+        try:
+            body = await _json(request.clone(client_max_size=MAX_CATALOG_UPDATE_REQUEST),
+                               strict_constants=True)
+        except web.HTTPRequestEntityTooLarge:
+            raise ConsentError("candidate_too_large") from None
+        except (web.HTTPBadRequest, web.HTTPUnsupportedMediaType):
+            raise ConsentError("invalid_request_body") from None
+        if set(body) != {"candidate"}:
+            raise ConsentError("invalid_catalog_update_fields")
+        encoded = body["candidate"]
+        if type(encoded) is not str:
+            raise ConsentError("invalid_catalog_update_fields")
+        try:
+            # validate=True rejects padding/whitespace/invalid characters;
+            # binascii.Error subclasses ValueError.
+            content = base64.b64decode(encoded, validate=True)
+        except (ValueError, binascii.Error):
+            raise ConsentError("invalid_base64") from None
+        if len(content) > CATALOG_UPDATE_LIMIT:
+            raise ConsentError("candidate_too_large")
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "catalog.json").write_bytes(content)
+            report = evaluate_catalog_update(tmp)
+        return web.json_response({
+            "accepted": report.accepted,
+            "current_version": report.current_version,
+            "candidate_version": report.candidate_version,
+            "added": list(report.added),
+            "removed": list(report.removed),
+            "changed": [{"service_id": item.service_id, "fields": list(item.fields)}
+                        for item in report.changed],
+            "distribution_changes": [{"service_id": item.service_id, "old": item.old,
+                                      "new": item.new}
+                                     for item in report.distribution_changes],
+            "refusal_reason": report.refusal_reason,
+        })
+
     async def provider_transport(request):
         """Authenticated read seam: provider transport wiring state (slice 3).
 
@@ -2121,6 +2185,7 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
     app.router.add_get("/api/provider-transport", provider_transport)
     app.router.add_post("/api/provider-transport/consent", provider_transport_consent)
     app.router.add_post("/api/provider-custom-injection", provider_custom_injection)
+    app.router.add_post("/api/provider-catalog-update", provider_catalog_update)
     app.router.add_get("/api/status", service_status)
     app.router.add_get("/api/runtime-logs", runtime_logs)
     app.router.add_get("/api/runtime-logs/export", runtime_logs)
