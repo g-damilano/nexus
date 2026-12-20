@@ -237,3 +237,27 @@ def build_managed_control(
         store, profiles_path, adapter=adapter,
         qualification_provider=proofs.lookup, context_provider=context,
     )
+
+
+def build_trusted_control_factory(identity_path, key_path):
+    """Trusted embedding factory for create_app(control_factory=...).
+
+    Binds the managed runtime through build_managed_control when the saved
+    configuration is managed-ready. Any trusted-construction failure (empty
+    or malformed configuration, account-state errors, unreadable instance
+    identity) degrades to the plain ManagedServiceControl, so first-run and
+    unconfigured startup behavior is unchanged and startup never fails here.
+    """
+    def factory(store, profiles_path):
+        try:
+            environment_revision = Path(identity_path).read_text(encoding="utf-8").strip()
+            if not environment_revision:
+                raise ValueError("empty instance identity")
+            return build_managed_control(
+                store, profiles_path, key_path=key_path,
+                environment_revision=environment_revision,
+                qualification_registry=None, authorization_provider=None,
+            )
+        except (ConfigurationError, ValueError, OSError):
+            return ManagedServiceControl(store, profiles_path)
+    return factory

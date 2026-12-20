@@ -357,12 +357,14 @@ def main(argv: list[str] | None = None) -> int:
                          local_owner_setup=args.container_first_setup)
         from aiohttp import web
         from .server import create_app
+        from .integration import build_trusted_control_factory
 
         with instance_lock(args.state_dir):
             state = prepare_state(args.state_dir)
-            app = (create_app(state, port=args.port,
+            control_factory = build_trusted_control_factory(state.identity_path, state.key_path)
+            app = (create_app(state, port=args.port, control_factory=control_factory,
                               insecure_lan_address=lan_address, insecure_lan_network=str(lan_network))
-                   if lan_address else create_app(state, port=args.port))
+                   if lan_address else create_app(state, port=args.port, control_factory=control_factory))
             def ready(_banner: str) -> None:
                 # aiohttp calls this only after its listening sites have started.
                 # A failed bind must not print a seemingly usable entry point.
