@@ -67,6 +67,36 @@ class _Record:
     observed_at: float | None = None
 
 
+# SL-7 safety disclosures: per-action recovery text, honest to the verified
+# control behavior cited below (line numbers at slice base HEAD 1d77e8ab):
+#   _plan :314-318 — stop/reconnect act on the retained record.resource intent
+#     even when the desired configuration is missing or invalid; service_not_managed
+#     only when no retained intent exists.
+#   _run :427-441 — on failure the record enters cleanup_failed/operation_failed;
+#     for non-stop actions one cleanup stop is attempted and, if it fails, the
+#     cleanup intent is retained ("Retain cleanup intent; stop remains available
+#     for retry").
+#   shutdown :445-449 — walks every retained resource at shutdown.
+# No retry is ever scheduled automatically, so no text promises one.
+_RECOVERY_STOP_RECONNECT = (
+    "Stop acts on the retained runtime intent even when the saved desired "
+    "configuration is missing or invalid; reconnect uses the retained intent "
+    "but requires the saved configuration to still match at plan time. With no "
+    "retained intent the server refuses the action (service_not_managed). If "
+    "the operation fails, the record surfaces cleanup_failed with its failure "
+    "reason, and the retained cleanup intent is never silently dropped: it "
+    "stays visible as cleanup_required, is walked at shutdown, and keeps Stop "
+    "available for an operator-initiated retry. No retry is ever performed "
+    "automatically."
+)
+_RECOVERY_START = (
+    "If start fails, the record enters a cleanup state and one cleanup stop is "
+    "attempted; if that cleanup also fails, the cleanup intent is retained so "
+    "Stop remains available for an operator-initiated retry. No retained-intent "
+    "start recovery is claimed, and no retry is ever performed automatically."
+)
+
+
 class ManagedServiceControl:
     """One configuration/control mutex and one process-lifetime applied ledger.
 
@@ -145,6 +175,7 @@ class ManagedServiceControl:
                     "coverage": "lifecycle_only" if record.observed_at is not None else "not_collected",
                     "reason": reason,
                 },
+                "action_impact_preview": self._action_impact_preview(service_id, record, desired),
             })
         return {
             "control_revision": self._revision,
@@ -223,6 +254,83 @@ class ManagedServiceControl:
             return "qualification_unavailable"
         return None
 
+    def _impact_facts(self, service_id, action, intent):
+        """Pure impact facts shared by _plan and the snapshot preview.
+
+        Adapter queries never raise out of here: a failed dependent lookup or
+        reconnect probe is reported through the error flags instead, so callers
+        keep their existing fail-closed blocker semantics.
+        """
+        shared = sorted(
+            name for name, peer in self._records.items()
+            if name != service_id and peer.resource is not None
+            and set(peer.resource.endpoint_ids).intersection(intent.endpoint_ids)
+        )
+        dependents = []
+        dependents_error = False
+        if self.adapter is not None:
+            try:
+                # Authoritative runtime peers may predate this process-local
+                # ledger. Include impact without pretending to adopt their state.
+                dependents = sorted(set(self.adapter.routing_dependents(service_id)) - {service_id})
+            except Exception:
+                dependents_error = True
+        external_shared = False
+        reconnect_error = False
+        if action == "reconnect" and self.adapter is not None:
+            try:
+                external_shared = self.adapter.reconnect_blocked(intent)
+            except Exception:
+                reconnect_error = True
+        return {
+            "shared": shared, "dependents": dependents, "external_shared": external_shared,
+            "dependents_error": dependents_error, "reconnect_error": reconnect_error,
+            # SL-7: static per-action safety disclosures, served verbatim with
+            # every preview entry. _plan consumes only the named impact keys
+            # above, so these never leak into the plan, its token, or its
+            # allowed/blocker verdicts.
+            "safety_disclosures": {
+                "validation": {
+                    "required_checks": sorted(self.REQUIRED_CHECKS),
+                    "max_proof_seconds": self.MAX_PROOF_SECONDS,
+                },
+                "recovery": (_RECOVERY_START if action == "start"
+                             else _RECOVERY_STOP_RECONNECT),
+            },
+        }
+
+    def _action_impact_preview(self, service_id, record, desired):
+        """Server-derived per-action impact classification for one service row.
+
+        Read-only presentation evidence: never issues a token, never carries
+        allowed/blocker verdicts, and never raises — an action whose intent or
+        fact computation fails previews as null. Every non-null entry also
+        carries the static safety_disclosures (validation requirements plus the
+        per-action recovery text) computed in _impact_facts.
+        """
+        preview = {}
+        for action in ("start", "stop", "reconnect"):
+            try:
+                if action == "start":
+                    intent = self._intent(desired, service_id) if desired is not None else None
+                else:
+                    intent = record.resource
+                if intent is None:
+                    preview[action] = None
+                    continue
+                facts = self._impact_facts(service_id, action, intent)
+                preview[action] = {
+                    "shared_endpoint_services": facts["shared"],
+                    "routing_dependents": facts["dependents"],
+                    "untracked_shared_use": facts["external_shared"] is True and not facts["shared"],
+                    "requires_acknowledgement": action != "start" and bool(facts["dependents"]),
+                    "impact_complete": not facts["dependents_error"] and not facts["reconnect_error"],
+                    "safety_disclosures": facts["safety_disclosures"],
+                }
+            except Exception:
+                preview[action] = None
+        return preview
+
     def _plan(self, service_id, action, expected_configuration_revision, expected_control_revision):
         if (not isinstance(service_id, str) or not service_id or not isinstance(action, str)
                 or action not in {"start", "stop", "reconnect"}):
@@ -257,29 +365,16 @@ class ManagedServiceControl:
                 desired is None or desired["revision"] != expected_configuration_revision
             ):
                 raise ControlError(409, "configuration_changed")
-        shared = sorted(
-            name for name, peer in self._records.items()
-            if name != service_id and peer.resource is not None
-            and set(peer.resource.endpoint_ids).intersection(intent.endpoint_ids)
-        )
-        dependents = []
-        if self.adapter is not None:
-            try:
-                # Authoritative runtime peers may predate this process-local
-                # ledger. Include impact without pretending to adopt their state.
-                dependents = sorted(set(self.adapter.routing_dependents(service_id)) - {service_id})
-            except Exception:
-                blocker = blocker or "impact_unavailable"
+        facts = self._impact_facts(service_id, action, intent)
+        shared, dependents, external_shared = facts["shared"], facts["dependents"], facts["external_shared"]
+        if facts["dependents_error"]:
+            blocker = blocker or "impact_unavailable"
         if action == "reconnect" and shared:
             blocker = "shared_physical_reconnect_blocked"
-        external_shared = False
-        if action == "reconnect" and self.adapter is not None:
-            try:
-                external_shared = self.adapter.reconnect_blocked(intent)
-                if external_shared is not False:
-                    blocker = blocker or "shared_physical_reconnect_blocked"
-            except Exception:
-                blocker = blocker or "physical_reconnect_unqualified"
+        if action == "reconnect" and external_shared is not False:
+            blocker = blocker or "shared_physical_reconnect_blocked"
+        if facts["reconnect_error"]:
+            blocker = blocker or "physical_reconnect_unqualified"
         if action in {"start", "reconnect"}:
             blocker = blocker or self._qualification_failure(intent)
             if action == "start" and blocker is None:
