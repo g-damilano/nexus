@@ -938,7 +938,10 @@
       ],
       "scenario": "Actual supported clean-host install, protected access, expired/reused/foreign token and reissue/restart.",
       "oracle": "Actual usable authenticated management without unsafe exposure, no runtime start or token leakage. Hold unavailable platform.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "execution_history": [{"status": "NOT_RUN", "source": "29f0a5b8ad3d9e42793ab1dc69648d2df618d2a1", "scope": "Local Docker preview D02/H11 login-free seam probe (count-123 receipt; replay HEAD 29f0a5b8): /status 200 sanitized, /api/status and /api/runtime-logs 401 without session — protected-access honesty recorded at evidence level; log-source attachment decision still gates the authenticated 503 leg."}, {"status": "NOT_RUN", "source": "f9c35a35042c456e0dd4099fac427cffc8aea00f", "scope": "Local Docker preview H10 container variants (count-127 receipt, HEAD f9c35a35): V1 clean install + first-run admission PASS; V2 forged session 401 / forged csrf 403 / revoked-session replay 401 PASS; V3 post-restart original session returned 200 against expected 401 — recorded as expectation mismatch, persistent 8h device sessions are documented behavior, no oracle change. Expired/reissue token legs not individually qualified; actual supported clean-host native target remains gated per the oracle's own hold-unavailable-platform clause."}],
+      "evidence": ["../local-docker-preview-h11-seam-probe-receipt-20261220.md", "../local-docker-preview-h10-container-variants-receipt-20261220.md"],
+      "observed": "Preview lane recorded evidence-level PASS for clean install, first-run admission, foreign/forged/revoked-token rejection and protected-endpoint 401s; restart leg exposed the persistent-session design observation. Row scope (actual supported clean-host install with expired/reused/foreign token and reissue/restart legs on the qualified target) remains NOT_RUN; narrower preview evidence does not close it."
     },
     {
       "id": "H02",
@@ -952,7 +955,10 @@
       ],
       "scenario": "Empty volume, denied permission, occupied port, existing state, interrupted upgrade/rollback/uninstall.",
       "oracle": "Actual qualified target and recovery/persistence, no unintended user-data loss or unsupported platform claim.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "execution_history": [{"status": "NOT_RUN", "source": "f9c35a35042c456e0dd4099fac427cffc8aea00f", "scope": "Local Docker preview H10 container variants (count-127 receipt, HEAD f9c35a35): V1 fresh-setup gate PASS; V5 read-only state mount ExitCode=1 fail-safe PASS; V6 occupied port docker exit 125 + full cleanup PASS; V7 existing state second-container login + initialise replay 401 PASS (fresh-setup gate stricter than 409, no configured-state existence leak); V8 docker stop/start honest simulation PASS with admin-auth.json session-record growth noted. No real upgrade/rollback/uninstall transaction exists in the preview flow; V8 is labeled an honest simulation, not an upgrade acceptance."}],
+      "evidence": ["../local-docker-preview-h10-container-variants-receipt-20261220.md"],
+      "observed": "Preview lane recorded evidence-level PASS for empty-volume admission, denied-permission fail-safe, occupied-port refusal and existing-state protection on the Docker preview target. Actual qualified native target, real interrupted upgrade/rollback/uninstall legs and recovery/persistence on the qualified target remain NOT_RUN; no unsupported platform claim is made."
     },
     {
       "id": "Q01",
@@ -984,7 +990,10 @@
       ],
       "scenario": "Frozen full and installed regression plus all affected browser and negative controls.",
       "oracle": "All applicable critical cases pass, no new regression/exclusion, known failures/holds disclosed; exact package and evidence.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "execution_history": [{"status": "NOT_RUN", "source": "f9c35a35042c456e0dd4099fac427cffc8aea00f", "scope": "Local Docker preview H10 Q01 sections (count-127 receipt, HEAD f9c35a35): frozen safe_pytest full-tests command probe-confirmed 0 tests executed / 8 collection errors / exit 2 (known-pre-existing F2 loguru-shadow; stage doc says 6 modules, observed 8 — the 2 extra are downstream importers of the same shadowed module, same root cause). Canonical-plugin supplement (zt_real_loguru SHA-256 c56915f7... matches CURRENT-STATUS line-1912 pin): 11 failed / 5471 passed / 9 skipped / 4 deselected; 10 stale content-pin family disclosed, F11 NEW-at-HEAD adjudicated as test/source mock mismatch and fixed in count-126 (0b64ebbd + cd68b63d), egress node PASS via targeted re-run. Frozen gate executed nothing at this HEAD; affected browser/negative-control population not re-executed here."}],
+      "evidence": ["../local-docker-preview-h10-container-variants-receipt-20261220.md"],
+      "observed": "Frozen regression command collected zero tests under the known-pre-existing shadow condition; the canonical-plugin supplement ran 5471 passed with the disclosed stale-pin family and the adjudicated F11 fix. Known failures/holds are disclosed, but the frozen gate itself executed nothing and the full affected browser/negative-control population was not re-run in this lane, so the row's required scope remains NOT_RUN."
     },
     {
       "id": "Q02",
@@ -1003,7 +1012,10 @@
       ],
       "scenario": "Real rendered app 320–1920 px, actual 200% zoom, full keyboard and accessibility checks.",
       "oracle": "No page overflow, meaningful focus/labels/contrast/reflow, no unavailable action masquerading as working.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "execution_history": [{"status": "NOT_RUN", "source": "e6e4609fdb4988ce4a7a63eabd42a0934e4a8163", "scope": "Local Docker preview Q02 logged-in qualification (count-128 receipt; evidence captured at HEAD e6e4609f): all 10 logged-in checks evidence-level PASS — real-keyboard login, width sweep 320/360/768/1440/1920 no document-level overflow, 1920 accessibility (30/30 named controls, 20/20 buttons >=44px, contrast 6.31/11.51), honest empty states, keyboard-only flow, reduced-motion guard, UX05/INV10 anchors, logout leg, favicon 401 cosmetic persists. Zoom leg recorded as 720 CSS viewport at DSF=2 emulation, NOT actual 200% zoom qualified; checklist history string observed as semantic equivalent, recorded as observation."}],
+      "evidence": ["../local-docker-preview-q02-logged-in-receipt-20261220.md"],
+      "observed": "Preview lane recorded evidence-level PASS for the logged-in rendered-app leg across five widths with honest empty states, keyboard and reduced-motion behavior. The scenario's actual 200% zoom leg remains emulation-only and the full affected browser/negative-control population was not re-executed, so the row scope remains NOT_RUN; preview evidence does not close it."
     },
     {
       "id": "Q03",
