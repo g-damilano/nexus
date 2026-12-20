@@ -21,6 +21,14 @@ let providerTransportServices = null;
 // stored, and the state is session-bound (cleared on sign-out).
 let providerCustomInjectionServices = null;
 let providerCustomInjectionPending = false;
+// Provider catalog update evaluation slice 10: candidate-catalog evaluation
+// sub-panel state. The chosen .json is read with file.arrayBuffer() into
+// memory, base64-encoded in 32 KiB chunks and POSTed exactly once to the
+// existing evaluation route through the shared CSRF api() path. Pending fence
+// guards the one POST; evaluation only (applying an update stays a reviewed
+// custody act); nothing is stored, and the state is session-bound (cleared on
+// sign-out).
+let providerCatalogUpdatePending = false;
 const providerPending = new Set();
 const providerUncertain = new Set();
 // Rows abandoned by an explicit switch while an operation was still in flight:
@@ -326,6 +334,12 @@ function signedOut(reason = "expired") {
   $("provider-custom-injection-submit").disabled = true;
   $("provider-custom-injection-result").textContent = "";
   $("provider-custom-injection-result").hidden = true;
+  providerCatalogUpdatePending = false;
+  $("provider-catalog-update-file").value = "";
+  $("provider-catalog-update-file").disabled = true;
+  $("provider-catalog-update-submit").disabled = true;
+  $("provider-catalog-update-result").textContent = "";
+  $("provider-catalog-update-result").hidden = true;
   $("provider-select").value = "";
   providerSelectedId = "";
   $("provider-credentials-form").reset();
@@ -1103,7 +1117,7 @@ function openProviders() {
   // Consent sub-panel (slice 3): reads its state after the catalog load so the
   // checkbox rows can reuse the catalog's service identities; both reads stay
   // fenced on their own epochs and the consent GET alone drives the status.
-  loadProviderCatalog().then((services) => { loadProviderTransportConsent(services); initProviderCustomInjection(services); });
+  loadProviderCatalog().then((services) => { loadProviderTransportConsent(services); initProviderCustomInjection(services); initProviderCatalogUpdate(services); });
   $("providers-title").focus();
 }
 function closeProviderView() {
@@ -1290,6 +1304,155 @@ async function recordProviderTransportConsent() {
   }
 }
 $("provider-transport-record").addEventListener("click", recordProviderTransportConsent);
+// Provider catalog update evaluation slice 10: candidate-catalog evaluation
+// sub-panel inside the VPN services section, wired to the existing slice-9
+// POST /api/provider-catalog-update route. Evaluation only: a chosen
+// catalog.json is read into this browser's memory with file.arrayBuffer(),
+// converted to base64 in 32 KiB chunks (never one spread over the whole
+// file), and POSTed exactly once through the shared CSRF api() path with the
+// exact single-field body {"candidate": <base64>}. The response is the fixed
+// 8-field report rendered as honest text via text nodes only - candidate file
+// content, name or size are never rendered, server error text is never
+// echoed, and applying an update remains a custody act (a reviewed commit),
+// never a runtime operation. Nothing is stored and the state is session-bound
+// (cleared on sign-out).
+const providerCatalogUpdateReasons = {
+  content_encoding_not_supported: "Content encoding is not supported for this request. Nothing was evaluated.",
+  candidate_too_large: "The candidate catalog is larger than the 64 KiB limit. Nothing was evaluated.",
+  invalid_request_body: "The catalog update request was invalid. Nothing was evaluated.",
+  invalid_base64: "The candidate file could not be read as base64. Nothing was evaluated.",
+  invalid_catalog_update_fields: "The catalog update request fields were invalid. Nothing was evaluated.",
+  provider_catalog_unavailable: "The provider catalog is unavailable. Nothing was evaluated."
+};
+// The report-level fixed refusal enum from the slice-8 evaluation seam; it
+// rides inside the 200 report, not the HTTP status, and is rendered only from
+// this fixed map (unknown values fall back to honest fixed text).
+const providerCatalogUpdateRefusals = {
+  candidate_unreadable: "The candidate file could not be read as a catalog file. Nothing was applied.",
+  candidate_invalid: "The candidate file is not a valid catalog. Nothing was applied.",
+  version_not_newer: "The candidate catalog is not newer than the installed catalog. Nothing was applied."
+};
+function providerCatalogUpdateReasonText(error) {
+  return Object.prototype.hasOwnProperty.call(providerCatalogUpdateReasons, error.reason)
+    ? providerCatalogUpdateReasons[error.reason]
+    : "The candidate catalog was not evaluated.";
+}
+function providerCatalogUpdateRefusalText(reason) {
+  return Object.prototype.hasOwnProperty.call(providerCatalogUpdateRefusals, reason)
+    ? providerCatalogUpdateRefusals[reason]
+    : "The candidate catalog was not accepted. Nothing was applied.";
+}
+function providerCatalogUpdateState() {
+  $("provider-catalog-update-submit").disabled = busy || providerCatalogUpdatePending || !session
+    || initialisationMode || $("provider-catalog-update-file").files.length === 0;
+}
+function initProviderCatalogUpdate(services) {
+  providerCatalogUpdatePending = false;
+  const result = $("provider-catalog-update-result");
+  result.textContent = "";
+  result.hidden = true;
+  const file = $("provider-catalog-update-file");
+  file.value = "";
+  // Truthful availability gate: the file control enables only when the
+  // installed catalog is present and a session exists, mirroring the custom-
+  // injection sub-panel; a broken catalog still answers the route with the
+  // fixed 503 provider_catalog_unavailable, rendered as fixed text.
+  file.disabled = !(Array.isArray(services) && services.length > 0) || !session;
+  providerCatalogUpdateState();
+}
+function renderProviderCatalogUpdateReport(value, result) {
+  // Fixed report fields only, as honest text lines separated by <br>: text
+  // nodes only, never an HTML parse of server text, and never any candidate
+  // file content, name or size.
+  result.replaceChildren();
+  const lines = [];
+  lines.push(value.accepted === true
+    ? "Accepted for review: candidate catalog " + value.candidate_version
+      + " evaluated against installed catalog " + value.current_version + "."
+    : "Not accepted: installed catalog " + value.current_version + "."
+      + (value.candidate_version === null ? ""
+        : " Candidate version read as " + value.candidate_version + "."));
+  lines.push(value.added.length ? "Added services: " + value.added.join(", ") + "." : "Added services: none.");
+  lines.push(value.removed.length ? "Removed services: " + value.removed.join(", ") + "." : "Removed services: none.");
+  if (value.changed.length) {
+    lines.push("Changed fields:");
+    for (const item of value.changed) {
+      for (const path of item.fields) lines.push(item.service_id + ": " + path);
+    }
+  } else {
+    lines.push("Changed fields: none.");
+  }
+  if (value.distribution_changes.length) {
+    lines.push("Distribution changes:");
+    for (const item of value.distribution_changes) {
+      lines.push(item.service_id + ": " + item.old + " → " + item.new);
+    }
+  } else {
+    lines.push("Distribution changes: none.");
+  }
+  if (value.refusal_reason !== null) {
+    lines.push(providerCatalogUpdateRefusalText(value.refusal_reason));
+  }
+  lines.push("Evaluation only: nothing was applied, stored or sent anywhere else. "
+    + "Applying a catalog update is a reviewed custody act.");
+  for (let index = 0; index < lines.length; index++) {
+    if (index > 0) result.append(document.createElement("br"));
+    result.append(document.createTextNode(lines[index]));
+  }
+}
+async function evaluateProviderCatalogUpdate() {
+  if (busy || !session || initialisationMode || providerCatalogUpdatePending) return;
+  const file = $("provider-catalog-update-file").files[0];
+  if (!file) return;
+  const result = $("provider-catalog-update-result");
+  result.textContent = "";
+  result.hidden = true;
+  providerCatalogUpdatePending = true;
+  $("provider-catalog-update-submit").disabled = true;
+  const capability = session;
+  try {
+    const buffer = await file.arrayBuffer();
+    if (capability !== session) return;  // a sign-out supersedes this read.
+    const bytes = new Uint8Array(buffer);
+    let binary = "";
+    for (let offset = 0; offset < bytes.length; offset += 32768) {
+      binary += String.fromCharCode(...bytes.subarray(offset, offset + 32768));
+    }
+    if (capability !== session) return;
+    const value = await api("/api/provider-catalog-update", "POST", {candidate: btoa(binary)});
+    if (capability !== session) return;
+    if (value === null || typeof value !== "object" || Array.isArray(value)
+        || typeof value.accepted !== "boolean"
+        || typeof value.current_version !== "string"
+        || !(value.candidate_version === null || typeof value.candidate_version === "string")
+        || !Array.isArray(value.added) || !Array.isArray(value.removed)
+        || !Array.isArray(value.changed) || !Array.isArray(value.distribution_changes)
+        || !value.added.every((id) => typeof id === "string")
+        || !value.removed.every((id) => typeof id === "string")
+        || !value.changed.every((item) => item !== null && typeof item === "object"
+            && typeof item.service_id === "string" && Array.isArray(item.fields)
+            && item.fields.every((path) => typeof path === "string"))
+        || !value.distribution_changes.every((item) => item !== null && typeof item === "object"
+            && typeof item.service_id === "string" && typeof item.old === "string"
+            && typeof item.new === "string")
+        || !(value.refusal_reason === null || typeof value.refusal_reason === "string")) {
+      throw new Error("Catalog update evidence is unavailable.");
+    }
+    renderProviderCatalogUpdateReport(value, result);
+    result.hidden = false;
+    providerCatalogUpdatePending = false;
+    providerCatalogUpdateState();
+  } catch (error) {
+    if (error.status === 401) return;  // the session fence signs out; nothing to report here.
+    if (capability !== session) return;
+    result.textContent = providerCatalogUpdateReasonText(error);
+    result.hidden = false;
+    providerCatalogUpdatePending = false;
+    providerCatalogUpdateState();
+  }
+}
+$("provider-catalog-update-file").addEventListener("change", providerCatalogUpdateState);
+$("provider-catalog-update-submit").addEventListener("click", evaluateProviderCatalogUpdate);
 // Provider custom injection slice 7: in-memory pre-qualification sub-panel.
 // The catalog load populates the service select (catalog identities only;
 // credential-type labels reused from the catalog renderer); a chosen .ovpn

@@ -138,6 +138,13 @@
               <div class="nx-row"><button id="provider-custom-injection-submit" class="nx-btn" type="button" disabled>Pre-qualify profile</button></div>
               <p id="provider-custom-injection-result" class="nx-note" role="status" aria-live="polite" hidden></p>
             </section>
+            <section id="provider-catalog-update" class="nx-stack" aria-labelledby="provider-catalog-update-title">
+              <h4 id="provider-catalog-update-title">Catalog update evaluation</h4>
+              <p class="nx-note">Evaluates a candidate catalog file against the installed catalog. Evaluation only: applying a catalog update is a reviewed custody act (a reviewed commit), never a runtime operation. The file is read into this browser's memory only and sent once to this installation; it is never uploaded to the provider, written to disk by this build, or retained afterwards.</p>
+              <div class="nx-field"><label for="provider-catalog-update-file">Candidate catalog (.json)</label><input id="provider-catalog-update-file" class="nx-input" type="file" accept=".json,application/json" disabled></div>
+              <div class="nx-row"><button id="provider-catalog-update-submit" class="nx-btn" type="button" disabled>Evaluate candidate</button></div>
+              <p id="provider-catalog-update-result" class="nx-note" role="status" aria-live="polite" hidden></p>
+            </section>
           </section>
         </section>
         <section id="editor" class="nx-panel nx-form nx-stack nx-v10-service-editor" aria-labelledby="editor-title" hidden>

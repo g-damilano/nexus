@@ -332,13 +332,16 @@ def test_providers_pane_topology_is_unchanged():
     # Slice 7 (custom-injection UI) adds exactly one non-submit button,
     # #provider-custom-injection-submit, inside the catalog's custom
     # pre-qualification sub-panel; the form/submit/list counts stay untouched.
+    # Slice 10 (catalog update evaluation UI) adds exactly one non-submit
+    # button, #provider-catalog-update-submit, inside the catalog's evaluation
+    # sub-panel; the form/submit/list counts stay untouched.
     section = _providers_section()
     forms = re.findall(r'<form[^>]*>', section)
     assert len(forms) == 1 and 'id="provider-credentials-form"' in forms[0]
     submits = re.findall(r'<button[^>]*type="submit"[^>]*>', section)
     assert len(submits) == 1 and 'id="provider-stage"' in submits[0]
     buttons = re.findall(r'<button[^>]*>', section)
-    assert len(buttons) == 9, f"static pane button count drifted: {len(buttons)}"
+    assert len(buttons) == 10, f"static pane button count drifted: {len(buttons)}"
 
 
 def test_no_inner_html_anywhere_in_app_js():
