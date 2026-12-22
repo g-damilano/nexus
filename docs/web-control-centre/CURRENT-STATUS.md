@@ -5492,3 +5492,10 @@ README-only discovery links, not application merges.
 - Test evidence: new file 15 passed; regression 64 passed; both with `Offline guard blocked events: []`; independent validator 7/7 PASS (scope containment, HEAD intact, frozen files untouched).
 - Holds unchanged: journey gap (a) `closed: False` flag untouched (closure qualification separate); distribution terms, live-upgrade qualification and all other holds as recorded.
 - Receipt: `docs/web-control-centre/release-member-audit-receipt-20261222.md`.
+## 2026-12-22 - Live upgrade runbook drafted: DRAFT pending qualification drill (count 144)
+
+- New `docs/web-control-centre/LIVE-UPGRADE-RUNBOOK.md` (pure LF): procedure spec for the direct/native systemd upgrade route, grounded in the two 2026-12-22 manual transactions and DEPLOYMENT-SPECIFICATION sections 0 and 4. Covers nonmutating preflight, 12-step upgrade transaction with per-step failure behavior, rollback transaction, applied-vs-verified mapping, authority holds, known gaps, and a 7-item qualification evidence list.
+- Status DRAFT: no drill has executed; nothing claims upgrade qualification. `installation.json` keeps `upgrades_qualified: false`; `publisher_authenticated` stays false; journey gap flags and all ND holds untouched.
+- Grounding verified against source: `evaluate_rollback` observation fields and `rollback_plan_clean` semantics (`scripts/management_bootstrap_native_producer.py`); `stage_release`/`verify_release`/`selection`/`select_release` signatures and `applied: False` markers (`src/nexus/management/service_packaging.py`, no callers under src/nexus); `preinst` upgrade refusal (`scripts/server-install-v1/preinst`); installation.json field set from the deployment receipt.
+- Scope: direct native route only. Docker route, .deb route, and firewall/DNS/VPN/state-dir/container changes out of scope. H13 honored: no credentials in the document.
+- Receipt: this entry is the landing record; the qualification drill receipt follows when the drill executes (next count).
