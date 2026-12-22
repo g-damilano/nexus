@@ -5546,3 +5546,15 @@ README-only discovery links, not application merges.
 - Journey flags stay False (`scripts/management_bootstrap_journey.py` MISSING_PIECES gap (a) `release_build_context_allowlist_audit` stays closed: False); no production code changes, no test changes, no host contact in this slice.
 - Runbook Grounding paragraph clause clarified to past tense post-qualification (one clause on line 14; status/evidence sections untouched; file stays pure LF, 137 lines, no BOM).
 - Commit: this entry plus the wheel receipt and the runbook edit, exact paths only, no push.
+
+---
+
+## count-149 — H14/ND-01 declaration seam: config-present leg gated + no-login posture composed (2026-12-22)
+
+- New pure declaration seam `scripts/management_h14_nd01_declaration.py` (contract `nexus.h14-nd01-declaration/1`) and oracle-first suite `tests/test_management_h14_nd01_declaration.py` (23 passed; offline guard 0 blocked events). Declaration-only slice: no production behavior, no auth change, no runtime change, no host contact.
+- H14 config-present runtime leg (`docker/run-runtime.sh:23-26` exports NEXUS_CONFIG_PATH/NEXUS_LOG_DIR and execs `python -m nexus.runtime_service`; `src/nexus/runtime_service.py:11-28` `NexusRuntime.from_config` + `run_forever` - actual VPN runtime execution) declared GATED with reason `would_attempt_vpn_operation`; guard legs A (missing-config, `run-runtime.sh:8-11`) and B (regions-dir, `run-runtime.sh:15-21`) recorded as PASS fixed data (count-124), never re-qualified. Ledger `remaining-slice-ledger-20261209.md:62` (section 1) and `:79` (section 2a) plus spec:108 ND-01 gate cited as fixed references; this slice addresses the section 1 image build/run + run-runtime.sh sense of H14, not the 2026-12-11 reproducibility sense.
+- ND-01 no-login posture composed read-only: frozen resolver `deployment_profile_contract` and `management_no_login_posture.project_no_login_transition` consumed read-only, denials stand. Trusted LOCAL-DOCKER/local carries the posture's fail-closed BLOCKED projection; DIRECT-SERVER/direct and DIRECT-SERVER/ssh keep PROTECTED_PATH_GATE_REQUIRED. All authority/readiness flags hard-False; `HOST_QUALIFICATION = PENDING_AUTHORIZATION`; no leg closed, no no-login enablement, no H14 closure claimed; deployment-profiles-v1.md:74 honored (no `target_access` runtime auth switch).
+- No auth flip, no runtime change, no journey-flag change (`MISSING_PIECES` untouched; service-stage evidence excludes run-runtime.sh, so no journey-stage evidence claimed), no installation.json field, no new config key/env/CLI flag, no src/ or nexus/ mirror change. H13 honored: no credentials (fixture canaries only).
+- Regression population green (combined run, verbatim): `179 passed in 3.32s` with `Offline guard blocked events: []` across test_management_no_login_posture.py, test_management_deployment_preflight.py, test_management_bootstrap_journey.py, test_management_lan_http.py, test_password_first_setup.py.
+- Receipt: `docs/web-control-centre/h14-nd01-declaration-receipt-20261222.md`.
+- Commits: two exact-path commits (source+tests first, then this entry + receipt); no push, no merge.
