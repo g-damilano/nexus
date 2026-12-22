@@ -5512,3 +5512,17 @@ README-only discovery links, not application merges.
 - Runbook amendment 2: amended qualification-evidence item 1 to cover the collision case honestly (executed forward transaction OR recorded collision + recorded same-procedure transactions + live rollback leg), so the drill's evidence list matches what is actually achievable.
 - Runbook remains DRAFT; no drill executed; `upgrades_qualified` stays false; no qualification claimed.
 - Commit: this entry plus the two amended files (CURRENT-STATUS.md, LIVE-UPGRADE-RUNBOOK.md) in one exact-path commit.
+
+---
+
+## 2026-12-22 - Live upgrade drill (Scenario A) executed: forward, rollback and re-apply all healthy (count 146)
+
+- Live upgrade drill executed 2026-12-22 under standing live-server authority on 192.168.1.16: forward `958c3837` -> `f17e2503` from a fresh HEAD `e2969494` wheel (local/remote digest MATCH; no collision vs existing releases, safety valve not needed); live rollback per recorded `previous_release` cross-checked against `.bak-drill-20261222` backups; re-apply back to `f17e2503`.
+- All three legs: health 200 `{"management": "available"}` + `is-active` + correct release venv cmdline confirmed via ps (MainPID 1863062 -> 1864137 -> 1865015) + clean grep readbacks (target hash exactly 1 occurrence, other 0, in both unit file and drop-in).
+- Per-venv catalog load proofs: 7 services, version 2026.12.20.1, from each release's own venv python; unauthenticated probe 401 "Local login required." (expected, H13).
+- `credential.key` unchanged across preflight and all post-leg snapshots; state-dir protected-file inventory byte-identical in all legs (service-owned runtime writes change at restart by design).
+- Coordinator browser verification: pre-drill session survived all restarts — authenticated /health, /api/auth, /api/provider-catalog 200 with 7 services (version 2026.12.20.1) before and after; dashboard + Providers view render on `f17e2503` (metadata, retrieval consent, custom profile pre-qualification).
+- Deviations recorded: no credentials in worker packet per H13; `installation.json` records both `built_utc` and `built_at` with identical value; service-owned runtime writes change at restart (runbook step-10 wording gap: transaction writes vs service-owned writes).
+- Runbook remains DRAFT; no qualification claimed; `upgrades_qualified` stays false pending authority acceptance of the drill evidence; `publisher_authenticated` stays false; journey flags untouched; .deb and Docker routes out of scope; `evaluate_rollback` projection not exercised (observed rollback recorded instead).
+- Receipt: `docs/web-control-centre/live-upgrade-drill-receipt-20261222.md`.
+- Commit: this entry plus the receipt, exact paths only, no push/merge.
