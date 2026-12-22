@@ -45,7 +45,9 @@ Two live-server deployment transactions on 2026-12-22 to the LAN server 192.168.
 ## Constraints honored
 
 - No firewall, other-service, container, DNS, VPN or state changes; no push, no merge; no release publication.
-- No credentials, session tokens or passwords appear in this receipt (H13).## Byte evidence (CURRENT-STATUS.md append, 2026-12-22)
+- No credentials, session tokens or passwords appear in this receipt (H13).
+
+## Byte evidence (CURRENT-STATUS.md append, 2026-12-22)
 
 - Pre-append: 499,064 bytes; SHA-256 8805FFAD85318C0BC46C967A41325187A4CEF5254C1D3B69CB0BD4E58839ABE4; CR count == LF count == 5476; last two bytes 0D 0A; heading counts: all-H2 203, dated "^## 2026-" subset 198.
 - Appended: 3,655 bytes - heading line, one blank line, four bullets, each line ending CRLF, final bytes CRLF.
