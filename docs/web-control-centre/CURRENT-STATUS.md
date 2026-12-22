@@ -5526,3 +5526,13 @@ README-only discovery links, not application merges.
 - Runbook remains DRAFT; no qualification claimed; `upgrades_qualified` stays false pending authority acceptance of the drill evidence; `publisher_authenticated` stays false; journey flags untouched; .deb and Docker routes out of scope; `evaluate_rollback` projection not exercised (observed rollback recorded instead).
 - Receipt: `docs/web-control-centre/live-upgrade-drill-receipt-20261222.md`.
 - Commit: this entry plus the receipt, exact paths only, no push/merge.
+
+---
+
+## count-147 — live upgrade runbook qualified (2026-12-22)
+
+- User acceptance decision 2026-12-22: "Accept: qualify runbook".
+- `docs/web-control-centre/LIVE-UPGRADE-RUNBOOK.md` flipped DRAFT to QUALIFIED per the 2026-12-22 live drill that executed it end-to-end.
+- Drill receipt: `docs/web-control-centre/live-upgrade-drill-receipt-20261222.md` (forward leg 958c3837 to f17e2503, rollback and re-apply executed, all legs healthy, state-dir byte-identical).
+- Host file `/var/lib/nexus-management/installation.json` keeps `upgrades_qualified` false pending a separate decision on live-file semantics; this change touched no host state.
+- Commit: this entry plus the runbook edit, exact paths only, no push/merge; commit hash not known at write time (see "this commit").
