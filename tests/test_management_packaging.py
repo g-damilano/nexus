@@ -43,3 +43,9 @@ def test_management_image_retains_no_vpn_or_container_control_authority():
     assert "cap_drop: [ALL]" in compose
     assert "read_only: true" in compose
     assert "/dev/net/tun" not in compose
+
+
+def test_provider_catalog_is_declared_package_data():
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    assets = project["tool"]["setuptools"]["package-data"]["nexus.providers"]
+    assert "catalog.json" in assets
