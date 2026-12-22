@@ -5536,3 +5536,13 @@ README-only discovery links, not application merges.
 - Drill receipt: `docs/web-control-centre/live-upgrade-drill-receipt-20261222.md` (forward leg 958c3837 to f17e2503, rollback and re-apply executed, all legs healthy, state-dir byte-identical).
 - Host file `/var/lib/nexus-management/installation.json` keeps `upgrades_qualified` false pending a separate decision on live-file semantics; this change touched no host state.
 - Commit: this entry plus the runbook edit, exact paths only, no push/merge; commit hash not known at write time (see "this commit").
+
+---
+
+## count-148 — slice-13 wheel member audit evidence + runbook grounding clarification (2026-12-22)
+
+- Evidence-only wheel member audit of the live f17e2503 drill wheel (SHA-256 `f17e250303e2660aa1db7aec65cde7869add8982cb368083adfa43fc229c3e6d` verified MATCH before auditing) against `pyproject.toml` `[tool.setuptools.package-data]` declarations: 123 file members; `catalog.json` present; no undeclared members; no missing declared members; exactly the two forward-looking `nexus.providers` globs (`*/manifest.json`, `*/openvpn/*/*.ovpn`) unmatched, 0 globs resolved; outcome UNKNOWN matching the real-HEAD oracle shape (`tests/test_management_release_member_audit.py::test_real_head_packaging_context_no_undeclared_members`).
+- Receipt: `docs/web-control-centre/release-member-audit-receipt-wheel-20261222.md` (new file) — audit re-run output is authoritative; corrects the original summary prose miscount (nexus.providers declares 3 non-glob patterns; 1 + 3 + 13 = 17). The slice-11 on-disk audit receipt (`docs/web-control-centre/release-member-audit-receipt-20261222.md`) is untouched and remains the record for the slice-11 audit module and its tests.
+- Journey flags stay False (`scripts/management_bootstrap_journey.py` MISSING_PIECES gap (a) `release_build_context_allowlist_audit` stays closed: False); no production code changes, no test changes, no host contact in this slice.
+- Runbook Grounding paragraph clause clarified to past tense post-qualification (one clause on line 14; status/evidence sections untouched; file stays pure LF, 137 lines, no BOM).
+- Commit: this entry plus the wheel receipt and the runbook edit, exact paths only, no push.
