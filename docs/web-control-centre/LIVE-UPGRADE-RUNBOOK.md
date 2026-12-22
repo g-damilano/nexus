@@ -44,6 +44,7 @@ Ordered steps, exactly as grounded in the 2026-12-22 receipt transactions. For e
    - Action: create `/opt/nexus/releases/<wheel-sha256>/` (mode per the existing releases; the 2026-12-22 transaction installed to `/opt/nexus/releases/958c3837.../`).
    - Expected observable: directory exists; prior release directories are untouched (releases are never deleted or overwritten).
    - Failure: remove only the newly created directory (Nexus-owned); stop.
+   - Collision rule: the release directory is named by the candidate wheel's SHA-256. If that hash equals an existing directory under `/opt/nexus/releases/` (possible when the pinned source is unchanged and the build is reproducible), STOP and record the collision; do not overwrite, rename, or force. The forward leg then cannot produce a new release identity, and qualification falls back to the recorded same-procedure transaction (the 2026-12-22 deployment receipts) plus the live rollback leg below.
 4. Fresh venv.
    - Action: `/usr/bin/python3.13 -m venv --system-site-packages` inside the new release directory.
    - Expected observable: `/opt/nexus/releases/<wheel-sha256>/venv/` exists with its own `bin/python`.
@@ -125,7 +126,7 @@ There is no automation today that records these states on the host; each state i
 
 A future drill must record all of the following to flip this document from DRAFT to QUALIFIED (deployment specification acceptance-gate paragraph: record supported OS/architecture, exact artifact hash/version, host/environment, prerequisite/permission scope, upgrade/recovery result and human interaction burden; qualified flows must be tested on actual declared hosts, not generic mocks):
 
-1. Executed transaction transcript summary: every upgrade-transaction step above, executed in order, with its observed result and timestamp.
+1. Executed transaction transcript summary: every upgrade-transaction step above, executed in order, with its observed result and timestamp — OR, if the collision rule stopped the forward leg, a recorded collision (candidate hash equals an existing release) plus qualification of the forward leg by the 2026-12-22 same-procedure transactions recorded in the deployment receipts, with the rollback leg executed live in this drill.
 2. Hashes before/after: preflight state-dir hash snapshot, unit/drop-in hashes and referenced release hash before; post-transaction hashes, new release hash, and grep readback results after.
 3. State-dir hash equality: `/var/lib/nexus-management/` byte-identical before vs after, with the full inventory listed (including `credential.key`, `instance-id`, `configuration.json`, `profiles`, `logs`).
 4. Health/API results: `/health` 200 before and after; the authenticated API smoke check result (status and payload shape), without any credential material.

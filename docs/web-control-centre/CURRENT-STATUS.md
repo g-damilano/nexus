@@ -5492,6 +5492,9 @@ README-only discovery links, not application merges.
 - Test evidence: new file 15 passed; regression 64 passed; both with `Offline guard blocked events: []`; independent validator 7/7 PASS (scope containment, HEAD intact, frozen files untouched).
 - Holds unchanged: journey gap (a) `closed: False` flag untouched (closure qualification separate); distribution terms, live-upgrade qualification and all other holds as recorded.
 - Receipt: `docs/web-control-centre/release-member-audit-receipt-20261222.md`.
+
+---
+
 ## 2026-12-22 - Live upgrade runbook drafted: DRAFT pending qualification drill (count 144)
 
 - New `docs/web-control-centre/LIVE-UPGRADE-RUNBOOK.md` (pure LF): procedure spec for the direct/native systemd upgrade route, grounded in the two 2026-12-22 manual transactions and DEPLOYMENT-SPECIFICATION sections 0 and 4. Covers nonmutating preflight, 12-step upgrade transaction with per-step failure behavior, rollback transaction, applied-vs-verified mapping, authority holds, known gaps, and a 7-item qualification evidence list.
@@ -5499,3 +5502,13 @@ README-only discovery links, not application merges.
 - Grounding verified against source: `evaluate_rollback` observation fields and `rollback_plan_clean` semantics (`scripts/management_bootstrap_native_producer.py`); `stage_release`/`verify_release`/`selection`/`select_release` signatures and `applied: False` markers (`src/nexus/management/service_packaging.py`, no callers under src/nexus); `preinst` upgrade refusal (`scripts/server-install-v1/preinst`); installation.json field set from the deployment receipt.
 - Scope: direct native route only. Docker route, .deb route, and firewall/DNS/VPN/state-dir/container changes out of scope. H13 honored: no credentials in the document.
 - Receipt: this entry is the landing record; the qualification drill receipt follows when the drill executes (next count).
+
+---
+
+## 2026-12-22 - Runbook separator fix + collision rule and evidence-item amendment (count 145)
+
+- Separator fix: the count-144 entry had been appended without the blank/`---`/blank entry separator; inserted the conventional separator (file 505,649 -> 505,658 bytes, prefix through count-143 untouched, CRLF discipline preserved, no BOM, no trailing newline).
+- Runbook amendment 1: added a hash-collision rule to the upgrade transaction (candidate wheel SHA equal to an existing release directory -> stop and record; forward leg qualified by the recorded 2026-12-22 same-procedure transactions plus the live rollback leg). Rationale: pyproject version is fixed at 0.1.0 and src/nexus is unchanged since 9312e2b1, so a forward rebuild from HEAD can be content-identical and hash-collide with the active release.
+- Runbook amendment 2: amended qualification-evidence item 1 to cover the collision case honestly (executed forward transaction OR recorded collision + recorded same-procedure transactions + live rollback leg), so the drill's evidence list matches what is actually achievable.
+- Runbook remains DRAFT; no drill executed; `upgrades_qualified` stays false; no qualification claimed.
+- Commit: this entry plus the two amended files (CURRENT-STATUS.md, LIVE-UPGRADE-RUNBOOK.md) in one exact-path commit.
