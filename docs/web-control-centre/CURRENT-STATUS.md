@@ -5569,3 +5569,14 @@ README-only discovery links, not application merges.
 - Test evidence (verbatim): new suite `16 passed in 0.11s` and regression `tests\test_management_bootstrap_journey.py` `41 passed in 0.10s`, both with `Offline guard blocked events: []`.
 - Receipt: `docs/web-control-centre/ordinary-install-composition-receipt-20261224.md`. H13 honored: no credentials anywhere in this slice.
 - Commit: this entry plus the module, test and receipt, exact paths only, no push/merge; commit hash not known at write time (see "this commit").
+
+---
+
+## count-151 - slice-16 install-to-first-access handoff projection: journey gap (c) declared as fixed data (2026-12-24)
+
+- New pure declaration seam `scripts/management_first_access_handoff.py` (contract `nexus.first-access-handoff/1`) and oracle-first suite `tests/test_management_first_access_handoff.py` (16 passed; offline guard 0 blocked events). Declaration-only slice: no installer, no host contact, no runtime change, no flags flipped.
+- Composes the install-to-first-access handoff as fixed ordered data: 6 grounded steps (install ends with the management service running on its qualified exposure; operator opens the printed loopback URL; fresh instance shows browser-side admin password setup with no bootstrap token of any kind; identity/key created as private instance state; admin password + device sessions persist across restarts; ND-01 posture statement), each step citing its grounding anchors in `src/nexus/management/bootstrap.py` (lines 1-8, 231-237, 249-292, 368-379) or `docs/web-control-centre/DEPLOYMENT-SPECIFICATION.md` line 69; evidence vocabulary is the journey first_access STAGE_EVIDENCE vocabulary only (FA-CHECK, FA-ISSUE95, FA-BOOT, GUI95, bootstrap.py path) — references to landed declarations/receipts only, never re-qualified.
+- Journey flags NOT flipped: gap (c) `install_to_first_access_handoff_projection` stays open fixed data (`closed: False`) in `scripts/management_bootstrap_journey.py` (MISSING_PIECES row (c)) and `scripts/management_bootstrap_native_producer.py` (both byte-unmodified); closure is a separate orchestrator decision. `AUTHORITY = PENDING_AUTHORIZATION`; all seven authority/enablement/readiness flags (journey FLAGS vocabulary, lines 29-37) hardcoded False; `handoff_projection()` takes no caller input and returns a deepcopy of the fixed data; only import is `copy`.
+- Test evidence (verbatim): new suite `16 passed in 0.07s` and regression `tests\test_management_bootstrap_journey.py` `41 passed in 0.06s`, both with `Offline guard blocked events: []`.
+- Receipt: `docs/web-control-centre/first-access-handoff-composition-receipt-20261224.md`. H13 honored: no credentials anywhere in this slice.
+- Commit: this entry plus the module, test and receipt, exact paths only, no push/merge; commit hash not known at write time (see "this commit").
