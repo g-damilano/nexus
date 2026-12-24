@@ -5558,3 +5558,14 @@ README-only discovery links, not application merges.
 - Regression population green (combined run, verbatim): `179 passed in 3.32s` with `Offline guard blocked events: []` across test_management_no_login_posture.py, test_management_deployment_preflight.py, test_management_bootstrap_journey.py, test_management_lan_http.py, test_password_first_setup.py.
 - Receipt: `docs/web-control-centre/h14-nd01-declaration-receipt-20261222.md`.
 - Commits: two exact-path commits (source+tests first, then this entry + receipt); no push, no merge.
+
+---
+
+## count-150 - slice-15 ordinary-install procedure composition: journey gap (b) declared as fixed data (2026-12-24)
+
+- New pure declaration seam `scripts/management_ordinary_install.py` (contract `nexus.ordinary-install-procedure/1`) and oracle-first suite `tests/test_management_ordinary_install.py` (16 passed; offline guard 0 blocked events). Declaration-only slice: no installer, no host contact, no runtime change, no flags flipped.
+- Composes the QUALIFIED ordinary install procedure for the direct/native server route as fixed data: 14 ordered runbook-grounded steps (preflight lines 16-29; wheel build/hash 35-42; staged copy 43-51; manifest 52-55; unit+drop-in switch 56-63; health/API/state/readback 64-83; rollback 87-96) plus the global failure rule (line 33) and idempotent retry (line 85), from `docs/web-control-centre/LIVE-UPGRADE-RUNBOOK.md` (QUALIFIED 2026-12-22).
+- Journey flags NOT flipped: gap (b) `ordinary_install_procedure_composition` stays open fixed data (`closed: False`) in `scripts/management_bootstrap_journey.py` (byte-unmodified); closure is a separate orchestrator decision. `AUTHORITY = PENDING_AUTHORIZATION`; all six authority/enablement/readiness flags hardcoded False; `procedure_projection()` takes no caller input and returns a deepcopy of the fixed data.
+- Test evidence (verbatim): new suite `16 passed in 0.11s` and regression `tests\test_management_bootstrap_journey.py` `41 passed in 0.10s`, both with `Offline guard blocked events: []`.
+- Receipt: `docs/web-control-centre/ordinary-install-composition-receipt-20261224.md`. H13 honored: no credentials anywhere in this slice.
+- Commit: this entry plus the module, test and receipt, exact paths only, no push/merge; commit hash not known at write time (see "this commit").
