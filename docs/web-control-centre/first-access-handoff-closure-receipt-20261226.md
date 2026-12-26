@@ -41,11 +41,13 @@ change:
 
 - rec-0008 (decision, actor `architect`, state `approved`, timestamp
   2026-12-26T01:00:00Z, base_exchange_revision 7) in the private project
-  exchange: the product owner decided to close gap (c) now, per the
-  verbatim answer "A) Close gap (c) now" to the question whether - with the
+  exchange: the product owner approved closing gap (c) now - a neutral
+  summary of the recorded answer to the question whether, with the
   web-only requirement recorded (rec-0007) and the launcher/CLI option
-  gated in the docs - to close the install-to-first-access handoff piece
-  (gap c). `requirement_id`:
+  gated in the docs, the install-to-first-access handoff piece (gap c)
+  should be closed. The verbatim answer text is held only in the private
+  exchange and is deliberately not reproduced in this public receipt
+  (public-custody correction, 2026-12-26). `requirement_id`:
   `management_bootstrap_journey.MISSING_PIECES.(c)`.
 - Closure acceptance carried by rec-0008, and its disposition in this slice:
   1. the handoff projection documents web-interface login only,
@@ -146,6 +148,18 @@ cross-seam-mirror, never-echoed-payload and rec-0007-documentation
 probes). Historical receipts and CURRENT-STATUS entries (count-151 and
 earlier) are preserved as written - no retroactive edits.
 
+Additionally, the deployment bootstrap obligations map
+(`docs/web-control-centre/deployment-bootstrap-obligations-map-20261209.md`,
+section 2 "Clean-host bootstrap journey walkthrough") describes
+unconfigured instances as issuing "a short-lived local bootstrap token"
+(First access row of its journey table). That historical wording is
+SUPERSEDED by rec-0007: ordinary first access is the web interface only,
+first use is set up with an administrator password, no token of any kind
+is issued, printed or stored, and no token is ever accepted (verified
+anchors above). The map predates rec-0007 and is preserved as written;
+this receipt is the superseding record (public-custody correction,
+2026-12-26).
+
 ## Step 1 lifecycle join
 
 Handoff step 1 `install_ends_with_service_running` joins the deployment
@@ -194,11 +208,14 @@ index (empty before and after).
 
 ## Test evidence (exact commands and parsed results)
 
-Environment (all runs): Python 3.12.10
-(`C:\Users\giaco\AppData\Local\Programs\Python\Python312\python.exe`),
-pytest 9.2.0, `PYTHONPYCACHEPREFIX` set to
-`C:\Users\giaco\AppData\Local\Temp\opencode\nexus-pycache`, `-p
-no:cacheprovider` (the pre-existing `.gitignore`d `.pytest_cache` untouched).
+Environment (all runs): Python 3.12.10 (per-user install, portable form
+`$env:LOCALAPPDATA\Programs\Python\Python312\python.exe`), pytest 9.2.0,
+`PYTHONPYCACHEPREFIX` set to `$env:TEMP\opencode\nexus-pycache`, `-p
+no:cacheprovider` (the pre-existing `.gitignore`d `.pytest_cache`
+untouched). User-specific absolute paths are normalized to these
+portable environment-variable forms in this public receipt (public-
+custody correction, 2026-12-26); the original invocations used the
+corresponding absolute local paths.
 
 1. Scoped baseline at `6e32245e` BEFORE the test edits (population 57):
    `python -m pytest -q -p no:cacheprovider tests/test_management_bootstrap_journey.py tests/test_management_first_access_handoff.py`
@@ -211,8 +228,9 @@ no:cacheprovider` (the pre-existing `.gitignore`d `.pytest_cache` untouched).
 3. GREEN (after the script edits) with the same command: exit 0 - 66/66
    passed.
 4. Pre-write confirmation run with JUnit XML (fresh file under the approved
-   temp dir), verbatim:
-   `$env:PYTHONPYCACHEPREFIX="C:\Users\giaco\AppData\Local\Temp\opencode\nexus-pycache"; python -m pytest -q -p no:cacheprovider --junitxml=C:\Users\giaco\AppData\Local\Temp\opencode\junit-rec0009-20261226-105208.xml tests/test_management_bootstrap_journey.py tests/test_management_first_access_handoff.py`
+   temp dir), normalized to portable form (the original invocation used
+   absolute local temp paths; public-custody correction, 2026-12-26):
+   `$env:PYTHONPYCACHEPREFIX="$env:TEMP\opencode\nexus-pycache"; python -m pytest -q -p no:cacheprovider --junitxml=$env:TEMP\opencode\junit-rec0009-20261226-105208.xml tests/test_management_bootstrap_journey.py tests/test_management_first_access_handoff.py`
    -> exit 0; parsed `testsuite` attributes: `tests="66" failures="0"
    errors="0" skipped="0" time="0.091"`
    (`timestamp="2026-12-26T10:52:08.855838+01:00"`). Per-module parsed
@@ -257,12 +275,41 @@ CURRENT-STATUS.md append (2026-12-26):
   - no trailing newline); no BOM (first 3 bytes `23 20 4E` = "# N"). This
   matches the count-151 receipt's recorded post-append state byte-for-byte
   (file untouched since).
-- Appended: 2,886 bytes (separator + H2 + blank line + five bullets; every
-  line ending CRLF; final byte NOT a newline - no trailing newline
-  preserved; the entry embeds this receipt's blob ID and size).
+- Appended: 2,886 bytes as landed at `e79785bd` (separator + H2 + blank
+  line + five bullets; every line ending CRLF; final byte NOT a newline -
+  no trailing newline preserved; the entry embeds this receipt's blob ID
+  and size). The entry is then amended in place by the custody-correction
+  commit below (verbatim quote removed, local paths normalized, blob/size
+  references refreshed); the corrected entry's final size is recorded in
+  the landing report rather than here, because the entry embeds this
+  receipt's blob and the receipt must be finalized first (same ordering
+  constraint as the original append).
 - The entry cannot embed its own post-append hash and this receipt is
   finalized before the append, so the post-append status hash is recorded
   in the landing report rather than in either file (count-151 precedent).
 - This receipt's own blob ID and size are recorded in the CURRENT-STATUS
   count-152 entry (computed against this finalized pure-LF file); the
   receipt is written pure LF, UTF-8 no BOM.
+
+## Public-custody correction (2026-12-26, post-landing)
+
+Independent review of the landed slice commit `e79785bd` found two
+public-custody issues in this receipt and its count-152 CURRENT-STATUS
+entry: a verbatim quote of the private product-owner answer, and
+user-specific absolute local paths. Both files are corrected in place by
+a docs-only two-path commit (this receipt + the count-152 entry only; no
+history rewrite, no other edits):
+
+- The rec-0008 answer is recorded by decision ID with a neutral summary;
+  the verbatim answer text stays in the private exchange only.
+- User-specific local paths are normalized to portable
+  `$env:LOCALAPPDATA` / `$env:TEMP` forms and labeled as normalized; all
+  facts (versions, counts, exit codes, parsed XML attributes, blob IDs
+  of untouched files) are preserved unchanged.
+- The obligations map section 2 "short-lived local bootstrap token"
+  wording is explicitly identified as superseded by rec-0007 (see
+  "Superseded historical obligation wording" above).
+- The count-152 entry's embedded receipt blob/size references are
+  refreshed to this corrected receipt; historical entries and receipts
+  are untouched. No private source, credentials, conversation evidence
+  or private logs are published by this correction.
