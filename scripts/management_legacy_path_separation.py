@@ -13,10 +13,12 @@ shell script with bash (L20 residual HOLD stays HOLD), never inspects a host,
 never opens a socket, never subprocess-es, and never reproduces the fixed
 credential key literal — credential findings carry variable names and shape
 categories only, never right-hand-side values. The declaration is a standalone
-artifact: it never closes gap (d) inside S2's journey evaluation (S2's
-evaluate_journey rejects fixture closure claims), and it claims no deployment,
-live, image-gate or bash-execution authority. Malformed input fails closed;
-unknown never becomes a pass.
+artifact: it never closes gap (d) by any fixture or caller claim (S2's
+evaluate_journey rejects closure claims), it only mirrors the recorded fixed
+state of row (d) — closed solely under the recorded product-owner approval
+rec-0011 — and it claims no deployment, live, image-gate, bash-execution or
+gap-closure authority. Malformed input fails closed; unknown never becomes a
+pass.
 """
 from __future__ import annotations
 
@@ -36,12 +38,17 @@ LEGACY_EXPERT_SOURCES = ("scripts/start_docker.sh", "docker/run-runtime.sh")
 
 # Gap (d) exactly as enumerated by the landed S2 projection
 # (scripts/management_bootstrap_journey.py MISSING_PIECES). The declaration
-# names this gap; it never closes it.
+# names this gap and mirrors its recorded fixed state: row (d) is closed
+# solely under the recorded product-owner approval rec-0011 (per-gap
+# decision, 2026-12-26). This constant carries the recorded basis; the
+# declaration itself claims no closure authority (gap_closure_authorized
+# stays False) and never closes the gap by any fixture or caller claim.
 GAP_D = {
     "gap": "(d)",
     "name": "legacy_path_separation_declaration",
     "stage": "service",
-    "closed": False,
+    "closed": True,
+    "closure_authority": "rec-0011",
 }
 
 # The mission cited docker/start_docker.sh; that path never existed in this
@@ -437,8 +444,9 @@ def declare_legacy_path_separation(
     entrypoint only); both legacy scripts must classify PASS_SCOPED as
     legacy_expert_only; the expert script's credential assignments must be
     expansion-only. Any conflict yields CONFLICT; any unknown yields UNKNOWN;
-    malformed input yields BLOCKED. Gap (d) is named and stays open — this
-    declaration never closes it. No authority flag is ever True.
+    malformed input yields BLOCKED. Gap (d) is named with its recorded fixed
+    state (closed solely under rec-0011); this declaration claims no closure
+    authority itself. No authority flag is ever True.
     """
     named_inputs = (
         ("dockerfile_text", dockerfile_text),

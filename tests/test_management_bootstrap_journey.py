@@ -4,10 +4,11 @@ Counterexamples only. No Docker/network/process/host access; fixture data in,
 sanitized declarations out. The projection composes existing landed
 declarations (preflight, lifecycle, local-journey, status-projection, FA-*
 rows) and enumerates the four §2 missing pieces by name. Gap (c) is closed
-fixed data solely under the recorded product-owner approval rec-0008
-(gap-by-gap decision, 2026-12-26); rows (a), (b) and (d) stay open. A
-fixture or any caller can never close a piece, even (c): evaluate_journey
-refuses every closure claim with gap_closure_unauthorized at every stage.
+fixed data solely under the recorded product-owner approval rec-0008 and gap
+(d) solely under the recorded product-owner approval rec-0011 (per-gap
+decisions, 2026-12-26); rows (a) and (b) stay open. A fixture or any caller
+can never close a piece, even (c) or (d): evaluate_journey refuses every
+closure claim with gap_closure_unauthorized at every stage.
 """
 import json
 
@@ -31,11 +32,14 @@ GAP_NAMES = (
     "legacy_path_separation_declaration",
 )
 
-# The recorded product-owner per-gap closure approval (exchange rec-0008,
-# 2026-12-26): gap (c) install_to_first_access_handoff_projection only.
-# Rows (a), (b) and (d) remain open; no fixture or caller claim may close
-# anything, and the journey completion stays unclaimed until all rows close.
+# The recorded product-owner per-gap closure approvals (exchange rec-0008 and
+# rec-0011, 2026-12-26): gap (c) install_to_first_access_handoff_projection
+# under rec-0008 only; gap (d) legacy_path_separation_declaration under
+# rec-0011 only. Rows (a) and (b) remain open; no fixture or caller claim may
+# close anything, and the journey completion stays unclaimed until all rows
+# close.
 CLOSED_GAP_C_AUTHORITY = "rec-0008"
+CLOSED_GAP_D_AUTHORITY = "rec-0011"
 
 
 def observations(**overrides):
@@ -116,22 +120,26 @@ def test_missing_pieces_name_all_four_gaps_with_recorded_c_closure(
     assert by_letter["(b)"]["stage"] == "install"
     assert by_letter["(c)"]["stage"] == "first_access"
     assert by_letter["(d)"]["stage"] == "service"
-    # Exact closure state: only (c) is closed, and only under rec-0008.
+    # Exact closure state: (c) closed under rec-0008 and (d) closed under
+    # rec-0011; rows (a) and (b) stay open with no closure authority.
     assert by_letter["(a)"]["closed"] is False
     assert by_letter["(b)"]["closed"] is False
-    assert by_letter["(d)"]["closed"] is False
+    assert by_letter["(d)"]["closed"] is True
+    assert by_letter["(d)"]["closure_authority"] == CLOSED_GAP_D_AUTHORITY
     assert by_letter["(c)"]["closed"] is True
     assert by_letter["(c)"]["closure_authority"] == CLOSED_GAP_C_AUTHORITY
     # No other row may carry a closure authority.
-    for letter in ("(a)", "(b)", "(d)"):
+    for letter in ("(a)", "(b)"):
         assert "closure_authority" not in by_letter[letter]
-    # Closure basis is pinned: exactly one closed row, basis rec-0008 only.
+    # Closure basis is pinned: exactly the two recorded closures, rec-0008
+    # for (c) and rec-0011 for (d), and nothing else.
     closed = [piece for piece in pieces if piece["closed"] is True]
-    assert len(closed) == 1
-    assert closed[0]["gap"] == "(c)"
-    assert closed[0]["closure_authority"] == "rec-0008"
-    # The serialized projection may only carry the single recorded closure.
-    assert serialized(result).lower().count('"closed": true') == 1
+    assert sorted(piece["gap"] for piece in closed) == ["(c)", "(d)"]
+    for piece in closed:
+        assert piece["closure_authority"] in (
+            CLOSED_GAP_C_AUTHORITY, CLOSED_GAP_D_AUTHORITY)
+    # The serialized projection may only carry the two recorded closures.
+    assert serialized(result).lower().count('"closed": true') == 2
 
 
 def test_missing_piece_enumeration_is_independent_of_evaluation():
@@ -142,10 +150,13 @@ def test_missing_piece_enumeration_is_independent_of_evaluation():
     assert composed["missing_pieces"] == declared["missing_pieces"]
     assert tuple(piece["name"] for piece in composed["missing_pieces"]) == GAP_NAMES
     by_letter = {piece["gap"]: piece for piece in composed["missing_pieces"]}
-    # The recorded rec-0008 closure is mirrored exactly; nothing else moves.
+    # The recorded rec-0008 and rec-0011 closures are mirrored exactly;
+    # nothing else moves.
     assert by_letter["(c)"]["closed"] is True
     assert by_letter["(c)"]["closure_authority"] == CLOSED_GAP_C_AUTHORITY
-    for letter in ("(a)", "(b)", "(d)"):
+    assert by_letter["(d)"]["closed"] is True
+    assert by_letter["(d)"]["closure_authority"] == CLOSED_GAP_D_AUTHORITY
+    for letter in ("(a)", "(b)"):
         assert by_letter[letter]["closed"] is False
         assert "closure_authority" not in by_letter[letter]
 
@@ -224,8 +235,8 @@ def test_malformed_evidence_is_rejected(evidence):
 
 @pytest.mark.parametrize("stage", STAGES)
 def test_fixture_cannot_claim_a_gap_closed_at_any_stage(stage):
-    # Inverted probe: even for gap (c) — closed fixed data under the
-    # recorded rec-0008 approval — a fixture closure claim is never
+    # Inverted probe: even for the recorded closures (c) under rec-0008 and
+    # (d) under rec-0011 — fixed data — a fixture closure claim is never
     # accepted; evaluate_journey stays fail-closed at every stage.
     observed = observations()
     observed[stage]["missing_piece_closed"] = True
@@ -239,6 +250,9 @@ def test_fixture_cannot_claim_a_gap_closed_at_any_stage(stage):
         if piece["gap"] == "(c)":
             assert piece["closed"] is True
             assert piece["closure_authority"] == CLOSED_GAP_C_AUTHORITY
+        elif piece["gap"] == "(d)":
+            assert piece["closed"] is True
+            assert piece["closure_authority"] == CLOSED_GAP_D_AUTHORITY
         else:
             assert piece["closed"] is False
             assert "closure_authority" not in piece
