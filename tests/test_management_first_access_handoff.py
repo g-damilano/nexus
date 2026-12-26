@@ -36,9 +36,11 @@ Oracle areas (frozen):
      hostile canaries never appear in any projection.
   7. Journey gap (c) recorded closure: JOURNEY_GAP_C.closed is True with
      closure_authority rec-0008; the journey module mirrors the same
-     recorded closure with the other rows (a)/(b)/(d) open; the native-
-     producer module keeps its separate open row (c) after importing/
-     calling this seam.
+     recorded closure with row (a) open, row (b) closed solely under
+     rec-0015 (direct/native server route composed; local Docker route
+     composition open as rec-0016) and row (d) closed solely under
+     rec-0011; the native-producer module keeps its separate open row (c)
+     after importing/calling this seam.
 """
 import ast
 import inspect
@@ -105,8 +107,9 @@ GROUNDED_TOKENS = {
 }
 
 # The recorded product-owner per-gap closure approval (exchange rec-0008,
-# 2026-12-26): gap (c) only; rows (a)/(b)/(d) stay open and the native
-# producer keeps its own separate open row (c).
+# 2026-12-26): gap (c) only, when rows (a)/(b)/(d) were still open (row (b)
+# later recorded closed under rec-0015 and row (d) under rec-0011); the
+# native producer keeps its own separate open row (c).
 CLOSED_GAP_C_AUTHORITY = "rec-0008"
 
 # Frozen per-step source citations: tuple of "<path>:<line>" or
@@ -335,33 +338,41 @@ def test_journey_module_row_c_mirrors_recorded_closure_after_seam_use():
 
 
 def test_journey_module_other_rows_remain_open():
-    # Extended to the post-rec-0011 recorded state (authorized follow-up to
-    # the count-153 disposition): rows (a)/(b) stay open with no closure
-    # authority; row (c) is closed solely under rec-0008 and row (d) solely
-    # under rec-0011. Exactly two closed rows; journey completion stays
-    # unclaimed and no row may carry an unauthorized closure authority.
+    # Extended to the post-rec-0015 recorded state: row (a) stays open with
+    # no closure authority; row (b) is closed solely under rec-0015 with the
+    # recorded route scope (direct/native server composed; local Docker route
+    # composition open as rec-0016); row (c) is closed solely under rec-0008
+    # and row (d) solely under rec-0011. Exactly three closed rows; journey
+    # completion stays unclaimed and no row may carry an unauthorized
+    # closure authority.
     assert len(journey_module.MISSING_PIECES) == 4
     by_letter = {entry["gap"]: entry for entry in journey_module.MISSING_PIECES}
     assert len(by_letter) == 4
     assert sorted(by_letter) == ["(a)", "(b)", "(c)", "(d)"]
-    for letter in ("(a)", "(b)"):
-        assert by_letter[letter]["closed"] is False
-        assert "closure_authority" not in by_letter[letter]
-    # Journey completion stays unclaimed: exactly two closed rows, each
+    assert by_letter["(a)"]["closed"] is False
+    assert "closure_authority" not in by_letter["(a)"]
+    assert by_letter["(b)"]["closed"] is True
+    assert by_letter["(b)"]["closure_authority"] == "rec-0015"
+    assert by_letter["(b)"]["route_scope"] == {
+        "direct_native_server": "composed",
+        "local_docker": {"status": "open", "gap": "rec-0016"},
+    }
+    # Journey completion stays unclaimed: exactly three closed rows, each
     # closed solely under its recorded product-owner approval.
     closed = [entry for entry in journey_module.MISSING_PIECES
               if entry["closed"] is True]
-    assert len(closed) == 2
-    assert sorted(entry["gap"] for entry in closed) == ["(c)", "(d)"]
+    assert len(closed) == 3
+    assert sorted(entry["gap"] for entry in closed) == ["(b)", "(c)", "(d)"]
     assert by_letter["(c)"]["closed"] is True
     assert by_letter["(c)"]["closure_authority"] == "rec-0008"
     assert by_letter["(d)"]["closed"] is True
     assert by_letter["(d)"]["closure_authority"] == "rec-0011"
-    # No unauthorized claims: every closure authority is one of the two
+    # No unauthorized claims: every closure authority is one of the three
     # recorded approvals, and no other row carries any authority.
     for entry in journey_module.MISSING_PIECES:
         if "closure_authority" in entry:
-            assert entry["closure_authority"] in ("rec-0008", "rec-0011")
+            assert entry["closure_authority"] in (
+                "rec-0008", "rec-0011", "rec-0015")
 
 
 def test_producer_module_gap_c_unchanged_after_seam_use():

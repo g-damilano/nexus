@@ -28,8 +28,10 @@ Oracle areas (frozen):
      module's fixed source data or later projections.
   6. No caller-echo surface: the projection function accepts no arguments;
      hostile canaries never appear in any projection.
-  7. Journey module untouched: MISSING_PIECES gap (b) remains open fixed
-     data (closed False) after importing/calling this seam.
+  7. Journey module untouched: MISSING_PIECES gap (b) remains the recorded
+     rec-0015 closed fixed data (closed True, direct/native server route
+     composed; local Docker route composition open as rec-0016) after
+     importing/calling this seam.
 """
 import ast
 import inspect
