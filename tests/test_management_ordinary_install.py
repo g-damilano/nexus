@@ -6,9 +6,11 @@ Semantic oracle for the pure journey gap (b) declaration seam
 ordinary install procedure for the direct/native server route
 (`docs/web-control-centre/LIVE-UPGRADE-RUNBOOK.md`, QUALIFIED 2026-12-22) as
 fixed declaration data only: no installer, no host access, no runtime
-behavior, no flags flipped. Journey gap (b) stays open fixed data in
-`scripts/management_bootstrap_journey.py` (MISSING_PIECES row (b), closed
-False); closure is a separate orchestrator decision and is never claimed here.
+behavior, no flags flipped. Journey gap (b) is recorded closed solely under
+the product-owner approval rec-0015 (direct/native server route composed;
+local Docker route composition open as rec-0016) in
+`scripts/management_bootstrap_journey.py` (MISSING_PIECES row (b)); this seam
+mirrors that recorded state and claims no closure authority itself.
 
 Oracle areas (frozen):
   1. Import purity: the module imports only `copy` (AST-pinned); no
@@ -212,7 +214,7 @@ def test_mutating_projection_does_not_affect_source_data():
     first["steps"].append({"step": 99})
     first["failure_rules"].clear()
     first["flags"]["install_authorized"] = True
-    first["journey_gap"]["closed"] = True
+    first["journey_gap"]["closed"] = False
 
     second = procedure_projection()
     assert second["steps"][0]["action"] != "CANARY_MUTATED"
@@ -220,10 +222,10 @@ def test_mutating_projection_does_not_affect_source_data():
     assert tuple(second["failure_rules"]) == FAILURE_RULES
     for flag in FLAGS:
         assert second["flags"][flag] is False
-    assert second["journey_gap"]["closed"] is False
+    assert second["journey_gap"]["closed"] is True
     # Module source data unchanged.
     assert PROCEDURE_STEPS[0]["action"] != "CANARY_MUTATED"
-    assert JOURNEY_GAP_B["closed"] is False
+    assert JOURNEY_GAP_B["closed"] is True
 
 
 def test_two_projections_are_equal_and_independent():
@@ -248,15 +250,19 @@ def test_no_hostile_canary_in_any_projection():
     _assert_no_canaries(JOURNEY_GAP_B)
 
 
-# --- 7. journey gap (b) stays open; journey module untouched ---
+# --- 7. journey gap (b) recorded closed under rec-0015; journey module untouched ---
 
-def test_journey_gap_b_is_open_fixed_data():
+def test_journey_gap_b_is_recorded_closed_fixed_data():
     assert JOURNEY_GAP_B == {
         "gap": "(b)",
         "name": "ordinary_install_procedure_composition",
         "stage": "install",
-        "closed": False,
-        "closure_authority": "separate_orchestrator_decision",
+        "closed": True,
+        "closure_authority": "rec-0015",
+        "route_scope": {
+            "direct_native_server": "composed",
+            "local_docker": {"status": "open", "gap": "rec-0016"},
+        },
         "journey_module": "scripts/management_bootstrap_journey.py",
     }
     result = procedure_projection()
@@ -269,5 +275,10 @@ def test_journey_module_gap_b_unchanged_after_seam_use():
     row = next(entry for entry in journey_module.MISSING_PIECES
                if entry["gap"] == "(b)")
     assert row["name"] == "ordinary_install_procedure_composition"
-    assert row["closed"] is False
+    assert row["closed"] is True
+    assert row["closure_authority"] == "rec-0015"
+    assert row["route_scope"] == {
+        "direct_native_server": "composed",
+        "local_docker": {"status": "open", "gap": "rec-0016"},
+    }
     assert row["stage"] == "install"

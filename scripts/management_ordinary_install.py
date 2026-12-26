@@ -18,10 +18,14 @@ Hard boundaries of this seam:
 - Declaration data only: NO installer, NO host access, NO runtime behavior, NO
   process/filesystem/network surface, NO flags flipped. Nothing here executes,
   contacts, authorizes or changes anything.
-- Journey gap flags are NOT flipped here: journey gap (b) stays open fixed data
-  in `scripts/management_bootstrap_journey.py` (MISSING_PIECES row (b),
-  `closed: False`, untouched by this module); closure is a separate
-  orchestrator decision and is never claimed by this seam.
+- This seam flips NO authority flag: journey gap (b) is recorded CLOSED solely
+  under the product-owner approval rec-0015 (direct/native server route
+  composed; local Docker route composition open as rec-0016) as fixed data in
+  `scripts/management_bootstrap_journey.py` (MISSING_PIECES row (b)); the
+  JOURNEY_GAP_B mirror below carries the same recorded state, while every
+  authority/enablement/readiness flag of this seam — including `gap_b_closed`
+  and the top-level `gap_closed` — stays hardcoded False. Closure remains a
+  recorded orchestrator decision and is never claimed by this seam.
 - Every authority/enablement/readiness flag is hardcoded False;
   `AUTHORITY = "PENDING_AUTHORIZATION"`.
 - No caller input is ever accepted or echoed: the projection function takes no
@@ -56,15 +60,21 @@ FLAGS = (
     "deployment_authorized",
 )
 
-# Journey gap (b), recorded here as OPEN fixed data. This enumeration mirrors
-# the journey module's MISSING_PIECES row (b) without touching it; closure is
-# a separate orchestrator decision and can never be claimed here.
+# Journey gap (b), recorded here as CLOSED fixed data solely under the
+# product-owner approval rec-0015 (native route composed; local Docker route
+# composition open as rec-0016). This enumeration mirrors the journey
+# module's MISSING_PIECES row (b) without touching it; closure is a recorded
+# orchestrator decision and can never be claimed here.
 JOURNEY_GAP_B = {
     "gap": "(b)",
     "name": "ordinary_install_procedure_composition",
     "stage": "install",
-    "closed": False,
-    "closure_authority": "separate_orchestrator_decision",
+    "closed": True,
+    "closure_authority": "rec-0015",
+    "route_scope": {
+        "direct_native_server": "composed",
+        "local_docker": {"status": "open", "gap": "rec-0016"},
+    },
     "journey_module": "scripts/management_bootstrap_journey.py",
 }
 
@@ -272,9 +282,10 @@ def procedure_projection():
     """Return a deepcopy of the fixed procedure declaration.
 
     Takes NO caller input and echoes nothing: every value is fixed data. All
-    authority/enablement/readiness flags are False; journey gap (b) stays open
-    (closed: False) — this projection is never a closure claim, never
-    authorization, and never host qualification.
+    authority/enablement/readiness flags are False; journey gap (b) is
+    recorded closed solely under rec-0015 (native route composed; Docker
+    route open as rec-0016) — this projection is never a closure claim,
+    never authorization, and never host qualification.
     """
     return {
         "contract": CONTRACT,

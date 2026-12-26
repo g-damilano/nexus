@@ -7,14 +7,17 @@ references (never re-qualifies) the canonical profile resolver, the lifecycle
 seam, the local-journey and status-projection declarations, and the separately
 PASS_SCOPED first-access rows (FA-CHECK, FA-ISSUE95, FA-BOOT, GUI95). Every
 authority/readiness flag is hardcoded False; PENDING_AUTHORIZATION is
-preserved. The four §2 missing pieces are enumerated as fixed data: rows
-(a) and (b) stay open; row (c) is closed solely under the recorded
-product-owner approval rec-0008 and row (d) solely under the recorded
-product-owner approval rec-0011 (per-gap decisions, 2026-12-26), with the
-rec-0007 web-only first-access requirement documented by the handoff
-projection seam. A fixture or caller can never close a piece — not even
-(c) or (d): evaluate_journey refuses every closure claim. No process,
-filesystem, network or mutation; caller values are never echoed.
+preserved. The four §2 missing pieces are enumerated as fixed data: row
+(a) stays open; row (b) is closed solely under the recorded product-owner
+approval rec-0015 with the recorded route scope (direct/native server
+route composed; local Docker route composition open as rec-0016); row
+(c) is closed solely under the recorded product-owner approval rec-0008
+and row (d) solely under the recorded product-owner approval rec-0011
+(per-gap decisions, 2026-12-26), with the rec-0007 web-only first-access
+requirement documented by the handoff projection seam. A fixture or caller
+can never close a piece — not even (b), (c) or (d): evaluate_journey refuses
+every closure claim. No process, filesystem, network or mutation; caller
+values are never echoed.
 """
 from copy import deepcopy
 
@@ -74,11 +77,14 @@ STAGE_EVIDENCE = {
 
 # The four §2 missing pieces, enumerated as fixed data (map 2026-12-09
 # §2 rows Install/First-access/Service). Gap lettering follows the map.
-# Rows (a) and (b) stay open; row (c) is closed solely under the recorded
-# product-owner approval rec-0008 and row (d) solely under the recorded
-# product-owner approval rec-0011. This enumeration is the only
-# missing-piece source; nothing here computes closure and no fixture or
-# caller claim is ever consumed (evaluate_journey refuses closure claims).
+# Row (a) stays open; row (b) is closed solely under the recorded
+# product-owner approval rec-0015 (direct/native server route composed;
+# local Docker route composition open as rec-0016); row (c) is closed
+# solely under the recorded product-owner approval rec-0008 and row (d)
+# solely under the recorded product-owner approval rec-0011. This
+# enumeration is the only missing-piece source; nothing here computes
+# closure and no fixture or caller claim is ever consumed (evaluate_journey
+# refuses closure claims).
 MISSING_PIECES = (
     {
         "gap": "(a)",
@@ -90,7 +96,12 @@ MISSING_PIECES = (
         "gap": "(b)",
         "name": "ordinary_install_procedure_composition",
         "stage": "install",
-        "closed": False,
+        "closed": True,
+        "closure_authority": "rec-0015",
+        "route_scope": {
+            "direct_native_server": "composed",
+            "local_docker": {"status": "open", "gap": "rec-0016"},
+        },
     },
     {
         "gap": "(c)",
@@ -136,9 +147,10 @@ def _projected(resolved, outcome, code):
 def journey_contract(profile, invocation):
     """Declare the ordered bootstrap journey for one resolved ND-01 pair only.
 
-    Never inspects or authorizes a host; it declares the recorded rec-0008
-    closure of row (c) and the recorded rec-0011 closure of row (d) as fixed
-    data and claims no other closure.
+    Never inspects or authorizes a host; it declares the recorded rec-0015
+    closure of row (b) (native route only), the recorded rec-0008 closure of
+    row (c) and the recorded rec-0011 closure of row (d) as fixed data and
+    claims no other closure.
     """
     resolved = deployment_profile_contract(profile, invocation)
     if resolved["outcome"] != "CONTRACT_ONLY":
