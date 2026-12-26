@@ -154,3 +154,132 @@ architect ruling); none was applied in this slice.
   pre-existing LF/CRLF mix).
 - H13 honored: no credentials, private source, raw conversation evidence,
   personal paths or private data in this receipt or in any slice artifact.
+
+## 8. Dated follow-up (2026-12-26): frozen-oracle disposition — three-pin extension under rec-0011
+
+- Disposition: the three §4 frozen-oracle conflicts are resolved by an
+  authorized extension of the frozen pins in
+  `tests/test_deployment_bootstrap_legacy_path_separation.py` to the
+  post-rec-0011 recorded state (rec-0011, type decision, state approved,
+  shared exchange revision 10, verified read-only). This is an oracle
+  EXTENSION, not a weakening: the test count stays 23, every test and check
+  is retained, names are unchanged, and the three pins now assert the exact
+  fixed data `closed: True` plus `closure_authority: "rec-0011"` instead of
+  the obsolete open-(d) state. No other line or check in the file was
+  touched.
+- Pre-extension custody: the frozen version remains in git at HEAD
+  `daf16534f6cba1477605ead4d19da9cc1d604415` (branch
+  `feature/web-control-centre-v01`), working blob
+  `1af840d16045b9ae351a83dafa7803517e7c064b` == HEAD blob before this edit;
+  the target file was verified clean (not among the pre-existing dirty
+  entries) before editing. The 28 pre-existing unrelated dirty entries were
+  verified before and after and remain untouched.
+- Baseline replay (before any edit; supported interpreter Python 3.12.10 via
+  the `py -3.12` launcher; from the repository root):
+  `python scripts/safe_pytest.py -q tests/test_deployment_bootstrap_legacy_path_separation.py`
+  -> 23 collected, 20 passed / 3 failed (progress markers
+  `F.F...........F........`), exit 1, `Offline guard blocked events: []`.
+  The three failures were exactly the §4 nodes
+  `test_contract_identity_and_vocabulary`,
+  `test_gap_d_matches_s2_open_missing_piece`,
+  `test_declaration_fixture_pass_scoped_with_gap_open`; §4 is preserved as
+  the historical record of these failures.
+- Per-file replay after the three-pin extension (each file run separately,
+  same interpreter and guard):
+  - `tests/test_deployment_bootstrap_legacy_path_separation.py`: 23/23
+    passed (23 progress markers, all `.`), exit 0, `Offline guard blocked
+    events: []`.
+  - `tests/test_management_gap_d_closure.py`: 10/10 passed, exit 0, guard
+    clean.
+  - `tests/test_management_bootstrap_journey.py`: 48/48 passed, exit 0,
+    guard clean.
+  - `tests/test_management_first_access_handoff.py`: 17/18 passed, 1 failed,
+    exit 1, guard clean. The failure is
+    `::test_journey_module_other_rows_remain_open` (asserts rows (a)/(b)/(d)
+    `closed is False`), a pre-existing condition at HEAD `daf16534` caused
+    by the already-committed journey row (d) flip; the failing test file and
+    `scripts/management_bootstrap_journey.py` are byte-identical to HEAD in
+    this slice (not edited, not authorized for edit here). Recorded, not
+    absorbed; disposition requires separate authorization.
+  - Every run reported `Packaged imports: <repo>/src/nexus; offline guard
+    active`; guard blocked events `[]` on all runs.
+- Scope: test-file pins and these two documentation updates only. No runtime
+  change, no script change, no exchange edit, no main merge, no deployment,
+  no live-server contact, no bash execution of legacy scripts; L20 and
+  G00/G17 holds unchanged. Changes are prepared but NOT committed; commit is
+  a separate authorized step.
+- No acceptance claim: the separate architect acceptance required by
+  rec-0011 `acceptance_check` remains PENDING. This follow-up is
+  implementation evidence only.
+- H13 honored: no credentials, private source, raw conversation evidence,
+  personal paths or verbatim owner wording in this follow-up or any slice
+  artifact.
+
+## 9. Dated follow-up (2026-12-26): second disposition — handoff-oracle pin extension under rec-0011
+
+- Disposition: the single remaining recorded failure of §8
+  (`tests/test_management_first_access_handoff.py::test_journey_module_other_rows_remain_open`,
+  which pinned rows (a)/(b)/(d) open) is resolved by an authorized second
+  extension of that pin to the post-rec-0011 recorded state (rec-0011, type
+  decision, state approved, shared exchange revision 10, verified
+  read-only again before this edit). This is an oracle EXTENSION, not a
+  weakening: the test name is retained (historical references in §4/§8 and
+  the CURRENT-STATUS entry stay valid), the existing structure and every
+  prior check intent are retained, and the checks are strengthened —
+  the enumeration length is pinned at four before dict construction (so a
+  shadowed duplicate gap key can never hide a row), exactly four unique
+  rows are pinned by sorted gap lettering; rows (a)/(b)
+  strictly `closed is False` with no `closure_authority` key; exactly two
+  closed rows strictly `True`, namely (c) under `rec-0008` and (d) under
+  `rec-0011`; and a no-unauthorized-claims sweep requiring every
+  `closure_authority` in the enumeration to be one of the two recorded
+  approvals. No other test, check or line in the file was touched, and no
+  other file's tests were edited.
+- Custody of both frozen versions at HEAD
+  `daf16534f6cba1477605ead4d19da9cc1d604415` (branch
+  `feature/web-control-centre-v01`): the pre-extension versions of BOTH
+  different test files edited across this disposition remain in git at that
+  HEAD — `tests/test_deployment_bootstrap_legacy_path_separation.py` in its
+  original frozen form (the §8 first-extension edit is a working-tree
+  change, not part of that parent) and
+  `tests/test_management_first_access_handoff.py` in its pre-edit form (the
+  second-extension edit in this slice is likewise a working-tree change at
+  commit time). No working blob IDs are recorded here to avoid stale
+  hashes; the committed blobs are authoritative.
+- Baseline replay (before any edit; supported interpreter Python 3.12.10
+  via the `py -3.12` launcher; from the repository root):
+  `python scripts/safe_pytest.py -q tests/test_management_first_access_handoff.py`
+  -> 17 passed / 1 failed of 18, exit 1, `Offline guard blocked events: []`.
+  The failure is exactly the §8-recorded node (row (d) asserted open; the
+  committed journey flip makes it True). §4 and §8 remain preserved as the
+  historical record of all prior failures.
+- Per-file replay after the extension (each file run separately, same
+  interpreter, packaged `src/nexus` imports, offline guard active):
+  - `tests/test_management_first_access_handoff.py`: 18/18 passed (18
+    progress markers, all `.`), exit 0, `Offline guard blocked events: []`.
+  - `tests/test_deployment_bootstrap_legacy_path_separation.py`: 23/23
+    passed, exit 0, guard clean (prior scoped edit preserved, not re-edited).
+  - `tests/test_management_gap_d_closure.py`: 10/10 passed, exit 0, guard
+    clean.
+  - `tests/test_management_bootstrap_journey.py`: 48/48 passed, exit 0,
+    guard clean.
+  - Counts are derived from the progress markers, as the safe_pytest `-q`
+    capture emits no separate count line (same convention as §3/§8); exit
+    codes verified explicitly per file.
+- Scope: this one test-file pin and the two documentation updates only. No
+  runtime change, no script change, no exchange edit, no main merge, no
+  deployment, no live-server contact, no bash execution of legacy scripts;
+  L20 and G00/G17 holds unchanged (native method authority not recovered;
+  the pinned orchestration methodology source was hash-verified only in the
+  prior slice and not re-recovered here). The 28 pre-existing unrelated
+  dirty entries (two log files and 26 untracked evidence/scratch entries)
+  were verified before and after and remain untouched; no stash, no
+  workarounds, no bypasses.
+- This receipt is precommit evidence for the reviewed four-file commit (the
+  two test files, this receipt and the CURRENT-STATUS count-153 entry) on
+  the feature branch only; commit is path-specific and includes no
+  unrelated staging. No acceptance claim: the separate architect acceptance
+  required by rec-0011 `acceptance_check` remains PENDING.
+- H13 honored: no credentials, private source, raw conversation evidence,
+  personal paths or verbatim owner wording in this follow-up or any slice
+  artifact.

@@ -140,7 +140,8 @@ def test_contract_identity_and_vocabulary() -> None:
         "gap": "(d)",
         "name": "legacy_path_separation_declaration",
         "stage": "service",
-        "closed": False,
+        "closed": True,
+        "closure_authority": "rec-0011",
     }
     # The mission cited docker/start_docker.sh, a path that never existed;
     # the note must record the discrepancy and bind the real path.
@@ -174,7 +175,8 @@ def test_gap_d_matches_s2_open_missing_piece() -> None:
     the declaration never closes it (S2 evaluate_journey rejects closure)."""
     s2_gap = next(p for p in MISSING_PIECES if p["name"] == "legacy_path_separation_declaration")
     assert s2_gap == GAP_D
-    assert s2_gap["closed"] is False
+    assert s2_gap["closed"] is True
+    assert s2_gap["closure_authority"] == "rec-0011"
 
 
 # --- Management entrypoint classification -------------------------------------
@@ -290,7 +292,8 @@ def test_declaration_fixture_pass_scoped_with_gap_open() -> None:
     assert result["contract"] == CONTRACT
     assert result["outcome"] == "PASS_SCOPED"
     assert result["gap"] == GAP_D
-    assert result["gap"]["closed"] is False
+    assert result["gap"]["closed"] is True
+    assert result["gap"]["closure_authority"] == "rec-0011"
     assert result["ordinary_service_stage"]["entrypoint"] == '["nexus-management"]'
     assert result["legacy_expert_paths"]["scripts/start_docker.sh"]["role"] == "legacy_expert_only"
     assert result["legacy_expert_paths"]["docker/run-runtime.sh"]["role"] == "legacy_expert_only"

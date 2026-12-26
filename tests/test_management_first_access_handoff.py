@@ -335,16 +335,33 @@ def test_journey_module_row_c_mirrors_recorded_closure_after_seam_use():
 
 
 def test_journey_module_other_rows_remain_open():
+    # Extended to the post-rec-0011 recorded state (authorized follow-up to
+    # the count-153 disposition): rows (a)/(b) stay open with no closure
+    # authority; row (c) is closed solely under rec-0008 and row (d) solely
+    # under rec-0011. Exactly two closed rows; journey completion stays
+    # unclaimed and no row may carry an unauthorized closure authority.
+    assert len(journey_module.MISSING_PIECES) == 4
     by_letter = {entry["gap"]: entry for entry in journey_module.MISSING_PIECES}
     assert len(by_letter) == 4
-    for letter in ("(a)", "(b)", "(d)"):
+    assert sorted(by_letter) == ["(a)", "(b)", "(c)", "(d)"]
+    for letter in ("(a)", "(b)"):
         assert by_letter[letter]["closed"] is False
         assert "closure_authority" not in by_letter[letter]
-    # Journey completion stays unclaimed: exactly one closed row.
+    # Journey completion stays unclaimed: exactly two closed rows, each
+    # closed solely under its recorded product-owner approval.
     closed = [entry for entry in journey_module.MISSING_PIECES
               if entry["closed"] is True]
-    assert len(closed) == 1
-    assert closed[0]["gap"] == "(c)"
+    assert len(closed) == 2
+    assert sorted(entry["gap"] for entry in closed) == ["(c)", "(d)"]
+    assert by_letter["(c)"]["closed"] is True
+    assert by_letter["(c)"]["closure_authority"] == "rec-0008"
+    assert by_letter["(d)"]["closed"] is True
+    assert by_letter["(d)"]["closure_authority"] == "rec-0011"
+    # No unauthorized claims: every closure authority is one of the two
+    # recorded approvals, and no other row carries any authority.
+    for entry in journey_module.MISSING_PIECES:
+        if "closure_authority" in entry:
+            assert entry["closure_authority"] in ("rec-0008", "rec-0011")
 
 
 def test_producer_module_gap_c_unchanged_after_seam_use():
