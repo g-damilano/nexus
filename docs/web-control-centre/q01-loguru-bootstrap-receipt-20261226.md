@@ -48,8 +48,8 @@ an existing entry. Diff (+15/-3, CRLF/no-BOM preserved):
 
 ```diff
 @@ -28,6 +28,18 @@ class _DummyLoguruLogger:
- 
- import types
+
+import types
  import sys as _sys
 -_dummy_module = types.ModuleType("loguru")
 -_dummy_module.logger = _DummyLoguruLogger()
@@ -304,3 +304,12 @@ post-push dirty-inventory check) is performed and reported separately after
 the commit step; this receipt claims no future commit or push outcome. The
 28 pre-existing dirty entries remain untouched; no stash, mirror, runtime,
 guard, oracle-exchange, main or deployment change.
+
+## 10. Custody addendum (docs-only correction after 7c719ae6, 2026-12-26)
+
+Observed correction after the original commit `7c719ae69aa5875d431c4e2bfca7dbbb53dcc330` (no rewrite of any published evidence; docs-only, three paths):
+
+- Register `docs/web-control-centre/design-system/UX-ACCEPTANCE-REGISTER-v1.json`: the Q01 `observed` field carried stale H10-era zero-run text ("the frozen gate itself executed nothing"); corrected to distinguish the historical H10 lane from the count-155 lane (8 collection errors resolved; frozen command 12 failed / 5833 passed / 9 skipped / 4 deselected, exit 1; 10 disclosed stale pins + 2 unwaived NEW nodes - LOGR_FACTS provisioning and provider custom-injection UI pin - disposition pending; installed-app/browser/negative-control outstanding). `status` remains NOT_RUN; every other JSON field byte-identical (verified by parse-and-compare against the committed version).
+- This receipt: trailing whitespace on line 51 (the blank context line inside the section-2 embedded diff block) removed; this addendum appended.
+- `docs/web-control-centre/CURRENT-STATUS.md`: brief count-155 correction entry appended.
+- Post-commit guarded replay at HEAD `7c719ae6` (supported interpreter CPython 3.12.10 via `py -3.12`, `-B -P scripts\safe_pytest.py -o addopts= -q`, repo-root PYTHONPATH, guard unchanged): oracle group `tests/test_loguru_bootstrap.py` `12 passed` exit 0; eight-module group (account_change_review, independent_preformat, runtime_log_api, runtime_log_export, runtime_log_owner, runtime_log_prefilter, runtime_log_query, runtime_log_source) `1 failed, 274 passed` exit 1 - the single failure is the disclosed LOGR_FACTS provisioning node of section 6, no undisclosed failure ids. Both runs printed the guard activation line and ended `Offline guard blocked events: []` (clean guard); the cleanup note (`isolated tempdir cleanup incomplete (PermissionError); exit code reflects the pytest result`) was observed on both. No full-suite rerun; the two test blobs are unchanged (`tests/__init__.py` `786207cbb9ff751160b8e35b1db1d22dcd15c8ee`, `tests/test_loguru_bootstrap.py` `37bb3a0fe0e7596637527a6aca661d55e703a362`). Q01 stays NOT_RUN; G00/G17 and L20/deployment/live/publication holds unchanged.
