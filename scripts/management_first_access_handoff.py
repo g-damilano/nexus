@@ -6,12 +6,13 @@ Contract id: nexus.first-access-handoff/1
 Declares — purely, as fixed ordered data — the install→first-access handoff:
 how the clean-host install ends and the operator's first access begins, for
 the journey gap (c) composition
-(`scripts/management_bootstrap_journey.py` MISSING_PIECES row (c), lines
-87-92, stage `first_access`, `closed: False`; and
+(`scripts/management_bootstrap_journey.py` MISSING_PIECES row (c), stage
+`first_access`, `closed: True` with `closure_authority: "rec-0008"` — the
+recorded product-owner gap-by-gap approval, 2026-12-26; and
 `scripts/management_bootstrap_native_producer.py` lines 176-180, the same
-open gap entry). This is declaration data only: it composes what the
-grounded sources below already state; it qualifies nothing and authorizes
-nothing.
+gap entry kept OPEN as separate producer data until its own decision). This
+is declaration data only: it composes what the grounded sources below already
+state; it qualifies nothing and authorizes nothing.
 
 Grounding anchors (exact line ranges in the cited files):
 
@@ -36,28 +37,38 @@ Grounding anchors (exact line ranges in the cited files):
   the sign-in banner ("Sessions survive management restarts. No VPN is
   started."), fresh instances the first-run banner ("First run: open the URL
   above and create your administrator password. No VPN is started.").
-- `scripts/management_bootstrap_journey.py` lines 87-92 (MISSING_PIECES row
-  (c), open fixed data), lines 52-58 (`STAGE_EVIDENCE["first_access"]`:
-  FA-CHECK, FA-ISSUE95, FA-BOOT, GUI95, src/nexus/management/bootstrap.py)
-  and lines 29-37 (the FLAGS vocabulary this seam inherits unchanged).
+- `scripts/management_bootstrap_journey.py` MISSING_PIECES row (c) (closed
+  fixed data under the recorded rec-0008 approval), `STAGE_EVIDENCE
+  ["first_access"]` (FA-CHECK, FA-ISSUE95, FA-BOOT, GUI95,
+  src/nexus/management/bootstrap.py) and the FLAGS vocabulary this seam
+  inherits unchanged.
 - `docs/web-control-centre/DEPLOYMENT-SPECIFICATION.md` line 69 (ND-01):
   the qualified single-owner loopback mode opens the default web interface
   without routine account selection, password entry or bootstrap-token
   retrieval; protected first access is preserved for all other scopes; no
   login-free remote admin.
+- Product-owner direction recorded 2026-12-25/26 (exchange rec-0007; the
+  same wording in `AGENTS.md`, `docs/web-control-centre/OPENCODE-HANDOFF.md`
+  §3 F and `docs/web-control-centre/OPENCODE-GOAL.txt`, committed at
+  6e32245e): ordinary first access is web-interface only; first use is set
+  up with an administrator password; no token of any kind; no timeout during
+  first-time use. The legacy CLI/Python/launcher option is gated expert-only.
 
 Hard boundaries of this seam:
 
 - Declaration data only: NO installer, NO host access, NO runtime behavior,
   NO process/filesystem/network surface, NO flags flipped. Nothing here
   executes, contacts, authorizes or changes anything.
-- Journey gap flags are NOT flipped here: journey gap (c) stays open fixed
-  data in `scripts/management_bootstrap_journey.py` (MISSING_PIECES row (c),
-  `closed: False`, untouched by this module) and in
-  `scripts/management_bootstrap_native_producer.py`; closure is a separate
-  orchestrator decision and is never claimed by this seam.
+- Journey gap (c) closure is recorded fixed data under the product-owner
+  approval rec-0008 (exchange rec-0008, gap-by-gap decision, 2026-12-26),
+  mirrored from `scripts/management_bootstrap_journey.py` MISSING_PIECES
+  row (c) (`closed: True`, `closure_authority: "rec-0008"`). This module
+  never flips, computes or re-opens any gap flag itself and never claims
+  closure on its own authority; the native producer's separate row (c)
+  stays open until its own decision.
 - Every authority/enablement/readiness flag is hardcoded False (the journey
-  FLAGS vocabulary, lines 29-37); `AUTHORITY = "PENDING_AUTHORIZATION"`.
+  FLAGS vocabulary, inherited unchanged); `AUTHORITY =
+  "PENDING_AUTHORIZATION"`.
 - Evidence vocabulary references landed declarations and separately
   PASS_SCOPED receipts only (FA-CHECK, FA-ISSUE95, FA-BOOT, GUI95) plus the
   bootstrap source path; nothing is re-qualified here.
@@ -84,7 +95,7 @@ BOOTSTRAP = "src/nexus/management/bootstrap.py"
 DEPLOYMENT_SPEC = "docs/web-control-centre/DEPLOYMENT-SPECIFICATION.md"
 
 # Authority/enablement/readiness vocabulary inherited unchanged from the
-# journey module (scripts/management_bootstrap_journey.py lines 29-37);
+# journey module (scripts/management_bootstrap_journey.py FLAGS);
 # every one hardcoded False, always.
 FLAGS = (
     "launch_authorized",
@@ -97,9 +108,9 @@ FLAGS = (
 )
 
 # Evidence vocabulary for the handoff: the journey first_access
-# STAGE_EVIDENCE vocabulary (management_bootstrap_journey.py lines 52-58) —
-# references to landed declarations and separately PASS_SCOPED receipts only,
-# never re-qualified here.
+# STAGE_EVIDENCE vocabulary (management_bootstrap_journey.py) — references
+# to landed declarations and separately PASS_SCOPED receipts only, never
+# re-qualified here.
 EVIDENCE_VOCABULARITY = (
     "FA-CHECK",
     "FA-ISSUE95",
@@ -108,16 +119,18 @@ EVIDENCE_VOCABULARITY = (
     "src/nexus/management/bootstrap.py",
 )
 
-# Journey gap (c), recorded here as OPEN fixed data. This enumeration mirrors
-# the journey module's MISSING_PIECES row (c) (lines 87-92) without touching
-# it; closure is a separate orchestrator decision and can never be claimed
-# here.
+# Journey gap (c), recorded here as CLOSED fixed data solely under the
+# recorded product-owner approval rec-0008 (gap-by-gap decision,
+# 2026-12-26). This enumeration mirrors the journey module's MISSING_PIECES
+# row (c) without touching it; this seam never claims closure on its own
+# authority, and the native producer's separate row (c) stays open until its
+# own decision.
 JOURNEY_GAP_C = {
     "gap": "(c)",
     "name": "install_to_first_access_handoff_projection",
     "stage": "first_access",
-    "closed": False,
-    "closure_authority": "separate_orchestrator_decision",
+    "closed": True,
+    "closure_authority": "rec-0008",
     "journey_module": "scripts/management_bootstrap_journey.py",
 }
 
@@ -154,14 +167,17 @@ HANDOFF_STEPS = (
         "step": 3,
         "name": "fresh_instance_browser_password_setup",
         "action": "A fresh instance shows browser-side administrator "
-                  "password setup: no bootstrap token is issued, printed or "
-                  "stored, and no token is ever accepted; the first "
-                  "administrator password is created in the browser "
-                  "first-run screen ('First run: open the URL above and "
-                  "create your administrator password. No VPN is started.'). "
-                  "The token_path/auth_path state references are inert "
-                  "legacy references that current versions never write, read "
-                  "or accept.",
+                  "password setup: ordinary first access is the web "
+                  "interface only — administrator-password-only first use, "
+                  "no bootstrap token of any kind is issued, printed or "
+                  "stored, no token is ever accepted, and there is no "
+                  "timeout during first-time use; the first administrator "
+                  "password is created in the browser first-run screen "
+                  "('First run: open the URL above and create your "
+                  "administrator password. No VPN is started.'). The "
+                  "token_path/auth_path state references are inert legacy "
+                  "references that current versions never write, read or "
+                  "accept.",
         "evidence": EVIDENCE_VOCABULARITY,
         "source": (BOOTSTRAP + ":1-8",
                    BOOTSTRAP + ":231-237",
@@ -212,9 +228,10 @@ def handoff_projection():
     """Return a deepcopy of the fixed handoff declaration.
 
     Takes NO caller input and echoes nothing: every value is fixed data. All
-    authority/enablement/readiness flags are False; journey gap (c) stays
-    open (closed: False) — this projection is never a closure claim, never
-    authorization, and never host qualification.
+    authority/enablement/readiness flags are False and AUTHORITY stays
+    PENDING_AUTHORIZATION; `gap_closed` mirrors only the recorded rec-0008
+    closure of journey gap (c) — this projection is never an authorization,
+    never a closure claim on its own authority, and never host qualification.
     """
     return {
         "contract": CONTRACT,
@@ -229,5 +246,7 @@ def handoff_projection():
         "flags": {flag: False for flag in FLAGS},
         "host_contacted": False,
         "runtime_changed": False,
-        "gap_closed": False,
+        # Mirrors the recorded rec-0008 closure of row (c) only; fixed data,
+        # never a caller claim and never an authorization.
+        "gap_closed": JOURNEY_GAP_C["closed"],
     }

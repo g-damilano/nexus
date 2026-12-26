@@ -3,7 +3,11 @@
 Counterexamples only. No Docker/network/process/host access; fixture data in,
 sanitized declarations out. The projection composes existing landed
 declarations (preflight, lifecycle, local-journey, status-projection, FA-*
-rows) and enumerates the four §2 missing pieces by name; it never closes them.
+rows) and enumerates the four §2 missing pieces by name. Gap (c) is closed
+fixed data solely under the recorded product-owner approval rec-0008
+(gap-by-gap decision, 2026-12-26); rows (a), (b) and (d) stay open. A
+fixture or any caller can never close a piece, even (c): evaluate_journey
+refuses every closure claim with gap_closure_unauthorized at every stage.
 """
 import json
 
@@ -26,6 +30,12 @@ GAP_NAMES = (
     "install_to_first_access_handoff_projection",
     "legacy_path_separation_declaration",
 )
+
+# The recorded product-owner per-gap closure approval (exchange rec-0008,
+# 2026-12-26): gap (c) install_to_first_access_handoff_projection only.
+# Rows (a), (b) and (d) remain open; no fixture or caller claim may close
+# anything, and the journey completion stays unclaimed until all rows close.
+CLOSED_GAP_C_AUTHORITY = "rec-0008"
 
 
 def observations(**overrides):
@@ -94,22 +104,34 @@ def test_unknown_pairs_are_rejected_without_escalation(profile, invocation):
 
 @pytest.mark.parametrize("profile,invocation",
                          [(p, i) for p, i, _ in PAIRS[:1]])
-def test_missing_pieces_name_all_four_gaps_and_claim_no_closure(profile, invocation):
+def test_missing_pieces_name_all_four_gaps_with_recorded_c_closure(
+        profile, invocation):
     result = journey_contract(profile, invocation)
     pieces = result["missing_pieces"]
     assert len(pieces) == 4
     assert tuple(piece["name"] for piece in pieces) == GAP_NAMES
-    for piece in pieces:
-        assert piece["closed"] is False
-        assert piece["stage"] in STAGES
-    # Map lettering: (a)+(b) install, (c) first-access, (d) service.
     by_letter = {piece["gap"]: piece for piece in pieces}
+    # Map lettering: (a)+(b) install, (c) first-access, (d) service.
     assert by_letter["(a)"]["stage"] == "install"
     assert by_letter["(b)"]["stage"] == "install"
     assert by_letter["(c)"]["stage"] == "first_access"
     assert by_letter["(d)"]["stage"] == "service"
-    # Nothing anywhere in the projection may claim a gap closed.
-    assert '"closed": true' not in serialized(result).lower()
+    # Exact closure state: only (c) is closed, and only under rec-0008.
+    assert by_letter["(a)"]["closed"] is False
+    assert by_letter["(b)"]["closed"] is False
+    assert by_letter["(d)"]["closed"] is False
+    assert by_letter["(c)"]["closed"] is True
+    assert by_letter["(c)"]["closure_authority"] == CLOSED_GAP_C_AUTHORITY
+    # No other row may carry a closure authority.
+    for letter in ("(a)", "(b)", "(d)"):
+        assert "closure_authority" not in by_letter[letter]
+    # Closure basis is pinned: exactly one closed row, basis rec-0008 only.
+    closed = [piece for piece in pieces if piece["closed"] is True]
+    assert len(closed) == 1
+    assert closed[0]["gap"] == "(c)"
+    assert closed[0]["closure_authority"] == "rec-0008"
+    # The serialized projection may only carry the single recorded closure.
+    assert serialized(result).lower().count('"closed": true') == 1
 
 
 def test_missing_piece_enumeration_is_independent_of_evaluation():
@@ -119,8 +141,13 @@ def test_missing_piece_enumeration_is_independent_of_evaluation():
     # A fully consistent fixture does not close, hide or reorder the gaps.
     assert composed["missing_pieces"] == declared["missing_pieces"]
     assert tuple(piece["name"] for piece in composed["missing_pieces"]) == GAP_NAMES
-    for piece in composed["missing_pieces"]:
-        assert piece["closed"] is False
+    by_letter = {piece["gap"]: piece for piece in composed["missing_pieces"]}
+    # The recorded rec-0008 closure is mirrored exactly; nothing else moves.
+    assert by_letter["(c)"]["closed"] is True
+    assert by_letter["(c)"]["closure_authority"] == CLOSED_GAP_C_AUTHORITY
+    for letter in ("(a)", "(b)", "(d)"):
+        assert by_letter[letter]["closed"] is False
+        assert "closure_authority" not in by_letter[letter]
 
 
 @pytest.mark.parametrize("profile,invocation",
@@ -195,17 +222,39 @@ def test_malformed_evidence_is_rejected(evidence):
     read_only_flags(result)
 
 
-def test_fixture_cannot_claim_a_gap_closed():
+@pytest.mark.parametrize("stage", STAGES)
+def test_fixture_cannot_claim_a_gap_closed_at_any_stage(stage):
+    # Inverted probe: even for gap (c) — closed fixed data under the
+    # recorded rec-0008 approval — a fixture closure claim is never
+    # accepted; evaluate_journey stays fail-closed at every stage.
     observed = observations()
-    observed["install"]["missing_piece_closed"] = True
+    observed[stage]["missing_piece_closed"] = True
     result = evaluate_journey(observed, "LOCAL-DOCKER", "local")
     assert result["outcome"] == "BLOCKED"
     assert result["code"] == "gap_closure_unauthorized"
     read_only_flags(result)
-    # A blocked composition never fabricates closure either: the module-level
-    # enumeration stays open for every consumer.
+    # A blocked composition never fabricates or alters closure either: the
+    # module-level enumeration is exactly the recorded fixed data.
     for piece in MISSING_PIECES:
-        assert piece["closed"] is False
+        if piece["gap"] == "(c)":
+            assert piece["closed"] is True
+            assert piece["closure_authority"] == CLOSED_GAP_C_AUTHORITY
+        else:
+            assert piece["closed"] is False
+            assert "closure_authority" not in piece
+
+
+@pytest.mark.parametrize("stage", STAGES)
+def test_fixture_closure_claim_payload_is_never_echoed(stage):
+    # Closure-claim payloads (including hostile text and gap lettering)
+    # never appear in any result, blocked or composed.
+    observed = observations()
+    observed[stage]["missing_piece_closed"] = True
+    observed[stage]["closure_authority"] = "CANARY_FORGED_AUTHORITY"
+    result = evaluate_journey(observed, "LOCAL-DOCKER", "local")
+    assert result["outcome"] == "BLOCKED"
+    assert result["code"] == "gap_closure_unauthorized"
+    assert "CANARY_FORGED_AUTHORITY" not in serialized(result)
 
 
 def test_stage_entries_must_be_dicts():

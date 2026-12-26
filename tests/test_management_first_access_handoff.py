@@ -5,10 +5,14 @@ Semantic oracle for the pure journey gap (c) declaration seam
 (`scripts/management_first_access_handoff.py`, contract
 `nexus.first-access-handoff/1`). The seam composes the install→first-access
 handoff as fixed ordered declaration data only: no installer, no host access,
-no runtime behavior, no flags flipped. Journey gap (c) stays open fixed data
-in `scripts/management_bootstrap_journey.py` (MISSING_PIECES row (c), closed
-False) and in `scripts/management_bootstrap_native_producer.py`; closure is a
-separate orchestrator decision and is never claimed here.
+no runtime behavior, no flags flipped. Gap (c) is recorded as CLOSED fixed
+data solely under the recorded product-owner approval rec-0008 (gap-by-gap
+decision, 2026-12-26), mirrored from `scripts/management_bootstrap_journey.py`
+(MISSING_PIECES row (c), closed True, closure_authority rec-0008); the native
+producer (`scripts/management_bootstrap_native_producer.py`) keeps its own
+separate OPEN row (c) until its own decision. This seam documents the
+approved closure; it never authorizes, never qualifies a host and never
+claims closure on its own authority.
 
 Oracle areas (frozen):
   1. Import purity: the module imports only `copy` (AST-pinned); no
@@ -16,20 +20,25 @@ Oracle areas (frozen):
   2. Contract and authority posture: CONTRACT fixed string; AUTHORITY
      PENDING_AUTHORIZATION; every FLAGS entry hardcoded False (same
      vocabulary as the journey module FLAGS); the not-claims
-     (host_contacted/runtime_changed/gap_closed) False.
+     (host_contacted/runtime_changed) False; gap_closed mirrors the
+     recorded rec-0008 closure of row (c) only.
   3. Handoff shape: fixed, stable, non-empty ordered steps; each step a dict
      with step/name/action/evidence/source; the step name order is frozen
      vocabulary; evidence vocabulary is the first_access evidence only.
   4. Grounding: every step cites existing files at their cited line anchors,
      and every step's action text carries the bootstrap/spec-derived
-     vocabulary pinned per step.
+     vocabulary pinned per step, including the rec-0007 web-only first-access
+     vocabulary (web-interface login only, administrator-password-only first
+     use, no bootstrap token, no first-time-use timeout).
   5. Deepcopy isolation: mutating a returned projection never affects the
      module's fixed source data or later projections.
   6. No caller-echo surface: the projection function accepts no arguments;
      hostile canaries never appear in any projection.
-  7. Journey gap (c) stays open: JOURNEY_GAP_C.closed is False; the journey
-     module and the native-producer module remain untouched fixed data after
-     importing/calling this seam.
+  7. Journey gap (c) recorded closure: JOURNEY_GAP_C.closed is True with
+     closure_authority rec-0008; the journey module mirrors the same
+     recorded closure with the other rows (a)/(b)/(d) open; the native-
+     producer module keeps its separate open row (c) after importing/
+     calling this seam.
 """
 import ast
 import inspect
@@ -84,8 +93,9 @@ GROUNDED_TOKENS = {
     1: ("qualified exposure", "no bootstrap credential", "references only"),
     2: ("printed loopback URL", "never prints a seemingly usable entry point",
         "No VPN is started"),
-    3: ("browser-side", "no bootstrap token", "first-run screen",
-        "No VPN is started"),
+    3: ("browser-side", "web interface only", "administrator-password-only",
+        "no bootstrap token", "no timeout during first-time use",
+        "first-run screen", "No VPN is started"),
     4: ("identity/key pair", "private instance state", "never silently rotated",
         "environment-wide default"),
     5: ("persist across management restarts", "Sessions survive management "
@@ -93,6 +103,11 @@ GROUNDED_TOKENS = {
     6: ("qualified single-owner loopback mode", "without routine account "
         "selection", "protected first access", "No login-free remote admin"),
 }
+
+# The recorded product-owner per-gap closure approval (exchange rec-0008,
+# 2026-12-26): gap (c) only; rows (a)/(b)/(d) stay open and the native
+# producer keeps its own separate open row (c).
+CLOSED_GAP_C_AUTHORITY = "rec-0008"
 
 # Frozen per-step source citations: tuple of "<path>:<line>" or
 # "<path>:<start>-<end>" anchors into the repo.
@@ -154,14 +169,17 @@ def test_authority_is_pending_and_all_flags_false():
     assert AUTHORITY == "PENDING_AUTHORIZATION"
     result = handoff_projection()
     assert result["authority"] == "PENDING_AUTHORIZATION"
-    # Same flag vocabulary as the journey module (lines 29-37).
+    # Same flag vocabulary as the journey module (FLAGS).
     assert FLAGS == tuple(journey_module.FLAGS)
     assert isinstance(FLAGS, tuple) and len(FLAGS) == 7
     for flag in FLAGS:
         assert result["flags"][flag] is False
     assert result["host_contacted"] is False
     assert result["runtime_changed"] is False
-    assert result["gap_closed"] is False
+    # gap_closed mirrors ONLY the recorded rec-0008 closure of row (c); it
+    # is not an authorization, an execution claim or a host qualification.
+    assert result["gap_closed"] is True
+    assert result["journey_gap"]["closure_authority"] == CLOSED_GAP_C_AUTHORITY
 
 
 def test_fixed_vocabulary_constants():
@@ -219,6 +237,17 @@ def test_every_step_text_carries_grounded_vocabulary():
             assert token in blob, (step["name"], token)
 
 
+def test_projection_documents_rec0007_web_only_first_access():
+    # rec-0007 acceptance: ordinary first access is documented as web-
+    # interface login only, administrator-password-only first use, no
+    # bootstrap token of any kind, and no timeout during first-time use.
+    blob = _serialized(handoff_projection()).lower()
+    assert "web interface only" in blob
+    assert "administrator-password-only" in blob
+    assert "no bootstrap token" in blob
+    assert "no timeout during first-time use" in blob
+
+
 # --- 5. deepcopy isolation ---
 
 def test_mutating_projection_does_not_affect_source_data():
@@ -226,7 +255,9 @@ def test_mutating_projection_does_not_affect_source_data():
     first["steps"][0]["action"] = "CANARY_MUTATED"
     first["steps"].append({"step": 99})
     first["flags"]["launch_authorized"] = True
-    first["journey_gap"]["closed"] = True
+    first["journey_gap"]["closed"] = False  # inverted probe: never stick
+    first["journey_gap"]["closure_authority"] = "CANARY_FORGED_AUTHORITY"
+    first["gap_closed"] = False
     first["evidence_vocabulary"].append("CANARY_EVIDENCE")
 
     second = handoff_projection()
@@ -234,11 +265,14 @@ def test_mutating_projection_does_not_affect_source_data():
     assert len(second["steps"]) == len(FROZEN_STEPS)
     for flag in FLAGS:
         assert second["flags"][flag] is False
-    assert second["journey_gap"]["closed"] is False
+    assert second["journey_gap"]["closed"] is True
+    assert second["journey_gap"]["closure_authority"] == CLOSED_GAP_C_AUTHORITY
+    assert second["gap_closed"] is True
     assert tuple(second["evidence_vocabulary"]) == FROZEN_EVIDENCE
     # Module source data unchanged.
     assert HANDOFF_STEPS[0]["action"] != "CANARY_MUTATED"
-    assert JOURNEY_GAP_C["closed"] is False
+    assert JOURNEY_GAP_C["closed"] is True
+    assert JOURNEY_GAP_C["closure_authority"] == CLOSED_GAP_C_AUTHORITY
     assert tuple(handoff_module.EVIDENCE_VOCABULARITY) == FROZEN_EVIDENCE
 
 
@@ -265,29 +299,52 @@ def test_no_hostile_canary_in_any_projection():
     _assert_no_canaries(EVIDENCE_VOCABULARITY)
 
 
-# --- 7. journey gap (c) stays open; journey and producer modules untouched ---
+# --- 7. journey gap (c) recorded closure; journey mirrored, producer open ---
 
-def test_journey_gap_c_is_open_fixed_data():
+def test_journey_gap_c_is_closed_fixed_data_under_rec0008():
     assert JOURNEY_GAP_C == {
         "gap": "(c)",
         "name": "install_to_first_access_handoff_projection",
         "stage": "first_access",
-        "closed": False,
-        "closure_authority": "separate_orchestrator_decision",
+        "closed": True,
+        "closure_authority": "rec-0008",
         "journey_module": "scripts/management_bootstrap_journey.py",
     }
     result = handoff_projection()
     assert result["journey_gap"] == JOURNEY_GAP_C
-    assert result["gap_closed"] is False
+    assert result["gap_closed"] is True
 
 
-def test_journey_module_gap_c_unchanged_after_seam_use():
+def test_journey_module_row_c_mirrors_recorded_closure_after_seam_use():
+    before = dict(next(entry for entry in journey_module.MISSING_PIECES
+                       if entry["gap"] == "(c)"))
+    handoff_projection()
     handoff_projection()
     row = next(entry for entry in journey_module.MISSING_PIECES
                if entry["gap"] == "(c)")
+    # The journey row carries the same recorded closure basis, untouched by
+    # the seam (deepcopy isolation, no shared mutable state).
+    assert row == before
     assert row["name"] == "install_to_first_access_handoff_projection"
-    assert row["closed"] is False
+    assert row["closed"] is True
+    assert row["closure_authority"] == CLOSED_GAP_C_AUTHORITY
     assert row["stage"] == "first_access"
+    # Cross-seam consistency: shared keys agree between the two declarations.
+    for key in ("gap", "name", "stage", "closed", "closure_authority"):
+        assert row[key] == JOURNEY_GAP_C[key]
+
+
+def test_journey_module_other_rows_remain_open():
+    by_letter = {entry["gap"]: entry for entry in journey_module.MISSING_PIECES}
+    assert len(by_letter) == 4
+    for letter in ("(a)", "(b)", "(d)"):
+        assert by_letter[letter]["closed"] is False
+        assert "closure_authority" not in by_letter[letter]
+    # Journey completion stays unclaimed: exactly one closed row.
+    closed = [entry for entry in journey_module.MISSING_PIECES
+              if entry["closed"] is True]
+    assert len(closed) == 1
+    assert closed[0]["gap"] == "(c)"
 
 
 def test_producer_module_gap_c_unchanged_after_seam_use():
